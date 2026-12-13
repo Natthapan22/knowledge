@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diamante Knowledge Hub · คลังความรู้ติดตัวของ Boss</title>
+<meta name="description" content="คลังความรู้รายวันของ Boss Diamante — DevOps, Marketing, AI & Automation อธิบายภาษาคน พร้อมตัวอย่าง แฟลชการ์ด และควิซ">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css">
+<script>try{var t=localStorage.getItem('kh.theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div id="progress" class="progress" aria-hidden="true"><span></span></div>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="หน้าแรก"><span class="gem">💎</span><span>Knowledge<b>Hub</b></span></a>
+  <nav class="top-actions">
+    <span class="streak-chip" id="streakChip" title="Learning streak">🔥 <b>0</b> วัน</span>
+    <button class="icon-btn" id="themeBtn" aria-label="สลับโหมดสว่าง/มืด">🌙</button>
+  </nav>
+</header>
+<main id="app" class="app" tabindex="-1"><div class="loading"><div class="spinner"></div><p>กำลังโหลดคลังความรู้…</p></div></main>
+<footer class="foot">
+  <p>💎 Diamante Knowledge Hub · ความรู้ติดตัวสำหรับ Boss Diamante · อัปเดตอัตโนมัติทุกวัน</p>
+</footer>
+<canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./assets/app.js"></script>
+</body>
+</html>
