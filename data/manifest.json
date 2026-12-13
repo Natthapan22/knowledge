@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "siteTitle": "Diamante Knowledge Hub",
+  "owner": "Boss Diamante",
+  "updated": "2026-12-13",
+  "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
+  "categories": [
+    {
+      "name": "DevOps & Cloud",
+      "color": "#22d3ee",
+      "icon": "🛠️"
+    },
+    {
+      "name": "Marketing & Ads",
+      "color": "#f472b6",
+      "icon": "📣"
+    },
+    {
+      "name": "AI & Automation",
+      "color": "#a78bfa",
+      "icon": "🤖"
+    },
+    {
+      "name": "Backend & Data",
+      "color": "#34d399",
+      "icon": "🗄️"
+    },
+    {
+      "name": "Security",
+      "color": "#f87171",
+      "icon": "🛡️"
+    },
+    {
+      "name": "Career & Business",
+      "color": "#fbbf24",
+      "icon": "🚀"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "01-devops-infrastructure",
+      "slug": "devops-infrastructure",
+      "day": 0,
+      "date": "2026-12-13",
+      "category": "DevOps & Cloud",
+      "accentColor": "#22d3ee",
+      "icon": "🛠️",
+      "title": "DevOps สาย Infrastructure สำหรับมือใหม่",
+      "subtitle": "จากศูนย์ ถึงขึ้นเว็บจริงได้ — Linux, Network, Cloud, Docker, K8s, CI/CD, Terraform, Monitoring, Security",
+      "readTime": 18,
+      "level": "มือใหม่",
+      "tags": [
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "Terraform"
+      ],
+      "file": "data/lessons/01-devops-infrastructure.json"
+    },
+    {
+      "id": "02-marketing-google-facebook-ads",
+      "slug": "marketing-google-facebook-ads",
+      "day": 0,
+      "date": "2026-12-13",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "title": "Marketing: Google Ads & Facebook Ads สำหรับมือใหม่",
+      "subtitle": "Funnel, Keywords, Quality Score, Objective, Audience, Creative, GA4/Pixel/CAPI และวิธีอ่านตัวเลข",
+      "readTime": 20,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Ads",
+        "Meta Ads",
+        "ROAS",
+        "Pixel"
+      ],
+      "file": "data/lessons/02-marketing-google-facebook-ads.json"
+    },
+    {
+      "id": "03-ai-agent-automation",
+      "slug": "ai-agent-automation",
+      "day": 1,
+      "date": "2026-12-13",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "title": "AI Agent & Workflow Automation",
+      "subtitle": "API · Webhook · JSON · n8n และการสร้างระบบให้ AI ทำงานแทนเรา",
+      "readTime": 16,
+      "level": "มือใหม่",
+      "tags": [
+        "AI Agent",
+        "n8n",
+        "API",
+        "Webhook"
+      ],
+      "file": "data/lessons/03-ai-agent-automation.json"
+    }
+  ]
+}
