@@ -171,8 +171,8 @@ function renderLesson(l, anchor) {
     '<div class="meta"><span>⏱ อ่าน ~' + l.readTime + ' นาที</span><span>🎯 ระดับ ' + esc(l.level || 'มือใหม่') + '</span><span>📅 ' + thaiDate(l.date) + '</span><span>📚 ' + secs.length + ' หัวข้อ · ' + (l.glossary || []).length + ' คำศัพท์ · ' + (l.quiz || []).length + ' ควิซ</span></div>' +
     '<div class="actions"><button class="btn primary" id="readBtn">' + (isRead ? '✓ อ่านจบแล้ว' : '☐ Mark as Read') + '</button><a class="btn" href="#/lesson/' + l.slug + '/glossary" data-jump="glossary">🃏 แฟลชการ์ด</a><a class="btn" href="#/lesson/' + l.slug + '/quiz" data-jump="quiz">🧩 ควิซ</a></div></header>' +
     '<aside class="toc"><h4>สารบัญ</h4><ol>' + secs.map(s => '<li><a href="#/lesson/' + l.slug + '/' + s.id + '" data-jump="' + s.id + '">' + esc(s.heading) + '</a></li>').join('') +
-    '<li><a href="#/lesson/' + l.slug + '/glossary" data-jump="glossary">แฟลชการ์ดคำศัพท์</a></li><li><a href="#/lesson/' + l.slug + '/quiz" data-jump="quiz">ควิซทดสอบ</a></li></ol></aside>' +
-    '<div class="content"><div class="toc-mobile"><select id="tocSel" aria-label="ไปยังหัวข้อ"><option value="">📑 ไปยังหัวข้อ…</option>' + secs.map((s, i) => '<option value="' + s.id + '">' + String(i + 1).padStart(2, '0') + ' · ' + esc(s.heading) + '</option>').join('') + '<option value="glossary">🃏 แฟลชการ์ดคำศัพท์</option><option value="quiz">🧩 ควิซทดสอบ</option></select></div>' +
+    '<li><a href="#/lesson/' + l.slug + '/glossary" data-jump="glossary">การ์ดถามตอบ (Q&A)</a></li><li><a href="#/lesson/' + l.slug + '/quiz" data-jump="quiz">ควิซทดสอบ</a></li></ol></aside>' +
+    '<div class="content"><div class="toc-mobile"><select id="tocSel" aria-label="ไปยังหัวข้อ"><option value="">📑 ไปยังหัวข้อ…</option>' + secs.map((s, i) => '<option value="' + s.id + '">' + String(i + 1).padStart(2, '0') + ' · ' + esc(s.heading) + '</option>').join('') + '<option value="glossary">🃏 การ์ดถามตอบ (Q&A)</option><option value="quiz">🧩 ควิซทดสอบ</option></select></div>' +
     '<div class="tldr reveal"><h3>⚡ สรุป 3 บรรทัด (TL;DR)</h3><ul>' + (l.tldr || []).map(t => '<li>' + rich(t) + '</li>').join('') + '</ul></div>' +
     secs.map((s, i) => '<section class="sec" id="' + s.id + '"><div class="sec-head"><span class="sec-num">' + String(i + 1).padStart(2, '0') + '</span><div><h2>' + esc(s.heading) + '</h2>' + (s.summary ? '<p class="summary">' + rich(s.summary) + '</p>' : '') + '</div></div>' + (s.blocks || []).map(b => '<div class="blk reveal">' + block(b, l) + '</div>').join('') + '</section>').join('') +
     glossary(l) + quiz(l) + nextUp(l) + '</div></article></div>';
@@ -212,7 +212,7 @@ function hl(code, lang) {
 }
 function glossary(l) {
   const g = l.glossary || []; if (!g.length) return '';
-  return '<section class="sec" id="glossary"><div class="sec-head"><span class="sec-num">🃏</span><div><h2>แฟลชการ์ดคำศัพท์</h2><p class="summary">แตะการ์ดเพื่อพลิกดูความหมายภาษาคน + ตัวอย่าง (' + g.length + ' ใบ)</p></div></div>' +
+  return '<section class="sec" id="glossary"><div class="sec-head"><span class="sec-num">🃏</span><div><h2>การ์ดถามตอบ (Q&A)</h2><p class="summary">แตะการ์ดเพื่อพลิกดูคำตอบ (' + g.length + ' ใบ)</p></div></div>' +
     '<div class="actions" style="margin:0 0 12px"><button class="btn" id="flipAll">🔄 พลิกทั้งหมด</button><button class="btn" id="shuffle">🔀 สลับลำดับ</button></div>' +
     '<div class="fc-grid" id="fcGrid">' + g.map(x => '<div class="fc" tabindex="0" role="button" aria-label="แฟลชการ์ด ' + esc(x.term) + '"><div class="fc-in"><div class="fc-face fc-front"><b>' + esc(x.term) + '</b><small>แตะเพื่อพลิก ↻</small></div><div class="fc-face fc-back"><p>' + esc(x.simpleThai) + '</p><em>เช่น ' + esc(x.example) + '</em></div></div></div>').join('') + '</div></section>';
 }
