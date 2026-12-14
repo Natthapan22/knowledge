@@ -34,6 +34,11 @@
       "name": "Career & Business",
       "color": "#fbbf24",
       "icon": "🚀"
+    },
+    {
+      "name": "Testing & QA",
+      "color": "#60a5fa",
+      "icon": "🧪"
     }
   ],
   "lessons": [
@@ -158,6 +163,28 @@
         "Feynman"
       ],
       "file": "data/lessons/06-learn-fast-with-ai.json"
+    },
+    {
+      "id": "07-tester-course",
+      "slug": "tester-course",
+      "day": 2,
+      "date": "2026-12-14",
+      "category": "Testing & QA",
+      "accentColor": "#60a5fa",
+      "icon": "🧪",
+      "title": "หลักสูตรการเป็น Tester (QA) สำหรับมือใหม่",
+      "subtitle": "สรุปสั้น ๆ: Tester ทำอะไร ทดสอบยังไง ใช้เครื่องมืออะไร และเดินทางไหนถึงได้งานแรก",
+      "readTime": 5,
+      "level": "มือใหม่",
+      "tags": [
+        "ทักษะอนาคต",
+        "Testing",
+        "QA",
+        "Bug Report",
+        "Postman",
+        "Playwright"
+      ],
+      "file": "data/lessons/07-tester-course.json"
     }
   ]
 }
