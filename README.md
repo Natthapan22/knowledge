@@ -8,7 +8,7 @@ Live: https://natthapan22.github.io/knowledge/
 index.html            หน้าเดียว (SPA, hash routing: #/ และ #/lesson/<slug>[/<sectionId>])
 assets/style.css      ธีม dark (cosmic) + light (warm paper), ฟอนต์ Prompt/Sarabun
 assets/app.js         โหลด manifest + บทเรียน, ค้นหา, filter, render blocks, flashcards, quiz, progress (localStorage)
-assets/scene3d.js     3D Knowledge Constellation (Three.js r170 จาก jsDelivr) — ถ้าไม่มี WebGL จะใช้ CSS fallback
+assets/scene3d.js     3D Star Graph แบบ Obsidian (Three.js r170 จาก jsDelivr) — สร้างจากข้อมูลทั้งหมด; ถ้าไม่มี WebGL จะใช้ CSS fallback
 data/manifest.json    รายการบทเรียน + หมวดหมู่
 data/lessons/*.json   เนื้อหาแต่ละบท (1 ไฟล์ = 1 บท)
 .nojekyll             ให้ GitHub Pages เสิร์ฟไฟล์ตรง ๆ
@@ -52,6 +52,21 @@ data/lessons/*.json   เนื้อหาแต่ละบท (1 ไฟล์
 | checklist | title?, items: string[] (ติ๊กแล้วจำใน localStorage) |
 | adpreview | headline, url, desc |
 | calculator | title, text (ROAS เท่าทุน) |
+
+## 🌌 Star Graph ที่หน้าแรก (งอกเองอัตโนมัติ)
+กราฟดาว 3D ใน hero **สร้างจากข้อมูลล้วน ๆ ไม่มีอะไร hardcode** — เพิ่มบทเรียนใหม่ (ไฟล์ JSON + entry ใน manifest ตามขั้นตอนด้านบน) แล้ว **ดาวใหม่งอกเองโดยไม่ต้องแก้โค้ดใด ๆ**:
+
+| สิ่งในข้อมูล | กลายเป็น |
+|---|---|
+| `manifest.categories[]` | ดาวหมวด (ป้ายมีจำนวนบท; หมวดที่ยังว่างเป็นดาวสลัวเส้นประ) — ถ้ามีบทที่ใช้ category ที่ยังไม่อยู่ใน manifest ก็จะสร้างหมวดให้เอง |
+| `manifest.lessons[]` | ดาวบทเรียน (สีตาม accentColor, ป้ายชื่อย่อ) เชื่อมกับดาวหมวด — บทที่ `date` ใหม่สุดจะกระพริบเด่นกว่า |
+| `lesson.sections[]` | ดาวบริวารรอบบท (ป้ายขึ้นเมื่อ hover หรือซูม) — คลิกไป `#/lesson/<slug>/<sectionId>` |
+| `lesson.glossary[]` | ฝุ่นดาวเล็ก ๆ (แฟลชการ์ด) — คลิกไปแฟลชการ์ดของบทนั้น |
+| `lesson.tags[]` ที่ซ้ำกันข้ามบท | เส้นเชื่อมจาง ๆ ระหว่างบท (สูงสุด 3 เส้น/บท) |
+
+การใช้งาน: ลากเพื่อหมุน · hover/แตะดาวเพื่อดู tooltip + ไฮไลต์ดาวข้างเคียง (แบบ Obsidian) · คลิกดาวบท/หัวข้อเพื่อเปิด · ปุ่ม ＋ － ⟲ หรือ Ctrl/⌘ + ล้อเมาส์ (และ pinch บนมือถือ) เพื่อซูม — เลื่อนหน้าด้วยนิ้วบนมือถือยังใช้ได้ปกติ · บนจอสัมผัส แตะดาวหัวข้อ/การ์ดครั้งแรกจะโชว์ tooltip แตะซ้ำเพื่อเปิด · เคารพ `prefers-reduced-motion` (ไม่หมุน/ไม่กระพริบ)
+ประสิทธิภาพ: ดาวทั้งหมดวาดด้วย `THREE.Points` 1 draw call, เส้น 1 draw call, ป้ายเป็น DOM, pixel ratio ไม่เกิน 2 — ทดสอบแล้ว 32 บท × 10 หัวข้อ (~740 ดาว) ลื่น
+ถ้าอยากปรับดีไซน์/ระยะ: ดู `layout()` (ระยะวงโคจร + force relaxation) และขนาดดาวใน `initScene()` ของ `assets/scene3d.js`
 
 ## ทดสอบในเครื่อง
 `python3 -m http.server 4322` แล้วเปิด http://localhost:4322/
