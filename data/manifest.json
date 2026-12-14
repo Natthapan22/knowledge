@@ -137,6 +137,27 @@
         "AGENTS.md"
       ],
       "file": "data/lessons/05-ai-coding-workflow.json"
+    },
+    {
+      "id": "06-learn-fast-with-ai",
+      "slug": "learn-fast-with-ai",
+      "day": 2,
+      "date": "2026-12-14",
+      "category": "Career & Business",
+      "accentColor": "#fbbf24",
+      "icon": "🧠",
+      "title": "เรียนรู้ให้เร็วด้วย AI (Learn How to Learn)",
+      "subtitle": "ใช้ AI เป็นครูส่วนตัว · เทคนิค Feynman · Active Recall · Spaced Repetition · เช็กว่า AI ตอบถูกไหม",
+      "readTime": 12,
+      "level": "มือใหม่",
+      "tags": [
+        "ทักษะอนาคต",
+        "การเรียนรู้",
+        "Active Recall",
+        "Spaced Repetition",
+        "Feynman"
+      ],
+      "file": "data/lessons/06-learn-fast-with-ai.json"
     }
   ]
 }
