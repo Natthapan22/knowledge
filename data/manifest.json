@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -97,6 +97,46 @@
         "Webhook"
       ],
       "file": "data/lessons/03-ai-agent-automation.json"
+    },
+    {
+      "id": "04-save-ai-tokens",
+      "slug": "save-ai-tokens",
+      "day": 2,
+      "date": "2026-12-14",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🪙",
+      "title": "ประหยัด Token แบบมือโปร",
+      "subtitle": "Token คืออะไร · Context Window · 10 เทคนิคใช้ Cursor/Codex/ChatGPT/Claude ให้ได้งานเท่าเดิมแต่ใช้ token น้อยลง",
+      "readTime": 14,
+      "level": "มือใหม่",
+      "tags": [
+        "Token",
+        "Context Window",
+        "Prompt Caching",
+        "ประหยัด"
+      ],
+      "file": "data/lessons/04-save-ai-tokens.json"
+    },
+    {
+      "id": "05-ai-coding-workflow",
+      "slug": "ai-coding-workflow",
+      "day": 2,
+      "date": "2026-12-14",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🧑‍💻",
+      "title": "ใช้ AI เขียนโค้ดให้ได้งานจริง (Prompt + Workflow)",
+      "subtitle": "Prompt 5 ส่วน · วางแผนก่อนลงมือ · แบ่งงานเป็นขั้นเล็ก · เทสต์ · รีวิวโค้ด AI · Rules/AGENTS.md/SKILL.md",
+      "readTime": 15,
+      "level": "มือใหม่",
+      "tags": [
+        "AI Coding",
+        "Prompt",
+        "Workflow",
+        "AGENTS.md"
+      ],
+      "file": "data/lessons/05-ai-coding-workflow.json"
     }
   ]
 }
