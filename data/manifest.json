@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -185,6 +185,28 @@
         "Playwright"
       ],
       "file": "data/lessons/07-tester-course.json"
+    },
+    {
+      "id": "08-cyber-safety-habits",
+      "slug": "cyber-safety-habits",
+      "day": 3,
+      "date": "2026-12-15",
+      "category": "Security",
+      "accentColor": "#f87171",
+      "icon": "🛡️",
+      "title": "นิสัยกันโดนแฮ็ก: Cybersecurity & Privacy ในชีวิตประจำวัน",
+      "subtitle": "สรุปสั้น ๆ: 5 นิสัยง่าย ๆ ที่ทำให้บัญชี งาน และข้อมูลลูกค้าไม่หลุด แม้ใช้ AI ทุกวัน",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "ทักษะอนาคต",
+        "Security",
+        "Privacy",
+        "2FA",
+        "Passkey",
+        "Phishing"
+      ],
+      "file": "data/lessons/08-cyber-safety-habits.json"
     }
   ]
 }
