@@ -144,8 +144,11 @@ async function startScene() {
   const canvas = $('#scene'); if (!canvas) return;
   try {
     const mod = await import('./scene3d.js');
-    const nodes = manifest.categories.map(c => ({ label: c.name, color: c.color, count: manifest.lessons.filter(l => l.category === c.name).length }));
-    sceneHandle = await mod.initScene(canvas, nodes);
+    // graph is generated from data: every manifest lesson (+ its loaded JSON sections/glossary) becomes stars → new lessons appear automatically
+    const data = { categories: manifest.categories, lessons: manifest.lessons.map(m => Object.assign({}, m, lessons.get(m.slug) || {})) };
+    sceneHandle = await mod.initScene(canvas, data, { onCategory: name => { const pill = $$('.pill').find(p => p.dataset.cat === name); if (pill) { pill.click(); const t = $('.toolbar'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } });
+    const hint = $('.hero-hint'); const st = sceneHandle && sceneHandle.stats;
+    if (hint && st) hint.innerHTML = '⭐ <b>' + st.nodes + '</b> ดวง จาก ' + st.lessons + ' บทเรียน · ' + st.sections + ' หัวข้อ · ' + st.cards + ' แฟลชการ์ด — ลากเพื่อหมุน · แตะดาวเพื่อเปิด · ซูม ＋/－ (Ctrl+ล้อเมาส์) · เพิ่มบทใหม่แล้วดาวงอกเอง ✨';
     cleanup.push(() => { if (sceneHandle) { sceneHandle.dispose(); sceneHandle = null; } });
   } catch (e) { console.info('3D unavailable → CSS fallback', e && e.message); cssFallback(canvas); }
 }
