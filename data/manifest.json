@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -251,6 +251,28 @@
         "STAR"
       ],
       "file": "data/lessons/10-tech-job-portfolio-interview.json"
+    },
+    {
+      "id": "11-context-engineering",
+      "slug": "context-engineering",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🧩",
+      "title": "Context Engineering: ป้อนข้อมูลให้ AI ถูก ได้คำตอบแม่น",
+      "subtitle": "สรุปสั้น ๆ: AI ตอบดีหรือแย่ ขึ้นกับ \"ของที่เราใส่ให้มันเห็น\" มากกว่าคำสั่งสวยๆ",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "ทักษะอนาคต",
+        "Context Engineering",
+        "Prompt",
+        "System Prompt",
+        "Few-shot",
+        "Structured Output"
+      ],
+      "file": "data/lessons/11-context-engineering.json"
     }
   ]
 }
