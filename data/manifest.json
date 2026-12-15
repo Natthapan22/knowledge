@@ -229,6 +229,28 @@
         "Median"
       ],
       "file": "data/lessons/09-data-literacy.json"
+    },
+    {
+      "id": "10-tech-job-portfolio-interview",
+      "slug": "tech-job-portfolio-interview",
+      "day": 3,
+      "date": "2026-12-15",
+      "category": "Career & Business",
+      "accentColor": "#fbbf24",
+      "icon": "💼",
+      "title": "สมัครงานสาย Tech ให้ได้งาน: Portfolio + สัมภาษณ์",
+      "subtitle": "สรุปสั้น ๆ: ทำ Portfolio ให้คนอยากเรียก และตอบสัมภาษณ์ให้เห็นว่าเราทำงานได้จริง",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "ทักษะอนาคต",
+        "Career",
+        "Portfolio",
+        "Resume",
+        "Interview",
+        "STAR"
+      ],
+      "file": "data/lessons/10-tech-job-portfolio-interview.json"
     }
   ]
 }
