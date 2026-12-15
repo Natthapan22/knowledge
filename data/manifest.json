@@ -207,6 +207,28 @@
         "Phishing"
       ],
       "file": "data/lessons/08-cyber-safety-habits.json"
+    },
+    {
+      "id": "09-data-literacy",
+      "slug": "data-literacy",
+      "day": 3,
+      "date": "2026-12-15",
+      "category": "Backend & Data",
+      "accentColor": "#34d399",
+      "icon": "📊",
+      "title": "อ่านตัวเลขให้เป็น: Data Literacy สำหรับคนทำงาน",
+      "subtitle": "สรุปสั้น ๆ: ดูตัวเลขยังไงไม่ให้โดนหลอก ตั้งคำถามให้ถูก แล้วตัดสินใจจากข้อมูลจริง",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "ทักษะอนาคต",
+        "Data Literacy",
+        "KPI",
+        "Conversion Rate",
+        "Cohort",
+        "Median"
+      ],
+      "file": "data/lessons/09-data-literacy.json"
     }
   ]
 }
