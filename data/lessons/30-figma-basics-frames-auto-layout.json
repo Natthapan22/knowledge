@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "30-figma-basics-frames-auto-layout",
+  "slug": "figma-basics-frames-auto-layout",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "Graphic & Video",
+  "accentColor": "#fb923c",
+  "icon": "🖌️",
+  "title": "Figma มือใหม่: Frame + Auto Layout ทำงานกราฟิกให้แก้ไวและขายงานได้",
+  "subtitle": "สรุปสั้นๆ: Frame คือกล่องใส่งาน Auto Layout คือกล่องที่จัดของให้อัตโนมัติ — 2 อย่างนี้ทำให้แก้แบนเนอร์/โพสต์ได้ในไม่กี่วินาที",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Figma",
+    "Auto Layout",
+    "Frame",
+    "กราฟิก",
+    "Freelance"
+  ],
+  "tldr": [
+    "Frame = กล่องใส่งาน (โพสต์, แบนเนอร์, หน้าเว็บ) ซ้อนกันได้",
+    "Auto Layout = จัดเรียง ระยะห่าง ขอบ ให้อัตโนมัติ แก้ข้อความแล้วกล่องยืดตาม",
+    "แผนฟรี Starter ใช้ได้เลย นักเรียน/ครูขอ Education ได้ (ตามหน้า Pricing FAQ)"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: ทำไมต้อง Figma",
+      "summary": "ทำงานออกแบบที่แก้ง่าย",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Figma คือโปรแกรมออกแบบบนเว็บ ใช้ทำโพสต์ แบนเนอร์ หน้าเว็บ แอป ทำงานร่วมกันได้แบบ Google Docs",
+            "ถ้าใช้ <b>Frame + Auto Layout</b> เป็น ลูกค้าขอแก้ข้อความหรือราคา งานไม่พัง ไม่ต้องลากจัดใหม่ทีละชิ้น — ประหยัดเวลา = รับงานได้มากขึ้น"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "heading": "Frame: กล่องใส่งาน",
+      "summary": "กด F หรือ A",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "เลือก Frame tool",
+              "text": "กด F หรือ A (หรือเลือกจากแถบเครื่องมือ)"
+            },
+            {
+              "title": "เลือกขนาดสำเร็จรูป",
+              "text": "แถบขวามี preset เช่น Phone, Desktop, Presentation ให้เลือก"
+            },
+            {
+              "title": "หรือลากเอง",
+              "text": "คลิกลากบน canvas เพื่อกำหนดขนาดเอง"
+            },
+            {
+              "title": "ครอบของที่มีอยู่",
+              "text": "เลือกเลเยอร์แล้วกด Ctrl+Alt+G (Mac: Option+Command+G)"
+            }
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "Frame เหมือนถาดอาหาร ใส่รูป ข้อความ ปุ่มไว้ในถาด และวางถาดเล็กซ้อนในถาดใหญ่ได้"
+        }
+      ]
+    },
+    {
+      "id": "auto-layout",
+      "heading": "Auto Layout: กล่องที่จัดของเอง",
+      "summary": "Shift + A",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "เลือกเลเยอร์",
+              "text": "เลือก 1 ชิ้นหรือหลายชิ้น"
+            },
+            {
+              "title": "กด Shift + A",
+              "text": "หรือกด Add auto layout ที่แถบขวา"
+            },
+            {
+              "title": "เลือกทิศทาง",
+              "text": "Vertical (เรียงลง), Horizontal (เรียงข้าง) หรือ Grid"
+            },
+            {
+              "title": "ตั้งระยะ",
+              "text": "ปรับ spacing (ระยะระหว่างชิ้น) และ padding (ขอบใน)"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างร้านเติมเกม",
+          "text": "ทำปุ่ม “เติมเลย ฿99” ด้วย Auto Layout → เปลี่ยนเป็น “เติมเลย ฿1,099” ปุ่มยืดเองพอดีข้อความ / ทำลิสต์แพ็กเกจเติมเกมแบบ Vertical เพิ่มหรือลบแพ็กได้ ลิสต์จัดตัวเองใหม่"
+        },
+        {
+          "type": "tip",
+          "title": "Wrap",
+          "text": "เปิด Wrap ให้ของที่ล้นขึ้นแถวใหม่อัตโนมัติ เหมาะกับแถวไอคอนเกมหลายตัว"
+        }
+      ]
+    },
+    {
+      "id": "plans-export",
+      "heading": "ใช้ฟรีได้ไหม + ส่งงาน",
+      "summary": "Starter ฟรี / Export PNG-JPG",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<b>Starter (ฟรี):</b> ไฟล์ใน Drafts ไม่จำกัด แชร์ให้คนดูได้ไม่จำกัด แก้ร่วมกันได้สูงสุด 3 ไฟล์ (ไฟล์ละ 3 หน้า)",
+            "<b>Education:</b> นักเรียน/ครูที่ผ่านเกณฑ์ใช้ฟีเจอร์ระดับ Professional ฟรี (อายุ 2 ปี สำหรับ K-12/มหาลัย)",
+            "<b>Export:</b> PNG คมชัดไม่เสียคุณภาพแต่ไฟล์ใหญ่กว่า JPG — รูปโพสต์ทั่วไปใช้ JPG, โลโก้/ภาพพื้นใสใช้ PNG"
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ขายงานได้ยังไง",
+          "text": "ทำ template โพสต์โปรโมชันที่แก้ราคา/ชื่อเกมได้ในคลิกเดียว แล้วรับทำเป็นแพ็กรายเดือนให้ร้านค้า (ตั้งราคาตามตลาดจริง)"
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนสงสัยบ่อย",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Figma คืออะไร?",
+              "text": "โปรแกรมออกแบบบนเว็บ ทำงานร่วมกันได้ — ตัวอย่าง: ส่งลิงก์ให้ลูกค้าคอมเมนต์ในงานได้เลย"
+            },
+            {
+              "title": "Frame ต่างจากกรอบสี่เหลี่ยมยังไง?",
+              "text": "Frame เป็นกล่องที่ใส่ของข้างในได้ ใช้ Auto Layout ได้ — ตัวอย่าง: Frame 1080×1080 สำหรับโพสต์"
+            },
+            {
+              "title": "Auto Layout ช่วยอะไร?",
+              "text": "จัดเรียงและเว้นระยะให้อัตโนมัติ แก้แล้วไม่พัง — ตัวอย่าง: ปุ่มยืดตามความยาวราคา"
+            },
+            {
+              "title": "คีย์ลัดที่ต้องจำ?",
+              "text": "F หรือ A = Frame, Shift+A = Auto Layout — ตัวอย่าง: เลือกปุ่ม+ข้อความแล้วกด Shift+A"
+            },
+            {
+              "title": "ใช้ฟรีได้จริงไหม?",
+              "text": "ได้ แผน Starter ฟรี แต่แก้ร่วมกันได้ 3 ไฟล์ — ตัวอย่าง: งานส่วนตัวเก็บใน Drafts ได้ไม่จำกัด"
+            },
+            {
+              "title": "Export PNG หรือ JPG ดี?",
+              "text": "PNG คมและพื้นใสได้แต่ไฟล์ใหญ่ JPG ไฟล์เล็ก — ตัวอย่าง: โลโก้ = PNG, รูปโพสต์ = JPG"
+            },
+            {
+              "title": "เอาไปหาเงินยังไง?",
+              "text": "รับทำ template/แบนเนอร์ที่แก้ง่ายให้ร้านค้า — ตัวอย่าง: แพ็กโพสต์โปรรายเดือน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ตรวจ 17 ธ.ค. 2026",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Figma Learn – \"Frames in Figma Design\": <code>https://help.figma.com/hc/en-us/articles/360041539473-Frames-in-Figma-Design</code>",
+            "Figma Learn – \"Guide to auto layout in Figma\": <code>https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout</code>",
+            "Figma – \"Pricing FAQs\": <code>https://www.figma.com/pricing-faq/</code>",
+            "Figma Learn – \"Export formats and settings\": <code>https://help.figma.com/hc/en-us/articles/13402894554519-Export-formats-and-settings</code>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างง่ายๆ ทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "สมัคร Figma แผนฟรี แล้วสร้าง Frame ขนาดโพสต์ Facebook",
+            "ทำปุ่มราคา 1 ปุ่มด้วย Auto Layout แล้วลองแก้ข้อความดูว่ายืดตาม",
+            "ทำลิสต์แพ็กเกจเติมเกม 3 แพ็กแบบ Vertical แล้ว Export เป็น JPG"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Figma คืออะไร?",
+      "simpleThai": "โปรแกรมออกแบบบนเว็บ ทำงานร่วมกันได้",
+      "example": "ตัวอย่าง: ส่งลิงก์ให้ลูกค้าคอมเมนต์ในงานได้เลย"
+    },
+    {
+      "term": "Frame ต่างจากกรอบสี่เหลี่ยมยังไง?",
+      "simpleThai": "Frame เป็นกล่องที่ใส่ของข้างในได้ ใช้ Auto Layout ได้",
+      "example": "ตัวอย่าง: Frame 1080×1080 สำหรับโพสต์"
+    },
+    {
+      "term": "Auto Layout ช่วยอะไร?",
+      "simpleThai": "จัดเรียงและเว้นระยะให้อัตโนมัติ แก้แล้วไม่พัง",
+      "example": "ตัวอย่าง: ปุ่มยืดตามความยาวราคา"
+    },
+    {
+      "term": "คีย์ลัดที่ต้องจำ?",
+      "simpleThai": "F หรือ A = Frame, Shift+A = Auto Layout",
+      "example": "ตัวอย่าง: เลือกปุ่ม+ข้อความแล้วกด Shift+A"
+    },
+    {
+      "term": "ใช้ฟรีได้จริงไหม?",
+      "simpleThai": "ได้ แผน Starter ฟรี แต่แก้ร่วมกันได้ 3 ไฟล์",
+      "example": "ตัวอย่าง: งานส่วนตัวเก็บใน Drafts ได้ไม่จำกัด"
+    },
+    {
+      "term": "Export PNG หรือ JPG ดี?",
+      "simpleThai": "PNG คมและพื้นใสได้แต่ไฟล์ใหญ่ JPG ไฟล์เล็ก",
+      "example": "ตัวอย่าง: โลโก้ = PNG, รูปโพสต์ = JPG"
+    },
+    {
+      "term": "เอาไปหาเงินยังไง?",
+      "simpleThai": "รับทำ template/แบนเนอร์ที่แก้ง่ายให้ร้านค้า",
+      "example": "ตัวอย่าง: แพ็กโพสต์โปรรายเดือน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "คีย์ลัดเพิ่ม Auto Layout คืออะไร?",
+      "choices": [
+        "Ctrl+C",
+        "Shift+A",
+        "F",
+        "Ctrl+Z"
+      ],
+      "answer": 1,
+      "explain": "กด Shift+A หรือ Add auto layout ที่แถบขวา"
+    },
+    {
+      "q": "แผน Starter ฟรี แก้ร่วมกันได้กี่ไฟล์?",
+      "choices": [
+        "1",
+        "3",
+        "10",
+        "ไม่จำกัด"
+      ],
+      "answer": 1,
+      "explain": "ตามหน้า Pricing FAQ: สูงสุด 3 ไฟล์ ไฟล์ละ 3 หน้า"
+    },
+    {
+      "q": "อยากได้โลโก้พื้นใส ควร Export แบบไหน?",
+      "choices": [
+        "JPG",
+        "PNG",
+        "ไฟล์ Word",
+        "ไม่ต้อง Export"
+      ],
+      "answer": 1,
+      "explain": "PNG รองรับความโปร่งใส (ตามหน้า Export formats and settings ของ Figma)"
+    }
+  ]
+}
