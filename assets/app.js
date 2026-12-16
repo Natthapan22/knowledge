@@ -1,5 +1,5 @@
 /* Diamante Knowledge Hub — app.js
- * Zero-build SPA: hash routing (#/ , #/lesson/<slug>), loads ./data/manifest.json + ./data/lessons/*.json
+ * Zero-build SPA: hash routing (#/ , #/lesson/<slug>, #/category/<slug>), loads ./data/manifest.json + ./data/lessons/*.json
  * Daily update = add 1 lesson JSON + 1 entry in manifest.lessons[]. All paths are relative (works under /knowledge/).
  */
 const $ = (s, el = document) => el.querySelector(s);
@@ -65,11 +65,56 @@ function route() {
   cleanup.forEach(f => { try { f(); } catch {} }); cleanup = [];
   const h = location.hash.replace(/^#\/?/, '');
   const m = h.match(/^lesson\/([^/?#]+)(?:\/(.+))?/);
-  if (m && lessons.has(decodeURIComponent(m[1]))) renderLesson(lessons.get(decodeURIComponent(m[1])), m[2]);
+  const c = h.match(/^category\/([^/?#]+)/);
+  let active = null;
+  if (m && lessons.has(decodeURIComponent(m[1]))) { const l = lessons.get(decodeURIComponent(m[1])); renderLesson(l, m[2]); active = l.category; }
+  else if (c) active = renderCategory(decodeURIComponent(c[1]));
   else renderHome();
+  renderCatNav(active);
   updateChip();
 }
 window.addEventListener('hashchange', route);
+window.addEventListener('resize', () => { if (manifest) document.documentElement.style.setProperty('--head-h', $('.site-head').offsetHeight + 'px'); });
+
+/* ---------- category navbar ---------- */
+const CAT_LABEL = { 'AI & Automation': 'AI Agent', 'Security': 'Security', 'Marketing & Ads': 'Marketing', 'DevOps & Cloud': 'DevOps', 'Backend & Data': 'Backend & Data', 'Career & Business': 'Career & Business', 'Testing & QA': 'Testing & QA' };
+const CAT_SLUG = { 'AI & Automation': 'ai-agent', 'Security': 'security', 'Marketing & Ads': 'marketing', 'DevOps & Cloud': 'devops', 'Backend & Data': 'backend-data', 'Career & Business': 'career-business', 'Testing & QA': 'testing-qa' };
+const catLabel = name => CAT_LABEL[name] || name;
+// slug: known map, else ascii slug of the name, else the name itself (URL-encoded) so any new category works
+function catSlug(name) { if (CAT_SLUG[name]) return CAT_SLUG[name]; const s = String(name).toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); return s || String(name).trim().replace(/\s+/g, '-'); }
+// manifest.categories first, then any lesson category missing from it
+function catList() {
+  const out = [...(manifest.categories || [])];
+  for (const l of manifest.lessons) if (l.category && !out.some(c => c.name === l.category)) out.push({ name: l.category, color: l.accentColor, icon: l.icon });
+  return out;
+}
+const catCount = name => manifest.lessons.filter(l => l.category === name).length;
+function renderCatNav(active) {
+  const nav = $('#catNav'); if (!nav) return;
+  const tab = (href, name, icon, label, n, color) => '<a class="cat-tab' + (active === name ? ' active' : '') + '" href="' + href + '" style="--c:' + color + '"' + (active === name ? ' aria-current="page"' : '') + '><span class="ic">' + icon + '</span>' + esc(label) + '<span class="n">' + n + '</span></a>';
+  nav.innerHTML = '<div class="catnav-in">' + tab('#/', null, '✨', 'ทั้งหมด', manifest.lessons.length, '#818cf8') +
+    catList().map(c => tab('#/category/' + encodeURIComponent(catSlug(c.name)), c.name, c.icon || '📚', catLabel(c.name), catCount(c.name), c.color || '#818cf8')).join('') + '</div>';
+  document.documentElement.style.setProperty('--head-h', $('.site-head').offsetHeight + 'px');
+  const a = $('.cat-tab.active', nav);
+  if (a) { const nr = nav.getBoundingClientRect(), ar = a.getBoundingClientRect(); nav.scrollLeft += ar.left - nr.left - (nav.clientWidth - ar.width) / 2; }
+}
+function renderCategory(slug) {
+  if (sceneHandle) { sceneHandle.dispose(); sceneHandle = null; }
+  setProgress(0);
+  const c = catList().find(x => catSlug(x.name) === slug || x.name === slug);
+  if (!c) {
+    app.innerHTML = '<div class="view"><div class="empty" style="margin-top:40px">ไม่พบหมวดหมู่นี้ 😢<br><a href="#/">← กลับหน้าคลังความรู้</a></div></div>';
+    window.scrollTo(0, 0); return false;
+  }
+  const items = manifest.lessons.filter(l => l.category === c.name); const read = readMap(); const readN = items.filter(l => read[l.id]).length;
+  app.innerHTML = '<div class="view"><section class="cat-head" style="--c:' + (c.color || '#818cf8') + '"><a class="back" href="#/">← กลับหน้าคลังความรู้</a>' +
+    '<div class="cat-head-row"><span class="icon">' + (c.icon || '📚') + '</span><div><h1>' + esc(catLabel(c.name)) + '</h1><p>' + esc(c.name) + ' · ' + items.length + ' บทเรียน · อ่านแล้ว ' + readN + '/' + items.length + '</p></div></div></section>' +
+    '<div class="section-title"><h2>บทเรียนในหมวดนี้</h2><span>ใหม่ล่าสุดก่อน</span></div>' +
+    '<div class="grid" id="grid">' + (items.length ? items.map((m, i) => cardHtml(m, i)).join('') : '<div class="empty">ยังไม่มีบทเรียนในหมวดนี้ เร็ว ๆ นี้ ✨</div>') + '</div></div>';
+  window.scrollTo(0, 0);
+  const grid = $('#grid'); bindTilt($$('.lcard', grid)); observeReveal($$('.reveal', grid));
+  return c.name;
+}
 
 /* ---------- home ---------- */
 function renderHome() {
@@ -113,16 +158,17 @@ function drawGrid() {
   $('#count').textContent = items.length + ' บท';
   const grid = $('#grid');
   if (!items.length) { grid.innerHTML = '<div class="empty">ไม่พบ "' + esc(state.q) + '" ลองคำอื่น เช่น Docker, CPA, n8n 🔍</div>'; return; }
-  grid.innerHTML = items.map((m, i) => {
-    const l = lessons.get(m.slug); const qz = quiz[m.id]; const hits = q && l ? snippets(l, q) : [];
-    return '<a class="lcard reveal" href="#/lesson/' + encodeURIComponent(m.slug) + '" style="--c:' + m.accentColor + ';transition-delay:' + (i * 60) + 'ms">' +
-      (read[m.id] ? '<span class="done-tag">✓ อ่านแล้ว</span>' : '') +
-      '<span class="icon">' + m.icon + '</span><span class="badge">' + esc(m.category) + '</span>' +
-      '<h3>' + highlight(m.title, q) + '</h3><p>' + highlight(m.subtitle, q) + '</p>' +
-      (hits.length ? '<div class="hits">' + hits.map(h => '<div class="hit">' + highlight(h, q) + '</div>').join('') + '</div>' : '') +
-      '<div class="row"><span>⏱ ' + m.readTime + ' นาที</span><span>📅 ' + thaiDate(m.date) + '</span>' + (m.day ? '<span>Day ' + m.day + '</span>' : '<span>คู่มือหลัก</span>') + (qz ? '<span>🏆 ' + qz.best + '/' + qz.total + '</span>' : '') + '</div></a>';
-  }).join('');
+  grid.innerHTML = items.map((m, i) => cardHtml(m, i, q)).join('');
   bindTilt($$('.lcard', grid)); observeReveal($$('.reveal', grid));
+}
+function cardHtml(m, i, q = '') {
+  const read = readMap(); const qz = quizMap()[m.id]; const l = lessons.get(m.slug); const hits = q && l ? snippets(l, q) : [];
+  return '<a class="lcard reveal" href="#/lesson/' + encodeURIComponent(m.slug) + '" style="--c:' + m.accentColor + ';transition-delay:' + (i * 60) + 'ms">' +
+    (read[m.id] ? '<span class="done-tag">✓ อ่านแล้ว</span>' : '') +
+    '<span class="icon">' + m.icon + '</span><span class="badge">' + esc(m.category) + '</span>' +
+    '<h3>' + highlight(m.title, q) + '</h3><p>' + highlight(m.subtitle, q) + '</p>' +
+    (hits.length ? '<div class="hits">' + hits.map(h => '<div class="hit">' + highlight(h, q) + '</div>').join('') + '</div>' : '') +
+    '<div class="row"><span>⏱ ' + m.readTime + ' นาที</span><span>📅 ' + thaiDate(m.date) + '</span>' + (m.day ? '<span>Day ' + m.day + '</span>' : '<span>คู่มือหลัก</span>') + (qz ? '<span>🏆 ' + qz.best + '/' + qz.total + '</span>' : '') + '</div></a>';
 }
 function thaiDate(s) { try { return new Date(s + 'T00:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return s; } }
 
