@@ -662,6 +662,48 @@
         "Workflow"
       ],
       "file": "data/lessons/28-cloud-background-agents.json"
+    },
+    {
+      "id": "29-tiktok-shop-affiliate-start",
+      "slug": "tiktok-shop-affiliate-start",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "🛍️",
+      "title": "เริ่ม TikTok Shop Affiliate: เงื่อนไข สมัคร และค่าคอมทำงานยังไง",
+      "subtitle": "สรุปสั้นๆ: ทำคลิป/ไลฟ์ปักตะกร้าสินค้าคนอื่น ขายได้ก็ได้ค่าคอม — ต้องมีอะไรบ้าง สมัครยังไง และกติกาค่าคอมที่ควรรู้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "TikTok Shop",
+        "Affiliate",
+        "ปักตะกร้า",
+        "หาเงินออนไลน์",
+        "Creator"
+      ],
+      "file": "data/lessons/29-tiktok-shop-affiliate-start.json"
+    },
+    {
+      "id": "30-figma-basics-frames-auto-layout",
+      "slug": "figma-basics-frames-auto-layout",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🖌️",
+      "title": "Figma มือใหม่: Frame + Auto Layout ทำงานกราฟิกให้แก้ไวและขายงานได้",
+      "subtitle": "สรุปสั้นๆ: Frame คือกล่องใส่งาน Auto Layout คือกล่องที่จัดของให้อัตโนมัติ — 2 อย่างนี้ทำให้แก้แบนเนอร์/โพสต์ได้ในไม่กี่วินาที",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Figma",
+        "Auto Layout",
+        "Frame",
+        "กราฟิก",
+        "Freelance"
+      ],
+      "file": "data/lessons/30-figma-basics-frames-auto-layout.json"
     }
   ]
 }
