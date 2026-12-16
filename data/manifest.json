@@ -431,6 +431,28 @@
         "อัปเดต AI"
       ],
       "file": "data/lessons/18-ai-youtube-digest-dec-2026.json"
+    },
+    {
+      "id": "19-sales-copywriting-aida-pas",
+      "slug": "sales-copywriting-aida-pas",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "✍️",
+      "title": "เขียนข้อความขายของให้คนกดซื้อ: Copywriting ด้วย AIDA + PAS",
+      "subtitle": "สรุปสั้นๆ: สูตรเขียนแคปชันและโฆษณาที่ใช้ได้จริง พร้อมวิธีให้ AI ช่วยร่างและวิธีวัดผล",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Copywriting",
+        "AIDA",
+        "PAS",
+        "CTA",
+        "A/B Test",
+        "หาเงิน"
+      ],
+      "file": "data/lessons/19-sales-copywriting-aida-pas.json"
     }
   ]
 }
