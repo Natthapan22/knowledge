@@ -295,6 +295,29 @@
         "Decision Making"
       ],
       "file": "data/lessons/12-critical-thinking-problem-solving.json"
+    },
+    {
+      "id": "13-system-design-basics",
+      "slug": "system-design-basics",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "Backend & Data",
+      "accentColor": "#34d399",
+      "icon": "🏗️",
+      "title": "System Design พื้นฐาน: เว็บรับคนเยอะได้ยังไง",
+      "subtitle": "สรุปสั้น ๆ: เว็บหนึ่งเว็บมีชิ้นส่วนอะไรบ้าง คุยกันยังไง และทำยังไงไม่ให้ล่มตอนคนแห่เข้ามา",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "ทักษะอนาคต",
+        "System Design",
+        "API",
+        "Database",
+        "Cache",
+        "Load Balancer",
+        "Queue"
+      ],
+      "file": "data/lessons/13-system-design-basics.json"
     }
   ]
 }
