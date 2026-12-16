@@ -318,6 +318,119 @@
         "Queue"
       ],
       "file": "data/lessons/13-system-design-basics.json"
+    },
+    {
+      "id": "14-ai-models-strengths-weaknesses",
+      "slug": "ai-models-strengths-weaknesses",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "⚖️",
+      "title": "จุดแข็ง จุดอ่อน AI แต่ละตัว ปลายปี 2026: เลือกตัวไหนให้คุ้ม",
+      "subtitle": "สรุปสั้นๆ: ไม่มี AI ตัวไหนเก่งทุกงาน เลือกตามงาน และลองเทียบกับงานของเราเอง",
+      "readTime": 5,
+      "level": "มือใหม่",
+      "tags": [
+        "AI Agent",
+        "Claude",
+        "ChatGPT",
+        "Gemini",
+        "Grok",
+        "DeepSeek",
+        "Cursor",
+        "เลือกโมเดล"
+      ],
+      "file": "data/lessons/14-ai-models-strengths-weaknesses.json"
+    },
+    {
+      "id": "15-agent-skills-skill-md",
+      "slug": "agent-skills-skill-md",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🧰",
+      "title": "Agent Skills: สอน AI ด้วย SKILL.md ให้ทำงานแบบเรา",
+      "subtitle": "สรุปสั้นๆ: Skill คือโฟลเดอร์คู่มือที่ AI เปิดอ่านเฉพาะตอนต้องใช้ เขียนครั้งเดียว ใช้ได้หลายตัว",
+      "readTime": 5,
+      "level": "มือใหม่",
+      "tags": [
+        "AI Agent",
+        "Agent Skills",
+        "SKILL.md",
+        "AGENTS.md",
+        "Cursor",
+        "Codex",
+        "Claude Code"
+      ],
+      "file": "data/lessons/15-agent-skills-skill-md.json"
+    },
+    {
+      "id": "16-advanced-token-saving",
+      "slug": "advanced-token-saving",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "📉",
+      "title": "ประหยัด Token ขั้นสูง: เลือกโมเดล Cache และวัดค่าใช้จ่าย",
+      "subtitle": "สรุปสั้นๆ: ลดค่า AI ได้มากด้วยการเลือกโมเดลให้ตรงงาน ใช้ cache และวัดต้นทุนต่อชิ้นงาน",
+      "readTime": 5,
+      "level": "กลาง",
+      "tags": [
+        "AI Agent",
+        "Token",
+        "Prompt Caching",
+        "Batch API",
+        "เลือกโมเดล",
+        "ต้นทุน AI"
+      ],
+      "file": "data/lessons/16-advanced-token-saving.json"
+    },
+    {
+      "id": "17-make-money-with-ai-agents",
+      "slug": "make-money-with-ai-agents",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "💰",
+      "title": "หาเงินด้วย AI Agent แบบไม่โม้: บริการที่ขายได้ ตั้งราคา และกับดัก",
+      "subtitle": "สรุปสั้นๆ: เงินมาจากการใช้ AI ทำงานที่มีคนจ่ายอยู่แล้วให้เร็วและดีขึ้น ไม่ใช่จาก AI หาเงินเอง",
+      "readTime": 5,
+      "level": "มือใหม่",
+      "tags": [
+        "AI Agent",
+        "Freelance",
+        "Automation",
+        "Chatbot",
+        "ตั้งราคา",
+        "รายได้เสริม"
+      ],
+      "file": "data/lessons/17-make-money-with-ai-agents.json"
+    },
+    {
+      "id": "18-ai-youtube-digest-dec-2026",
+      "slug": "ai-youtube-digest-dec-2026",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "▶️",
+      "title": "สรุปคลิป AI น่ารู้จาก YouTube ธ.ค. 2026: Agent, Eval, Code Review",
+      "subtitle": "สรุปสั้นๆ: รวมไอเดียจากคลิป AI ใหม่ๆ ของช่องดัง ว่าจะเอาไปใช้กับงานเราได้ยังไง",
+      "readTime": 5,
+      "level": "มือใหม่",
+      "tags": [
+        "AI Agent",
+        "YouTube",
+        "Eval",
+        "Code Review",
+        "Agent Teams",
+        "อัปเดต AI"
+      ],
+      "file": "data/lessons/18-ai-youtube-digest-dec-2026.json"
     }
   ]
 }
