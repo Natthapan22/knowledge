@@ -273,6 +273,28 @@
         "Structured Output"
       ],
       "file": "data/lessons/11-context-engineering.json"
+    },
+    {
+      "id": "12-critical-thinking-problem-solving",
+      "slug": "critical-thinking-problem-solving",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "Career & Business",
+      "accentColor": "#fbbf24",
+      "icon": "🧠",
+      "title": "คิดเป็น แก้ปัญหาเป็น: Critical Thinking & Problem Solving",
+      "subtitle": "สรุปสั้น ๆ: ทักษะที่ AI แทนไม่ได้ คือคิดก่อนเชื่อ หาต้นเหตุให้เจอ แล้วแก้ให้จบ",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "ทักษะอนาคต",
+        "Critical Thinking",
+        "Problem Solving",
+        "5 Whys",
+        "Root Cause",
+        "Decision Making"
+      ],
+      "file": "data/lessons/12-critical-thinking-problem-solving.json"
     }
   ]
 }
