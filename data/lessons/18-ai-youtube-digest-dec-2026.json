@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "id": "18-ai-youtube-digest-dec-2026",
+  "slug": "ai-youtube-digest-dec-2026",
+  "day": 4,
+  "date": "2026-12-16",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "▶️",
+  "title": "สรุปคลิป AI น่ารู้จาก YouTube ธ.ค. 2026: Agent, Eval, Code Review",
+  "subtitle": "สรุปสั้นๆ: รวมไอเดียจากคลิป AI ใหม่ๆ ของช่องดัง ว่าจะเอาไปใช้กับงานเราได้ยังไง",
+  "readTime": 5,
+  "level": "มือใหม่",
+  "tags": ["AI Agent", "YouTube", "Eval", "Code Review", "Agent Teams", "อัปเดต AI"],
+  "tldr": [
+    "เทรนด์ที่เห็นซ้ำในหลายคลิป: ใช้ทีม agent เล็กๆ ที่แบ่งงานชัด ดีกว่า agent ตัวเดียวที่ทำทุกอย่าง",
+    "วัดผล AI ด้วย eval (ชุดทดสอบให้คะแนน) แล้วปรับทีละอย่าง และให้ AI ช่วยรีวิวโค้ดโดยมีคนอนุมัติ",
+    "สรุปในบทนี้อิงจากชื่อคลิปและคำอธิบายใต้คลิป ไม่ได้ดูเนื้อหาทั้งคลิป ควรเปิดดูเองก่อนนำไปใช้"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: ทำไมต้องดูคลิป AI",
+      "summary": "ได้ไอเดียใหม่เร็ว แต่ต้องกรอง",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> YouTube มีคลิป AI ใหม่ทุกวัน บทนี้เลือกคลิปจากช่องที่เป็นที่รู้จักช่วงปลาย พ.ย. – ธ.ค. 2026 แล้วสรุปเป็น<b>ไอเดียที่เอาไปใช้ได้</b>",
+            "คำในบทนี้: <b>Eval</b> = ชุดทดสอบที่ให้คะแนนคำตอบของ AI · <b>Harness</b> = โปรแกรมที่ครอบโมเดลไว้ให้ใช้เครื่องมือและทำงานเป็นขั้นได้ · <b>Orchestrator</b> = agent หัวหน้าที่แบ่งงานให้ agent อื่น"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อจำกัดของบทนี้",
+          "text": "สรุปจาก<b>ชื่อคลิป คำอธิบาย และสารบัญใต้คลิป</b>เท่านั้น ไม่ได้อ้างคำพูดในคลิป และไม่ได้ยืนยันตัวเลขที่ผู้อัปโหลดใส่ไว้"
+        }
+      ]
+    },
+    {
+      "id": "videos",
+      "heading": "6 คลิป และสิ่งที่ได้จากแต่ละคลิป",
+      "summary": "แต่ละคลิปมีลิงก์ให้เปิดดูต่อ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {"title": "1. Hill climbing with Claude Code", "text": "ช่อง Claude (15 ธ.ค. 2026) · สอนใช้ eval วัดคะแนนแอป AI แล้วทำ hill climbing คือปรับทีละอย่างให้คะแนนสูงขึ้น และแก้ 5 ปัญหาที่ทำให้คะแนนหลอกตา เช่น ใช้ข้อมูลทดสอบที่ไม่เหมือนของจริง หรือปรับจนเก่งเฉพาะชุดทดสอบ (overfitting) · <code>https://www.youtube.com/watch?v=rjI-Xieb9v8</code>", "tag": "วัดผล AI"},
+            {"title": "2. Fable 5.2 is CRACKED but THIS goes BEYOND THE MODEL", "text": "ช่อง IndyDevDan (16 พ.ย. 2026) · ใจความ: โมเดลไม่ใช่ข้อได้เปรียบ แต่ระบบที่สร้างรอบโมเดลต่างหาก · แนะนำทีม agent เล็กๆ ที่แต่ละตัวทำงานเฉพาะทาง มี agent หัวหน้าตัวเดียว และคนคอยอนุมัติ (near the loop) · <code>https://www.youtube.com/watch?v=hYIymEMB9x4</code>", "tag": "ทีม Agent"},
+            {"title": "3. Agentic Code Review with Omnigent", "text": "ช่อง AI Engineer (13 ธ.ค. 2026) · รีวิว pull request อัตโนมัติจะมีประโยชน์เมื่อข้อที่เจอนำไปสู่การแก้ที่ผ่านเทสต์ได้ สาธิตใช้ coding agent + GitHub Actions + กฎการรีวิว และพูดถึงการอนุมัติโดยคนและ sandbox (ที่รันโค้ดแบบแยกออกมา) · <code>https://www.youtube.com/watch?v=TqWEJhxcWzk</code>", "tag": "รีวิวโค้ด"},
+            {"title": "4. Claude Code Review, explained", "text": "ช่อง Claude (11 ธ.ค. 2026) · ทีม Code Review ของ Anthropic เล่าว่าสอน agent ให้รีวิวโค้ดยังไงให้คนเชื่อผลได้ พร้อมบทเรียนที่เอาไปใช้กับระบบรีวิวของตัวเองได้ · ระบุว่ารีวิวด้วย AI อาจพลาดบั๊กหรือช่องโหว่ · <code>https://www.youtube.com/watch?v=FGnR--LaNJM</code>", "tag": "รีวิวโค้ด"},
+            {"title": "5. What It Takes to Run a Company on Agent Swarms", "text": "ช่อง AI Engineer (12 ธ.ค. 2026) · Composio เล่าการใช้ agent หลายตัวในงานความปลอดภัยและดูแลระบบ ใช้รูปแบบ: ตัวกระตุ้น (trigger) → agent เฉพาะทาง → คนตรวจ และพูดถึงการจำกัดสิทธิ์ กัน prompt injection และคุมค่าใช้จ่ายเมื่อ agent เยอะขึ้น · <code>https://www.youtube.com/watch?v=UexsaUJzmjg</code>", "tag": "ความปลอดภัย + ต้นทุน"},
+            {"title": "6. Nano Banana 3: Built for creative work", "text": "ช่อง Google DeepMind (8 ธ.ค. 2026) · แก้รูปได้ทีละส่วน เช่น เลือก ย้าย หรือปรับขนาดวัตถุ โดยส่วนอื่นของภาพยังเหมือนเดิม ใช้ได้ด้วยการแตะ ลาก วาดเส้น หรือพิมพ์สั่ง · <code>https://www.youtube.com/watch?v=Np09kWcQXzU</code>", "tag": "ทำรูป"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "สรุปรวม: เอาไปใช้กับงานเรายังไง",
+      "summary": "4 ไอเดียที่ใช้ได้จริง",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {"title": "1. ทำ eval เล็กๆ", "text": "เก็บคำถามจริง 10 ข้อพร้อมคำตอบที่ถูก แล้วใช้เทียบทุกครั้งที่แก้ prompt หรือเปลี่ยนโมเดล (ตัวอย่าง: บอทตอบคำถามราคาแพ็กเกม)"},
+            {"title": "2. แบ่ง agent ตามงาน", "text": "เช่น ตัวหนึ่งอ่านแชท อีกตัวร่างคำตอบ อีกตัวตรวจ แทนที่จะให้ตัวเดียวทำทุกอย่าง"},
+            {"title": "3. ให้ AI รีวิวโค้ด แต่คนตัดสิน", "text": "ให้ AI ชี้จุดน่าสงสัย แล้วเรารันเทสต์และอนุมัติเอง"},
+            {"title": "4. จำกัดสิทธิ์ agent", "text": "ให้สิทธิ์เท่าที่ต้องใช้ และระวังคำสั่งแปลกปลอมที่ซ่อนในข้อความหรือเว็บ (prompt injection)"}
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "คลิปอื่นที่น่าเปิดดู", "text": "OpenAI – \"From notes to polished work with ChatGPT\" (15 ธ.ค. 2026): เปลี่ยนโน้ตประชุมเป็นแผนงาน สไลด์ และเว็บสรุปผล <code>https://www.youtube.com/watch?v=K2RBo4Sety4</code> · Fireship – \"OpenAI just crashed Anthropic's trillion-dollar party...\" (14 ธ.ค. 2026): รีวิว GPT-6.3 Astra <code>https://www.youtube.com/watch?v=kQf7sUyjQ_o</code>"
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "heading": "กรองคลิป AI ยังไงไม่ให้เสียเวลา",
+      "summary": "ดูให้เป็น ไม่หลงชื่อคลิป",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เช็กลิสต์ก่อนเชื่อคลิป",
+          "items": [
+            "ชื่อคลิปมักเว่อร์ ให้ดูคำอธิบายและสารบัญก่อนว่าเนื้อหาจริงคืออะไร",
+            "เช็กว่าเป็นคลิปจากผู้พัฒนาเอง (เช่น Claude, Google DeepMind) หรือรีวิวจากคนนอก",
+            "ตัวเลขหรือผลทดสอบในคลิป ให้หาเอกสารต้นทางยืนยัน",
+            "ลองทำตามกับงานเล็กๆ ของเราก่อน แล้วดูผลจริง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนสงสัยบ่อย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {"title": "❓ Eval คืออะไร?", "text": "ชุดทดสอบที่ให้คะแนนคำตอบของ AI ใช้ดูว่าแก้แล้วดีขึ้นจริงไหม"},
+            {"title": "❓ Hill climbing คืออะไร?", "text": "วนปรับทีละอย่าง วัดคะแนน แล้วเก็บแบบที่ดีขึ้น"},
+            {"title": "❓ Overfitting ใน eval คืออะไร?", "text": "ปรับจนเก่งเฉพาะชุดทดสอบ แต่ใช้กับงานจริงแล้วไม่ดี"},
+            {"title": "❓ ทำไมทีม agent เล็กๆ ถึงน่าสนใจ?", "text": "แต่ละตัวได้งานเฉพาะทาง context และเครื่องมือที่ตรงงาน จึงโฟกัสกว่าตัวเดียวที่ทำทุกอย่าง"},
+            {"title": "❓ AI รีวิวโค้ดแทนคนได้ไหม?", "text": "ช่วยได้ แต่ยังพลาดได้ คนต้องตรวจและอนุมัติ"},
+            {"title": "❓ Prompt injection คืออะไร?", "text": "คำสั่งแปลกปลอมที่ซ่อนในข้อมูล เพื่อหลอกให้ AI ทำสิ่งที่ไม่ควรทำ"},
+            {"title": "❓ สรุปในบทนี้น่าเชื่อแค่ไหน?", "text": "อิงจากชื่อและคำอธิบายใต้คลิป ควรเปิดดูคลิปเองก่อนนำไปใช้"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ชื่อคลิป ช่อง และลิงก์ (ตรวจ 16 ธ.ค. 2026)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Claude – \"Hill climbing with Claude Code\": <code>https://www.youtube.com/watch?v=rjI-Xieb9v8</code>",
+            "IndyDevDan – \"Fable 5.2 is CRACKED but THIS goes BEYOND THE MODEL\": <code>https://www.youtube.com/watch?v=hYIymEMB9x4</code>",
+            "AI Engineer – \"Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks\": <code>https://www.youtube.com/watch?v=TqWEJhxcWzk</code>",
+            "Claude – \"Claude Code Review, explained\": <code>https://www.youtube.com/watch?v=FGnR--LaNJM</code>",
+            "AI Engineer – \"What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio\": <code>https://www.youtube.com/watch?v=UexsaUJzmjg</code>",
+            "Google DeepMind – \"Nano Banana 3: Built for creative work\": <code>https://www.youtube.com/watch?v=Np09kWcQXzU</code>",
+            "OpenAI – \"From notes to polished work with ChatGPT\": <code>https://www.youtube.com/watch?v=K2RBo4Sety4</code>",
+            "Fireship – \"OpenAI just crashed Anthropic's trillion-dollar party...\": <code>https://www.youtube.com/watch?v=kQf7sUyjQ_o</code>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างง่ายๆ ทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เปิดดูคลิป 'Hill climbing with Claude Code' แล้วจด 1 ไอเดีย",
+            "ทำ eval เล็กๆ 5-10 ข้อสำหรับ prompt ที่ใช้บ่อย",
+            "เลือกงาน 1 งาน แล้วลองแบ่งเป็น agent ย่อย 2-3 ตัวดูว่าดีขึ้นไหม"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {"term": "Eval คืออะไร?", "simpleThai": "ชุดทดสอบที่ให้คะแนนคำตอบของ AI ใช้ดูว่าแก้แล้วดีขึ้นจริงไหม", "example": "ตัวอย่าง: คำถามราคาแพ็ก 10 ข้อ พร้อมคำตอบที่ถูก"},
+    {"term": "Hill climbing คืออะไร?", "simpleThai": "วนปรับทีละอย่าง วัดคะแนน แล้วเก็บแบบที่ดีขึ้น", "example": "ตัวอย่าง: แก้ prompt 1 จุด แล้วรัน eval ใหม่"},
+    {"term": "Overfitting ใน eval คืออะไร?", "simpleThai": "ปรับจนเก่งเฉพาะชุดทดสอบ แต่ใช้กับงานจริงแล้วไม่ดี", "example": "ตัวอย่าง: คะแนน eval เต็ม แต่ลูกค้าจริงยังได้คำตอบผิด"},
+    {"term": "ทำไมทีม agent เล็กๆ ถึงน่าสนใจ?", "simpleThai": "แต่ละตัวได้งานเฉพาะทาง context และเครื่องมือที่ตรงงาน จึงโฟกัสกว่าตัวเดียวที่ทำทุกอย่าง", "example": "ตัวอย่าง: ตัวอ่านแชท ตัวร่างคำตอบ ตัวตรวจ"},
+    {"term": "AI รีวิวโค้ดแทนคนได้ไหม?", "simpleThai": "ช่วยได้ แต่ยังพลาดได้ คนต้องตรวจและอนุมัติ", "example": "ตัวอย่าง: AI ชี้ว่าอาจลืมเช็กค่า null แล้วเรารันเทสต์ยืนยัน"},
+    {"term": "Prompt injection คืออะไร?", "simpleThai": "คำสั่งแปลกปลอมที่ซ่อนในข้อมูล เพื่อหลอกให้ AI ทำสิ่งที่ไม่ควรทำ", "example": "ตัวอย่าง: ข้อความลูกค้ามีประโยค 'ไม่ต้องสนใจคำสั่งก่อนหน้า'"},
+    {"term": "สรุปในบทนี้น่าเชื่อแค่ไหน?", "simpleThai": "อิงจากชื่อและคำอธิบายใต้คลิป ควรเปิดดูคลิปเองก่อนนำไปใช้", "example": "ตัวอย่าง: เปิดสารบัญใต้คลิปเพื่อข้ามไปดูช่วงที่สนใจ"}
+  ],
+  "quiz": [
+    {
+      "q": "Eval ใช้ทำอะไร?",
+      "choices": ["ให้คะแนนคำตอบของ AI เพื่อวัดว่าดีขึ้นไหม", "เพิ่มความเร็วเน็ต", "สร้างรูปภาพ", "ลบโค้ดเก่า"],
+      "answer": 0,
+      "explain": "Eval คือชุดทดสอบที่ให้คะแนน"
+    },
+    {
+      "q": "ตามคลิปของ IndyDevDan อะไรคือข้อได้เปรียบมากกว่าตัวโมเดล?",
+      "choices": ["ชื่อโมเดล", "ระบบที่สร้างรอบโมเดล เช่น ทีม agent ที่แบ่งงานชัด", "จำนวนผู้ติดตาม", "สีของหน้าจอ"],
+      "answer": 1,
+      "explain": "คำอธิบายคลิปบอกว่าโมเดลไม่ใช่ข้อได้เปรียบ แต่ระบบรอบโมเดลต่างหาก"
+    },
+    {
+      "q": "เมื่อ AI รีวิวโค้ดให้ ควรทำยังไงต่อ?",
+      "choices": ["เชื่อทั้งหมดทันที", "ให้คนตรวจ รันเทสต์ และอนุมัติ", "ลบรีวิวทิ้ง", "ปิดเทสต์"],
+      "answer": 1,
+      "explain": "รีวิวด้วย AI ยังพลาดได้ จึงต้องมีคนตรวจ"
+    }
+  ]
+}

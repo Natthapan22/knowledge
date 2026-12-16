@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "id": "15-agent-skills-skill-md",
+  "slug": "agent-skills-skill-md",
+  "day": 4,
+  "date": "2026-12-16",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "🧰",
+  "title": "Agent Skills: สอน AI ด้วย SKILL.md ให้ทำงานแบบเรา",
+  "subtitle": "สรุปสั้นๆ: Skill คือโฟลเดอร์คู่มือที่ AI เปิดอ่านเฉพาะตอนต้องใช้ เขียนครั้งเดียว ใช้ได้หลายตัว",
+  "readTime": 5,
+  "level": "มือใหม่",
+  "tags": ["AI Agent", "Agent Skills", "SKILL.md", "AGENTS.md", "Cursor", "Codex", "Claude Code"],
+  "tldr": [
+    "Skill = โฟลเดอร์ที่มีไฟล์ SKILL.md (คำสั่ง + ขั้นตอน) อาจมีสคริปต์หรือไฟล์อ้างอิงเพิ่ม",
+    "AI เห็นแค่ชื่อกับคำอธิบายของ skill ก่อน พอเจองานที่ตรงจึงเปิดอ่านทั้งไฟล์ จึงไม่เปลือง context",
+    "Claude Code, Codex และ Cursor ใช้มาตรฐาน Agent Skills เดียวกัน skill เดียวจึงย้ายข้ามเครื่องมือได้"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: Skill คืออะไร",
+      "summary": "คู่มือทำงานที่ AI หยิบมาใช้เมื่อจำเป็น",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Agent Skill คือ <b>โฟลเดอร์คู่มือ</b> ที่บอก AI ว่าทำงานหนึ่งอย่างต้องทำยังไง มีไฟล์หลักชื่อ <code>SKILL.md</code> เขียนครั้งเดียว แล้ว AI ใช้ซ้ำได้ทุกครั้ง",
+            "เปรียบง่ายๆ: พนักงานใหม่ได้ <b>แฟ้ม SOP</b> (ขั้นตอนการทำงาน) ของร้าน ตอนรับลูกค้าเติมเกมก็เปิดแฟ้ม 'รับออเดอร์' ไม่ต้องแบกทุกแฟ้มไว้ตลอด"
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            {"title": "📄 SKILL.md", "text": "ไฟล์บังคับ ขึ้นต้นด้วย name กับ description แล้วตามด้วยขั้นตอน"},
+            {"title": "📋 Rules / AGENTS.md / CLAUDE.md", "text": "กฎหรือข้อตกลงที่มักถูกใส่ให้ AI ตั้งแต่เริ่มงาน เหมาะกับเรื่องสั้นๆ ที่ต้องรู้ทุกครั้ง"},
+            {"title": "🧰 Skill ต่างจาก Rules ยังไง", "text": "Skill เปิดอ่านเนื้อหาเต็มเฉพาะตอนถูกใช้ ส่วนที่ยาวๆ จึงแทบไม่กิน token จนกว่าจะต้องใช้"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-loaded",
+      "heading": "AI โหลด Skill ยังไง (3 ขั้น)",
+      "summary": "เรียกว่า progressive disclosure = เปิดทีละชั้น",
+      "blocks": [
+        {
+          "type": "diagram",
+          "flow": [
+            {"label": "1. ค้นหา", "sub": "ตอนเริ่ม AI เห็นแค่ชื่อ + คำอธิบาย"},
+            {"label": "2. เปิดใช้", "sub": "งานตรงกับคำอธิบาย → อ่าน SKILL.md เต็ม"},
+            {"label": "3. ลงมือ", "sub": "ทำตามขั้นตอน และเปิดไฟล์/สคริปต์เสริมถ้ามี"}
+          ]
+        },
+        {
+          "type": "table",
+          "title": "แต่ละเครื่องมือเก็บ Skill ไว้ที่ไหน",
+          "headers": ["เครื่องมือ", "ที่เก็บ Skill", "เรียกใช้เองได้ยังไง"],
+          "rows": [
+            ["Claude Code", "ส่วนตัว <code>~/.claude/skills/</code> · ในโปรเจกต์ <code>.claude/skills/</code>", "พิมพ์ <code>/ชื่อ-skill</code> หรือให้ Claude เลือกเองเมื่อเกี่ยวข้อง"],
+            ["Codex", "ใน repo <code>.agents/skills/</code> · ส่วนตัว <code>~/.agents/skills/</code>", "พิมพ์ <code>$</code> เพื่อเลือก skill หรือ <code>/skills</code>"],
+            ["Cursor", "<code>.cursor/skills/</code> และ <code>.agents/skills/</code> (ทั้งในโปรเจกต์และในเครื่อง)", "พิมพ์ <code>/</code> แล้วเลือกชื่อ skill"]
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "Codex รุ่นใหม่",
+          "text": "ตั้งแต่ Codex CLI 0.176.0 รายชื่อ skill ตอนเริ่มจะมีแค่ชื่อกับที่อยู่ ไม่มีคำอธิบาย เพื่อให้ prompt สั้นลง จึงควร<b>ตั้งชื่อ skill ให้บอกงาน</b> เช่น <code>write-release-notes</code>"
+        }
+      ]
+    },
+    {
+      "id": "write-good-skill",
+      "heading": "เขียน Skill ที่ดี",
+      "summary": "สั้น ชัด และบอกว่าใช้เมื่อไหร่",
+      "blocks": [
+        {
+          "type": "code",
+          "title": "ตัวอย่างสมมติ: skill สรุปรายงานลูกค้า",
+          "lang": "markdown",
+          "code": "---\nname: customer-report\ndescription: สรุปรายงานลูกค้าใหม่รายวัน ใช้เมื่อถูกขอ 'รายงานลูกค้า' เท่านั้น ไม่ใช้กับรายงานโฆษณา\n---\n\n## ขั้นตอน\n1. อ่านข้อมูลจากหน้า Customer เท่านั้น\n2. นับลูกค้าใหม่ และแบ่งตามจำนวนออเดอร์ 0 / 1 / 2 / 3+\n3. ทำตามรูปแบบภาพเดิม ห้ามสร้างสไตล์ใหม่\n4. สรุปภาษาไทยสั้นๆ 3-5 บรรทัด\n\n## ห้าม\n- ห้ามแก้ข้อมูลลูกค้า\n- ห้ามใส่รหัสผ่านหรือ token ในไฟล์"
+        },
+        {
+          "type": "checklist",
+          "title": "เช็กลิสต์ Skill ที่ดี",
+          "items": [
+            "1 skill = 1 งาน ไม่ยัดหลายเรื่องรวมกัน",
+            "description บอกทั้ง 'ใช้เมื่อไหร่' และ 'ไม่ใช้เมื่อไหร่'",
+            "เขียนเป็นขั้นตอนที่ตรวจได้ และบอกสิ่งที่ห้ามทำ",
+            "ของยาวๆ เช่น ตารางอ้างอิง แยกเป็นไฟล์อื่น แล้วให้ SKILL.md ชี้ไป",
+            "ถ้าต้องพิมพ์คำสั่งเดิมซ้ำบ่อยๆ หรือ rules ยาวกลายเป็นขั้นตอน นั่นคือสัญญาณว่าควรทำเป็น skill",
+            "ห้ามใส่รหัสผ่าน, API key หรือข้อมูลลับใน skill"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skills-to-try",
+      "heading": "Skill น่าลอง และใช้ต่อยอดเป็นรายได้",
+      "summary": "เริ่มจากของที่มีอยู่แล้ว แล้วค่อยทำของเราเอง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<b>skill-creator</b> ของ Codex/ChatGPT: ช่วยสร้างหรือแก้ skill โดยถามว่า skill ทำอะไร ใช้เมื่อไหร่",
+            "<b>Record & Replay</b> ของ Codex: อัดการทำงานที่ทำให้ดู แล้วร่างเป็น skill ให้",
+            "<b>Skill ติดมากับ Claude Code</b>: เช่น <code>/code-review</code>, <code>/debug</code>, <code>/batch</code>",
+            "<b>Skill ของเราเอง</b>: งานที่ทำซ้ำทุกวัน เช่น ทำรายงาน, ตรวจก่อน deploy, เขียนโพสต์ตามสไตล์เพจ"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างสมมติ: ต่อยอด",
+          "text": "ทำ skill 'เขียนแคปชันร้านเติมเกมตามสไตล์เพจ' ให้ใช้ได้ทั้ง Cursor และ Codex แล้วใช้ทำงานให้ร้านอื่นได้เร็วขึ้น (เรื่องการขายดูบท 'หาเงินด้วย AI Agent')"
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนสงสัยบ่อย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {"title": "❓ Agent Skill คืออะไร?", "text": "โฟลเดอร์คู่มือที่มี SKILL.md บอก AI ว่าทำงานหนึ่งอย่างยังไง"},
+            {"title": "❓ ทำไม Skill ช่วยประหยัด token?", "text": "AI เห็นแค่ชื่อกับคำอธิบายก่อน เนื้อหาเต็มโหลดเมื่อถูกใช้เท่านั้น"},
+            {"title": "❓ Skill กับ AGENTS.md ต่างกันยังไง?", "text": "AGENTS.md เป็นคำสั่งที่ Codex อ่านก่อนเริ่มทุกงาน ส่วน skill เปิดเมื่อเกี่ยวกับงานนั้น"},
+            {"title": "❓ Skill ใช้ข้ามเครื่องมือได้ไหม?", "text": "ได้ เพราะเป็นมาตรฐานเปิด Agent Skills ที่หลายเครื่องมือรองรับ"},
+            {"title": "❓ description สำคัญยังไง?", "text": "AI ใช้ตัดสินว่าจะเปิด skill นี้ไหม จึงต้องบอกว่าใช้เมื่อไหร่และไม่ใช้เมื่อไหร่"},
+            {"title": "❓ เมื่อไหร่ควรทำ skill?", "text": "เมื่อต้องวางคำสั่งหรือเช็กลิสต์เดิมซ้ำๆ"},
+            {"title": "❓ ใส่อะไรใน skill ไม่ได้?", "text": "รหัสผ่าน, API key และข้อมูลลับ"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ตรวจข้อมูล 16 ธ.ค. 2026",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Agent Skills (มาตรฐานเปิด): <code>https://agentskills.io</code>",
+            "Anthropic – Equipping agents with Agent Skills: <code>https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills</code>",
+            "Claude Code Docs – Skills: <code>https://code.claude.com/docs/en/skills</code>",
+            "OpenAI – Build skills (Codex/ChatGPT): <code>https://developers.openai.com/codex/skills</code>",
+            "OpenAI – Custom instructions with AGENTS.md: <code>https://developers.openai.com/codex/guides/agents-md</code>",
+            "Cursor Docs – Agent skills: <code>https://cursor.com/docs/context/skills</code> · Rules: <code>https://cursor.com/docs/context/rules</code>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างง่ายๆ ทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "นึกถึงคำสั่งที่เราพิมพ์ให้ AI ซ้ำบ่อยที่สุด 1 อย่าง",
+            "เขียนเป็น SKILL.md สั้นๆ 1 ไฟล์ มี name, description และขั้นตอน",
+            "ลองใช้กับงานจริง แล้วปรับ description ถ้า AI เปิด skill ผิดจังหวะ"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {"term": "Agent Skill คืออะไร?", "simpleThai": "โฟลเดอร์คู่มือที่มี SKILL.md บอก AI ว่าทำงานหนึ่งอย่างยังไง", "example": "ตัวอย่าง: skill 'customer-report' สอนทำรายงานลูกค้าตามรูปแบบเดิม"},
+    {"term": "ทำไม Skill ช่วยประหยัด token?", "simpleThai": "AI เห็นแค่ชื่อกับคำอธิบายก่อน เนื้อหาเต็มโหลดเมื่อถูกใช้เท่านั้น", "example": "ตัวอย่าง: มี skill 20 ตัว แต่เปิดจริงแค่งานละ 1 ตัว"},
+    {"term": "Skill กับ AGENTS.md ต่างกันยังไง?", "simpleThai": "AGENTS.md เป็นคำสั่งที่ Codex อ่านก่อนเริ่มทุกงาน ส่วน skill เปิดเมื่อเกี่ยวกับงานนั้น", "example": "ตัวอย่าง: AGENTS.md บอก 'รัน lint ก่อนเปิด PR' ส่วน skill สอนขั้นตอน deploy"},
+    {"term": "Skill ใช้ข้ามเครื่องมือได้ไหม?", "simpleThai": "ได้ เพราะเป็นมาตรฐานเปิด Agent Skills ที่หลายเครื่องมือรองรับ", "example": "ตัวอย่าง: skill เดียวใช้ได้ทั้ง Claude Code, Codex และ Cursor"},
+    {"term": "description สำคัญยังไง?", "simpleThai": "AI ใช้ตัดสินว่าจะเปิด skill นี้ไหม จึงต้องบอกว่าใช้เมื่อไหร่และไม่ใช้เมื่อไหร่", "example": "ตัวอย่าง: 'ใช้เมื่อขอรายงานลูกค้า ไม่ใช้กับรายงานโฆษณา'"},
+    {"term": "เมื่อไหร่ควรทำ skill?", "simpleThai": "เมื่อต้องวางคำสั่งหรือเช็กลิสต์เดิมซ้ำๆ", "example": "ตัวอย่าง: ทุกครั้งต้องบอก AI ว่าทำรายงานแบบไหน"},
+    {"term": "ใส่อะไรใน skill ไม่ได้?", "simpleThai": "รหัสผ่าน, API key และข้อมูลลับ", "example": "ตัวอย่าง: ถ้าต้องใช้ key ให้เก็บในที่เก็บความลับ ไม่ใช่ใน SKILL.md"}
+  ],
+  "quiz": [
+    {
+      "q": "ไฟล์หลักที่ทุก Skill ต้องมีคือ?",
+      "choices": ["README.md", "SKILL.md", "package.json", "index.html"],
+      "answer": 1,
+      "explain": "Skill คือโฟลเดอร์ที่มี SKILL.md เป็นไฟล์หลัก"
+    },
+    {
+      "q": "ตอนเริ่มงาน AI โหลดอะไรของ skill ก่อน?",
+      "choices": ["ทุกไฟล์ในโฟลเดอร์", "ชื่อกับคำอธิบาย", "สคริปต์ทั้งหมด", "ไม่โหลดอะไรเลย"],
+      "answer": 1,
+      "explain": "โหลดแค่ชื่อกับคำอธิบาย แล้วค่อยอ่านเนื้อหาเต็มเมื่องานตรงกัน"
+    },
+    {
+      "q": "description ที่ดีควรเป็นแบบไหน?",
+      "choices": ["สั้นที่สุดแค่ชื่อ", "บอกว่าใช้เมื่อไหร่และไม่ใช้เมื่อไหร่", "ใส่รหัสผ่านไว้", "เขียนยาวที่สุด"],
+      "answer": 1,
+      "explain": "description ช่วยให้ AI เลือก skill ถูกตัว"
+    }
+  ]
+}
