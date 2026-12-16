@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -44,6 +44,11 @@
       "name": "API & Integrations",
       "color": "#2dd4bf",
       "icon": "🔌"
+    },
+    {
+      "name": "Graphic & Video",
+      "color": "#fb923c",
+      "icon": "🎨"
     }
   ],
   "lessons": [
@@ -549,6 +554,114 @@
         "Involve Asia"
       ],
       "file": "data/lessons/23-affiliate-ecommerce-apis.json"
+    },
+    {
+      "id": "24-shopee-affiliate-start",
+      "slug": "shopee-affiliate-start",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "🧡",
+      "title": "เริ่ม Shopee Affiliate แบบมือใหม่: สมัคร ทำลิงก์ ได้ค่าคอมยังไง",
+      "subtitle": "สรุปสั้นๆ: ป้ายยาของบน Shopee แล้วได้ค่าคอมเมื่อมีคนซื้อผ่านลิงก์เรา — สมัครยังไง ค่าคอมคิดยังไง และกับดักที่ต้องรู้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Affiliate",
+        "Shopee",
+        "ค่าคอมมิชชั่น",
+        "ป้ายยา",
+        "หาเงิน"
+      ],
+      "file": "data/lessons/24-shopee-affiliate-start.json"
+    },
+    {
+      "id": "25-marketing-funnel-customer-journey",
+      "slug": "marketing-funnel-customer-journey",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "🪜",
+      "title": "Marketing Funnel: พาคนแปลกหน้าให้กลายเป็นลูกค้าประจำ",
+      "subtitle": "สรุปสั้นๆ: ลูกค้าไม่ได้ซื้อตั้งแต่เห็นครั้งแรก — รู้จักขั้นของลูกค้า แล้วทำคอนเทนต์ให้ตรงแต่ละขั้น",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Funnel",
+        "Customer Journey",
+        "TOFU/MOFU/BOFU",
+        "Retention",
+        "หาเงิน"
+      ],
+      "file": "data/lessons/25-marketing-funnel-customer-journey.json"
+    },
+    {
+      "id": "26-canva-ad-creatives-thumbnails",
+      "slug": "canva-ad-creatives-thumbnails",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "title": "Canva ทำรูปโฆษณาและ Thumbnail ให้คนหยุดเลื่อน",
+      "subtitle": "สรุปสั้นๆ: ขนาดที่ถูกต้อง สูตรวางรูปให้อ่านง่ายบนมือถือ ใช้ Magic Switch ย่อขยายหลายแพลตฟอร์ม และรับงานออกแบบเป็นรายได้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Canva",
+        "Thumbnail",
+        "Ad Creative",
+        "Magic Switch",
+        "YouTube",
+        "หาเงิน"
+      ],
+      "file": "data/lessons/26-canva-ad-creatives-thumbnails.json"
+    },
+    {
+      "id": "27-capcut-short-video-editing",
+      "slug": "capcut-short-video-editing",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎬",
+      "title": "ตัดคลิปสั้นด้วย CapCut ให้คนดูจนจบ: Hook, ซับอัตโนมัติ, CTA",
+      "subtitle": "สรุปสั้นๆ: สูตรคลิปสั้นตามคำแนะนำของ TikTok + ใส่ซับอัตโนมัติใน CapCut และแก้ซับให้ถูก",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "CapCut",
+        "TikTok",
+        "Reels",
+        "Short Video",
+        "Auto Captions",
+        "หาเงิน"
+      ],
+      "file": "data/lessons/27-capcut-short-video-editing.json"
+    },
+    {
+      "id": "28-cloud-background-agents",
+      "slug": "cloud-background-agents",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "☁️",
+      "title": "Cloud / Background Agents: ให้ AI ทำงานบนคลาวด์ระหว่างเราไปทำอย่างอื่น",
+      "subtitle": "สรุปสั้นๆ: ส่งงานโค้ดให้ AI ทำบนเครื่องเสมือนในคลาวด์ หลายงานพร้อมกัน แล้วเรากลับมาตรวจผล — ใช้ตอนไหน สั่งยังไง และระวังอะไร",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "AI Agent",
+        "Cloud Agent",
+        "Background Agent",
+        "Codex Cloud",
+        "Cursor",
+        "Workflow"
+      ],
+      "file": "data/lessons/28-cloud-background-agents.json"
     }
   ]
 }
