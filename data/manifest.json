@@ -39,6 +39,11 @@
       "name": "Testing & QA",
       "color": "#60a5fa",
       "icon": "🧪"
+    },
+    {
+      "name": "API & Integrations",
+      "color": "#2dd4bf",
+      "icon": "🔌"
     }
   ],
   "lessons": [
@@ -453,6 +458,97 @@
         "หาเงิน"
       ],
       "file": "data/lessons/19-sales-copywriting-aida-pas.json"
+    },
+    {
+      "id": "20-mcp-connect-ai-to-tools",
+      "slug": "mcp-connect-ai-to-tools",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🔌",
+      "title": "MCP: เสียบ AI เข้ากับเครื่องมือจริง (USB-C ของ AI)",
+      "subtitle": "สรุปสั้นๆ: MCP คือมาตรฐานที่ให้ AI อย่าง Cursor, Claude, ChatGPT ต่อกับไฟล์ ฐานข้อมูล และแอปต่างๆ ได้ — รู้แล้วใช้งานเก่งขึ้น และรับงานทำ MCP server ได้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "MCP",
+        "AI Agent",
+        "Cursor",
+        "Claude",
+        "Tools",
+        "หาเงิน"
+      ],
+      "file": "data/lessons/20-mcp-connect-ai-to-tools.json"
+    },
+    {
+      "id": "21-platform-api-map",
+      "slug": "platform-api-map",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🗺️",
+      "title": "แผนที่ API ทุกแพลตฟอร์มสำหรับ Marketing & Affiliate",
+      "subtitle": "สรุปสั้นๆ: API ทางการของแพลตฟอร์มการตลาดและ Affiliate แต่ละเจ้าทำอะไรได้ ใครขอใช้ได้ และเริ่มโปรเจกต์ไหนดี",
+      "readTime": 6,
+      "level": "มือใหม่",
+      "tags": [
+        "API",
+        "Affiliate",
+        "Marketing",
+        "Shopee",
+        "TikTok",
+        "Meta",
+        "หาเงิน"
+      ],
+      "file": "data/lessons/21-platform-api-map.json"
+    },
+    {
+      "id": "22-social-ads-apis",
+      "slug": "social-ads-apis",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "📱",
+      "title": "API โซเชียลและโฆษณา: Meta, TikTok, YouTube, Google Ads, LINE, X",
+      "subtitle": "สรุปสั้นๆ: ขอ key/token ของแต่ละเจ้ายังไง OAuth คืออะไร endpoint สำคัญ ข้อจำกัด และตัวอย่างคำขอสั้นๆ",
+      "readTime": 6,
+      "level": "มือใหม่",
+      "tags": [
+        "API",
+        "OAuth",
+        "Meta",
+        "TikTok",
+        "Google Ads",
+        "LINE",
+        "X"
+      ],
+      "file": "data/lessons/22-social-ads-apis.json"
+    },
+    {
+      "id": "23-affiliate-ecommerce-apis",
+      "slug": "affiliate-ecommerce-apis",
+      "day": 4,
+      "date": "2026-12-16",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🛒",
+      "title": "API Affiliate และ E-commerce: Shopee, Lazada, TikTok Shop, Amazon, เครือข่าย Affiliate",
+      "subtitle": "สรุปสั้นๆ: ขอสิทธิ์ยังไง สร้างลิงก์ ค้นสินค้า ดึงรายงานผ่าน API ทางการ วิธีทำลายเซ็น และกับดักที่ต้องระวัง",
+      "readTime": 6,
+      "level": "มือใหม่",
+      "tags": [
+        "API",
+        "Affiliate",
+        "Shopee",
+        "Lazada",
+        "TikTok Shop",
+        "Amazon",
+        "Involve Asia"
+      ],
+      "file": "data/lessons/23-affiliate-ecommerce-apis.json"
     }
   ]
 }
