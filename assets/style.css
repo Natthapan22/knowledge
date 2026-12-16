@@ -314,3 +314,6 @@ pre .c{color:#6b7bb3;font-style:italic} pre .s{color:#86efac} pre .k{color:#c4b5
 @media (min-width:901px){.hero{min-height:540px}}
 @media (max-width:600px){.g-lesson{max-width:150px;font-size:11px}.g-ctrl{top:10px;right:10px}.g-ctrl button{width:36px;height:36px}}
 @media (prefers-reduced-motion:reduce){.g-lab,.g-tip{transition:none}}
+
+.src-link{color:#60a5fa;text-decoration:underline;text-underline-offset:3px;word-break:break-all;font-weight:600}
+.src-link:hover{color:#93c5fd}

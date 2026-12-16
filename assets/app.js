@@ -12,7 +12,8 @@ const store = {
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const stripTags = (s = '') => String(s).replace(/<[^>]*>/g, '');
 // rich text: lesson JSON may contain <b>, <small>, <br>, <code> — allow only those
-const rich = (s = '') => esc(s).replace(/&lt;(\/?)(b|small|br|code|em)&gt;/g, '<$1$2>');
+const linkify = h => h.replace(/(?:<code>)?(https?:\/\/[^\s<]+?)(?:<\/code>)?(?=[.,)]?(?:\s|<|$))/g, (m, u) => '<a class="src-link" href="' + u + '" target="_blank" rel="noopener noreferrer">' + (/youtube\.com|youtu\.be/.test(u) ? '▶️ ' : '🔗 ') + u.replace(/^https?:\/\/(www\.)?/, '') + '</a>');
+const rich = (s = '') => linkify(esc(s).replace(/&lt;(\/?)(b|small|br|code|em)&gt;/g, '<$1$2>'));
 const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 
 let manifest = null; const lessons = new Map(); let state = { q: '', cat: 'ทั้งหมด' };
