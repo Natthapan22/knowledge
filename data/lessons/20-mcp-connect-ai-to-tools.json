@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "id": "20-mcp-connect-ai-to-tools",
+  "slug": "mcp-connect-ai-to-tools",
+  "day": 4,
+  "date": "2026-12-16",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "🔌",
+  "title": "MCP: เสียบ AI เข้ากับเครื่องมือจริง (USB-C ของ AI)",
+  "subtitle": "สรุปสั้นๆ: MCP คือมาตรฐานที่ให้ AI อย่าง Cursor, Claude, ChatGPT ต่อกับไฟล์ ฐานข้อมูล และแอปต่างๆ ได้ — รู้แล้วใช้งานเก่งขึ้น และรับงานทำ MCP server ได้",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "MCP",
+    "AI Agent",
+    "Cursor",
+    "Claude",
+    "Tools",
+    "หาเงิน"
+  ],
+  "tldr": [
+    "MCP (Model Context Protocol) = มาตรฐานเปิดให้แอป AI ต่อกับไฟล์ ฐานข้อมูล เครื่องมือ และแอปต่างๆ",
+    "ทำ MCP server ครั้งเดียว ใช้ได้กับหลายแอป เช่น Claude, ChatGPT, VS Code, Cursor (ตามเอกสารทางการ)",
+    "ทักษะทำเงิน: รับทำ server ต่อ AI เข้ากับระบบของลูกค้า แต่ต้องคุมสิทธิ์ให้ปลอดภัย"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: MCP คืออะไร",
+      "summary": "ปลั๊กมาตรฐานของ AI",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> MCP คือ <b>มาตรฐานกลางที่ให้ AI ต่อกับโลกภายนอก</b> เช่น อ่านไฟล์ ถามฐานข้อมูล เปิด Figma สั่งงาน Notion",
+            "ทำไมสำคัญ: ปกติ AI รู้แค่ที่เราพิมพ์ให้ พอมี MCP มันไปดึงข้อมูลจริงและลงมือทำได้เอง เหมือนพนักงานใหม่ที่ได้กุญแจเข้าระบบร้าน ไม่ต้องคอยถามเราทุกเรื่อง"
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "จำง่ายๆ",
+          "text": "เอกสาร MCP เทียบว่าเป็น \"USB-C ของแอป AI\" — สายเส้นเดียวเสียบได้ทุกเครื่อง ทำ server ครั้งเดียว แอป AI หลายตัวใช้ได้"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง: 3 ตัวละคร",
+      "summary": "Host → Client → Server",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Host (แอป AI ที่เราใช้)",
+              "text": "เช่น Cursor, Claude, VS Code เป็นคนคุมทั้งหมด"
+            },
+            {
+              "title": "Client (ตัวเชื่อมข้างใน)",
+              "text": "Host สร้าง client 1 ตัวต่อ server 1 ตัว ไว้คุยกัน"
+            },
+            {
+              "title": "Server (โปรแกรมที่มีเครื่องมือ)",
+              "text": "บอกว่ามีอะไรให้ใช้ แล้วทำงานจริงเมื่อ AI เรียก"
+            },
+            {
+              "title": "AI เลือกเครื่องมือเอง",
+              "text": "เราพิมพ์ \"ออเดอร์ #123 ถึงไหนแล้ว\" → AI เห็นว่ามี tool เช็กออเดอร์ → เรียกใช้ → ตอบเราด้วยข้อมูลจริง"
+            }
+          ]
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "💻 ต่อแบบในเครื่อง (stdio)",
+            "items": [
+              "server รันบนเครื่องเรา",
+              "เหมาะกับไฟล์/เครื่องมือส่วนตัว",
+              "ใช้คนเดียว"
+            ]
+          },
+          "right": {
+            "title": "🌐 ต่อแบบผ่านเว็บ (Streamable HTTP)",
+            "items": [
+              "server อยู่บนอินเทอร์เน็ต",
+              "หลายคนใช้พร้อมกันได้",
+              "ต้องมีระบบยืนยันตัวตน"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-things",
+      "heading": "Server ให้อะไร AI ได้บ้าง",
+      "summary": "Tools / Resources / Prompts",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "🔧 Tools = สั่งทำ",
+              "text": "ฟังก์ชันที่ AI เรียกได้ เช่น เช็กสถานะออเดอร์ ค้นหาสินค้า ส่งรายงาน"
+            },
+            {
+              "title": "📄 Resources = ให้อ่าน",
+              "text": "ข้อมูลประกอบ เช่น ไฟล์ ตารางราคาแพ็ก ผลจาก API"
+            },
+            {
+              "title": "📝 Prompts = เทมเพลต",
+              "text": "คำสั่งสำเร็จรูปที่ใช้ซ้ำ เช่น \"สรุปยอดลูกค้าวันนี้ในรูปแบบเดิม\""
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "ตัวอย่างสมมติ: ตั้งค่า MCP server ในโปรเจกต์ (ไฟล์ .cursor/mcp.json)",
+          "lang": "json",
+          "code": "{\n  \"mcpServers\": {\n    \"shop-orders\": {\n      \"command\": \"node\",\n      \"args\": [\"./mcp/orders-server.js\"],\n      \"env\": { \"API_TOKEN\": \"ใส่จากไฟล์ .env ห้าม commit\" }\n    }\n  }\n}"
+        },
+        {
+          "type": "tip",
+          "title": "เริ่มง่ายสุด",
+          "text": "ใช้ server ที่มีคนทำแล้วก่อน (เช่น GitHub, Notion, Figma) พอเข้าใจค่อยเขียนของตัวเอง"
+        }
+      ]
+    },
+    {
+      "id": "safety-money",
+      "heading": "ใช้ให้ปลอดภัย + ทำเงินยังไง",
+      "summary": "สิทธิ์น้อยสุด แล้วค่อยขาย",
+      "blocks": [
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "MCP server คือประตูเข้าระบบ: ติดตั้งเฉพาะของที่เชื่อถือได้ ให้สิทธิ์อ่านอย่างเดียวก่อน เก็บ token ใน .env ไม่ใส่ในโค้ด และให้คนกดยืนยันก่อนทำอะไรที่ย้อนไม่ได้ (ลบ จ่ายเงิน ส่งข้อความ)"
+        },
+        {
+          "type": "checklist",
+          "title": "ไอเดียงานที่ขายได้ (ตัวอย่าง)",
+          "items": [
+            "รับทำ MCP server ต่อ AI เข้ากับหลังบ้านร้านออนไลน์ ให้แอดมินถามสถานะออเดอร์/สต็อกได้เอง",
+            "ตั้งค่า MCP + Agent Skills ให้ทีม dev เล็กๆ ใช้ Cursor/Claude ทำงานกับ GitHub, Notion ได้เร็วขึ้น",
+            "ทำ server สำหรับ API ที่ยังไม่มีใครทำ แล้วรับงานติดตั้งและดูแลรายเดือน",
+            "เขียนบทความ/คลิปสอนภาษาไทย สร้างชื่อเสียงไว้รับงาน"
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "ทำไมขายได้: เอกสาร MCP ระบุว่าแอปใหญ่อย่าง Claude, ChatGPT, VS Code และ Cursor รองรับ MCP ธุรกิจที่อยากให้ AI ใช้ข้อมูลของตัวเองจึงต้องมีคนทำ server ให้ — ซึ่ง full-stack dev ที่ทำ API เป็นอยู่แล้วได้เปรียบ",
+            "ตั้งราคา: คิดตามจำนวนเครื่องมือและความยากของระบบที่ต้องต่อ บวกค่าดูแลรายเดือน (ตกลงกับลูกค้าเอง ไม่มีราคามาตรฐาน)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนสงสัยบ่อย",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "MCP คืออะไร?",
+              "text": "มาตรฐานเปิดที่ให้แอป AI ต่อกับระบบภายนอก เช่น ไฟล์ ฐานข้อมูล แอปต่างๆ ด้วยวิธีเดียวกัน — เหมือนพอร์ต USB-C: ทำ server ครั้งเดียว แอป AI หลายตัวต่อได้"
+            },
+            {
+              "title": "MCP server คืออะไร?",
+              "text": "โปรแกรมเล็กๆ ที่บอก AI ว่า \"ฉันมีเครื่องมืออะไรให้ใช้บ้าง\" แล้วทำงานนั้นให้จริง — ตัวอย่าง: server ที่มีเครื่องมือ get_order_status(orderId)"
+            },
+            {
+              "title": "Host กับ Client ต่างกันยังไง?",
+              "text": "Host คือแอป AI ที่เราใช้ (เช่น Cursor, Claude) ส่วน Client คือตัวเชื่อมข้างในที่คุยกับ server ทีละตัว — ใน Cursor เปิด 3 server = มี 3 client อยู่ข้างใน"
+            },
+            {
+              "title": "Tools, Resources, Prompts คืออะไร?",
+              "text": "Tools = สิ่งที่ AI สั่งทำได้ · Resources = ข้อมูลให้ AI อ่าน · Prompts = เทมเพลตคำสั่งสำเร็จรูป — ตัวอย่าง: tool เช็กออเดอร์ · resource ราคาแพ็ก · prompt สรุปรายงานประจำวัน"
+            },
+            {
+              "title": "ต้องเขียนโค้ดเก่งไหม?",
+              "text": "ถ้าแค่ใช้ server ที่มีคนทำแล้ว ไม่ต้อง แค่ตั้งค่าในแอป ถ้าจะสร้างเอง ใช้ภาษาที่ถนัดได้ เช่น TypeScript หรือ Python — Full-stack dev ทำ server ง่ายๆ ได้ในวันเดียว"
+            },
+            {
+              "title": "ปลอดภัยไหม?",
+              "text": "ปลอดภัยเท่าที่เราตั้งสิทธิ์ให้ server ที่ต่อได้คือประตูเข้าระบบ จึงต้องให้สิทธิ์น้อยที่สุดและเลือก server ที่เชื่อถือได้ — เริ่มจากเครื่องมืออ่านอย่างเดียวก่อน"
+            },
+            {
+              "title": "ทำเงินจาก MCP ได้ยังไง?",
+              "text": "รับทำ MCP server ให้ร้าน/บริษัท ต่อ AI เข้ากับระบบหลังบ้านของเขา หรือทำ server เปิดให้ใช้แล้วขายบริการติดตั้ง/ดูแล — ตัวอย่าง: ต่อ AI ให้ทีมแอดมินถามสถานะออเดอร์ได้เอง"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งข้อมูล",
+      "summary": "อ่านต่อจากต้นทาง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Model Context Protocol (เอกสารทางการ) – \"What is the Model Context Protocol (MCP)?\": <code>https://modelcontextprotocol.io/docs/getting-started/intro</code>",
+            "Model Context Protocol – \"Architecture overview\" (Host/Client/Server, Tools/Resources/Prompts, stdio/Streamable HTTP): <code>https://modelcontextprotocol.io/docs/learn/architecture</code>",
+            "Model Context Protocol – Specification (เวอร์ชัน 2026-07-28): <code>https://modelcontextprotocol.io/specification/2026-07-28</code>",
+            "Cursor Docs – \"Model context protocol (MCP)\" (ตั้งค่าผ่าน mcp.json): <code>https://cursor.com/docs/context/mcp</code>",
+            "YouTube – \"MCP Crash Course: Everything You Need to Know\": <code>https://www.youtube.com/watch?v=PjYcrCEzV6M</code>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างง่ายๆ ทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เปิดหน้า MCP ใน Cursor ดูว่าตอนนี้ต่อ server อะไรอยู่บ้าง",
+            "ลองต่อ server สำเร็จรูป 1 ตัว (เช่น GitHub แบบอ่านอย่างเดียว) แล้วสั่ง AI ใช้ดู",
+            "ร่าง MCP server ของตัวเองที่มี tool เดียว เช่น get_order_status ด้วย TypeScript หรือ Python"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "MCP คืออะไร?",
+      "simpleThai": "มาตรฐานเปิดที่ให้แอป AI ต่อกับระบบภายนอก เช่น ไฟล์ ฐานข้อมูล แอปต่างๆ ด้วยวิธีเดียวกัน",
+      "example": "ตัวอย่าง: เหมือนพอร์ต USB-C: ทำ server ครั้งเดียว แอป AI หลายตัวต่อได้"
+    },
+    {
+      "term": "MCP server คืออะไร?",
+      "simpleThai": "โปรแกรมเล็กๆ ที่บอก AI ว่า \"ฉันมีเครื่องมืออะไรให้ใช้บ้าง\" แล้วทำงานนั้นให้จริง",
+      "example": "ตัวอย่าง: ตัวอย่าง: server ที่มีเครื่องมือ get_order_status(orderId)"
+    },
+    {
+      "term": "Host กับ Client ต่างกันยังไง?",
+      "simpleThai": "Host คือแอป AI ที่เราใช้ (เช่น Cursor, Claude) ส่วน Client คือตัวเชื่อมข้างในที่คุยกับ server ทีละตัว",
+      "example": "ตัวอย่าง: ใน Cursor เปิด 3 server = มี 3 client อยู่ข้างใน"
+    },
+    {
+      "term": "Tools, Resources, Prompts คืออะไร?",
+      "simpleThai": "Tools = สิ่งที่ AI สั่งทำได้ · Resources = ข้อมูลให้ AI อ่าน · Prompts = เทมเพลตคำสั่งสำเร็จรูป",
+      "example": "ตัวอย่าง: ตัวอย่าง: tool เช็กออเดอร์ · resource ราคาแพ็ก · prompt สรุปรายงานประจำวัน"
+    },
+    {
+      "term": "ต้องเขียนโค้ดเก่งไหม?",
+      "simpleThai": "ถ้าแค่ใช้ server ที่มีคนทำแล้ว ไม่ต้อง แค่ตั้งค่าในแอป ถ้าจะสร้างเอง ใช้ภาษาที่ถนัดได้ เช่น TypeScript หรือ Python",
+      "example": "ตัวอย่าง: Full-stack dev ทำ server ง่ายๆ ได้ในวันเดียว"
+    },
+    {
+      "term": "ปลอดภัยไหม?",
+      "simpleThai": "ปลอดภัยเท่าที่เราตั้งสิทธิ์ให้ server ที่ต่อได้คือประตูเข้าระบบ จึงต้องให้สิทธิ์น้อยที่สุดและเลือก server ที่เชื่อถือได้",
+      "example": "ตัวอย่าง: เริ่มจากเครื่องมืออ่านอย่างเดียวก่อน"
+    },
+    {
+      "term": "ทำเงินจาก MCP ได้ยังไง?",
+      "simpleThai": "รับทำ MCP server ให้ร้าน/บริษัท ต่อ AI เข้ากับระบบหลังบ้านของเขา หรือทำ server เปิดให้ใช้แล้วขายบริการติดตั้ง/ดูแล",
+      "example": "ตัวอย่าง: ตัวอย่าง: ต่อ AI ให้ทีมแอดมินถามสถานะออเดอร์ได้เอง"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "MCP ถูกเปรียบเทียบว่าเหมือนอะไร?",
+      "choices": [
+        "แบตเตอรี่ของ AI",
+        "USB-C ของแอป AI",
+        "รหัสผ่านของ AI",
+        "ฐานข้อมูลของ AI"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร MCP เปรียบว่าเป็น USB-C: มาตรฐานเดียวต่อได้หลายแอป"
+    },
+    {
+      "q": "ถ้าอยากให้ AI \"สั่งเช็กสถานะออเดอร์\" ควรทำเป็นอะไรใน server?",
+      "choices": [
+        "Resource",
+        "Prompt",
+        "Tool",
+        "Host"
+      ],
+      "answer": 2,
+      "explain": "Tool คือสิ่งที่ AI เรียกให้ลงมือทำได้"
+    },
+    {
+      "q": "ข้อไหนปลอดภัยที่สุดตอนเริ่มใช้ MCP?",
+      "choices": [
+        "ให้สิทธิ์ลบได้ทุกอย่างจะได้สะดวก",
+        "ใส่ token ไว้ในโค้ดแล้ว commit",
+        "เริ่มจากสิทธิ์อ่านอย่างเดียว และเก็บ token ใน .env",
+        "ติดตั้ง server จากที่ไหนก็ได้"
+      ],
+      "answer": 2,
+      "explain": "ให้สิทธิ์น้อยที่สุดก่อน และไม่เปิดเผย token"
+    }
+  ]
+}

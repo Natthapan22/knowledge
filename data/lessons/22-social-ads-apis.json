@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "id": "22-social-ads-apis",
+  "slug": "social-ads-apis",
+  "day": 4,
+  "date": "2026-12-16",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "📱",
+  "title": "API โซเชียลและโฆษณา: Meta, TikTok, YouTube, Google Ads, LINE, X",
+  "subtitle": "สรุปสั้นๆ: ขอ key/token ของแต่ละเจ้ายังไง OAuth คืออะไร endpoint สำคัญ ข้อจำกัด และตัวอย่างคำขอสั้นๆ",
+  "readTime": 6,
+  "level": "มือใหม่",
+  "tags": [
+    "API",
+    "OAuth",
+    "Meta",
+    "TikTok",
+    "Google Ads",
+    "LINE",
+    "X"
+  ],
+  "tldr": [
+    "ทุกเจ้าเริ่มเหมือนกัน: สร้างแอปนักพัฒนา → ขอสิทธิ์ → ได้ token → ส่งคำขอไปที่ endpoint",
+    "OAuth คือให้เจ้าของบัญชีกดอนุญาต แล้วแอปได้ token ไปใช้แทน โดยไม่ต้องรู้รหัสผ่าน",
+    "ตัวอย่างในบทนี้ใช้ตัวแทน เช่น YOUR_ACCESS_TOKEN ห้ามใส่ token จริงในที่สาธารณะ"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: OAuth และ token แบบเข้าใจง่าย",
+      "summary": "บัตรผ่านเข้าประตู API",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> <b>token</b> คือบัตรผ่านที่แนบไปกับทุกคำขอ API เพื่อบอกว่า \"ฉันคือแอปนี้ และได้รับอนุญาตให้ทำสิ่งนี้\"",
+            "<b>OAuth</b> คือขั้นตอนขอ token: แอปพาผู้ใช้ไปหน้าอนุญาตของแพลตฟอร์ม → ผู้ใช้กดอนุญาต → แพลตฟอร์มส่งรหัสกลับมา → เซิร์ฟเวอร์ของเราเอารหัสไปแลกเป็น token",
+            "บาง API ที่อ่านข้อมูลสาธารณะใช้แค่ <b>API key</b> ได้ เช่น ค้นวิดีโอบน YouTube"
+          ]
+        },
+        {
+          "type": "diagram",
+          "title": "ขั้นตอน OAuth แบบย่อ",
+          "flow": [
+            {
+              "label": "สร้างแอป",
+              "sub": "ได้ App ID / Secret"
+            },
+            {
+              "label": "ผู้ใช้กดอนุญาต",
+              "sub": "หน้าของแพลตฟอร์ม"
+            },
+            {
+              "label": "ได้ code",
+              "sub": "ส่งกลับที่ redirect URL"
+            },
+            {
+              "label": "แลกเป็น token",
+              "sub": "ทำฝั่งเซิร์ฟเวอร์"
+            },
+            {
+              "label": "เรียก API",
+              "sub": "แนบ token ไปด้วย"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "App Secret ห้ามหลุด",
+          "text": "App Secret และ token ต้องอยู่ฝั่งเซิร์ฟเวอร์เท่านั้น ถ้าหลุดให้ยกเลิก (revoke) แล้วออกใหม่ทันที"
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "heading": "Meta: Graph API, Marketing API และ Instagram",
+      "summary": "เพจ โพสต์ ผลแอด และ Instagram",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "ขอ token ของ Meta",
+          "items": [
+            {
+              "title": "1. สมัคร Meta Developer",
+              "text": "แล้วสร้างแอปใน App Dashboard"
+            },
+            {
+              "title": "2. เพิ่มผลิตภัณฑ์ที่ต้องใช้",
+              "text": "เช่น Marketing API หรือ Instagram"
+            },
+            {
+              "title": "3. สร้าง token",
+              "text": "ลองใน Graph API Explorer ได้ หรือใช้ System User ใน Business Manager สำหรับงานอัตโนมัติ"
+            },
+            {
+              "title": "4. ถ้าจะให้คนอื่นใช้",
+              "text": "ต้องผ่าน App Review เพื่อขอสิทธิ์ เช่น ads_read, ads_management"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "endpoint สำคัญ",
+          "items": [
+            "<code>GET /​{ad-account-id}/​insights</code> หรือ <code>/​{campaign-id}/​insights</code> = ผลแอด เช่น impressions, spend, clicks",
+            "<code>POST /​&lt;IG_​ID&gt;/​media</code> แล้ว <code>POST /​&lt;IG_​ID&gt;/​media_​publish</code> = โพสต์รูป/Reels บน Instagram (บัญชีมืออาชีพ)",
+            "<code>GET /​&lt;IG_​ID&gt;/​insights</code> = สถิติของโพสต์หรือบัญชี Instagram"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "ข้อจำกัด",
+          "items": [
+            "Marketing API มีระดับสิทธิ์: ค่าเริ่มต้นคือ Limited access (เดิมชื่อ Standard) จำกัดอัตราคำขอมาก เหมาะกับการพัฒนา · Full access (เดิมชื่อ Advanced) ได้หลัง App Review",
+            "Instagram โพสต์ผ่าน API ได้ไม่เกิน 100 โพสต์ใน 24 ชั่วโมง (คารูเซลนับเป็น 1)",
+            "Graph API เวอร์ชันล่าสุดตอนตรวจคือ v27.0 ควรเช็กเวอร์ชันก่อนเขียนโค้ด"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Meta Ads Insights (curl)",
+          "lang": "bash",
+          "code": "curl -G \\\n  -d \"fields=impressions,spend,clicks\" \\\n  -d \"date_preset=last_7d\" \\\n  -d \"access_token=YOUR_ACCESS_TOKEN\" \\\n  \"https://graph.facebook.com/v27.0/act_YOUR_AD_ACCOUNT_ID/insights\""
+        }
+      ]
+    },
+    {
+      "id": "tiktok-youtube",
+      "heading": "TikTok และ YouTube",
+      "summary": "โพสต์/ดูวิดีโอ และข้อมูลช่อง",
+      "blocks": [
+        {
+          "type": "list",
+          "title": "TikTok for Developers (ฝั่งคอนเทนต์)",
+          "items": [
+            "สมัครแอปใน Developer Portal → เพิ่มผลิตภัณฑ์ เช่น Content Posting API หรือ Display API → ให้ผู้ใช้ล็อกอินอนุญาต (OAuth) เพื่อได้ access token",
+            "Content Posting API: ก่อนโพสต์ต้องเรียก <code>/​v2/​post/​publish/​creator_​info/​query/</code> และ<b>จนกว่าแอปจะผ่าน audit โพสต์ตรงจะถูกจำกัดเป็นส่วนตัว</b>",
+            "Display API: <code>/​v2/​user/​info/</code>, <code>/​v2/​video/​list/</code>, <code>/​v2/​video/​query/</code> · แต่ละตัวจำกัด 600 คำขอต่อ 1 นาที"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "TikTok: ดูข้อมูลครีเอเตอร์ก่อนโพสต์ (curl)",
+          "lang": "bash",
+          "code": "curl -X POST 'https://open.tiktokapis.com/v2/post/publish/creator_info/query/' \\\n  -H 'Authorization: Bearer YOUR_ACCESS_TOKEN' \\\n  -H 'Content-Type: application/json; charset=UTF-8'"
+        },
+        {
+          "type": "list",
+          "title": "TikTok API for Business (ฝั่งแอด)",
+          "items": [
+            "ลำดับ: สร้างบัญชี TikTok for Business → สมัครเป็นนักพัฒนา → สร้างแอป → ขอให้เจ้าของบัญชีแอดอนุญาต → เอา auth_code ไปแลก access token",
+            "สมัครนักพัฒนา<b>ต้องใช้อีเมลโดเมนบริษัทและเว็บไซต์บริษัท</b> เอกสารบอกว่ายังไม่รับบัญชีบุคคล และแจ้งผลรีวิวใน 3 วันทำการ",
+            "เมื่อเรียก API ให้ใส่ access token ใน header <code>Access-Token</code> · เอกสารเตือนว่าตั้งแต่ 1 ม.ค. 2027 การสร้างแคมเปญบางแบบต้องย้ายไปใช้ Upgraded Smart+ APIs"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "YouTube Data API",
+          "items": [
+            "สร้างโปรเจกต์ใน Google Cloud → เปิดใช้ YouTube Data API → สร้าง API key (ข้อมูลสาธารณะ) หรือ OAuth client (ข้อมูลของบัญชี)",
+            "ค้นวิดีโอ: <code>GET /​youtube/​v3/​search</code>",
+            "โควตาเริ่มต้น: ค้นหา (<code>search.list</code>) 100 ครั้ง/วัน, อัปโหลด 100 ครั้ง/วัน และ 10,000 หน่วย/วันสำหรับ endpoint อื่นรวมกัน · ขอเพิ่มต้องผ่าน audit"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "YouTube: ค้นวิดีโอตามคำค้น (curl)",
+          "lang": "bash",
+          "code": "curl \"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=5&q=เติมเกม&key=YOUR_API_KEY\""
+        }
+      ]
+    },
+    {
+      "id": "google-ads-ga4",
+      "heading": "Google Ads API และ GA4 Data API",
+      "summary": "รายงานแอดและรายงานเว็บ",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "เริ่มใช้ Google Ads API",
+          "items": [
+            {
+              "title": "1. เปิด Google Ads API ใน Cloud project",
+              "text": "จะได้ระดับ Test ซึ่งใช้ได้กับบัญชีทดสอบเท่านั้น"
+            },
+            {
+              "title": "2. ขออัปเกรดเป็น Explorer",
+              "text": "ใช้กับบัญชีจริงได้ สูงสุด 2,880 operations/วัน กับบัญชีจริง · ส่วนใหญ่ตรวจอัตโนมัติ"
+            },
+            {
+              "title": "3. สร้าง service account และ key JSON",
+              "text": "แล้วเพิ่มอีเมล service account ให้เข้าถึงบัญชี Google Ads"
+            },
+            {
+              "title": "4. เรียกด้วย GAQL",
+              "text": "ใช้เมธอด googleAds:searchStream"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข่าวใหม่: developer token ถูกยกเลิก",
+          "text": "เอกสารบอกว่า developer token ถูกยกเลิกเมื่อ 9 ก.ย. 2026 และระดับสิทธิ์ผูกกับ Cloud project แทน · แต่หน้า quickstart บางส่วนยังพูดถึง developer token อยู่ ให้ยึดหน้า Access levels และ Developer token ที่อัปเดตล่าสุด"
+        },
+        {
+          "type": "code",
+          "title": "Google Ads: ดึงรายชื่อแคมเปญ (curl)",
+          "lang": "bash",
+          "code": "curl -X POST \\\n  https://googleads.googleapis.com/v26/customers/CUSTOMER_ID/googleAds:searchStream \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer ACCESS_TOKEN\" \\\n  --data '{\"query\": \"SELECT campaign.id, campaign.name FROM campaign ORDER BY campaign.id\"}'"
+        },
+        {
+          "type": "list",
+          "title": "GA4 Data API",
+          "items": [
+            "เปิด Google Analytics Data API ใน Cloud project → ให้สิทธิ์บัญชี (ผู้ใช้หรือ service account) ดู property GA4",
+            "endpoint หลัก: <code>POST /​v1beta/​properties/​GA_​PROPERTY_​ID:runReport</code>",
+            "โควตา property ปกติ: 200,000 token/วัน และ 40,000 token/ชั่วโมง (นับเป็น token ของโควตา ไม่ใช่เงิน)"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "GA4: ผู้ใช้ 7 วันแยกตามช่องทาง (curl)",
+          "lang": "bash",
+          "code": "curl -X POST \\\n  \"https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runReport\" \\\n  -H \"Authorization: Bearer ACCESS_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"dateRanges\": [{\"startDate\": \"7daysAgo\", \"endDate\": \"yesterday\"}],\n    \"dimensions\": [{\"name\": \"sessionDefaultChannelGroup\"}],\n    \"metrics\": [{\"name\": \"activeUsers\"}]\n  }'"
+        }
+      ]
+    },
+    {
+      "id": "line-x",
+      "heading": "LINE Messaging API และ X API",
+      "summary": "แชทลูกค้า และค้นโพสต์",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "ขอ channel access token ของ LINE",
+          "items": [
+            {
+              "title": "1. สร้าง LINE Official Account",
+              "text": "สมัคร Business ID แล้วกรอกแบบฟอร์ม"
+            },
+            {
+              "title": "2. เปิดใช้ Messaging API",
+              "text": "ทำใน LINE Official Account Manager จะได้ Messaging API channel"
+            },
+            {
+              "title": "3. ออก channel access token",
+              "text": "ดูหรือออก token ได้ใน LINE Developers Console (มีหลายแบบ เช่น แบบยาวที่ไม่มีวันหมดอายุ ออกได้ 1 อันต่อ channel)"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "LINE: endpoint และค่าใช้จ่าย",
+          "items": [
+            "<code>POST /​v2/​bot/​message/​reply</code> = ตอบกลับคนที่ทักมา · <code>POST /​v2/​bot/​message/​push</code> = ส่งหาผู้ใช้คนเดียว · <code>POST /​v2/​bot/​message/​broadcast</code> = ส่งหาเพื่อนทุกคน",
+            "ค่าส่งข้อความขึ้นกับแพ็กเกจ LINE OA ซึ่งต่างกันตามประเทศ ต้องเช็กราคาของไทย · ถ้าส่งเกินโควตาข้อความจะไม่ถูกส่ง"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "LINE: ส่งข้อความหาผู้ใช้ (curl)",
+          "lang": "bash",
+          "code": "curl -X POST https://api.line.me/v2/bot/message/push \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer CHANNEL_ACCESS_TOKEN\" \\\n  -d '{\n    \"to\": \"USER_ID\",\n    \"messages\": [{\"type\": \"text\", \"text\": \"ขอบคุณที่ทักมานะครับ\"}]\n  }'"
+        },
+        {
+          "type": "list",
+          "title": "X API",
+          "items": [
+            "สมัครบัญชีนักพัฒนา → สร้างแอปใน Developer Console → คัดลอก Bearer Token",
+            "ค้นโพสต์ 7 วันล่าสุด: <code>GET /​2/​tweets/​search/​recent</code> · จำกัด 450 คำขอ/15 นาทีต่อแอป และ 300 คำขอ/15 นาทีต่อผู้ใช้",
+            "จ่ายตามใช้: อ่านโพสต์ $0.005 ต่อโพสต์, สร้างโพสต์ $0.015 ต่อคำขอ, สร้างโพสต์ที่มี URL $0.200 ต่อคำขอ (ราคาเปลี่ยนได้ ดูใน Console)"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "X: ค้นโพสต์ล่าสุด (curl)",
+          "lang": "bash",
+          "code": "curl \"https://api.x.com/2/tweets/search/recent?query=SuperSix\" \\\n  -H \"Authorization: Bearer $BEARER_TOKEN\""
+        },
+        {
+          "type": "tip",
+          "title": "ลองในเครื่องก่อน",
+          "text": "ทุกเจ้ามีเครื่องมือลองยิงคำขอ เช่น Graph API Explorer, Google APIs Explorer หรือ Postman collection ของ TikTok ใช้ทดสอบก่อนเขียนโค้ดจริง"
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนสงสัยบ่อย",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "OAuth คืออะไร?",
+              "text": "วิธีให้เจ้าของบัญชีกดอนุญาตให้แอปของเราเข้าถึงข้อมูล โดยเราไม่ต้องรู้รหัสผ่านของเขา แล้วแอปได้ token มาใช้แทน — ตัวอย่าง: เจ้าของเพจกดอนุญาตให้แอปดูผลแอด แล้วแอปได้ access token"
+            },
+            {
+              "title": "Access token กับ API key ต่างกันยังไง?",
+              "text": "API key บอกว่าเป็นแอปไหน ใช้กับข้อมูลสาธารณะได้ ส่วน access token บอกว่าใครอนุญาตและทำอะไรได้บ้าง — ตัวอย่าง: YouTube ค้นวิดีโอสาธารณะใช้ API key ได้ แต่ดูข้อมูลช่องของเราต้องใช้ OAuth"
+            },
+            {
+              "title": "Token หมดอายุทำยังไง?",
+              "text": "ขอ token ใหม่หรือใช้ refresh token ตามวิธีของแต่ละเจ้า อย่าเก็บ token ที่หมดอายุไว้ใช้ต่อ — ตัวอย่าง: Meta บอกว่า token แบบสั้นอยู่ราว 1–2 ชั่วโมง แบบยาวราว 60 วัน"
+            },
+            {
+              "title": "ทำไม Meta ต้อง App Review?",
+              "text": "ถ้าแอปให้คนอื่นที่ไม่ใช่ทีมเราใช้ ต้องให้ Meta ตรวจก่อนจึงได้สิทธิ์แบบเต็ม — ตัวอย่าง: ทำเครื่องมือดูผลแอดให้ร้านค้าลูกค้า ต้องขอ Advanced Access"
+            },
+            {
+              "title": "TikTok Marketing API สมัครเองได้ไหมถ้าไม่มีบริษัท?",
+              "text": "เอกสารบอกว่ายังไม่รับบัญชีบุคคล ต้องใช้อีเมลโดเมนบริษัทและเว็บไซต์บริษัท — ตัวอย่าง: ใช้บัญชีนักพัฒนาของบริษัทที่ทำงานอยู่ โดยขออนุญาตก่อน"
+            },
+            {
+              "title": "X API ฟรีไหม?",
+              "text": "ตอนนี้คิดแบบจ่ายตามใช้ ซื้อเครดิตแล้วหักตามคำขอหรือจำนวนข้อมูลที่ดึง — ตัวอย่าง: อ่านโพสต์ $0.005 ต่อโพสต์ ตามหน้าเอกสารราคา"
+            },
+            {
+              "title": "โดน error 429 แปลว่าอะไร?",
+              "text": "ส่งคำขอถี่เกินที่กำหนด ให้หยุดรอสักพักแล้วค่อยลองใหม่ — ตัวอย่าง: YouTube ใช้โควตาค้นหาครบ 100 ครั้งในวันนั้น"
+            },
+            {
+              "title": "เก็บ token ไว้ที่ไหนดี?",
+              "text": "เก็บฝั่งเซิร์ฟเวอร์ใน environment variable หรือ secret manager ห้ามใส่ในโค้ดหน้าเว็บหรือ GitHub — ตัวอย่าง: อ่าน token จากไฟล์ .env ที่ไม่ถูก commit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการ ตรวจ 16 ธ.ค. 2026",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Meta – Graph API Get Started: <code>https://developers.facebook.com/docs/graph-api/get-started</code>",
+            "Meta – Access Tokens: <code>https://developers.facebook.com/docs/facebook-login/guides/access-tokens</code>",
+            "Meta – Marketing API Get Started: <code>https://developers.facebook.com/docs/marketing-api/get-started</code>",
+            "Meta – Marketing API Authorization: <code>https://developers.facebook.com/docs/marketing-api/get-started/authorization</code>",
+            "Meta – Ads Insights API: <code>https://developers.facebook.com/docs/marketing-api/insights</code>",
+            "Meta – Marketing API Rate Limiting: <code>https://developers.facebook.com/docs/marketing-api/overview/rate-limiting</code>",
+            "Instagram – Content Publishing: <code>https://developers.facebook.com/docs/instagram-platform/content-publishing</code>",
+            "Instagram – Insights: <code>https://developers.facebook.com/docs/instagram-platform/insights</code>",
+            "TikTok – Post Content Directly to TikTok: <code>https://developers.tiktok.com/doc/content-posting-api-get-started</code>",
+            "TikTok – Display API Overview: <code>https://developers.tiktok.com/doc/display-api-overview</code>",
+            "TikTok – Rate Limits: <code>https://developers.tiktok.com/doc/tiktok-api-v2-rate-limit</code>",
+            "TikTok API for Business – Step-by-step workflow: <code>https://business-api.tiktok.com/portal/docs/step-by-step-workflow/v1.3</code>",
+            "TikTok API for Business – Register as a developer: <code>https://business-api.tiktok.com/portal/docs/register-as-a-developer/v1.3</code>",
+            "TikTok API for Business – Marketing API Authorization: <code>https://business-api.tiktok.com/portal/docs/marketing-api-authorization/v1.3</code>",
+            "YouTube Data API – Overview: <code>https://developers.google.com/youtube/v3/getting-started</code>",
+            "YouTube Data API – Sample Requests: <code>https://developers.google.com/youtube/v3/sample_requests</code>",
+            "YouTube Data API – Quota and Compliance Audits: <code>https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits</code>",
+            "Google Ads API – Make your first call: <code>https://developers.google.com/google-ads/api/docs/get-started/make-first-call</code>",
+            "Google Ads API – Access levels: <code>https://developers.google.com/google-ads/api/docs/api-policy/access-levels</code>",
+            "Google Ads API – Developer token: <code>https://developers.google.com/google-ads/api/docs/api-policy/developer-token</code>",
+            "GA4 Data API – Overview: <code>https://developers.google.com/analytics/devguides/reporting/data/v1</code>",
+            "GA4 Data API – Quickstart: <code>https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart-client-libraries</code>",
+            "GA4 Data API – Quotas: <code>https://developers.google.com/analytics/devguides/reporting/data/v1/quotas</code>",
+            "LINE – Get started with the Messaging API: <code>https://developers.line.biz/en/docs/messaging-api/getting-started/</code>",
+            "LINE – Channel access token: <code>https://developers.line.biz/en/docs/messaging-api/channel-access-tokens/</code>",
+            "LINE – Messaging API reference: <code>https://developers.line.biz/en/reference/messaging-api/</code>",
+            "LINE – Messaging API pricing: <code>https://developers.line.biz/en/docs/messaging-api/pricing/</code>",
+            "X – Make your first request: <code>https://docs.x.com/make-your-first-request</code>",
+            "X – Recent search quickstart: <code>https://docs.x.com/x-api/posts/search/quickstart/recent-search</code>",
+            "X – Rate limits: <code>https://docs.x.com/x-api/fundamentals/rate-limits</code>",
+            "X – Pricing: <code>https://docs.x.com/x-api/getting-started/pricing</code>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างง่ายๆ ทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เปิด Graph API Explorer แล้วลองดึงข้อมูลตัวเองด้วย /me (ใช้บัญชีทดสอบ)",
+            "สร้างโปรเจกต์ใน Google Cloud แล้วลอง YouTube Data API ค้นวิดีโอด้วย API key",
+            "วาดขั้นตอน OAuth 5 กล่องลงกระดาษ แล้วลองอธิบายให้เพื่อนฟัง"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "OAuth คืออะไร?",
+      "simpleThai": "วิธีให้เจ้าของบัญชีกดอนุญาตให้แอปของเราเข้าถึงข้อมูล โดยเราไม่ต้องรู้รหัสผ่านของเขา แล้วแอปได้ token มาใช้แทน",
+      "example": "ตัวอย่าง: เจ้าของเพจกดอนุญาตให้แอปดูผลแอด แล้วแอปได้ access token"
+    },
+    {
+      "term": "Access token กับ API key ต่างกันยังไง?",
+      "simpleThai": "API key บอกว่าเป็นแอปไหน ใช้กับข้อมูลสาธารณะได้ ส่วน access token บอกว่าใครอนุญาตและทำอะไรได้บ้าง",
+      "example": "ตัวอย่าง: YouTube ค้นวิดีโอสาธารณะใช้ API key ได้ แต่ดูข้อมูลช่องของเราต้องใช้ OAuth"
+    },
+    {
+      "term": "Token หมดอายุทำยังไง?",
+      "simpleThai": "ขอ token ใหม่หรือใช้ refresh token ตามวิธีของแต่ละเจ้า อย่าเก็บ token ที่หมดอายุไว้ใช้ต่อ",
+      "example": "ตัวอย่าง: Meta บอกว่า token แบบสั้นอยู่ราว 1–2 ชั่วโมง แบบยาวราว 60 วัน"
+    },
+    {
+      "term": "ทำไม Meta ต้อง App Review?",
+      "simpleThai": "ถ้าแอปให้คนอื่นที่ไม่ใช่ทีมเราใช้ ต้องให้ Meta ตรวจก่อนจึงได้สิทธิ์แบบเต็ม",
+      "example": "ตัวอย่าง: ทำเครื่องมือดูผลแอดให้ร้านค้าลูกค้า ต้องขอ Advanced Access"
+    },
+    {
+      "term": "TikTok Marketing API สมัครเองได้ไหมถ้าไม่มีบริษัท?",
+      "simpleThai": "เอกสารบอกว่ายังไม่รับบัญชีบุคคล ต้องใช้อีเมลโดเมนบริษัทและเว็บไซต์บริษัท",
+      "example": "ตัวอย่าง: ใช้บัญชีนักพัฒนาของบริษัทที่ทำงานอยู่ โดยขออนุญาตก่อน"
+    },
+    {
+      "term": "X API ฟรีไหม?",
+      "simpleThai": "ตอนนี้คิดแบบจ่ายตามใช้ ซื้อเครดิตแล้วหักตามคำขอหรือจำนวนข้อมูลที่ดึง",
+      "example": "ตัวอย่าง: อ่านโพสต์ $0.005 ต่อโพสต์ ตามหน้าเอกสารราคา"
+    },
+    {
+      "term": "โดน error 429 แปลว่าอะไร?",
+      "simpleThai": "ส่งคำขอถี่เกินที่กำหนด ให้หยุดรอสักพักแล้วค่อยลองใหม่",
+      "example": "ตัวอย่าง: YouTube ใช้โควตาค้นหาครบ 100 ครั้งในวันนั้น"
+    },
+    {
+      "term": "เก็บ token ไว้ที่ไหนดี?",
+      "simpleThai": "เก็บฝั่งเซิร์ฟเวอร์ใน environment variable หรือ secret manager ห้ามใส่ในโค้ดหน้าเว็บหรือ GitHub",
+      "example": "ตัวอย่าง: อ่าน token จากไฟล์ .env ที่ไม่ถูก commit"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "OAuth ช่วยเรื่องอะไร?",
+      "choices": [
+        "ให้แอปเข้าถึงข้อมูลโดยผู้ใช้กดอนุญาต โดยไม่ต้องบอกรหัสผ่าน",
+        "ทำให้เว็บโหลดเร็วขึ้น",
+        "ลดค่าแอด",
+        "สร้างรูปภาพ"
+      ],
+      "answer": 0,
+      "explain": "OAuth ให้ผู้ใช้กดอนุญาต แล้วแอปได้ token ไปใช้แทน"
+    },
+    {
+      "q": "TikTok Content Posting API ก่อนแอปผ่าน audit โพสต์ตรงจะเป็นแบบไหน?",
+      "choices": [
+        "สาธารณะทันที",
+        "ถูกจำกัดเป็นส่วนตัว",
+        "ถูกลบทิ้ง",
+        "โพสต์ไม่ได้เลย"
+      ],
+      "answer": 1,
+      "explain": "เอกสารบอกว่าจนกว่าแอปจะผ่าน audit โพสต์ตรงจะถูกจำกัดเป็นส่วนตัว"
+    },
+    {
+      "q": "YouTube Data API ให้โควตาค้นหา (search.list) เริ่มต้นวันละกี่ครั้ง?",
+      "choices": [
+        "10",
+        "100",
+        "10,000",
+        "ไม่จำกัด"
+      ],
+      "answer": 1,
+      "explain": "เอกสารโควตาระบุ 100 ครั้งต่อวันสำหรับ search.list"
+    }
+  ]
+}

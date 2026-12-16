@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "id": "21-platform-api-map",
+  "slug": "platform-api-map",
+  "day": 4,
+  "date": "2026-12-16",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "🗺️",
+  "title": "แผนที่ API ทุกแพลตฟอร์มสำหรับ Marketing & Affiliate",
+  "subtitle": "สรุปสั้นๆ: API ทางการของแพลตฟอร์มการตลาดและ Affiliate แต่ละเจ้าทำอะไรได้ ใครขอใช้ได้ และเริ่มโปรเจกต์ไหนดี",
+  "readTime": 6,
+  "level": "มือใหม่",
+  "tags": [
+    "API",
+    "Affiliate",
+    "Marketing",
+    "Shopee",
+    "TikTok",
+    "Meta",
+    "หาเงิน"
+  ],
+  "tldr": [
+    "API ทางการ = ช่องทางที่แพลตฟอร์มเปิดให้โปรแกรมของเราดึงข้อมูลหรือสั่งงานเองได้ เช่น ดึงรายงานแอด สร้างลิงก์ Affiliate ค้นสินค้า",
+    "แต่ละเจ้ามีเงื่อนไขไม่เหมือนกัน บางเจ้าใช้ได้เลย บางเจ้าต้องผ่านการรีวิวแอป ยืนยันบริษัท หรือมียอดขายก่อน",
+    "เริ่มจากงานอ่านอย่างเดียว (รายงาน/ค้นสินค้า) ก่อน แล้วค่อยต่อยอดเป็นเครื่องมือรับทำให้ร้านค้า"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: API ทางการคืออะไร ทำไมนักการตลาดควรรู้",
+      "summary": "ให้โปรแกรมคุยกับแพลตฟอร์มแทนการกดเอง",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> API คือ <b>ประตูที่แพลตฟอร์มเปิดให้โปรแกรมเข้าไปขอข้อมูลหรือสั่งงาน</b> เช่น ให้สคริปต์ดึงยอดคลิกและยอดขายจากแอดทุกเช้า หรือสร้างลิงก์ Affiliate ให้อัตโนมัติ",
+            "ทำไมสำคัญ: งานที่ต้องเปิดหลายเว็บแล้วคัดลอกตัวเลขเอง เปลี่ยนเป็นรายงานอัตโนมัติได้ และเอางานแบบนี้ไปรับทำให้ร้านค้าอื่นได้ด้วย",
+            "บทนี้ใช้เฉพาะ <b>API ทางการ</b> ที่แพลตฟอร์มเขียนเอกสารไว้ ไม่ใช้การแกะ API ลับหรือดึงข้อมูลหน้าเว็บ (scraping) ซึ่งอาจผิดกฎของแพลตฟอร์ม"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเป็นร้านอาหาร",
+          "text": "API เหมือนเมนูและพนักงานเสิร์ฟ: เราสั่งตามเมนูที่มี (endpoint ที่เอกสารระบุ) พนักงานเอาของมาให้ ส่วนในครัว (ระบบภายใน) เราไม่ต้องรู้และไม่ควรแอบเข้าไป"
+        }
+      ]
+    },
+    {
+      "id": "platform-table",
+      "heading": "ตารางแผนที่ API ทุกแพลตฟอร์ม",
+      "summary": "ทำอะไรได้ · ใครขอใช้ได้ · วิธียืนยันตัว · ค่าใช้จ่ายตามเอกสาร",
+      "blocks": [
+        {
+          "type": "table",
+          "title": "Marketing / โซเชียล / วัดผล",
+          "headers": [
+            "แพลตฟอร์ม",
+            "ทำอะไรได้",
+            "ใครขอใช้ได้",
+            "วิธียืนยันตัว",
+            "ค่าใช้จ่ายตามเอกสาร",
+            "เอกสาร"
+          ],
+          "rows": [
+            [
+              "<b>Meta Graph API</b>",
+              "อ่าน/เขียนข้อมูลบน Facebook เช่น เพจ โพสต์",
+              "ต้องสมัครเป็น Meta Developer และสร้างแอป",
+              "Access token",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://developers.facebook.com/docs/graph-api</code>"
+            ],
+            [
+              "<b>Meta Marketing API</b>",
+              "สร้าง/จัดการแคมเปญ และดึงผลแอด (Insights)",
+              "ต้องมีบัญชีแอดที่ใช้งานได้ + แอป Meta · ใช้กับลูกค้าคนอื่นต้องผ่าน App Review",
+              "Access token (สิทธิ์ ads_read / ads_management)",
+              "ค่า API ต้องเช็กในเอกสารทางการ (ค่าแอดจ่ายตามปกติ)",
+              "<code>https://developers.facebook.com/docs/marketing-apis</code>"
+            ],
+            [
+              "<b>Instagram Platform</b>",
+              "โพสต์รูป/Reels, ดู insights, จัดการคอมเมนต์ (บัญชี Business/Creator)",
+              "บัญชี Instagram แบบมืออาชีพ · ใช้กับบัญชีคนอื่นต้องได้ Advanced Access",
+              "Access token ผ่านการล็อกอินของ Meta/Instagram",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://developers.facebook.com/docs/instagram-platform</code>"
+            ],
+            [
+              "<b>TikTok for Developers</b>",
+              "โพสต์วิดีโอ (Content Posting API), แสดงโปรไฟล์/วิดีโอ (Display API)",
+              "สมัครแอปใน Developer Portal · โพสต์แบบสาธารณะต้องผ่าน audit ก่อน",
+              "OAuth (Bearer token ของผู้ใช้)",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://developers.tiktok.com/doc/overview</code>"
+            ],
+            [
+              "<b>TikTok API for Business</b> (Marketing API)",
+              "จัดการแอด TikTok และดึงรายงานผลแอด",
+              "<b>ต้องเป็นบริษัท</b>: ใช้อีเมลโดเมนบริษัท + เว็บไซต์บริษัท เอกสารบอกว่ารับบัญชีบุคคลไม่ได้ · รอผลรีวิวราว 3 วันทำการ",
+              "auth_code จากการอนุญาตของเจ้าของบัญชีแอด แล้วแลกเป็น access token",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://business-api.tiktok.com/portal/docs</code>"
+            ],
+            [
+              "<b>YouTube Data API</b>",
+              "ค้นวิดีโอ ดูข้อมูลช่อง/วิดีโอ อัปโหลดวิดีโอ",
+              "มี Google Account + โปรเจกต์ใน Google Cloud",
+              "API key (ข้อมูลสาธารณะ) หรือ OAuth (ข้อมูลของบัญชี)",
+              "ไม่พบค่าเงินในเอกสาร · โควตาเริ่มต้น 10,000 หน่วย/วัน + ค้นหาได้ 100 ครั้ง/วัน ขอเพิ่มต้องผ่าน audit",
+              "<code>https://developers.google.com/youtube/v3/getting-started</code>"
+            ],
+            [
+              "<b>Google Ads API</b>",
+              "จัดการแคมเปญ Google Ads และดึงรายงานด้วยภาษา GAQL",
+              "เปิดใช้ใน Google Cloud project · ระดับ Test ใช้ได้แค่บัญชีทดสอบ ต้องขออัปเกรดเพื่อใช้บัญชีจริง",
+              "OAuth 2.0 (เช่น service account) · <b>developer token ถูกยกเลิก 9 ก.ย. 2026</b> เปลี่ยนเป็นระดับสิทธิ์ต่อ Cloud project",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://developers.google.com/google-ads/api/docs/start</code>"
+            ],
+            [
+              "<b>GA4 Data API</b>",
+              "ดึงรายงานผู้เข้าเว็บ เช่น activeUsers ตามแหล่งที่มา",
+              "เปิด API ใน Google Cloud + มีสิทธิ์ดู property GA4 นั้น",
+              "OAuth 2.0 / service account",
+              "ไม่พบค่าเงินในเอกสาร · มีโควตาเป็น token ต่อ property",
+              "<code>https://developers.google.com/analytics/devguides/reporting/data/v1</code>"
+            ],
+            [
+              "<b>LINE Messaging API</b>",
+              "บอทตอบแชท ส่งข้อความหาลูกค้า ทำ Rich menu คูปอง",
+              "สร้าง LINE Official Account แล้วเปิดใช้ Messaging API",
+              "Channel access token",
+              "ขึ้นกับแพ็กเกจ LINE OA ซึ่ง<b>ต่างกันตามประเทศ</b> ต้องเช็กราคาของไทย",
+              "<code>https://developers.line.biz/en/docs/messaging-api/</code>"
+            ],
+            [
+              "<b>X API</b>",
+              "ค้นโพสต์ ดูข้อมูลผู้ใช้ โพสต์",
+              "สมัครบัญชีนักพัฒนาและสร้างแอปใน Developer Console",
+              "Bearer token / OAuth",
+              "<b>จ่ายตามใช้</b> (ซื้อเครดิต) เช่น อ่านโพสต์ $0.005 ต่อโพสต์ ตามเอกสารราคา",
+              "<code>https://docs.x.com/x-api/getting-started/pricing</code>"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Affiliate / E-commerce",
+          "headers": [
+            "แพลตฟอร์ม",
+            "ทำอะไรได้",
+            "ใครขอใช้ได้",
+            "วิธียืนยันตัว",
+            "ค่าใช้จ่ายตามเอกสาร",
+            "เอกสาร"
+          ],
+          "rows": [
+            [
+              "<b>Shopee Open Platform</b>",
+              "จัดการสินค้า ออเดอร์ โปรโมชัน และแอดใน Shopee ของร้าน",
+              "ผู้ขายที่มีทีมพัฒนา หรือผู้ให้บริการซอฟต์แวร์ (ISV) · ต้องส่งโปรไฟล์ให้ Shopee อนุมัติ",
+              "เซ็นชื่อคำขอด้วย HMAC-SHA256 + access token",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://open.shopee.com/</code>"
+            ],
+            [
+              "<b>Shopee AMS Open API</b> (Affiliate ฝั่งผู้ขาย)",
+              "จัดการแคมเปญ Affiliate ของร้าน ตั้งค่าคอม ดึงรายงานผลและรายงานกระทบยอด",
+              "แอปประเภท Affiliate Marketing Solution Management · ร้านต้องยอมรับข้อตกลง AMS ใน Seller Center",
+              "เหมือน Shopee Open Platform",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://open.shopee.com/announcements/1283</code>"
+            ],
+            [
+              "<b>Lazada Open Platform</b>",
+              "จัดการสินค้า ออเดอร์ ฯลฯ ของร้าน Lazada",
+              "สมัครบัญชี Open Platform ลงทะเบียนบทบาท แล้วสร้างแอป (มีการรีวิว)",
+              "OAuth 2.0 + ลายเซ็น",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://open.lazada.com/</code>"
+            ],
+            [
+              "<b>Lazada Sponsored Affiliate API</b> (ฝั่งผู้ขาย)",
+              "เปิด/หยุดแคมเปญ Affiliate ของร้าน ตั้งค่าคอมรายสินค้า ดึงรายงานออเดอร์และรายได้",
+              "แอปที่ร้าน Lazada อนุญาต · ต้องยอมรับข้อตกลง Sponsored Affiliate ก่อน",
+              "access token + ลายเซ็น",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://open.lazada.com/doc/api.htm</code>"
+            ],
+            [
+              "<b>TikTok Shop Partner API</b>",
+              "จัดการร้าน/สินค้า/ออเดอร์ และมี Affiliate API สำหรับผู้ขาย ครีเอเตอร์ และพาร์ทเนอร์ (สร้างลิงก์แชร์ ดูออเดอร์ Affiliate)",
+              "สมัครเป็นพาร์ทเนอร์/นักพัฒนาใน Partner Center · Affiliate API ใช้ได้ตามหมวดแอปและตลาด เอกสารบอกว่า<b>ยังใช้ไม่ได้ใน UK และ EU</b>",
+              "access token + ลายเซ็น HMAC-SHA256",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://partner.tiktokshop.com/docv2/page/affiliate-creator-api-overview</code>"
+            ],
+            [
+              "<b>Amazon Creators API</b> (แทน PA-API 5)",
+              "ค้นสินค้า ดูรายละเอียดสินค้า และได้ลิงก์ที่มีรหัส Affiliate",
+              "เป็นสมาชิก Amazon Associates + <b>มียอดขายที่เข้าเงื่อนไขอย่างน้อย 10 รายการใน 30 วัน</b> · <b>ไม่มีตลาดไทย</b>ในรายการที่รองรับ",
+              "OAuth 2.0 client credentials (ได้ Bearer token)",
+              "ไม่พบค่าเงินในเอกสาร · โควตาขึ้นกับยอดขายที่ส่งแล้ว",
+              "<code>https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction</code>"
+            ],
+            [
+              "<b>Involve Asia Publisher API</b>",
+              "ดู offer สร้างลิงก์ deeplink ดึงยอด conversion",
+              "สมัครเป็น publisher (ฟรี) แล้วขอ API key · ปกติอนุมัติภายใน 48 ชม.",
+              "key + secret แลกเป็น Bearer JWT (อายุ 2 ชม.)",
+              "ต้องเช็กในเอกสารทางการ · จำกัด 60 คำขอ/นาที",
+              "<code>https://api.involve.asia/docs/</code>"
+            ],
+            [
+              "<b>ACCESSTRADE Publisher API</b>",
+              "ดูแคมเปญที่เข้าร่วม ดึง creative/ลิงก์ และรายงาน conversion",
+              "เป็น publisher ของ ACCESSTRADE · มี endpoint แยกสำหรับไทย",
+              "JWT (HS256) ส่งเป็น Bearer",
+              "ต้องเช็กในเอกสารทางการ",
+              "<code>https://support.accesstrade.global/api/api-endpoints.html</code>"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "Affiliate ฝั่งคนโปรโมต vs ฝั่งร้านค้า",
+          "text": "Shopee และ Lazada มี API Affiliate ทางการแบบ<b>ฝั่งผู้ขาย</b> (จัดการแคมเปญและรายงานของร้าน) ส่วน API สำหรับ<b>คนโปรโมตสร้างลิงก์</b>ของ Shopee/Lazada โดยตรง ยังไม่เจอเอกสารทางการที่ยืนยันได้ ต้องเช็กในเอกสารทางการ · ถ้าต้องการสร้างลิงก์ Shopee/Lazada อัตโนมัติ ตอนนี้ Involve Asia มีเอกสาร /deeplink/generate ที่รองรับ offer ของ Lazada"
+        }
+      ]
+    },
+    {
+      "id": "project-ideas",
+      "heading": "เริ่มโปรเจกต์แบบไหน ใช้ API ไหน",
+      "summary": "ไอเดียทำเงินจาก API",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "📊 แดชบอร์ดรวมผลโฆษณา",
+              "text": "ดึงค่าใช้จ่าย คลิก ยอดซื้อ จาก Meta Marketing API + Google Ads API + GA4 Data API มารวมในที่เดียว ส่งสรุปทุกเช้า",
+              "tag": "รับทำรายงานให้ร้านค้า"
+            },
+            {
+              "title": "🔗 เว็บรวมดีล/รีวิวสินค้า",
+              "text": "ใช้ Involve Asia /deeplink/generate หรือ Amazon Creators API (ถ้าขายตลาดที่มี Associates) สร้างลิงก์ Affiliate อัตโนมัติ แล้วดึงรายงาน conversion มาดูว่าหน้าไหนขายดี",
+              "tag": "Affiliate"
+            },
+            {
+              "title": "💬 บอท LINE ตอบลูกค้า + ส่งโปร",
+              "text": "LINE Messaging API ตอบคำถามซ้ำๆ เช่น วิธีเติมเกม แล้วส่งโปรให้ลูกค้าที่เพิ่มเพื่อน (ต้องไม่สแปม)",
+              "tag": "รับทำบอท"
+            },
+            {
+              "title": "🎬 ตั้งเวลาโพสต์คอนเทนต์",
+              "text": "Instagram Content Publishing และ TikTok Content Posting API ช่วยโพสต์ตามตาราง (TikTok ต้องผ่าน audit ก่อนโพสต์สาธารณะได้)",
+              "tag": "เครื่องมือคอนเทนต์"
+            },
+            {
+              "title": "🛍️ ระบบหลังร้าน Shopee/Lazada/TikTok Shop",
+              "text": "ดึงออเดอร์ สต็อก และรายงาน Affiliate ฝั่งผู้ขาย มาทำรายงานให้เจ้าของร้าน",
+              "tag": "รับทำระบบให้ผู้ขาย"
+            },
+            {
+              "title": "🔎 ฟังเสียงลูกค้าบนโซเชียล",
+              "text": "YouTube Data API ค้นวิดีโอ/คอมเมนต์ และ X API ค้นโพสต์ล่าสุด เพื่อดูว่าคนพูดถึงเกมหรือร้านเรายังไง (X คิดเงินตามใช้)",
+              "tag": "วิจัยตลาด"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "เริ่มจากงานอ่านอย่างเดียว",
+          "text": "งานดึงรายงานมีความเสี่ยงน้อยกว่างานแก้ไข เช่น แก้งบแอดหรือแก้สินค้า และเอาไปทำเป็นผลงานในพอร์ตได้ง่าย"
+        }
+      ]
+    },
+    {
+      "id": "access-checklist",
+      "heading": "เช็กก่อนเริ่ม: ขอสิทธิ์และเก็บกุญแจให้ปลอดภัย",
+      "summary": "บางเจ้าใช้เวลาอนุมัติหลายวัน",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. อ่านเงื่อนไขการเข้าใช้ก่อน",
+              "text": "บางเจ้าต้องรีวิวแอป (Meta), ต้องเป็นบริษัท (TikTok Marketing API), ต้องมียอดขายก่อน (Amazon)"
+            },
+            {
+              "title": "2. ขอสิทธิ์เท่าที่ต้องใช้",
+              "text": "ถ้าแค่อ่านรายงาน ขอสิทธิ์อ่านอย่างเดียว เช่น ads_read"
+            },
+            {
+              "title": "3. เก็บ key/secret ฝั่งเซิร์ฟเวอร์",
+              "text": "ใส่ใน environment variable หรือ secret manager ห้ามใส่ในโค้ดหน้าเว็บหรือ push ขึ้น GitHub"
+            },
+            {
+              "title": "4. เคารพโควตาและกฎ",
+              "text": "ถ้าโดน 429 ให้รอแล้วลองใหม่ และอ่านนโยบายนักพัฒนาของแต่ละเจ้าก่อนเปิดให้คนอื่นใช้"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนสงสัยบ่อย",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "API ทางการต่างจาก scraping ยังไง?",
+              "text": "API ทางการคือช่องทางที่แพลตฟอร์มเปิดให้ใช้ตามเอกสาร ส่วน scraping คือดึงข้อมูลจากหน้าเว็บเอง ซึ่งอาจผิดเงื่อนไขการใช้งาน — ตัวอย่าง: ใช้ YouTube Data API ค้นวิดีโอ แทนการไล่อ่านหน้าเว็บ"
+            },
+            {
+              "title": "บุคคลธรรมดาใช้ API ได้ทุกเจ้าไหม?",
+              "text": "ไม่ได้ทุกเจ้า TikTok API for Business ต้องใช้อีเมลโดเมนบริษัทและเว็บไซต์บริษัท — ตัวอย่าง: ฟรีแลนซ์ที่ไม่มีบริษัทอาจต้องใช้บัญชีของบริษัทลูกค้า"
+            },
+            {
+              "title": "Shopee มี API สร้างลิงก์ Affiliate ไหม?",
+              "text": "ที่เจอเอกสารทางการคือ AMS Open API ซึ่งเป็นฝั่งผู้ขายจัดการแคมเปญ Affiliate ส่วน API ฝั่งคนโปรโมตต้องเช็กในเอกสารทางการ — ตัวอย่าง: ใช้ Involve Asia สร้าง deeplink แทน"
+            },
+            {
+              "title": "Amazon Creators API ใช้กับตลาดไทยได้ไหม?",
+              "text": "รายชื่อตลาดที่ Amazon รองรับไม่มีไทย และต้องมียอดขายที่เข้าเงื่อนไขอย่างน้อย 10 รายการใน 30 วันก่อน — ตัวอย่าง: ใช้กับตลาดสิงคโปร์ได้ถ้าสมัคร Associates ของตลาดนั้น"
+            },
+            {
+              "title": "API เจ้าไหนคิดเงิน?",
+              "text": "X API คิดแบบจ่ายตามใช้ ส่วนเจ้าอื่นในตารางส่วนใหญ่ไม่ระบุค่า API ในหน้าที่เช็ก ต้องเช็กในเอกสารทางการ — ตัวอย่าง: X อ่านโพสต์ $0.005 ต่อโพสต์"
+            },
+            {
+              "title": "Google Ads API ยังต้องใช้ developer token ไหม?",
+              "text": "ไม่ต้องแล้ว เอกสารบอกว่า developer token ถูกยกเลิกเมื่อ 9 ก.ย. 2026 และใช้ระดับสิทธิ์ของ Cloud project แทน — ตัวอย่าง: เปิด Google Ads API ใน Cloud project จะได้ระดับ Test"
+            },
+            {
+              "title": "ควรเริ่มจาก API ไหน?",
+              "text": "เริ่มจากตัวที่ขอสิทธิ์ง่ายและอ่านอย่างเดียว เช่น GA4 Data API หรือ YouTube Data API — ตัวอย่าง: ทำรายงานผู้เข้าเว็บรายวันจาก GA4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการ ตรวจ 16 ธ.ค. 2026",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Meta – Graph API: <code>https://developers.facebook.com/docs/graph-api</code>",
+            "Meta – Marketing API: <code>https://developers.facebook.com/docs/marketing-apis</code>",
+            "Meta – Instagram Platform: <code>https://developers.facebook.com/docs/instagram-platform</code>",
+            "TikTok for Developers – Welcome: <code>https://developers.tiktok.com/doc/overview</code>",
+            "TikTok API for Business – About the Guide: <code>https://business-api.tiktok.com/portal/docs</code>",
+            "TikTok API for Business – Register as a developer: <code>https://business-api.tiktok.com/portal/docs/register-as-a-developer/v1.3</code>",
+            "YouTube Data API – Overview: <code>https://developers.google.com/youtube/v3/getting-started</code>",
+            "YouTube Data API – Quota and Compliance Audits: <code>https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits</code>",
+            "Google Ads API – Get started: <code>https://developers.google.com/google-ads/api/docs/start</code>",
+            "Google Ads API – Access levels and permissible use: <code>https://developers.google.com/google-ads/api/docs/api-policy/access-levels</code>",
+            "Google Ads API – Developer token (sunset): <code>https://developers.google.com/google-ads/api/docs/api-policy/developer-token</code>",
+            "Google Analytics Data API v1 – Overview: <code>https://developers.google.com/analytics/devguides/reporting/data/v1</code>",
+            "LINE – Messaging API: <code>https://developers.line.biz/en/docs/messaging-api/</code>",
+            "LINE – Messaging API pricing: <code>https://developers.line.biz/en/docs/messaging-api/pricing/</code>",
+            "X – Developer Platform overview: <code>https://docs.x.com/overview</code>",
+            "X – API pay-per-usage pricing: <code>https://docs.x.com/x-api/getting-started/pricing</code>",
+            "Shopee Open Platform: <code>https://open.shopee.com/</code>",
+            "Shopee – AMS Open API announcement: <code>https://open.shopee.com/announcements/1283</code>",
+            "Lazada Open Platform: <code>https://open.lazada.com/</code>",
+            "Lazada – API Reference (Sponsored Affiliate API): <code>https://open.lazada.com/doc/api.htm</code>",
+            "TikTok Shop – Affiliate Creator API overview: <code>https://partner.tiktokshop.com/docv2/page/affiliate-creator-api-overview</code>",
+            "Amazon – Creators API Introduction: <code>https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction</code>",
+            "Amazon – Locale Reference (ไม่มีไทย): <code>https://affiliate-program.amazon.com/creatorsapi/docs/en-us/locale-reference</code>",
+            "Involve Asia – Publisher API: <code>https://api.involve.asia/docs/</code>",
+            "ACCESSTRADE – API endpoints: <code>https://support.accesstrade.global/api/api-endpoints.html</code>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างง่ายๆ ทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เลือกโปรเจกต์ที่อยากทำ 1 อันจากหัวข้อไอเดีย แล้ววงกลม API ที่ต้องใช้ในตาราง",
+            "เปิดลิงก์เอกสารของ API นั้น แล้วจดว่า 'ใครขอใช้ได้' และต้องรออนุมัติไหม",
+            "ลอง GA4 Data API หรือ YouTube Data API แบบอ่านอย่างเดียวเป็นงานแรก"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "API ทางการต่างจาก scraping ยังไง?",
+      "simpleThai": "API ทางการคือช่องทางที่แพลตฟอร์มเปิดให้ใช้ตามเอกสาร ส่วน scraping คือดึงข้อมูลจากหน้าเว็บเอง ซึ่งอาจผิดเงื่อนไขการใช้งาน",
+      "example": "ตัวอย่าง: ใช้ YouTube Data API ค้นวิดีโอ แทนการไล่อ่านหน้าเว็บ"
+    },
+    {
+      "term": "บุคคลธรรมดาใช้ API ได้ทุกเจ้าไหม?",
+      "simpleThai": "ไม่ได้ทุกเจ้า TikTok API for Business ต้องใช้อีเมลโดเมนบริษัทและเว็บไซต์บริษัท",
+      "example": "ตัวอย่าง: ฟรีแลนซ์ที่ไม่มีบริษัทอาจต้องใช้บัญชีของบริษัทลูกค้า"
+    },
+    {
+      "term": "Shopee มี API สร้างลิงก์ Affiliate ไหม?",
+      "simpleThai": "ที่เจอเอกสารทางการคือ AMS Open API ซึ่งเป็นฝั่งผู้ขายจัดการแคมเปญ Affiliate ส่วน API ฝั่งคนโปรโมตต้องเช็กในเอกสารทางการ",
+      "example": "ตัวอย่าง: ใช้ Involve Asia สร้าง deeplink แทน"
+    },
+    {
+      "term": "Amazon Creators API ใช้กับตลาดไทยได้ไหม?",
+      "simpleThai": "รายชื่อตลาดที่ Amazon รองรับไม่มีไทย และต้องมียอดขายที่เข้าเงื่อนไขอย่างน้อย 10 รายการใน 30 วันก่อน",
+      "example": "ตัวอย่าง: ใช้กับตลาดสิงคโปร์ได้ถ้าสมัคร Associates ของตลาดนั้น"
+    },
+    {
+      "term": "API เจ้าไหนคิดเงิน?",
+      "simpleThai": "X API คิดแบบจ่ายตามใช้ ส่วนเจ้าอื่นในตารางส่วนใหญ่ไม่ระบุค่า API ในหน้าที่เช็ก ต้องเช็กในเอกสารทางการ",
+      "example": "ตัวอย่าง: X อ่านโพสต์ $0.005 ต่อโพสต์"
+    },
+    {
+      "term": "Google Ads API ยังต้องใช้ developer token ไหม?",
+      "simpleThai": "ไม่ต้องแล้ว เอกสารบอกว่า developer token ถูกยกเลิกเมื่อ 9 ก.ย. 2026 และใช้ระดับสิทธิ์ของ Cloud project แทน",
+      "example": "ตัวอย่าง: เปิด Google Ads API ใน Cloud project จะได้ระดับ Test"
+    },
+    {
+      "term": "ควรเริ่มจาก API ไหน?",
+      "simpleThai": "เริ่มจากตัวที่ขอสิทธิ์ง่ายและอ่านอย่างเดียว เช่น GA4 Data API หรือ YouTube Data API",
+      "example": "ตัวอย่าง: ทำรายงานผู้เข้าเว็บรายวันจาก GA4"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "TikTok API for Business (Marketing API) มีเงื่อนไขสมัครนักพัฒนาแบบไหน?",
+      "choices": [
+        "ใช้อีเมลส่วนตัวได้เลย",
+        "ต้องใช้อีเมลโดเมนบริษัทและเว็บไซต์บริษัท",
+        "ต้องมียอดขาย 10 รายการ",
+        "ต้องมีผู้ติดตาม 5,000"
+      ],
+      "answer": 1,
+      "explain": "เอกสารบอกว่าอีเมลส่วนตัวหรืออีเมลชั่วคราวจะถูกปฏิเสธ และยังไม่รับบัญชีบุคคล"
+    },
+    {
+      "q": "Amazon Creators API ต้องมีอะไรก่อนจึงจะใช้ได้?",
+      "choices": [
+        "เป็น Amazon Associates และมียอดขายที่เข้าเงื่อนไขอย่างน้อย 10 รายการใน 30 วัน",
+        "มีเพจ Facebook",
+        "มีบัญชี LINE OA",
+        "ไม่ต้องมีอะไร"
+      ],
+      "answer": 0,
+      "explain": "เอกสาร Introduction ของ Creators API ระบุเงื่อนไขนี้"
+    },
+    {
+      "q": "ถ้าจะทำแดชบอร์ดรายงานผู้เข้าเว็บ ควรใช้ API ไหน?",
+      "choices": [
+        "LINE Messaging API",
+        "GA4 Data API",
+        "Shopee AMS API",
+        "Instagram Content Publishing"
+      ],
+      "answer": 1,
+      "explain": "GA4 Data API ใช้ดึงรายงานผู้เข้าเว็บ เช่น activeUsers"
+    }
+  ]
+}

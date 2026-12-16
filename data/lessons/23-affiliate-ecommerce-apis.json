@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "id": "23-affiliate-ecommerce-apis",
+  "slug": "affiliate-ecommerce-apis",
+  "day": 4,
+  "date": "2026-12-16",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "🛒",
+  "title": "API Affiliate และ E-commerce: Shopee, Lazada, TikTok Shop, Amazon, เครือข่าย Affiliate",
+  "subtitle": "สรุปสั้นๆ: ขอสิทธิ์ยังไง สร้างลิงก์ ค้นสินค้า ดึงรายงานผ่าน API ทางการ วิธีทำลายเซ็น และกับดักที่ต้องระวัง",
+  "readTime": 6,
+  "level": "มือใหม่",
+  "tags": [
+    "API",
+    "Affiliate",
+    "Shopee",
+    "Lazada",
+    "TikTok Shop",
+    "Amazon",
+    "Involve Asia"
+  ],
+  "tldr": [
+    "Shopee และ Lazada มี API Affiliate ทางการแบบฝั่งผู้ขาย (จัดการแคมเปญและดูรายงานของร้าน) ส่วนฝั่งคนโปรโมตให้ใช้เครือข่ายอย่าง Involve Asia หรือ ACCESSTRADE ที่มี API สร้างลิงก์",
+    "Shopee, Lazada และ TikTok Shop ต้องทำลายเซ็น HMAC-SHA256 ทุกคำขอ ส่วน Amazon และ Involve Asia ใช้ token แบบ Bearer",
+    "เงื่อนไขเข้าใช้ต่างกันมาก: Amazon ต้องมียอดขายก่อนและไม่มีตลาดไทย ส่วน TikTok Shop Affiliate API ต้องเช็กหมวดแอปและตลาด"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: API Affiliate มี 2 ฝั่ง",
+      "summary": "ฝั่งร้านค้า กับ ฝั่งคนโปรโมต",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> API Affiliate แบ่งเป็น <b>ฝั่งร้านค้า</b> (ร้านตั้งค่าคอม ชวนครีเอเตอร์ ดูรายงานยอดขายจาก Affiliate) และ <b>ฝั่งคนโปรโมต</b> (สร้างลิงก์ ดู offer ดูยอดค่าคอมของตัวเอง)",
+            "ถ้ารู้ว่าเราอยู่ฝั่งไหน จะเลือก API ได้ถูก และไม่เสียเวลาสมัครผิดประเภท"
+          ]
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "🏪 ฝั่งร้านค้า",
+            "items": [
+              "Shopee AMS Open API",
+              "Lazada Sponsored Affiliate API",
+              "TikTok Shop Affiliate Seller API"
+            ]
+          },
+          "right": {
+            "title": "📣 ฝั่งคนโปรโมต",
+            "items": [
+              "Involve Asia Publisher API",
+              "ACCESSTRADE Publisher API",
+              "Amazon Creators API",
+              "TikTok Shop Affiliate Creator API"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shopee-lazada",
+      "heading": "Shopee และ Lazada (ฝั่งผู้ขาย)",
+      "summary": "จัดการแคมเปญ Affiliate และดึงรายงาน",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "ขอสิทธิ์ Shopee Open Platform",
+          "items": [
+            {
+              "title": "1. สมัครบัญชีนักพัฒนา",
+              "text": "เลือกประเภท: ผู้ขายบุคคล, ผู้ขายที่จดทะเบียนธุรกิจ หรือผู้ให้บริการซอฟต์แวร์ (ISV) แล้วส่งโปรไฟล์ให้อนุมัติ"
+            },
+            {
+              "title": "2. สร้างแอปตามประเภทงาน",
+              "text": "AMS API ต้องใช้แอปประเภท Affiliate Marketing Solution Management"
+            },
+            {
+              "title": "3. ให้ร้านกดอนุญาต",
+              "text": "ได้ access token (อายุ 4 ชั่วโมง) และ refresh token (อายุ 30 วัน)"
+            },
+            {
+              "title": "4. ร้านต้องยอมรับข้อตกลง AMS",
+              "text": "ใน Seller Center ไม่อย่างนั้น AMS จะทำงานไม่ถูกต้อง"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Shopee AMS: API ที่เอกสารประกาศไว้",
+          "items": [
+            "จัดการแคมเปญ: <code>v2.ams.batch_​add_​products_​to_​open_​campaign</code>, <code>v2.ams.create_​new_​targeted_​campaign</code>",
+            "รายงานผล: <code>v2.ams.get_​shop_​performance</code>, <code>v2.ams.get_​affiliate_​performance</code>",
+            "กระทบยอด: <code>v2.ams.get_​conversion_​report</code>, <code>v2.ams.get_​validation_​report</code>"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "ลายเซ็น Shopee (HMAC-SHA256)",
+          "items": [
+            "Shop API: ต่อข้อความ <code>partner_​id + api path + timestamp + access_​token + shop_​id</code>",
+            "Public API: ต่อแค่ <code>partner_​id + api path + timestamp</code>",
+            "เข้ารหัสด้วย partner_key แล้วแปลงเป็น hex ตัวพิมพ์เล็ก ได้ค่า <code>sign</code> ส่งไปกับคำขอ"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Shopee: โครงสร้างลายเซ็น (Node.js, ตัวอย่าง)",
+          "lang": "javascript",
+          "code": "import crypto from 'node:crypto';\nconst partnerId = process.env.SHOPEE_PARTNER_ID;\nconst partnerKey = process.env.SHOPEE_PARTNER_KEY; // เก็บฝั่งเซิร์ฟเวอร์เท่านั้น\nconst path = API_PATH; // path ของ API ที่จะเรียก ดูในเอกสารของ endpoint นั้น\nconst ts = Math.floor(Date.now() / 1000);\nconst base = partnerId + path + ts + accessToken + shopId;\nconst sign = crypto.createHmac('sha256', partnerKey).update(base).digest('hex');\n// ส่ง partner_id, timestamp, access_token, shop_id, sign ไปใน query ตามเอกสารของ endpoint นั้น"
+        },
+        {
+          "type": "list",
+          "title": "Lazada Open Platform",
+          "items": [
+            "สมัครบัญชี → ลงทะเบียนบทบาท (Software Developer ถ้าเป็นร้านที่เขียนระบบเอง หรือ Service Provider ถ้าทำระบบขายให้ร้านอื่น) → สร้างแอป ซึ่งมีการรีวิว",
+            "ร้านล็อกอินอนุญาตผ่าน OAuth ที่ <code>/​oauth/​authorize</code> บน <code>auth.lazada.com</code> แล้วแลก code เป็น access token",
+            "Sponsored Affiliate API (ฝั่งผู้ขาย) มีเช่น <code>/​affiliate/​sa/​campaign/​rate/​update</code> (เปิด/ตั้งค่าคอมแคมเปญ), <code>/​affiliate/​sa/​report/​order/​list</code> (รายงานออเดอร์), <code>/​affiliate/​sa/​report/​revenue/​get</code> (รายงานรายได้) · ที่อยู่ API ฝั่งไทยคือ <code>api.lazada.co.th/​rest</code>",
+            "ลายเซ็น: เรียงชื่อพารามิเตอร์ตามตัวอักษร ต่อกันแบบ key+value ใส่ชื่อ API ไว้หน้าสุด แล้วเซ็นด้วย App Secret"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tiktok-shop",
+      "heading": "TikTok Shop Partner API",
+      "summary": "Affiliate สำหรับผู้ขาย ครีเอเตอร์ และพาร์ทเนอร์",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "สมัครใน TikTok Shop Partner Center แล้วสร้างแอป · แอปใช้ได้เฉพาะ scope ของหมวดตัวเอง ให้กด <b>View app categories</b> ในหน้าเอกสารของ API นั้นเพื่อดูว่าหมวดไหนรองรับภูมิภาคและตลาดของเรา",
+            "Affiliate Creator API มี <code>Generate General Sharing Links</code> (สร้างลิงก์แชร์), <code>Search Open Collaboration Products</code> (ค้นสินค้าที่เปิดให้โปรโมต) และ <code>Search Creator Affiliate Orders</code> (ดูออเดอร์ Affiliate)",
+            "เงื่อนไขเป็นครีเอเตอร์ Affiliate ตามเอกสาร: อายุ 18+ · SEA ต้องมีผู้ติดตาม 5K+ · มีการละเมิดไม่เกิน 3 ครั้ง",
+            "เอกสารระบุว่า Affiliate API <b>ยังใช้ไม่ได้ในตลาด UK และ EU</b>",
+            "ลายเซ็น: HMAC-SHA256 โดยใช้ app secret · ส่ง access token ใน header <code>x-tts-access-token</code> (API เวอร์ชัน 202309 ขึ้นไป) และไม่นำ access token ไปคิดลายเซ็น"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "เช็กตลาดก่อนเริ่มโปรเจกต์",
+          "text": "ถ้าหมวดแอปของเราไม่รองรับตลาดที่ต้องการ หน้ารายการหมวดจะไม่แสดงผล แปลว่า API นั้นยังใช้ไม่ได้ ต้องเช็กในเอกสารทางการก่อนรับงานลูกค้า"
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "heading": "Amazon Creators API (แทน PA-API 5)",
+      "summary": "ค้นสินค้าและได้ลิงก์ Affiliate",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "ขอสิทธิ์",
+          "items": [
+            {
+              "title": "1. สมัคร Amazon Associates",
+              "text": "ของตลาดที่จะโปรโมต (สมัครฟรี)"
+            },
+            {
+              "title": "2. มียอดขายก่อน",
+              "text": "ต้องมียอดขายที่เข้าเงื่อนไขอย่างน้อย 10 รายการใน 30 วัน"
+            },
+            {
+              "title": "3. ลงทะเบียน Creators API",
+              "text": "ใน Associates Central เพื่อได้ client id และ secret"
+            },
+            {
+              "title": "4. ขอ access token",
+              "text": "ใช้ OAuth 2.0 แบบ client credentials แล้วแนบเป็น Bearer"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "คำสั่งหลัก: <code>SearchItems</code> (ค้นสินค้า), <code>GetItems</code> (ดูสินค้าตาม ASIN), <code>GetVariations</code>, <code>GetBrowseNodes</code>",
+            "โควตาเริ่มต้น: 1 คำขอ/วินาที และ 8,640 คำขอ/วัน ใน 30 วันแรก · หลังจากนั้นปรับตามยอดขายที่ส่งแล้ว · ถ้าไม่มียอดขายที่เข้าเงื่อนไขติดกัน 30 วัน จะเสียสิทธิ์ใช้ API",
+            "ใช้ลิงก์ที่ API ส่งกลับมาตามเดิม ห้ามแก้พารามิเตอร์ในลิงก์ และต้องใส่ Partner Tag ทุกคำขอ",
+            "<b>ไม่มีประเทศไทย</b>ในรายชื่อตลาดที่รองรับ (มีเช่น สิงคโปร์ ญี่ปุ่น สหรัฐฯ)"
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Amazon: ขอ token แล้วดูสินค้า (curl)",
+          "lang": "bash",
+          "code": "curl -X POST https://api.amazon.com/auth/o2/token \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"grant_type\":\"client_credentials\",\"client_id\":\"YOUR_CLIENT_ID\",\"client_secret\":\"YOUR_CLIENT_SECRET\",\"scope\":\"creatorsapi::default\"}'\n\ncurl -X POST https://creatorsapi.amazon/catalog/v1/getItems \\\n  -H \"Authorization: Bearer YOUR_ACCESS_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-marketplace: www.amazon.com\" \\\n  -d '{\"itemIds\":[\"B09B2SBHQK\"],\"itemIdType\":\"ASIN\",\"marketplace\":\"www.amazon.com\",\"partnerTag\":\"YOUR_PARTNER_TAG\",\"resources\":[\"itemInfo.title\",\"images.primary.small\"]}'"
+        }
+      ]
+    },
+    {
+      "id": "networks",
+      "heading": "เครือข่าย Affiliate: Involve Asia และ ACCESSTRADE",
+      "summary": "สร้างลิงก์และดูยอดค่าคอมของคนโปรโมต",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "Involve Asia: สร้างลิงก์ใน 3 ครั้ง",
+          "items": [
+            {
+              "title": "1. ขอ API key",
+              "text": "สมัครเป็น publisher (ฟรี) → Tools → API → Request API Key · ปกติอนุมัติภายใน 48 ชั่วโมง"
+            },
+            {
+              "title": "2. แลกเป็น token",
+              "text": "<code>POST /​authenticate</code> ด้วย key + secret ได้ Bearer JWT อายุ 2 ชั่วโมง"
+            },
+            {
+              "title": "3. หา offer",
+              "text": "<code>POST /​offers/​all</code> กรองตามประเทศ/หมวด แล้วจด offer_id"
+            },
+            {
+              "title": "4. สร้างลิงก์",
+              "text": "<code>POST /​deeplink/​generate</code> ด้วย offer_id และ URL ปลายทาง ได้ลิงก์ invol.co"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Involve Asia: สร้าง deeplink (curl)",
+          "lang": "bash",
+          "code": "curl -X POST https://api.involve.asia/api/authenticate \\\n  -d \"key=YOUR_API_KEY\" -d \"secret=YOUR_API_SECRET\"\n\ncurl -X POST https://api.involve.asia/api/deeplink/generate \\\n  -H \"Authorization: Bearer YOUR_JWT\" \\\n  -d \"offer_id=OFFER_ID\" \\\n  -d \"url=https://DESTINATION_URL\""
+        },
+        {
+          "type": "list",
+          "title": "ข้อจำกัด Involve Asia",
+          "items": [
+            "ทุก endpoint จำกัด 60 คำขอ/นาที ต่อบัญชี · /deeplink/generate จำกัดเพิ่ม 1,000 ลิงก์ไม่ซ้ำต่อ 30 วัน",
+            "URL ปลายทางต้องอยู่ในโดเมนที่ offer อนุญาต ถ้าไม่ใช่จะได้ error",
+            "ดูยอด conversion ด้วย <code>/​conversions/​range</code>"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "ACCESSTRADE Publisher API",
+          "items": [
+            "ที่อยู่ API ของไทย: <code>gurkha.accesstrade.in.th</code>",
+            "ยืนยันตัวด้วย JWT (HS256) ที่สร้างจาก userUid และ secretKey แล้วส่ง header <code>Authorization: Bearer</code> และ <code>X-Accesstrade-User-Type: publisher</code>",
+            "ลิงก์/creative: <code>GET /​v1/​publishers/​me/​sites/​{siteId}/​campaigns/​{campaignId}/​creatives/​quicklink</code>",
+            "รายงาน: <code>GET /​v1/​publishers/​me/​reports/​conversion</code> · จำกัด 1 คำขอต่อ 5 นาที และช่วงวันที่ไม่เกิน 7 วัน"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "กับดักที่เจอบ่อย",
+          "items": [
+            "สมัครแอปผิดประเภท เช่น Shopee AMS ต้องเป็นแอปประเภท Affiliate Marketing Solution Management",
+            "นาฬิกาเซิร์ฟเวอร์เพี้ยน ทำให้ timestamp ในลายเซ็นไม่ผ่าน",
+            "แก้ลิงก์ Affiliate เอง ทำให้ยอดขายไม่ถูกนับ",
+            "ยิงรายงานถี่เกินกำหนดแล้วโดนจำกัด (เช่น ACCESSTRADE 1 ครั้งต่อ 5 นาที)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนสงสัยบ่อย",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ลายเซ็น (signature) คืออะไร?",
+              "text": "ค่าที่คำนวณจากข้อมูลคำขอและ secret ของแอป เพื่อพิสูจน์ว่าคำขอมาจากแอปจริงและไม่ถูกแก้ระหว่างทาง — ตัวอย่าง: Shopee, Lazada และ TikTok Shop ใช้ HMAC-SHA256 ทำลายเซ็น"
+            },
+            {
+              "title": "Shopee มี API ให้คนโปรโมตสร้างลิงก์ Affiliate ไหม?",
+              "text": "ที่เจอเอกสารทางการคือ AMS Open API ฝั่งผู้ขาย ใช้จัดการแคมเปญ Affiliate ของร้าน ส่วน API ฝั่งคนโปรโมตต้องเช็กในเอกสารทางการ — ตัวอย่าง: ถ้าอยากสร้างลิงก์อัตโนมัติ ใช้เครือข่ายที่มี API เช่น Involve Asia"
+            },
+            {
+              "title": "Involve Asia สร้างลิงก์ยังไง?",
+              "text": "แลก key + secret เป็น token แล้วเรียก POST /deeplink/generate พร้อม offer_id และ URL ปลายทาง จะได้ลิงก์ invol.co — ตัวอย่าง: สร้างลิงก์ไปหน้าสินค้าที่ร่วมรายการ"
+            },
+            {
+              "title": "Amazon PA-API ยังใช้ได้ไหม?",
+              "text": "ไม่ได้แล้ว PA-API 5 ถูกเลิกใช้และถูกแทนด้วย Creators API ถ้ายังเรียก PA-API 5 จะได้ 403 — ตัวอย่าง: โปรเจกต์ใหม่ให้เริ่มที่ Creators API เลย"
+            },
+            {
+              "title": "ทำไม Amazon ใช้กับไทยยาก?",
+              "text": "รายชื่อตลาดที่รองรับไม่มีประเทศไทย และต้องมียอดขายที่เข้าเงื่อนไขอย่างน้อย 10 รายการใน 30 วันก่อนใช้ API — ตัวอย่าง: ใช้กับตลาดสิงคโปร์ได้ถ้าสมัคร Associates ของตลาดนั้น"
+            },
+            {
+              "title": "TikTok Shop Affiliate API ใช้ได้ทุกประเทศไหม?",
+              "text": "ไม่ เอกสารบอกว่ายังใช้ไม่ได้ใน UK และ EU และต้องดูหมวดแอปกับตลาดที่รองรับก่อน — ตัวอย่าง: ไทยอยู่ในภูมิภาค SEA ให้เช็ก View app categories ในหน้านั้น"
+            },
+            {
+              "title": "partner_key หรือ app_secret เก็บที่ไหน?",
+              "text": "เก็บฝั่งเซิร์ฟเวอร์เท่านั้น ห้ามใส่ในแอปมือถือ หน้าเว็บ หรือ GitHub เพราะใครได้ไปก็ปลอมลายเซ็นได้ — ตัวอย่าง: อ่านจาก environment variable ของเซิร์ฟเวอร์"
+            },
+            {
+              "title": "ยอด conversion ดูได้ทันทีไหม?",
+              "text": "ไม่เสมอไป Involve Asia บอกว่าข้อมูล conversion อาจทยอยเข้ามาประมาณ 24 ชั่วโมงหลังคลิก — ตัวอย่าง: ทำรายงานรายวันโดยนับถึงเมื่อวาน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการ ตรวจ 16 ธ.ค. 2026",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Shopee Open Platform – Introduction: <code>https://open.shopee.com/developer-guide/4</code>",
+            "Shopee – Developer account registration: <code>https://open.shopee.com/developer-guide/12</code>",
+            "Shopee – Authorization and Authentication (ลายเซ็น): <code>https://open.shopee.com/developer-guide/20</code>",
+            "Shopee – AMS Open API announcement: <code>https://open.shopee.com/announcements/1283</code>",
+            "Lazada – Register Roles: <code>https://open.lazada.com/apps/doc/doc?nodeId=10533&docId=108001</code>",
+            "Lazada – Create an App: <code>https://open.lazada.com/apps/doc/doc?nodeId=10533&docId=108002</code>",
+            "Lazada – Seller authorization introduction: <code>https://open.lazada.com/apps/doc/doc?nodeId=10533&docId=108260</code>",
+            "Lazada – HTTP request sample (ลายเซ็น): <code>https://open.lazada.com/apps/doc/doc?nodeId=10451&docId=108069</code>",
+            "Lazada – API Reference (Sponsored Affiliate API): <code>https://open.lazada.com/doc/api.htm</code>",
+            "TikTok Shop – Affiliate Creator API overview: <code>https://partner.tiktokshop.com/docv2/page/affiliate-creator-api-overview</code>",
+            "TikTok Shop – Affiliate Partner API overview: <code>https://partner.tiktokshop.com/docv2/page/affiliate-partner-api-overview</code>",
+            "TikTok Shop – Sign your API request: <code>https://partner.tiktokshop.com/docv2/page/sign-your-api-request</code>",
+            "Amazon – PA-API 5 Deprecation Notice: <code>https://affiliate-program.amazon.com/creatorsapi/docs/en-us/paapiv5-deprecation</code>",
+            "Amazon – Creators API Introduction: <code>https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction</code>",
+            "Amazon – Creators API Onboarding: <code>https://affiliate-program.amazon.com/creatorsapi/docs/en-us/onboarding</code>",
+            "Amazon – Using cURL: <code>https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-curl</code>",
+            "Amazon – API Rates and Limits: <code>https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/api-rates</code>",
+            "Amazon – Locale Reference: <code>https://affiliate-program.amazon.com/creatorsapi/docs/en-us/locale-reference</code>",
+            "Involve Asia – Publisher API: <code>https://api.involve.asia/docs/</code>",
+            "ACCESSTRADE – API endpoints: <code>https://support.accesstrade.global/api/api-endpoints.html</code>",
+            "ACCESSTRADE – Authenticate publisher API requests: <code>https://support.accesstrade.global/api/how-do-i-authenticate-publisher-api-requests.html</code>",
+            "ACCESSTRADE – Creative APIs: <code>https://support.accesstrade.global/api/creative-apis.html</code>",
+            "ACCESSTRADE – Report APIs: <code>https://support.accesstrade.global/api/report-apis.html</code>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างง่ายๆ ทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เลือกว่าเราอยู่ฝั่งร้านค้าหรือฝั่งคนโปรโมต แล้วเลือก API จากบทนี้",
+            "สมัคร publisher ของ Involve Asia (ฟรี) แล้วลองขอ API key",
+            "เขียนฟังก์ชัน HMAC-SHA256 สั้นๆ แล้วลองเซ็นข้อความตัวอย่างในเครื่องตัวเอง"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ลายเซ็น (signature) คืออะไร?",
+      "simpleThai": "ค่าที่คำนวณจากข้อมูลคำขอและ secret ของแอป เพื่อพิสูจน์ว่าคำขอมาจากแอปจริงและไม่ถูกแก้ระหว่างทาง",
+      "example": "ตัวอย่าง: Shopee, Lazada และ TikTok Shop ใช้ HMAC-SHA256 ทำลายเซ็น"
+    },
+    {
+      "term": "Shopee มี API ให้คนโปรโมตสร้างลิงก์ Affiliate ไหม?",
+      "simpleThai": "ที่เจอเอกสารทางการคือ AMS Open API ฝั่งผู้ขาย ใช้จัดการแคมเปญ Affiliate ของร้าน ส่วน API ฝั่งคนโปรโมตต้องเช็กในเอกสารทางการ",
+      "example": "ตัวอย่าง: ถ้าอยากสร้างลิงก์อัตโนมัติ ใช้เครือข่ายที่มี API เช่น Involve Asia"
+    },
+    {
+      "term": "Involve Asia สร้างลิงก์ยังไง?",
+      "simpleThai": "แลก key + secret เป็น token แล้วเรียก POST /deeplink/generate พร้อม offer_id และ URL ปลายทาง จะได้ลิงก์ invol.co",
+      "example": "ตัวอย่าง: สร้างลิงก์ไปหน้าสินค้าที่ร่วมรายการ"
+    },
+    {
+      "term": "Amazon PA-API ยังใช้ได้ไหม?",
+      "simpleThai": "ไม่ได้แล้ว PA-API 5 ถูกเลิกใช้และถูกแทนด้วย Creators API ถ้ายังเรียก PA-API 5 จะได้ 403",
+      "example": "ตัวอย่าง: โปรเจกต์ใหม่ให้เริ่มที่ Creators API เลย"
+    },
+    {
+      "term": "ทำไม Amazon ใช้กับไทยยาก?",
+      "simpleThai": "รายชื่อตลาดที่รองรับไม่มีประเทศไทย และต้องมียอดขายที่เข้าเงื่อนไขอย่างน้อย 10 รายการใน 30 วันก่อนใช้ API",
+      "example": "ตัวอย่าง: ใช้กับตลาดสิงคโปร์ได้ถ้าสมัคร Associates ของตลาดนั้น"
+    },
+    {
+      "term": "TikTok Shop Affiliate API ใช้ได้ทุกประเทศไหม?",
+      "simpleThai": "ไม่ เอกสารบอกว่ายังใช้ไม่ได้ใน UK และ EU และต้องดูหมวดแอปกับตลาดที่รองรับก่อน",
+      "example": "ตัวอย่าง: ไทยอยู่ในภูมิภาค SEA ให้เช็ก View app categories ในหน้านั้น"
+    },
+    {
+      "term": "partner_key หรือ app_secret เก็บที่ไหน?",
+      "simpleThai": "เก็บฝั่งเซิร์ฟเวอร์เท่านั้น ห้ามใส่ในแอปมือถือ หน้าเว็บ หรือ GitHub เพราะใครได้ไปก็ปลอมลายเซ็นได้",
+      "example": "ตัวอย่าง: อ่านจาก environment variable ของเซิร์ฟเวอร์"
+    },
+    {
+      "term": "ยอด conversion ดูได้ทันทีไหม?",
+      "simpleThai": "ไม่เสมอไป Involve Asia บอกว่าข้อมูล conversion อาจทยอยเข้ามาประมาณ 24 ชั่วโมงหลังคลิก",
+      "example": "ตัวอย่าง: ทำรายงานรายวันโดยนับถึงเมื่อวาน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Shopee AMS Open API เป็น API ของฝั่งไหน?",
+      "choices": [
+        "ฝั่งร้านค้า/ผู้ขาย",
+        "ฝั่งคนซื้อ",
+        "ฝั่งขนส่ง",
+        "ฝั่งธนาคาร"
+      ],
+      "answer": 0,
+      "explain": "AMS Open API ช่วยผู้ขายจัดการแคมเปญ Affiliate และรายงานของร้าน"
+    },
+    {
+      "q": "Shopee, Lazada และ TikTok Shop ใช้วิธีอะไรยืนยันคำขอ?",
+      "choices": [
+        "ไม่ต้องยืนยัน",
+        "ลายเซ็น HMAC-SHA256",
+        "ส่งรหัสผ่านทุกครั้ง",
+        "ใช้คุกกี้ของเบราว์เซอร์"
+      ],
+      "answer": 1,
+      "explain": "ทั้งสามเจ้าใช้ลายเซ็น HMAC-SHA256 ที่ทำจาก secret ของแอป"
+    },
+    {
+      "q": "Amazon PA-API 5 ตอนนี้เป็นยังไง?",
+      "choices": [
+        "ยังใช้ได้ปกติ",
+        "ถูกเลิกใช้และแทนด้วย Creators API",
+        "เปลี่ยนเป็นฟรี",
+        "ใช้ได้เฉพาะในไทย"
+      ],
+      "answer": 1,
+      "explain": "Amazon ประกาศเลิก PA-API 5 และให้ย้ายไป Creators API"
+    }
+  ]
+}
