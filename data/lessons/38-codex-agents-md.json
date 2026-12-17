@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "id": "38-codex-agents-md",
+  "slug": "codex-agents-md",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "📜",
+  "title": "AGENTS.md ใน Codex: สั่งงาน AI ครั้งเดียว ใช้ได้ทุกโปรเจกต์",
+  "subtitle": "สรุปสั้นๆ: ไฟล์คำสั่งที่ Codex อ่านก่อนเริ่มงานทุกครั้ง — ใส่กฎของเราไว้ ไม่ต้องพิมพ์ซ้ำทุกแชต",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Codex",
+    "AGENTS.md",
+    "OpenAI",
+    "Custom Instructions",
+    "ประหยัด Token"
+  ],
+  "tldr": [
+    "Codex อ่าน AGENTS.md ก่อนทำงานเสมอ",
+    "ลำดับ: global (~/.codex) → root ของ repo → ไล่ลงมาถึงโฟลเดอร์ที่ทำงาน ไฟล์ที่ใกล้กว่ามาทีหลังจึงชนะ",
+    "รวมกันได้ไม่เกิน 32 KiB โดยค่าเริ่มต้น — เขียนให้สั้น"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "คู่มือพนักงานของ AI",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> AGENTS.md คือไฟล์ข้อความธรรมดาที่บอก Codex ว่าโปรเจกต์นี้ทำงานยังไง เช่น ใช้ pnpm, รันเทสต์อะไร, ห้ามแตะอะไร",
+            "ทำไมสำคัญ: AI ทำตามกฎเราตั้งแต่แรก แก้งานน้อยลง เปลือง token น้อยลง"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนกระดาษโน้ตแปะหน้าเครื่องคิดเงินร้าน: “ทุกออเดอร์ต้องเช็กยอดก่อนกดยืนยัน” พนักงานใหม่มาก็อ่านก่อนเริ่มงาน"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "heading": "Codex หาไฟล์ยังไง",
+      "summary": "บนลงล่าง",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. Global",
+              "text": "ใน ~/.codex อ่าน AGENTS.override.md ถ้ามี ไม่งั้นอ่าน AGENTS.md (เอาไฟล์แรกที่ไม่ว่าง)"
+            },
+            {
+              "title": "2. Project",
+              "text": "เริ่มที่ root ของ repo (มักเป็น git root) ไล่ลงทีละโฟลเดอร์จนถึงโฟลเดอร์ปัจจุบัน แต่ละโฟลเดอร์เอาแค่ 1 ไฟล์"
+            },
+            {
+              "title": "3. รวมกัน",
+              "text": "ต่อไฟล์จากบนลงล่าง ไฟล์ที่ใกล้โฟลเดอร์ทำงานอยู่ท้าย จึงมีน้ำหนักกว่า"
+            },
+            {
+              "title": "4. เพดาน",
+              "text": "หยุดเพิ่มเมื่อรวมถึง project_doc_max_bytes (ค่าเริ่มต้น 32 KiB)"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "override คืออะไร",
+          "text": "ถ้าโฟลเดอร์มีทั้ง AGENTS.override.md และ AGENTS.md ตัว override จะถูกใช้แทน — เหมาะกับกฎชั่วคราวหรือกฎเฉพาะโฟลเดอร์"
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "heading": "ตัวอย่างใช้จริง",
+      "summary": "repo ร้านเติมเกม",
+      "blocks": [
+        {
+          "type": "example",
+          "title": "ตัวอย่างสมมติ",
+          "text": "~/.codex/AGENTS.md: “ตอบไทย, แก้เฉพาะจุดที่สั่ง” → root AGENTS.md: “ใช้ pnpm, รัน lint ก่อน PR” → apps/payment/AGENTS.override.md: “ห้ามแตะ API key, รันเทสต์ payment เท่านั้น”"
+        },
+        {
+          "type": "list",
+          "items": [
+            "เช็กว่าโหลดอะไรบ้าง: สั่ง <code>codex --ask-for-approval never \"Summarize the current instructions.\"</code>",
+            "อยากให้ Codex review PR บน GitHub ตามกฎ: เพิ่มหัวข้อ <code>## Code Review Rules</code> ใน AGENTS.md ที่ใกล้โค้ดนั้น"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "heading": "เขียนให้ดีและประหยัด",
+      "summary": "สั้น ชัด แยกชั้น",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "เป็นข้อๆ สั้นๆ สั่งได้จริง เช่น “รัน npm test หลังแก้ไฟล์ JS”",
+            "กฎทั่วไปไว้ global, กฎโปรเจกต์ไว้ root, กฎเฉพาะทางไว้โฟลเดอร์ย่อย",
+            "ไฟล์ยาวเกินเพดานส่วนท้ายจะไม่ถูกอ่าน — ยิ่งสั้นยิ่งชัวร์และประหยัด token",
+            "ใช้หาเงิน: รับเซ็ต AGENTS.md + skills ให้ทีมเล็กๆ ที่เริ่มใช้ Codex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "AGENTS.md คืออะไร?",
+              "text": "ไฟล์คำสั่งที่ Codex อ่านก่อนเริ่มงาน — ตัวอย่าง: เขียนว่า “ใช้ pnpm เท่านั้น”"
+            },
+            {
+              "title": "วางไว้ตรงไหน?",
+              "text": "~/.codex สำหรับทุกโปรเจกต์ และ root/โฟลเดอร์ย่อยของ repo — ตัวอย่าง: ~/.codex/AGENTS.md"
+            },
+            {
+              "title": "ไฟล์ไหนชนะถ้าขัดกัน?",
+              "text": "ไฟล์ที่ใกล้โฟลเดอร์ที่ทำงานมากกว่า เพราะอยู่ท้ายสุด — ตัวอย่าง: กฎใน apps/payment ชนะกฎ root"
+            },
+            {
+              "title": "AGENTS.override.md ใช้ทำไม?",
+              "text": "ใช้แทน AGENTS.md ในโฟลเดอร์เดียวกัน — ตัวอย่าง: กฎชั่วคราวช่วงแก้บั๊กด่วน"
+            },
+            {
+              "title": "ยาวได้แค่ไหน?",
+              "text": "รวมกันค่าเริ่มต้น 32 KiB ตั้งเพิ่มได้ด้วย project_doc_max_bytes — ตัวอย่าง: แตกกฎไปไว้โฟลเดอร์ย่อยแทน"
+            },
+            {
+              "title": "รู้ได้ไงว่า Codex อ่านแล้ว?",
+              "text": "สั่งให้มันสรุปคำสั่งที่โหลดมา — ตัวอย่าง: “List the instruction sources you loaded.”"
+            },
+            {
+              "title": "ช่วยประหยัด token ยังไง?",
+              "text": "ไม่ต้องพิมพ์กฎซ้ำทุกแชต และ AI ทำถูกตั้งแต่รอบแรก — ตัวอย่าง: ไม่ต้องย้ำ “ตอบไทย” ทุกครั้ง"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เปิด ~/.codex/AGENTS.md แล้วตัดข้อที่ไม่ใช้ออก",
+            "เพิ่ม AGENTS.md ที่ root ของ repo งาน 3–5 ข้อ",
+            "สั่ง Codex สรุปคำสั่งที่โหลด เพื่อเช็กว่าอ่านครบ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.openai.com/codex/guides/agents-md"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "AGENTS.md คืออะไร?",
+      "simpleThai": "ไฟล์คำสั่งที่ Codex อ่านก่อนเริ่มงาน",
+      "example": "ตัวอย่าง: เขียนว่า “ใช้ pnpm เท่านั้น”"
+    },
+    {
+      "term": "วางไว้ตรงไหน?",
+      "simpleThai": "~/.codex สำหรับทุกโปรเจกต์ และ root/โฟลเดอร์ย่อยของ repo",
+      "example": "ตัวอย่าง: ~/.codex/AGENTS.md"
+    },
+    {
+      "term": "ไฟล์ไหนชนะถ้าขัดกัน?",
+      "simpleThai": "ไฟล์ที่ใกล้โฟลเดอร์ที่ทำงานมากกว่า เพราะอยู่ท้ายสุด",
+      "example": "ตัวอย่าง: กฎใน apps/payment ชนะกฎ root"
+    },
+    {
+      "term": "AGENTS.override.md ใช้ทำไม?",
+      "simpleThai": "ใช้แทน AGENTS.md ในโฟลเดอร์เดียวกัน",
+      "example": "ตัวอย่าง: กฎชั่วคราวช่วงแก้บั๊กด่วน"
+    },
+    {
+      "term": "ยาวได้แค่ไหน?",
+      "simpleThai": "รวมกันค่าเริ่มต้น 32 KiB ตั้งเพิ่มได้ด้วย project_doc_max_bytes",
+      "example": "ตัวอย่าง: แตกกฎไปไว้โฟลเดอร์ย่อยแทน"
+    },
+    {
+      "term": "รู้ได้ไงว่า Codex อ่านแล้ว?",
+      "simpleThai": "สั่งให้มันสรุปคำสั่งที่โหลดมา",
+      "example": "ตัวอย่าง: “List the instruction sources you loaded.”"
+    },
+    {
+      "term": "ช่วยประหยัด token ยังไง?",
+      "simpleThai": "ไม่ต้องพิมพ์กฎซ้ำทุกแชต และ AI ทำถูกตั้งแต่รอบแรก",
+      "example": "ตัวอย่าง: ไม่ต้องย้ำ “ตอบไทย” ทุกครั้ง"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Codex อ่าน AGENTS.md เมื่อไร?",
+      "choices": [
+        "หลังทำงานเสร็จ",
+        "ก่อนเริ่มทำงาน",
+        "เฉพาะตอน error",
+        "ไม่อ่านเลย"
+      ],
+      "answer": 1,
+      "explain": "เอกสารบอกว่า Codex อ่านก่อนทำงานใดๆ"
+    },
+    {
+      "q": "ไฟล์ไหนมีน้ำหนักมากสุดเมื่อกฎขัดกัน?",
+      "choices": [
+        "global",
+        "root",
+        "ไฟล์ที่ใกล้โฟลเดอร์ที่ทำงานที่สุด",
+        "ไฟล์ที่ยาวสุด"
+      ],
+      "answer": 2,
+      "explain": "ไฟล์ใกล้กว่าอยู่ท้ายของคำสั่งรวม จึง override"
+    },
+    {
+      "q": "เพดานรวมค่าเริ่มต้นคือเท่าไร?",
+      "choices": [
+        "4 KiB",
+        "32 KiB",
+        "1 MB",
+        "ไม่จำกัด"
+      ],
+      "answer": 1,
+      "explain": "project_doc_max_bytes ค่าเริ่มต้น 32 KiB"
+    }
+  ]
+}

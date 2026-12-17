@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "39-adobe-firefly-ad-creatives",
+  "slug": "adobe-firefly-ad-creatives",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "Graphic & Video",
+  "accentColor": "#fb923c",
+  "icon": "🔥",
+  "title": "Adobe Firefly ทำรูปโฆษณาด้วย AI: ใช้เชิงพาณิชย์ได้ไหม และทำงานยังไง",
+  "subtitle": "สรุปสั้นๆ: AI สร้างและแก้รูป/วิดีโอของ Adobe ที่ออกแบบให้ใช้งานเชิงพาณิชย์ได้ — เหมาะทำภาพโฆษณาให้ลูกค้า",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Adobe Firefly",
+    "AI Image",
+    "Generative Fill",
+    "Ad Creative",
+    "Commercial Use"
+  ],
+  "tldr": [
+    "Adobe บอกว่างานจากฟีเจอร์ที่ไม่ใช่ beta ใช้ในงานเชิงพาณิชย์ได้ (beta ก็ได้ ยกเว้นระบุไว้ในโปรดักต์)",
+    "โมเดลเชิงพาณิชย์รุ่นแรกเทรนจาก Adobe Stock, งาน openly licensed และ public domain",
+    "ใช้ “generative credits” ตามแพ็กเกจ — เช็กราคา/เครดิตในหน้า Plans"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "AI ที่ปลอดภัยต่องานขาย",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Firefly คือเครื่องมือ AI ของ Adobe: พิมพ์ข้อความแล้วได้รูป/วิดีโอ/เสียง และแก้รูปเดิมได้ เช่น ลบพื้นหลัง เติมส่วนที่ขาด ขยายภาพ",
+            "ทำไมสำคัญ: ทำภาพโฆษณาให้ลูกค้า ต้องมั่นใจเรื่องสิทธิ์ Adobe ออกแบบ Firefly มาให้ “commercially safe”"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนซื้อวัตถุดิบจากซัพพลายเออร์ที่มีใบรับรอง — ทำอาหารขายได้สบายใจกว่าไปเก็บของไม่รู้ที่มา"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "ทำอะไรได้บ้าง",
+      "summary": "ที่ใช้กับงานโฆษณา",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Generate images: พิมพ์ prompt ได้รูป",
+            "Generative fill / remove: เติมหรือลบของในรูป",
+            "Remove background, Crop and expand, Upscale",
+            "Text to vector, สร้างวิดีโอจากข้อความ/รูป, เสียงและเพลงประกอบ",
+            "ภาพมี Content Credentials บอกที่มาว่าสร้างด้วย AI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "heading": "ทำรูปแอดใน 5 ขั้น",
+      "summary": "ตัวอย่างร้านเติมเกม",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เขียน prompt ละเอียด",
+              "text": "บอกวัตถุ ฉาก แสง สี มุมกล้อง"
+            },
+            {
+              "title": "2. สร้างหลายแบบ",
+              "text": "ไม่ชอบก็ปรับคำ แล้วกดสร้างใหม่"
+            },
+            {
+              "title": "3. แก้ส่วนที่ไม่ใช่",
+              "text": "ใช้ generative fill/remove ลบของเกิน"
+            },
+            {
+              "title": "4. ขยายให้ได้สัดส่วน",
+              "text": "Expand เป็น 1:1 หรือ 9:16 ตามช่องโฆษณา"
+            },
+            {
+              "title": "5. จัดตัวหนังสือ",
+              "text": "เอาไปวางข้อความ/โลโก้ใน Canva หรือ Figma"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างสมมติ",
+          "text": "prompt: “neon gaming setup, glowing phone screen with game coins, purple and cyan light, close-up” → ได้พื้นหลังแอด → วางข้อความ “เติมเกมไว 24 ชม.” ใน Canva"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "heading": "หาเงินกับมันยังไง",
+      "summary": "ขายงาน ไม่ใช่ขายปุ่ม",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รับทำชุดรูปโฆษณา 3–5 แบบให้ร้านค้า (ขายไอเดีย + การจัดวาง ไม่ใช่แค่รูป AI)",
+            "ทำพื้นหลัง thumbnail/ปกคลิปให้สตรีมเมอร์",
+            "ระวัง: ฟีเจอร์ beta อาจมีเงื่อนไขพิเศษ อ่านในโปรดักต์ก่อน และอย่าใส่โลโก้/ตัวละครของแบรนด์อื่นถ้าไม่มีสิทธิ์",
+            "เครดิตจำกัดตามแพ็กเกจ — ร่างไอเดียให้ชัดก่อนกดสร้าง ประหยัดเครดิต"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Firefly คืออะไร?",
+              "text": "ชุดเครื่องมือ AI ของ Adobe สร้างและแก้รูป วิดีโอ เสียง — ตัวอย่าง: พิมพ์ข้อความได้พื้นหลังแอด"
+            },
+            {
+              "title": "ใช้ทำงานขายได้ไหม?",
+              "text": "Adobe บอกว่าฟีเจอร์ที่ไม่ใช่ beta ใช้เชิงพาณิชย์ได้ beta ก็ได้เว้นแต่ระบุไว้ — ตัวอย่าง: ทำรูปโฆษณาให้ลูกค้า"
+            },
+            {
+              "title": "ทำไมเรียกว่า commercially safe?",
+              "text": "โมเดลเชิงพาณิชย์รุ่นแรกเทรนจาก Adobe Stock, งาน openly licensed และ public domain — ตัวอย่าง: ไม่ได้ดึงรูปมั่วจากเว็บ"
+            },
+            {
+              "title": "Generative credits คืออะไร?",
+              "text": "หน่วยที่ใช้แลกการสร้างงาน AI ตามแพ็กเกจ — ตัวอย่าง: สร้างรูปแต่ละครั้งใช้เครดิต"
+            },
+            {
+              "title": "Content Credentials คืออะไร?",
+              "text": "ข้อมูลแนบไฟล์บอกที่มาของภาพ — ตัวอย่าง: บอกว่าภาพนี้สร้างด้วย AI"
+            },
+            {
+              "title": "Generative fill ทำอะไร?",
+              "text": "เติมหรือแทนส่วนในรูปด้วย AI — ตัวอย่าง: ลบคนเกินออกจากฉาก"
+            },
+            {
+              "title": "ต้องใช้คู่กับอะไร?",
+              "text": "เครื่องมือจัดหน้าอย่าง Canva/Figma เพื่อใส่ข้อความและโลโก้ — ตัวอย่าง: Firefly ทำพื้นหลัง Canva ใส่ข้อความ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เปิด Firefly ลองสร้างพื้นหลังแอด 1 prompt",
+            "ใช้ generative remove ลบของเกินในรูปจริง 1 รูป",
+            "เอาผลไปวางข้อความใน Canva เทียบกับแอดเดิม"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://helpx.adobe.com/firefly/get-set-up/learn-the-basics/adobe-firefly-faq.html",
+            "https://www.adobe.com/uk/products/firefly/plans.html"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Firefly คืออะไร?",
+      "simpleThai": "ชุดเครื่องมือ AI ของ Adobe สร้างและแก้รูป วิดีโอ เสียง",
+      "example": "ตัวอย่าง: พิมพ์ข้อความได้พื้นหลังแอด"
+    },
+    {
+      "term": "ใช้ทำงานขายได้ไหม?",
+      "simpleThai": "Adobe บอกว่าฟีเจอร์ที่ไม่ใช่ beta ใช้เชิงพาณิชย์ได้ beta ก็ได้เว้นแต่ระบุไว้",
+      "example": "ตัวอย่าง: ทำรูปโฆษณาให้ลูกค้า"
+    },
+    {
+      "term": "ทำไมเรียกว่า commercially safe?",
+      "simpleThai": "โมเดลเชิงพาณิชย์รุ่นแรกเทรนจาก Adobe Stock, งาน openly licensed และ public domain",
+      "example": "ตัวอย่าง: ไม่ได้ดึงรูปมั่วจากเว็บ"
+    },
+    {
+      "term": "Generative credits คืออะไร?",
+      "simpleThai": "หน่วยที่ใช้แลกการสร้างงาน AI ตามแพ็กเกจ",
+      "example": "ตัวอย่าง: สร้างรูปแต่ละครั้งใช้เครดิต"
+    },
+    {
+      "term": "Content Credentials คืออะไร?",
+      "simpleThai": "ข้อมูลแนบไฟล์บอกที่มาของภาพ",
+      "example": "ตัวอย่าง: บอกว่าภาพนี้สร้างด้วย AI"
+    },
+    {
+      "term": "Generative fill ทำอะไร?",
+      "simpleThai": "เติมหรือแทนส่วนในรูปด้วย AI",
+      "example": "ตัวอย่าง: ลบคนเกินออกจากฉาก"
+    },
+    {
+      "term": "ต้องใช้คู่กับอะไร?",
+      "simpleThai": "เครื่องมือจัดหน้าอย่าง Canva/Figma เพื่อใส่ข้อความและโลโก้",
+      "example": "ตัวอย่าง: Firefly ทำพื้นหลัง Canva ใส่ข้อความ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ตาม FAQ ของ Adobe งานจากฟีเจอร์ที่ไม่ใช่ beta…",
+      "choices": [
+        "ห้ามใช้ขาย",
+        "ใช้เชิงพาณิชย์ได้",
+        "ใช้ได้แค่ในอเมริกา",
+        "ต้องจ่ายเพิ่มทุกรูป"
+      ],
+      "answer": 1,
+      "explain": "FAQ ระบุว่าใช้ในงาน commercial ได้"
+    },
+    {
+      "q": "โมเดลเชิงพาณิชย์รุ่นแรกเทรนจากอะไร?",
+      "choices": [
+        "รูปจากโซเชียลทั้งหมด",
+        "Adobe Stock, openly licensed, public domain",
+        "รูปลูกค้า",
+        "ไม่บอก"
+      ],
+      "answer": 1,
+      "explain": "Adobe ระบุแหล่งข้อมูลเทรนตามนี้"
+    },
+    {
+      "q": "อยากได้ภาพแนวตั้ง 9:16 จากรูปสี่เหลี่ยม ใช้อะไร?",
+      "choices": [
+        "Crop and expand",
+        "Upscale อย่างเดียว",
+        "Translate audio",
+        "Text to vector"
+      ],
+      "answer": 0,
+      "explain": "Expand ขยายภาพเติมส่วนที่ขาดให้ได้สัดส่วนใหม่"
+    }
+  ]
+}

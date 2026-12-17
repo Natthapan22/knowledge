@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "id": "36-meta-marketing-api-basics",
+  "slug": "meta-marketing-api-basics",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "📊",
+  "title": "Meta Marketing API มือใหม่: ดึงยอดโฆษณา Facebook/IG อัตโนมัติ",
+  "subtitle": "สรุปสั้นๆ: ประตูให้โปรแกรมของเราคุยกับ Ads Manager — ดึงยอด Insights ทำรายงานเอง ไม่ต้องนั่งก๊อปตัวเลข",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Meta",
+    "Marketing API",
+    "Ads Insights",
+    "Graph API",
+    "Access Token"
+  ],
+  "tldr": [
+    "ต้องมี: บัญชีโฆษณาที่ active + บัญชี Meta Developer + App + สิทธิ์ (permission) + access token",
+    "อยากดึงยอดอย่างเดียว ใช้ Ads Insights API กับสิทธิ์ ads_read",
+    "ทุกการเรียกโดนข้อมูลจริง (production) — เริ่มจากอ่านอย่างเดียวก่อนเสมอ"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "Ads Manager แบบโค้ด",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Marketing API คือชุด API ของ Meta สำหรับจัดการโฆษณา Facebook/Instagram ด้วยโค้ด: ดึงยอด สร้าง และจัดการแคมเปญ",
+            "ทำไมสำคัญ: รายงานยอดโฆษณารายวันที่เคยก๊อปมือ ให้สคริปต์ดึงเองได้ทุกเช้า"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "Ads Manager คือหน้าร้านที่เรากดเอง ส่วน Marketing API คือ “ประตูหลังร้าน” ให้พนักงาน (โปรแกรม) เดินเข้าไปหยิบตัวเลขได้เอง — แต่ต้องมีบัตรผ่าน (token)"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "heading": "ก่อนเริ่มต้องมีอะไร",
+      "summary": "4 อย่าง",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. บัญชีโฆษณา",
+              "text": "ต้อง active และดูเลขบัญชีได้ใน Ads Manager → Settings"
+            },
+            {
+              "title": "2. Meta Developer",
+              "text": "สมัครเป็นนักพัฒนาของ Meta"
+            },
+            {
+              "title": "3. สร้าง App",
+              "text": "ใน App Dashboard ตั้ง role ให้ทีม: Admin / Developer / Tester"
+            },
+            {
+              "title": "4. สิทธิ์ + Token",
+              "text": "ขอ permission ที่ต้องใช้ (บางอันต้องผ่าน App Review) แล้วเอา access token มาใช้เรียก API"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ระดับการเข้าถึง",
+          "text": "Marketing API มี Access Tier 2 ระดับ: Limited กับ Full — เอกสารบอกว่าเกณฑ์ขึ้น Full ลดเหลือ 500 calls ใน 15 วันล่าสุด (ดูเงื่อนไขจริงใน App Dashboard)"
+        }
+      ]
+    },
+    {
+      "id": "insights",
+      "heading": "ดึงยอดด้วย Ads Insights",
+      "summary": "ใช้บ่อยสุด",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ดึงได้ทุกชั้น: <code>/{ad-account-id}/insights</code>, <code>/{campaign-id}/insights</code>, <code>/{ad-set-id}/insights</code>, <code>/{ad-id}/insights</code>",
+            "ไม่ใส่อะไรเลย = ได้ค่าพื้นฐาน ปกติย้อนหลัง ~30 วัน",
+            "ปรับได้ 3 อย่าง: <b>parameters</b> (ช่วงเวลา เช่น date_preset=last_7d), <b>fields</b> (ตัวเลขที่อยากได้ เช่น clicks, spend), <b>breakdowns</b> (แยกกลุ่ม เช่น gender)",
+            "ต้องมีสิทธิ์ <b>ads_read</b> และควรติด Pixel/Conversions API เพื่อวัดการซื้อ"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่าง request (จากเอกสาร Meta)",
+          "text": "curl -G -d \"date_preset=last_7d\" -d \"fields=clicks\" -d \"breakdowns=gender\" -d \"access_token=<ACCESS_TOKEN>\" \"https://graph.facebook.com/v27.0/<CAMPAIGN_ID>/insights\""
+        }
+      ]
+    },
+    {
+      "id": "use-money",
+      "heading": "เอาไปทำเงินยังไง",
+      "summary": "งานที่ขายได้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ทำ Dashboard ยอดโฆษณารายวันให้ร้านเติมเกมของเรา: ใช้เงินเท่าไร ได้คลิกเท่าไร",
+            "รับทำระบบรายงานโฆษณาอัตโนมัติให้ร้านค้าออนไลน์ (ส่งสรุปเข้า LINE ทุกเช้า)",
+            "กฎเหล็ก: เริ่มจาก <b>อ่านอย่างเดียว</b> — การเปลี่ยนงบ/บิดผ่าน API คือเงินจริง ต้องมีคนอนุมัติก่อนทุกครั้ง",
+            "เก็บ token เป็นความลับ อย่าใส่ในโค้ดที่ขึ้น GitHub"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Marketing API คืออะไร?",
+              "text": "API ของ Meta ไว้จัดการและดึงข้อมูลโฆษณา FB/IG ด้วยโค้ด — ตัวอย่าง: สคริปต์ดึงยอดใช้เงินเมื่อวานมาทำรายงาน"
+            },
+            {
+              "title": "Insights คืออะไร?",
+              "text": "ตัวเลขผลโฆษณา เช่น impressions, clicks, spend — ตัวอย่าง: ดูว่าแคมเปญไหนได้คลิกเยอะสุด 7 วัน"
+            },
+            {
+              "title": "Access token คืออะไร?",
+              "text": "บัตรผ่านที่บอก Meta ว่าเราเป็นใครและทำอะไรได้ — ตัวอย่าง: แนบ access_token ไปกับทุก request"
+            },
+            {
+              "title": "ads_read ใช้ทำอะไร?",
+              "text": "สิทธิ์อ่านข้อมูลโฆษณา ใช้กับ Insights API — ตัวอย่าง: ทำรายงานแบบอ่านอย่างเดียว"
+            },
+            {
+              "title": "breakdowns คืออะไร?",
+              "text": "การแยกตัวเลขเป็นกลุ่ม — ตัวอย่าง: แยกคลิกตามเพศ (gender)"
+            },
+            {
+              "title": "ทดลองแล้วโดนข้อมูลจริงไหม?",
+              "text": "โดน — เอกสารบอกว่าทุก access level เรียกข้อมูล production — ตัวอย่าง: ห้ามลองคำสั่งแก้งบเล่นๆ"
+            },
+            {
+              "title": "ต้องผ่าน App Review ไหม?",
+              "text": "บาง permission ต้องผ่าน ขึ้นกับงานที่จะทำ — ตัวอย่าง: ใช้กับบัญชีตัวเองก่อน แล้วค่อยขอเพิ่ม"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เปิด Ads Manager → Settings จดเลขบัญชีโฆษณา",
+            "สมัคร Meta Developer และสร้าง App ทดลอง",
+            "ลอง request Insights ของแคมเปญเดียว ดู impressions/spend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.facebook.com/docs/marketing-api/get-started",
+            "https://developers.facebook.com/docs/marketing-api/insights",
+            "https://developers.facebook.com/docs/marketing-api/overview/authorization"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Marketing API คืออะไร?",
+      "simpleThai": "API ของ Meta ไว้จัดการและดึงข้อมูลโฆษณา FB/IG ด้วยโค้ด",
+      "example": "ตัวอย่าง: สคริปต์ดึงยอดใช้เงินเมื่อวานมาทำรายงาน"
+    },
+    {
+      "term": "Insights คืออะไร?",
+      "simpleThai": "ตัวเลขผลโฆษณา เช่น impressions, clicks, spend",
+      "example": "ตัวอย่าง: ดูว่าแคมเปญไหนได้คลิกเยอะสุด 7 วัน"
+    },
+    {
+      "term": "Access token คืออะไร?",
+      "simpleThai": "บัตรผ่านที่บอก Meta ว่าเราเป็นใครและทำอะไรได้",
+      "example": "ตัวอย่าง: แนบ access_token ไปกับทุก request"
+    },
+    {
+      "term": "ads_read ใช้ทำอะไร?",
+      "simpleThai": "สิทธิ์อ่านข้อมูลโฆษณา ใช้กับ Insights API",
+      "example": "ตัวอย่าง: ทำรายงานแบบอ่านอย่างเดียว"
+    },
+    {
+      "term": "breakdowns คืออะไร?",
+      "simpleThai": "การแยกตัวเลขเป็นกลุ่ม",
+      "example": "ตัวอย่าง: แยกคลิกตามเพศ (gender)"
+    },
+    {
+      "term": "ทดลองแล้วโดนข้อมูลจริงไหม?",
+      "simpleThai": "โดน — เอกสารบอกว่าทุก access level เรียกข้อมูล production",
+      "example": "ตัวอย่าง: ห้ามลองคำสั่งแก้งบเล่นๆ"
+    },
+    {
+      "term": "ต้องผ่าน App Review ไหม?",
+      "simpleThai": "บาง permission ต้องผ่าน ขึ้นกับงานที่จะทำ",
+      "example": "ตัวอย่าง: ใช้กับบัญชีตัวเองก่อน แล้วค่อยขอเพิ่ม"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "อยากดึงยอดโฆษณาอย่างเดียว ต้องมีสิทธิ์อะไร?",
+      "choices": [
+        "ads_read",
+        "pages_messaging",
+        "email",
+        "ไม่ต้องมี"
+      ],
+      "answer": 0,
+      "explain": "เอกสาร Ads Insights ระบุให้ใช้ ads_read"
+    },
+    {
+      "q": "อยากได้ยอด 7 วันล่าสุด ใส่อะไร?",
+      "choices": [
+        "breakdowns=7",
+        "date_preset=last_7d",
+        "fields=week",
+        "limit=7"
+      ],
+      "answer": 1,
+      "explain": "date_preset=last_7d เป็น parameter ช่วงเวลา"
+    },
+    {
+      "q": "ข้อไหนควรทำก่อนเสมอ?",
+      "choices": [
+        "แก้งบผ่าน API ทันที",
+        "เริ่มแบบอ่านอย่างเดียว",
+        "แชร์ token ในกลุ่ม",
+        "ปิด Pixel"
+      ],
+      "answer": 1,
+      "explain": "ทุกการเรียกโดนข้อมูลจริง เริ่มอ่านอย่างเดียวปลอดภัยสุด"
+    }
+  ]
+}
