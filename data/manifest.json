@@ -1082,6 +1082,48 @@
         "OAuth 2.0"
       ],
       "file": "data/lessons/48-amazon-creators-api-basics.json"
+    },
+    {
+      "id": "49-tiktok-smart-plus-campaigns",
+      "slug": "tiktok-smart-plus-campaigns",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "🎯",
+      "title": "TikTok Smart+ มือใหม่: ให้ AI ของ TikTok ช่วยยิงแอด เราคุมอะไรได้บ้าง",
+      "subtitle": "สรุปสั้นๆ: Smart+ คือแคมเปญแบบ AI ใน TikTok Ads Manager — ตอนนี้ TikTok รวมโหมด Manual กับ Smart+ เป็นขั้นตอนเดียว เลือกได้ว่าจะให้ AI ทำทั้งหมด ทำบางส่วน หรือคุมเองทั้งหมด",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "TikTok Ads",
+        "Smart+",
+        "AI Ads",
+        "Spark Ads",
+        "Performance Marketing"
+      ],
+      "file": "data/lessons/49-tiktok-smart-plus-campaigns.json"
+    },
+    {
+      "id": "50-meta-passkey-advanced-protection",
+      "slug": "meta-passkey-advanced-protection",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Security",
+      "accentColor": "#f87171",
+      "icon": "🔑",
+      "title": "Passkey บน Facebook/IG: กันเพจและบัญชีโฆษณาโดนแฮ็ก (Meta Account + Advanced Protection)",
+      "subtitle": "สรุปสั้นๆ: Passkey คือการล็อกอินด้วยสแกนนิ้ว/หน้า/รหัสปลดล็อกเครื่องแทนรหัสผ่าน — Meta บังคับให้บัญชีที่อยู่ใน Advanced Protection (เช่น แอดมินเพจ คนดูแลแอด) ต้องสร้าง",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Passkey",
+        "Meta Account",
+        "Advanced Protection",
+        "Facebook",
+        "2FA"
+      ],
+      "file": "data/lessons/50-meta-passkey-advanced-protection.json"
     }
   ]
 }
