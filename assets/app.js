@@ -125,14 +125,14 @@ function renderHome() {
   const quizAvg = (() => { const v = Object.values(quiz).filter(x => x && x.total); if (!v.length) return '—'; return Math.round(v.reduce((a, x) => a + x.best / x.total, 0) / v.length * 100) + '%'; })();
   const cats = ['ทั้งหมด', ...new Set(list.map(l => l.category))];
   app.innerHTML = '<div class="view">' +
-    '<section class="hero" id="hero"><canvas id="scene" aria-label="กลุ่มดาวความรู้ 3 มิติ"></canvas>' +
+    '<section class="hero" id="hero"><canvas id="scene" aria-label="ต้นไม้แห่งโลก Yggdrasil 3 มิติ"></canvas>' +
     '<div class="hero-inner"><span class="eyebrow">💎 คลังความรู้ติดตัว · อัปเดตทุกวัน</span>' +
     '<div class="stats">' +
     '<div class="stat"><b>' + list.length + '</b><span>บทเรียน</span></div>' +
     '<div class="stat"><b>' + readN + '/' + list.length + '</b><span>อ่านจบแล้ว</span><div class="meter"><i id="meterBar"></i></div></div>' +
     '<div class="stat"><b>🔥 ' + streak() + '</b><span>วันติดต่อกัน</span></div>' +
     '<div class="stat"><b>' + quizAvg + '</b><span>คะแนนควิซเฉลี่ย</span></div>' +
-    '</div><div class="hero-hint">ลาก/แตะ เพื่อหมุนกลุ่มดาวความรู้ ✨</div></div></section>' +
+    '</div><div class="hero-hint">ลาก/แตะ เพื่อหมุนต้นไม้แห่งโลก Yggdrasil ✨</div></div></section>' +
     '<div class="toolbar"><label class="search"><input id="q" type="search" placeholder="ค้นหา: Docker, ROAS, Webhook, Negative Keyword…" autocomplete="off" value="' + esc(state.q) + '" aria-label="ค้นหาบทเรียน"></label>' +
     '<div class="pills" role="tablist">' + cats.map(c => '<button class="pill' + (c === state.cat ? ' active' : '') + '" data-cat="' + esc(c) + '" style="--c:' + (c === 'ทั้งหมด' ? '#818cf8' : catColor(c)) + '">' + (c === 'ทั้งหมด' ? '✨ ' : (manifest.categories.find(x => x.name === c) || {}).icon + ' ') + esc(c) + '</button>').join('') + '</div></div>' +
     '<div class="section-title"><h2>บทเรียนทั้งหมด</h2><span id="count"></span></div>' +
