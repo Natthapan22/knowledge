@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "id": "40-google-ads-api-basics",
+  "slug": "google-ads-api-basics",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "📊",
+  "title": "Google Ads API มือใหม่: ดึงรายงานแคมเปญอัตโนมัติด้วย GAQL",
+  "subtitle": "สรุปสั้นๆ: ช่องทางให้โค้ดคุยกับบัญชี Google Ads — ดึงยอด จัดการแคมเปญ โดยไม่ต้องคลิกในหน้าเว็บ",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Google Ads API",
+    "GAQL",
+    "OAuth 2.0",
+    "Service Account",
+    "Reporting"
+  ],
+  "tldr": [
+    "Google Ads API ให้โค้ดจัดการบัญชีและดึงรายงานได้ ตั้งแต่ระดับบัญชีจนถึงคีย์เวิร์ด",
+    "ดึงข้อมูลด้วยภาษาคล้าย SQL ชื่อ GAQL ผ่าน GoogleAdsService (Search / SearchStream)",
+    "เอกสารระบุว่า developer token ถูกยกเลิกเมื่อ 9 ก.ย. 2026 — สิทธิ์ตอนนี้ผูกกับ Google Cloud project (Test → Explorer → Basic → Standard)"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "รีโมตคุมโฆษณาด้วยโค้ด",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Google Ads API คือประตูให้โปรแกรมของเราเข้าไปอ่าน/แก้บัญชี Google Ads แทนการคลิกในหน้าเว็บ",
+            "ทำไมสำคัญ: ถ้าต้องดูยอดทุกวัน หรือดูแลหลายบัญชี ให้โค้ดดึงตัวเลขมาทำรายงานเอง ประหยัดเวลามาก"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "หน้าเว็บ Google Ads = เดินไปถามพนักงานทีละเรื่อง · API = ส่งใบสั่งงานเป็นชุด แล้วได้ตารางกลับมาทันที"
+        }
+      ]
+    },
+    {
+      "id": "can-do",
+      "heading": "ทำอะไรได้บ้าง",
+      "summary": "ตามที่เอกสารบอก",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "จัดการบัญชีอัตโนมัติ: สร้าง/เชื่อมบัญชี จัดลำดับชั้นบัญชี จัดสิทธิ์ผู้ใช้",
+            "รายงานแบบกำหนดเอง: ดึง metrics, segments ด้วย GAQL",
+            "สร้าง/แก้แคมเปญ Performance Max, Search, Demand Gen, Shopping, Video, App รวมงบและ asset",
+            "อัปโหลด conversion และตั้ง Smart Bidding",
+            "ไม่อยากดูแลเซิร์ฟเวอร์? Google แนะนำ Google Ads scripts แทน · อยากได้ข้อมูลเข้าคลังข้อมูล ใช้ BigQuery Data Transfer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "heading": "ขอสิทธิ์และยืนยันตัวตน",
+      "summary": "4 ระดับ + OAuth",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. สร้าง Google Cloud project แล้วเปิด Google Ads API",
+              "text": "เปิดแล้วได้ระดับ Test ทันที (ใช้ได้กับบัญชีทดสอบเท่านั้น)"
+            },
+            {
+              "title": "2. ขอ Explorer access",
+              "text": "ขอในหน้า Google Ads API Overview ของ Cloud Console — เอกสารบอกว่าส่วนใหญ่อนุมัติอัตโนมัติ ใช้กับบัญชีจริงได้ 2,880 operations/วัน"
+            },
+            {
+              "title": "3. อยากใช้มากขึ้น ขอ Basic / Standard",
+              "text": "Basic 15,000 operations/วัน · Standard ไม่จำกัด (รีวิวราว 10 วันทำการ)"
+            },
+            {
+              "title": "4. ยืนยันตัวตนด้วย OAuth 2.0",
+              "text": "ใช้ service account (บัญชีสำหรับโปรแกรม) + key แล้วให้สิทธิ์ service account นั้นในบัญชี Google Ads"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ศัพท์ 2 คำที่ต้องรู้",
+          "text": "Customer ID = เลข 10 หลักของบัญชีโฆษณา (ลบขีดออก เช่น 1234567890) · Manager account = บัญชีแม่ที่ดูแลหลายบัญชี"
+        }
+      ]
+    },
+    {
+      "id": "first-call",
+      "heading": "ลองยิงครั้งแรก (ดึงรายชื่อแคมเปญ)",
+      "summary": "ตัวอย่างจาก Quick start",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. ขอ access token",
+              "text": "gcloud auth print-access-token --scopes='https://www.googleapis.com/auth/adwords'"
+            },
+            {
+              "title": "2. เขียนคำถามด้วย GAQL",
+              "text": "SELECT campaign.id, campaign.name FROM campaign ORDER BY campaign.id"
+            },
+            {
+              "title": "3. ส่ง POST ไปที่ searchStream",
+              "text": "https://googleads.googleapis.com/v26/customers/CUSTOMER_ID/googleAds:searchStream พร้อม header Authorization: Bearer ... และ login-customer-id (ถ้าเข้าผ่าน manager account)"
+            },
+            {
+              "title": "4. อ่านผล",
+              "text": "ได้ GoogleAdsRow เป็นชุดๆ แต่ละแถวคือแคมเปญหนึ่งตัว"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างสมมติ: รายงานร้านเติมเกม",
+          "text": "SELECT campaign.name, metrics.clicks, metrics.cost_micros FROM campaign WHERE segments.date DURING LAST_7_DAYS → เอาไปทำกราฟส่งทีมทุกเช้า (cost_micros = ค่าใช้จ่ายหน่วยล้านส่วน ต้องหาร 1,000,000)"
+        },
+        {
+          "type": "list",
+          "items": [
+            "เลข v26 คือเวอร์ชันในหน้า Quick start ตอนที่เปิดอ่าน — API ออกเวอร์ชันใหม่เรื่อยๆ เช็กเลขล่าสุดก่อนใช้",
+            "Google แนะนำให้ใช้ client library ทางการ (Python, Java ฯลฯ) มากกว่ายิง REST เอง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "heading": "หาเงินกับมันยังไง",
+      "summary": "ขายเวลาที่ประหยัดได้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รับทำ dashboard รายงานโฆษณาอัตโนมัติให้ร้านค้า/เอเจนซี่",
+            "ทำสคริปต์เตือนเมื่อค่าโฆษณาต่อคนซื้อสูงผิดปกติ",
+            "เริ่มจากโหมดอ่านอย่างเดียว (รายงาน) ก่อน — คำสั่งแก้งบ/บิดเกี่ยวกับเงินจริง ต้องให้เจ้าของบัญชีอนุมัติทุกครั้ง",
+            "ทดลองกับบัญชีทดสอบ (test account) ก่อนแตะบัญชีจริง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Google Ads API คืออะไร?",
+              "text": "ช่องทางให้โปรแกรมอ่าน/จัดการบัญชี Google Ads — ตัวอย่าง: ดึงยอดคลิก 7 วันมาทำกราฟอัตโนมัติ"
+            },
+            {
+              "title": "GAQL คืออะไร?",
+              "text": "ภาษาถามข้อมูลคล้าย SQL ของ Google Ads — ตัวอย่าง: SELECT campaign.name FROM campaign"
+            },
+            {
+              "title": "ยังต้องใช้ developer token ไหม?",
+              "text": "หน้า Access levels บอกว่ายกเลิกแล้วตั้งแต่ 9 ก.ย. 2026 สิทธิ์ไปผูกกับ Cloud project — ตัวอย่าง: บทความเก่าที่สอนขอ token ให้ยึดเอกสารล่าสุดแทน"
+            },
+            {
+              "title": "Explorer access ได้เท่าไร?",
+              "text": "ใช้กับบัญชีจริงได้ 2,880 operations ต่อวัน (นับย้อนหลัง 24 ชม.) — ตัวอย่าง: พอสำหรับดึงรายงานร้านเล็กๆ ทุกวัน"
+            },
+            {
+              "title": "Customer ID คืออะไร?",
+              "text": "เลข 10 หลักของบัญชีโฆษณา ใส่แบบไม่มีขีด — ตัวอย่าง: 123-456-7890 → 1234567890"
+            },
+            {
+              "title": "Service account คืออะไร?",
+              "text": "บัญชี Google สำหรับให้โปรแกรมใช้ ไม่ใช่คน — ตัวอย่าง: บอทรายงานล็อกอินด้วย key ของมันเอง"
+            },
+            {
+              "title": "ไม่เขียนโค้ดหนักๆ ได้ไหม?",
+              "text": "ได้ ใช้ Google Ads scripts หรือ Google Ads Editor แทน — ตัวอย่าง: ตั้ง automated rules หยุดแอดที่แพงเกิน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เปิด Google Ads API ใน Google Cloud project ทดลอง แล้วดูระดับสิทธิ์ในหน้า Overview",
+            "ลองเขียน GAQL ใน Interactive Query Builder ดึง campaign.name + metrics.clicks",
+            "สร้าง test account แล้วยิง searchStream ตามตัวอย่างใน Quick start"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.google.com/google-ads/api/docs/start",
+            "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+            "https://developers.google.com/google-ads/api/docs/get-started/make-first-call",
+            "https://developers.google.com/google-ads/api/docs/query/overview",
+            "https://developers.google.com/google-ads/api/rest/overview"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Google Ads API คืออะไร?",
+      "simpleThai": "ช่องทางให้โปรแกรมอ่าน/จัดการบัญชี Google Ads",
+      "example": "ตัวอย่าง: ดึงยอดคลิก 7 วันมาทำกราฟอัตโนมัติ"
+    },
+    {
+      "term": "GAQL คืออะไร?",
+      "simpleThai": "ภาษาถามข้อมูลคล้าย SQL ของ Google Ads",
+      "example": "ตัวอย่าง: SELECT campaign.name FROM campaign"
+    },
+    {
+      "term": "ยังต้องใช้ developer token ไหม?",
+      "simpleThai": "หน้า Access levels บอกว่ายกเลิกแล้วตั้งแต่ 9 ก.ย. 2026 สิทธิ์ไปผูกกับ Cloud project",
+      "example": "ตัวอย่าง: บทความเก่าที่สอนขอ token ให้ยึดเอกสารล่าสุดแทน"
+    },
+    {
+      "term": "Explorer access ได้เท่าไร?",
+      "simpleThai": "ใช้กับบัญชีจริงได้ 2,880 operations ต่อวัน (นับย้อนหลัง 24 ชม.)",
+      "example": "ตัวอย่าง: พอสำหรับดึงรายงานร้านเล็กๆ ทุกวัน"
+    },
+    {
+      "term": "Customer ID คืออะไร?",
+      "simpleThai": "เลข 10 หลักของบัญชีโฆษณา ใส่แบบไม่มีขีด",
+      "example": "ตัวอย่าง: 123-456-7890 → 1234567890"
+    },
+    {
+      "term": "Service account คืออะไร?",
+      "simpleThai": "บัญชี Google สำหรับให้โปรแกรมใช้ ไม่ใช่คน",
+      "example": "ตัวอย่าง: บอทรายงานล็อกอินด้วย key ของมันเอง"
+    },
+    {
+      "term": "ไม่เขียนโค้ดหนักๆ ได้ไหม?",
+      "simpleThai": "ได้ ใช้ Google Ads scripts หรือ Google Ads Editor แทน",
+      "example": "ตัวอย่าง: ตั้ง automated rules หยุดแอดที่แพงเกิน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "เปิด Google Ads API ครั้งแรก project จะได้ระดับไหน?",
+      "choices": [
+        "Standard",
+        "Test",
+        "Basic",
+        "Explorer"
+      ],
+      "answer": 1,
+      "explain": "เปิด API แล้วได้ Test ซึ่งใช้ได้กับบัญชีทดสอบเท่านั้น"
+    },
+    {
+      "q": "ดึงรายงานด้วย GAQL ผ่าน service ไหน?",
+      "choices": [
+        "GoogleAdsService (Search/SearchStream)",
+        "Gmail API",
+        "YouTube Data API",
+        "Drive API"
+      ],
+      "answer": 0,
+      "explain": "GoogleAdsService คืนผลเป็น GoogleAdsRow"
+    },
+    {
+      "q": "Customer ID ที่ส่งใน API ควรเป็นแบบไหน?",
+      "choices": [
+        "มีขีด 123-456-7890",
+        "10 หลักไม่มีขีด",
+        "อีเมลบัญชี",
+        "ชื่อแคมเปญ"
+      ],
+      "answer": 1,
+      "explain": "เอกสารให้ลบขีดออก"
+    }
+  ]
+}
