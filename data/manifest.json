@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -1166,6 +1166,48 @@
         "รายได้ออนไลน์"
       ],
       "file": "data/lessons/52-facebook-content-monetization.json"
+    },
+    {
+      "id": "53-google-ads-ai-max-search",
+      "slug": "google-ads-ai-max-search",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "🔍",
+      "title": "AI Max for Search มือใหม่: ปุ่ม AI ในแคมเปญ Search ของ Google Ads เปิดแล้วเกิดอะไรขึ้น",
+      "subtitle": "สรุปสั้นๆ: AI Max ไม่ใช่แคมเปญแบบใหม่ แต่เป็น 'ชั้น AI' ที่เปิดในแคมเปญ Search เดิม ช่วยหาคำค้นใหม่ เขียนข้อความโฆษณาให้ตรงคนค้น และเลือกหน้าเว็บปลายทางให้ — แคมเปญ Search ใหม่เปิดไว้เป็นค่าเริ่มต้น",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Ads",
+        "AI Max",
+        "Search Ads",
+        "Smart Bidding",
+        "DSA"
+      ],
+      "file": "data/lessons/53-google-ads-ai-max-search.json"
+    },
+    {
+      "id": "54-claude-code-plugins",
+      "slug": "claude-code-plugins",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🧩",
+      "title": "Plugins ใน Claude Code: รวม Skills, Agents, Hooks, MCP เป็นแพ็กเดียว ติดตั้งคำสั่งเดียว",
+      "subtitle": "สรุปสั้นๆ: Plugin คือโฟลเดอร์ที่รวม skills, subagents, hooks, MCP servers ไว้ด้วยกัน ติดตั้งจาก marketplace ด้วย /plugin — เหมาะเวลาอยากแจกชุดเครื่องมือเดียวกันให้ทั้งทีมหรือหลายโปรเจกต์",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Claude Code",
+        "Plugins",
+        "Agent Skills",
+        "Marketplace",
+        "MCP"
+      ],
+      "file": "data/lessons/54-claude-code-plugins.json"
     }
   ]
 }
