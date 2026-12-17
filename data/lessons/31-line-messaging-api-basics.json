@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "31-line-messaging-api-basics",
+  "slug": "line-messaging-api-basics",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "💬",
+  "title": "LINE Messaging API มือใหม่: ทำบอทตอบลูกค้าและแจ้งออเดอร์อัตโนมัติ",
+  "subtitle": "สรุปสั้นๆ: ให้โปรแกรมของเราคุยกับลูกค้าใน LINE OA เอง — ตอบคำถาม แจ้งสถานะ ส่งโปร โดยไม่ต้องนั่งพิมพ์",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "LINE",
+    "Messaging API",
+    "Webhook",
+    "Chatbot",
+    "API"
+  ],
+  "tldr": [
+    "ลูกค้าทัก → LINE ยิง Webhook มาที่เซิร์ฟเวอร์เรา → เราตอบกลับผ่าน API",
+    "Reply ไม่นับโควตา / Push, Multicast, Broadcast, Narrowcast นับโควตา",
+    "ต้องมี LINE OA + เปิด Messaging API + ใช้ Channel access token ทุกครั้งที่เรียก"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "บอทใน LINE OA",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> LINE Messaging API คือช่องทางทางการที่ให้เซิร์ฟเวอร์ของเรา <b>รับ-ส่งข้อความ</b> กับลูกค้าที่แอด LINE OA ของร้าน",
+            "คนไทยใช้ LINE เยอะ ถ้าทำบอทเป็น = ตอบลูกค้าได้ 24 ชม. แจ้งออเดอร์อัตโนมัติ และรับงานทำบอทให้ร้านอื่นได้"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง (3 จังหวะ)",
+      "summary": "ทัก → Webhook → ตอบ",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. ลูกค้าทัก",
+              "text": "ลูกค้าส่งข้อความหา LINE OA ของร้าน"
+            },
+            {
+              "title": "2. LINE ยิง Webhook",
+              "text": "LINE ส่งข้อมูลเหตุการณ์ (HTTPS POST, JSON) ไปที่ Webhook URL ของเรา"
+            },
+            {
+              "title": "3. เราตอบกลับ",
+              "text": "เซิร์ฟเวอร์อ่านข้อความ แล้วเรียก API ให้ LINE ส่งคำตอบถึงลูกค้า"
+            }
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "LINE เหมือนพนักงานส่งของ: ลูกค้าฝากจดหมายมา (Webhook) เราเขียนคำตอบแล้วฝากพนักงานคนเดิมส่งกลับ (API)"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "heading": "เริ่มใช้ได้ยังไง",
+      "summary": "OA → เปิด API → Token",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "สร้าง LINE OA",
+              "text": "สมัคร Business ID แล้วกรอกฟอร์มสร้าง LINE Official Account"
+            },
+            {
+              "title": "เปิด Messaging API",
+              "text": "ใน LINE Official Account Manager กดเปิดใช้ → ระบบสร้าง “Channel” ให้"
+            },
+            {
+              "title": "เข้า LINE Developers Console",
+              "text": "ตั้ง Webhook URL, เอา Channel secret (ไว้เช็ก Signature) และออก Channel access token (กุญแจเรียก API)"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างคำสั่งส่งข้อความ (Push)",
+          "text": "curl -X POST https://api.line.me/v2/bot/message/push -H 'Authorization: Bearer {CHANNEL_ACCESS_TOKEN}' -H 'Content-Type: application/json' -d '{\"to\":\"{USER_ID}\",\"messages\":[{\"type\":\"text\",\"text\":\"เติมเพชรสำเร็จแล้ว ขอบคุณครับ\"}]}'"
+        },
+        {
+          "type": "tip",
+          "title": "กันคนปลอม",
+          "text": "LINE ไม่เปิดเผย IP ที่ยิง Webhook มา จึงต้องเช็ก Signature ใน header ด้วย Channel secret ทุกครั้ง"
+        }
+      ]
+    },
+    {
+      "id": "endpoints-cost",
+      "heading": "Endpoint หลัก + ค่าใช้จ่าย",
+      "summary": "อะไรนับโควตา",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "<b>POST /v2/bot/message/reply</b> — ตอบกลับข้อความที่ลูกค้าทักมา (<b>ไม่นับโควตา</b>)",
+            "<b>POST /v2/bot/message/push</b> — ส่งหาคนเดียวเมื่อไหร่ก็ได้ (นับโควตา)",
+            "<b>multicast / broadcast / narrowcast</b> — ส่งหลายคน / ทุกคน / ตามกลุ่ม (นับโควตา)",
+            "<b>GET /v2/bot/message/quota/consumption</b> — ดูว่าเดือนนี้ใช้ไปกี่ข้อความ",
+            "นับข้อความตาม “จำนวนคนที่ได้รับ” ไม่ใช่จำนวนบับเบิล — ส่งให้คนที่บล็อกเราไม่นับ",
+            "หน้าแพ็กเกจ LINE OA ไทย (ตอนที่เช็ก): ฟรี 300 ข้อความ/เดือน, เบสิก 1,280 บาท 15,000 ข้อความ, โปร 1,780 บาท 35,000 ข้อความ (ยังไม่รวม VAT) — ราคาเปลี่ยนได้ เช็กหน้าเว็บก่อนเสมอ",
+            "ส่งเกินโควตา: API ตอบ error และข้อความไม่ถูกส่ง"
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ประหยัดโควตา",
+          "text": "ออกแบบให้ลูกค้าเป็นฝ่ายทัก แล้วใช้ Reply ตอบ เช่น ปุ่ม “เช็กสถานะออเดอร์” ใน Rich menu"
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Messaging API คืออะไร?",
+              "text": "ช่องทางให้โปรแกรมของเราคุยกับลูกค้าใน LINE OA เองอัตโนมัติ — ตัวอย่าง: ลูกค้าพิมพ์ “เช็กออเดอร์” บอทตอบสถานะให้ทันที"
+            },
+            {
+              "title": "ต้องมี LINE OA ก่อนไหม?",
+              "text": "ต้องมี แล้วกดเปิด Messaging API ใน LINE Official Account Manager — ตัวอย่าง: ร้านเติมเกมมี OA อยู่แล้ว เปิดใช้ได้เลย"
+            },
+            {
+              "title": "Reply กับ Push ต่างกันยังไง?",
+              "text": "Reply = ตอบกลับตอนลูกค้าทักมา, Push = ส่งหาลูกค้าเมื่อไหร่ก็ได้ — ตัวอย่าง: Reply ตอบคำถาม / Push แจ้ง “เติมเพชรสำเร็จแล้ว”"
+            },
+            {
+              "title": "ข้อความไหนเสียโควตา?",
+              "text": "Push, Multicast, Broadcast, Narrowcast นับโควตา ส่วน Reply ไม่นับ (ตามหน้า Pricing ของ LINE) — ตัวอย่าง: ใช้ Reply ให้มากที่สุดช่วยประหยัด"
+            },
+            {
+              "title": "ส่งฟรีได้กี่ข้อความ?",
+              "text": "หน้าแพ็กเกจ LINE OA ไทยระบุแพ็กฟรี 300 ข้อความ/เดือน (เช็กหน้าเว็บล่าสุดก่อนใช้) — ตัวอย่าง: ร้านเล็กเริ่มทดลองด้วยแพ็กฟรีได้"
+            },
+            {
+              "title": "Webhook คืออะไร?",
+              "text": "URL ของเซิร์ฟเวอร์เรา ที่ LINE จะยิงข้อมูลมาเมื่อมีคนทัก — ตัวอย่าง: ตั้ง https://ร้านเรา.com/line/webhook ใน Developers Console"
+            },
+            {
+              "title": "ทำไมต้องเช็ก Signature?",
+              "text": "เพื่อยืนยันว่าข้อมูลมาจาก LINE จริง ไม่ใช่คนปลอมยิงมา — ตัวอย่าง: ใช้ Channel secret ตรวจ header ก่อนประมวลผล"
+            },
+            {
+              "title": "เอาไปหาเงินยังไง?",
+              "text": "รับทำบอท LINE ให้ร้านค้า: ตอบคำถาม แจ้งออเดอร์ ส่งโปร — ตัวอย่าง: แพ็ก “บอทตอบ FAQ + แจ้งสถานะออเดอร์” ให้ร้านออนไลน์"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.line.biz/en/docs/messaging-api/overview/",
+            "https://developers.line.biz/en/docs/messaging-api/getting-started/",
+            "https://developers.line.biz/en/reference/messaging-api/",
+            "https://developers.line.biz/en/docs/messaging-api/pricing/",
+            "https://developers.line.biz/en/docs/messaging-api/verify-webhook-signature/",
+            "https://lineforbusiness.com/th/service/line-oa-features/broadcast-message"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "สร้าง LINE OA ทดสอบ แล้วกดเปิด Messaging API",
+            "ออก Channel access token แล้วลองยิง Push หาตัวเองด้วย curl",
+            "ทำ Webhook เล็กๆ ที่ตอบ “สวัสดี” ด้วย Reply + เช็ก Signature"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Messaging API คืออะไร?",
+      "simpleThai": "ช่องทางให้โปรแกรมของเราคุยกับลูกค้าใน LINE OA เองอัตโนมัติ",
+      "example": "ตัวอย่าง: ลูกค้าพิมพ์ “เช็กออเดอร์” บอทตอบสถานะให้ทันที"
+    },
+    {
+      "term": "ต้องมี LINE OA ก่อนไหม?",
+      "simpleThai": "ต้องมี แล้วกดเปิด Messaging API ใน LINE Official Account Manager",
+      "example": "ตัวอย่าง: ร้านเติมเกมมี OA อยู่แล้ว เปิดใช้ได้เลย"
+    },
+    {
+      "term": "Reply กับ Push ต่างกันยังไง?",
+      "simpleThai": "Reply = ตอบกลับตอนลูกค้าทักมา, Push = ส่งหาลูกค้าเมื่อไหร่ก็ได้",
+      "example": "ตัวอย่าง: Reply ตอบคำถาม / Push แจ้ง “เติมเพชรสำเร็จแล้ว”"
+    },
+    {
+      "term": "ข้อความไหนเสียโควตา?",
+      "simpleThai": "Push, Multicast, Broadcast, Narrowcast นับโควตา ส่วน Reply ไม่นับ (ตามหน้า Pricing ของ LINE)",
+      "example": "ตัวอย่าง: ใช้ Reply ให้มากที่สุดช่วยประหยัด"
+    },
+    {
+      "term": "ส่งฟรีได้กี่ข้อความ?",
+      "simpleThai": "หน้าแพ็กเกจ LINE OA ไทยระบุแพ็กฟรี 300 ข้อความ/เดือน (เช็กหน้าเว็บล่าสุดก่อนใช้)",
+      "example": "ตัวอย่าง: ร้านเล็กเริ่มทดลองด้วยแพ็กฟรีได้"
+    },
+    {
+      "term": "Webhook คืออะไร?",
+      "simpleThai": "URL ของเซิร์ฟเวอร์เรา ที่ LINE จะยิงข้อมูลมาเมื่อมีคนทัก",
+      "example": "ตัวอย่าง: ตั้ง https://ร้านเรา.com/line/webhook ใน Developers Console"
+    },
+    {
+      "term": "ทำไมต้องเช็ก Signature?",
+      "simpleThai": "เพื่อยืนยันว่าข้อมูลมาจาก LINE จริง ไม่ใช่คนปลอมยิงมา",
+      "example": "ตัวอย่าง: ใช้ Channel secret ตรวจ header ก่อนประมวลผล"
+    },
+    {
+      "term": "เอาไปหาเงินยังไง?",
+      "simpleThai": "รับทำบอท LINE ให้ร้านค้า: ตอบคำถาม แจ้งออเดอร์ ส่งโปร",
+      "example": "ตัวอย่าง: แพ็ก “บอทตอบ FAQ + แจ้งสถานะออเดอร์” ให้ร้านออนไลน์"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ข้อความแบบไหน “ไม่นับ” โควตา?",
+      "choices": [
+        "Push",
+        "Broadcast",
+        "Reply",
+        "Multicast"
+      ],
+      "answer": 2,
+      "explain": "ตามหน้า Pricing ของ LINE: Reply ไม่นับโควตา"
+    },
+    {
+      "q": "LINE ส่งข้อความของลูกค้ามาให้เราทางไหน?",
+      "choices": [
+        "อีเมล",
+        "Webhook",
+        "SMS",
+        "FTP"
+      ],
+      "answer": 1,
+      "explain": "LINE ยิง HTTPS POST ไปที่ Webhook URL ของเรา"
+    },
+    {
+      "q": "ใช้อะไรเช็กว่า Webhook มาจาก LINE จริง?",
+      "choices": [
+        "IP ของ LINE",
+        "Channel secret ตรวจ Signature",
+        "ชื่อร้าน",
+        "ไม่ต้องเช็ก"
+      ],
+      "answer": 1,
+      "explain": "LINE ไม่เปิดเผย IP จึงต้องเช็ก Signature ด้วย Channel secret"
+    }
+  ]
+}
