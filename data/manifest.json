@@ -1124,6 +1124,48 @@
         "2FA"
       ],
       "file": "data/lessons/50-meta-passkey-advanced-protection.json"
+    },
+    {
+      "id": "51-affinity-free-design-app",
+      "slug": "affinity-free-design-app",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🖌️",
+      "title": "Affinity ฟรี (by Canva) มือใหม่: แต่งรูป วาดเวกเตอร์ จัดหน้า ในแอปเดียว ไม่ต้องจ่ายรายเดือน",
+      "subtitle": "สรุปสั้นๆ: Canva รวม Affinity Designer, Photo, Publisher เป็นแอปเดียวและให้ใช้ฟรี ต้องมีแค่บัญชี Canva ฟรี — ส่วนที่ต้องจ่ายคือเครื่องมือ AI เท่านั้น",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Affinity",
+        "Canva",
+        "กราฟิก",
+        "Vector",
+        "แต่งรูป"
+      ],
+      "file": "data/lessons/51-affinity-free-design-app.json"
+    },
+    {
+      "id": "52-facebook-content-monetization",
+      "slug": "facebook-content-monetization",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Career & Business",
+      "accentColor": "#fbbf24",
+      "icon": "💰",
+      "title": "Facebook Content Monetization มือใหม่: หาเงินจากโพสต์ คลิป Reels ได้ยังไง (ระบบเชิญเท่านั้น)",
+      "subtitle": "สรุปสั้นๆ: Meta รวม In-stream Ads, Ads on Reels และ Performance Bonus เป็นโปรแกรมเดียว (โปรแกรมเก่าจบ 31 ส.ค. 2025) — ตอนนี้ต้องได้รับคำเชิญเท่านั้น จ่ายตามยอดวิว/เวลาดูของโพสต์สาธารณะ",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Facebook",
+        "Content Monetization",
+        "Creator",
+        "Reels",
+        "รายได้ออนไลน์"
+      ],
+      "file": "data/lessons/52-facebook-content-monetization.json"
     }
   ]
 }
