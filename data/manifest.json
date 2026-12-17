@@ -704,6 +704,48 @@
         "Freelance"
       ],
       "file": "data/lessons/30-figma-basics-frames-auto-layout.json"
+    },
+    {
+      "id": "31-line-messaging-api-basics",
+      "slug": "line-messaging-api-basics",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "💬",
+      "title": "LINE Messaging API มือใหม่: ทำบอทตอบลูกค้าและแจ้งออเดอร์อัตโนมัติ",
+      "subtitle": "สรุปสั้นๆ: ให้โปรแกรมของเราคุยกับลูกค้าใน LINE OA เอง — ตอบคำถาม แจ้งสถานะ ส่งโปร โดยไม่ต้องนั่งพิมพ์",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "LINE",
+        "Messaging API",
+        "Webhook",
+        "Chatbot",
+        "API"
+      ],
+      "file": "data/lessons/31-line-messaging-api-basics.json"
+    },
+    {
+      "id": "32-claude-code-subagents",
+      "slug": "claude-code-subagents",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🧩",
+      "title": "Subagents ใน Claude Code: แบ่งงานให้ AI ลูกทีม แชตหลักไม่บวม",
+      "subtitle": "สรุปสั้นๆ: ให้ AI ตัวลูกไปทำงานรกๆ (ค้นไฟล์ อ่าน log) ในความจำแยก แล้วส่งแค่สรุปกลับ — แชตหลักสะอาด ตอบแม่นขึ้น",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Claude Code",
+        "Subagent",
+        "AI Agent",
+        "Context",
+        "ประหยัด Token"
+      ],
+      "file": "data/lessons/32-claude-code-subagents.json"
     }
   ]
 }
