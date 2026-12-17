@@ -1208,6 +1208,48 @@
         "MCP"
       ],
       "file": "data/lessons/54-claude-code-plugins.json"
+    },
+    {
+      "id": "55-youtube-shopping-affiliate",
+      "slug": "youtube-shopping-affiliate",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "🛍️",
+      "title": "YouTube Shopping Affiliate มือใหม่: ติดแท็กสินค้าในคลิป รับค่าคอม (ไทยใช้ได้)",
+      "subtitle": "สรุปสั้นๆ: ช่องที่อยู่ใน YouTube Partner Program และอยู่ในประเทศที่รองรับ (มีไทย) ติดแท็กสินค้าในวิดีโอ Shorts และไลฟ์ได้ เมื่อคนกดไปซื้อที่เว็บร้านค้า เราได้ค่าคอม — สมัครใน YouTube Studio > Earn",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "YouTube Shopping",
+        "Affiliate",
+        "YouTube Studio",
+        "Shorts",
+        "Shopee"
+      ],
+      "file": "data/lessons/55-youtube-shopping-affiliate.json"
+    },
+    {
+      "id": "56-adobe-premiere-mobile-free",
+      "slug": "adobe-premiere-mobile-free",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎞️",
+      "title": "Adobe Premiere บนมือถือ ฟรี: ตัดคลิป 4K บน iPhone/Android ทำ Shorts ได้ไว",
+      "subtitle": "สรุปสั้นๆ: Adobe ปล่อย Premiere บนมือถือฟรี (iPhone ก่อน แล้ว Android ก.ย. 2026) ตัดต่อหลายแทร็ก export ได้ถึง 4K ไม่ต้องมีบัญชี Creative Cloud — จ่ายเฉพาะเครดิต AI ถ้าใช้เยอะ (ตาม Ars Technica)",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Adobe Premiere",
+        "ตัดต่อวิดีโอ",
+        "มือถือ",
+        "YouTube Shorts",
+        "Firefly"
+      ],
+      "file": "data/lessons/56-adobe-premiere-mobile-free.json"
     }
   ]
 }
