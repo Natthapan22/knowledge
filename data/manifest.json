@@ -935,6 +935,90 @@
         "Google Search"
       ],
       "file": "data/lessons/41-google-search-console-seo-basics.json"
+    },
+    {
+      "id": "42-tiktok-content-posting-api-basics",
+      "slug": "tiktok-content-posting-api-basics",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "📤",
+      "title": "TikTok Content Posting API มือใหม่: โพสต์คลิปลง TikTok จากแอปเราเอง",
+      "subtitle": "สรุปสั้นๆ: API ทางการของ TikTok ให้แอปเราส่งคลิป/รูปขึ้นบัญชี TikTok ของคนที่อนุญาต — โพสต์ตรงหรือส่งเป็นดราฟต์ก็ได้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "TikTok API",
+        "Content Posting API",
+        "Direct Post",
+        "OAuth",
+        "Login Kit"
+      ],
+      "file": "data/lessons/42-tiktok-content-posting-api-basics.json"
+    },
+    {
+      "id": "43-claude-code-hooks",
+      "slug": "claude-code-hooks",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🪝",
+      "title": "Hooks ใน Claude Code: ให้คำสั่งรันเองทุกครั้ง ไม่ต้องหวังให้ AI จำ",
+      "subtitle": "สรุปสั้นๆ: Hook คือคำสั่งที่ Claude Code รันอัตโนมัติตอนเกิดเหตุการณ์ เช่น หลังแก้ไฟล์ ก่อนรันคำสั่ง หรือตอนรอเราตอบ",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Claude Code",
+        "Hooks",
+        "Automation",
+        "AI Coding",
+        "settings.json"
+      ],
+      "file": "data/lessons/43-claude-code-hooks.json"
+    },
+    {
+      "id": "44-google-flow-ai-video-ads",
+      "slug": "google-flow-ai-video-ads",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎬",
+      "title": "Google Flow มือใหม่: ทำคลิปโฆษณาด้วย AI (Veo 3.1 Lite / Omni Flash) ใช้เครดิตยังไง",
+      "subtitle": "สรุปสั้นๆ: Flow คือสตูดิโอทำวิดีโอ AI ของ Google — พิมพ์บรรยายหรือใส่รูป ได้คลิปสั้นมาตัดต่อเป็นโฆษณา ใช้ฟรีวันละ 50 เครดิต",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Flow",
+        "Veo 3.1",
+        "Omni Flash",
+        "AI Video",
+        "Short-form"
+      ],
+      "file": "data/lessons/44-google-flow-ai-video-ads.json"
+    },
+    {
+      "id": "45-meta-advantage-plus-sales-campaigns",
+      "slug": "meta-advantage-plus-sales-campaigns",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📈",
+      "title": "Meta Advantage+ Sales Campaigns: ให้ AI ของ Facebook หาคนซื้อ เราคุมอะไรได้บ้าง",
+      "subtitle": "สรุปสั้นๆ: แคมเปญยอดขายแบบอัตโนมัติของ Meta — AI เลือกคน ตำแหน่งโฆษณา และแบ่งงบเอง หน้าที่เราคือป้อนโปร ครีเอทีฟ และข้อมูล conversion ที่ถูกต้อง",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Meta Ads",
+        "Advantage+",
+        "Facebook Ads",
+        "Sales Campaign",
+        "Conversion"
+      ],
+      "file": "data/lessons/45-meta-advantage-plus-sales-campaigns.json"
     }
   ]
 }
