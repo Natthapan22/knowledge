@@ -1565,6 +1565,48 @@
         "OAuth"
       ],
       "file": "data/lessons/71-canva-connect-api-autofill.json"
+    },
+    {
+      "id": "72-grok-imagine-video-api",
+      "slug": "grok-imagine-video-api",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "title": "Grok Imagine Video API มือใหม่: สร้างคลิปพร้อมเสียงจากรูป/ข้อความ (Video 1.5 กับ 1.5 Lite ต่างกันยังไง)",
+      "subtitle": "สรุปสั้นๆ: xAI มี API ทำวิดีโอ: ส่งข้อความหรือรูป ได้คลิป 1–15 วิ มีเสียงในตัว ใช้แบบ async (ส่งงาน → poll ด้วย request_id → ดาวน์โหลด) รุ่น Lite ถูกที่สุด",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "xAI",
+        "Grok Imagine",
+        "Video API",
+        "AI Video",
+        "Ads Creative"
+      ],
+      "file": "data/lessons/72-grok-imagine-video-api.json"
+    },
+    {
+      "id": "73-google-ads-asset-studio-prompt",
+      "slug": "google-ads-asset-studio-prompt",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "title": "Google Ads Asset Studio มือใหม่: พิมพ์ prompt ได้รูป 15 แบบ หัวข้อโฆษณา และคลิปวิดีโอในที่เดียว",
+      "subtitle": "สรุปสั้นๆ: Asset Studio ใน Google Ads ใช้ AI สร้างรูป ข้อความ และคลิปโฆษณาจาก prompt + รูปสินค้า + PDF แนวทางแบรนด์ แล้วนำไปใช้ในแคมเปญได้เลย (prompt ตอนนี้รองรับแค่ภาษาอังกฤษ)",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Ads",
+        "Asset Studio",
+        "AI Creative",
+        "YouTube",
+        "Demand Gen"
+      ],
+      "file": "data/lessons/73-google-ads-asset-studio-prompt.json"
     }
   ]
 }
