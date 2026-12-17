@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "64-deepseek-api-v4-off-peak",
+  "slug": "deepseek-api-v4-off-peak",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "🐳",
+  "title": "DeepSeek API มือใหม่: V4 Flash/Pro ราคาถูก ใช้ช่วง off-peak ลดครึ่ง และต่อกับโค้ดเดิมได้",
+  "subtitle": "สรุปสั้นๆ: DeepSeek API มี 2 โมเดลหลัก deepseek-flash และ deepseek-v4-pro (context 1M) เรียกได้ทั้งรูปแบบ OpenAI และ Anthropic — ราคานอกช่วง peak ถูกลงครึ่งหนึ่ง",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "DeepSeek",
+    "API",
+    "ประหยัด Token",
+    "Off-peak",
+    "LLM"
+  ],
+  "tldr": [
+    "deepseek-flash = ถูกและเร็ว รองรับรูปภาพ; deepseek-v4-pro = เก่งกว่า แพงกว่า ไม่รองรับรูป",
+    "Off-peak ราคาครึ่งหนึ่งของ peak — peak คือ 01:00–04:00 และ 06:00–10:00 UTC จันทร์–ศุกร์",
+    "ใช้ base URL แบบ OpenAI หรือ Anthropic ได้ ย้ายโค้ดเดิมง่าย"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "AI ราคาประหยัดผ่าน API",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> DeepSeek API ให้เรียกโมเดล DeepSeek จากโค้ด คิดเงินตาม token จากยอดเงินที่เติมไว้ ราคาต่อ 1M token ต่ำ (ดูตารางด้านล่าง)",
+            "เปลี่ยนล่าสุด: ชื่อ deepseek-flash ตอนนี้รันด้วย DeepSeek-V4.1-Flash-1214 ชื่อเก่า deepseek-v4-flash ยังใช้ได้แต่ถูกส่งไปรุ่นใหม่ (ตามหน้า Models & Pricing)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนค่าไฟแบบ TOU: ใช้ช่วงคนใช้น้อย (off-peak) จ่ายครึ่งราคา — งานที่ไม่รีบ เช่น สรุปเอกสารจำนวนมาก ตั้งให้รันกลางคืนหรือเสาร์อาทิตย์"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "เริ่มใช้ทีละขั้น",
+      "summary": "เรียกเหมือน API ที่คุ้นเคย",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เติมเงินและสร้าง API key",
+              "text": "ค่าใช้จ่าย = จำนวน token × ราคา หักจากยอดที่เติมไว้"
+            },
+            {
+              "title": "2. เลือกรูปแบบ",
+              "text": "OpenAI format: https://api.deepseek.com / Anthropic format: https://api.deepseek.com/anthropic"
+            },
+            {
+              "title": "3. เลือกโมเดล",
+              "text": "model: deepseek-flash หรือ deepseek-v4-pro — ทั้งคู่มี thinking mode (เปิดเป็นค่าเริ่มต้น) ปิดได้"
+            },
+            {
+              "title": "4. ใช้ฟีเจอร์",
+              "text": "JSON output, tool calls, Responses API, context 1M, output สูงสุด 384K"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "heading": "ราคาต่อ 1M token (เปิดอ่าน 18 ธ.ค. 2026)",
+      "summary": "จากหน้า DeepSeek — อาจเปลี่ยน",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "deepseek-flash: input (cache miss) $0.15 off-peak / $0.30 peak, output $0.60 / $1.20",
+            "deepseek-v4-pro: input (cache miss) $0.66 off-peak / $1.32 peak, output $1.98 / $3.96",
+            "Cache hit ถูกกว่ามาก: flash $0.003–0.006, pro $0.022–0.044",
+            "Peak (เวลาไทย): จันทร์–ศุกร์ 08:00–11:00 และ 13:00–17:00 (แปลงจาก UTC) ไม่รวมวันหยุดจีน — นอกนั้น off-peak"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อมูลลูกค้า",
+          "text": "ก่อนส่งข้อมูลลูกค้าจริงเข้า API ใดๆ อ่านนโยบายข้อมูลของผู้ให้บริการและตัดข้อมูลส่วนตัวออก — บทนี้ไม่ได้ครอบคลุมนโยบายข้อมูลของ DeepSeek"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน dev: งาน batch ที่ไม่รีบ (เช่น แปล/สรุปรีวิว 1,000 ข้อความ) ตั้ง cron ให้รันช่วง off-peak ประหยัดครึ่ง",
+            "ประหยัด token: วาง system prompt ยาวที่ใช้ซ้ำไว้ต้นข้อความเพื่อให้ได้ cache hit",
+            "ใช้คู่กับเครื่องมือเดิม: เพราะรองรับรูปแบบ Anthropic/OpenAI จึงลองเปลี่ยน base URL ในเครื่องมือที่รองรับได้ (ทดสอบก่อนใช้จริง)",
+            "ปี 2027: ไม่พบประกาศเฉพาะปี 2027 — หน้าราคาอัปเดต 17 ธ.ค. 2026 และเปลี่ยนรุ่น Flash เป็น V4.1 แล้ว"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "deepseek-flash กับ v4-pro ต่างกันยังไง?",
+              "text": "flash ถูกเร็วรองรับรูป, pro เก่งกว่าแพงกว่าไม่รองรับรูป — ตัวอย่าง: แคปชันสั้นใช้ flash, วิเคราะห์โค้ดยากใช้ pro"
+            },
+            {
+              "title": "Off-peak คืออะไร?",
+              "text": "ช่วงเวลาที่ราคาเหลือครึ่งหนึ่ง — ตัวอย่าง: เสาร์อาทิตย์ทั้งวันเป็น off-peak"
+            },
+            {
+              "title": "Peak เวลาไทยกี่โมง?",
+              "text": "จ–ศ 08:00–11:00 และ 13:00–17:00 — ตัวอย่าง: รันงาน 19:00 ได้ราคา off-peak"
+            },
+            {
+              "title": "Cache hit คืออะไร?",
+              "text": "ข้อความต้นที่ซ้ำกับครั้งก่อน คิดราคาถูกมาก — ตัวอย่าง: system prompt เดิมทุกครั้ง"
+            },
+            {
+              "title": "ใช้กับโค้ด OpenAI ได้ไหม?",
+              "text": "ได้ ใช้ base URL https://api.deepseek.com — ตัวอย่าง: เปลี่ยน base_url และ model ใน SDK"
+            },
+            {
+              "title": "ชื่อโมเดลเก่ายังใช้ได้ไหม?",
+              "text": "deepseek-v4-flash ยังรับ แต่ถูกส่งไป V4.1 Flash และคิดราคา Flash — ตัวอย่าง: โค้ดเก่าไม่พังทันที แต่ควรเปลี่ยนชื่อ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดหน้า Models & Pricing ของ DeepSeek ดูราคาล่าสุด",
+            "จดงาน AI ที่ไม่รีบ เพื่อย้ายไปรันช่วง off-peak",
+            "ลองเรียก deepseek-flash ด้วยข้อความทดสอบที่ไม่มีข้อมูลลูกค้า"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://api-docs.deepseek.com/quick_start/pricing"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "deepseek-flash กับ v4-pro ต่างกันยังไง?",
+      "simpleThai": "flash ถูกเร็วรองรับรูป, pro เก่งกว่าแพงกว่าไม่รองรับรูป",
+      "example": "ตัวอย่าง: แคปชันสั้นใช้ flash, วิเคราะห์โค้ดยากใช้ pro"
+    },
+    {
+      "term": "Off-peak คืออะไร?",
+      "simpleThai": "ช่วงเวลาที่ราคาเหลือครึ่งหนึ่ง",
+      "example": "ตัวอย่าง: เสาร์อาทิตย์ทั้งวันเป็น off-peak"
+    },
+    {
+      "term": "Peak เวลาไทยกี่โมง?",
+      "simpleThai": "จ–ศ 08:00–11:00 และ 13:00–17:00",
+      "example": "ตัวอย่าง: รันงาน 19:00 ได้ราคา off-peak"
+    },
+    {
+      "term": "Cache hit คืออะไร?",
+      "simpleThai": "ข้อความต้นที่ซ้ำกับครั้งก่อน คิดราคาถูกมาก",
+      "example": "ตัวอย่าง: system prompt เดิมทุกครั้ง"
+    },
+    {
+      "term": "ใช้กับโค้ด OpenAI ได้ไหม?",
+      "simpleThai": "ได้ ใช้ base URL https://api.deepseek.com",
+      "example": "ตัวอย่าง: เปลี่ยน base_url และ model ใน SDK"
+    },
+    {
+      "term": "ชื่อโมเดลเก่ายังใช้ได้ไหม?",
+      "simpleThai": "deepseek-v4-flash ยังรับ แต่ถูกส่งไป V4.1 Flash และคิดราคา Flash",
+      "example": "ตัวอย่าง: โค้ดเก่าไม่พังทันที แต่ควรเปลี่ยนชื่อ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ราคา off-peak เทียบกับ peak เป็นยังไง?",
+      "choices": [
+        "เท่ากัน",
+        "ครึ่งหนึ่ง",
+        "แพงกว่า 2 เท่า",
+        "ฟรี"
+      ],
+      "answer": 1,
+      "explain": "หน้าราคาระบุ off-peak = ครึ่งหนึ่งของ peak"
+    },
+    {
+      "q": "โมเดลไหนรองรับรูปภาพ (Vision)?",
+      "choices": [
+        "deepseek-flash",
+        "deepseek-v4-pro",
+        "ทั้งคู่",
+        "ไม่มี"
+      ],
+      "answer": 0,
+      "explain": "v4-pro ระบุ Not supported"
+    },
+    {
+      "q": "Context length ของทั้งสองโมเดลคือ?",
+      "choices": [
+        "32K",
+        "128K",
+        "1M",
+        "10M"
+      ],
+      "answer": 2,
+      "explain": "ตารางระบุ 1M"
+    }
+  ]
+}

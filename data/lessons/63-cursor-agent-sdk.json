@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "63-cursor-agent-sdk",
+  "slug": "cursor-agent-sdk",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "title": "Cursor Agent SDK: สร้างบอท AI เป็นโฟลเดอร์โค้ด ทดสอบด้วย eval แล้ว deploy คำสั่งเดียว",
+  "subtitle": "สรุปสั้นๆ: Agent SDK ของ Cursor (เปิดใช้ 20 ต.ค. 2026) ให้เราเขียน agent เป็นโปรเจกต์: instructions.md = prompt, tools/ = ปุ่มที่ AI กดได้ แล้ว deploy ขึ้น Cursor หรือเซิร์ฟเวอร์ตัวเอง",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Cursor",
+    "Agent SDK",
+    "AI Agent",
+    "Evals",
+    "Automation"
+  ],
+  "tldr": [
+    "เริ่ม: npx @cursor/agent-sdk init ./my-bot แล้ว agent-sdk dev เปิด playground ทดลองในเครื่อง",
+    "agent = โฟลเดอร์: instructions.md, tools/, skills/, mcp-connections/, channels/",
+    "ปลุก agent ได้จาก PR/คอมเมนต์/CI บน GitHub-GitLab-Bitbucket, Slack, webhook หรือ cron"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "เขียนบอท AI เหมือนเขียนโปรเจกต์เว็บ",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Agent SDK คือชุดเครื่องมือของ Cursor ที่ให้นิยาม agent เป็นโฟลเดอร์โค้ด ทดสอบด้วย eval แล้ว deploy ไปรันบน Cursor หรือ infrastructure ของเราเอง",
+            "เหมาะกับ dev ที่อยากได้บอทช่วยงานประจำ เช่น ตรวจ PR, แยก ticket, ตอบใน Slack"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนจ้างพนักงานใหม่: instructions.md คือคู่มืองาน, tools/ คือกุญแจห้องที่ให้เข้าได้, channels/ คือช่องทางที่เขารับงาน, eval คือข้อสอบก่อนให้ทำงานจริง"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "จาก init ถึง deploy",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "สร้างโปรเจกต์",
+              "text": "npx @cursor/agent-sdk init ./my-bot (ใส่ --template เพื่อเริ่มจาก security reviewer, PR autofixer, ตัวแยก Linear/Jira ได้)"
+            },
+            {
+              "title": "ทดลองในเครื่อง",
+              "text": "agent-sdk dev เปิด playground คุยกับบอท"
+            },
+            {
+              "title": "เขียน eval",
+              "text": "eval ส่งข้อความตายตัวแล้วตรวจว่าบอทเรียก tool ไหน input อะไร คำตอบหน้าตาแบบไหน — รัน agent-sdk eval ในเครื่องหรือใน CI"
+            },
+            {
+              "title": "ตรวจโปรเจกต์",
+              "text": "agent-sdk validate ตรวจความถูกต้อง / agent-sdk info ดูว่าเจออะไรบ้าง"
+            },
+            {
+              "title": "deploy",
+              "text": "agent-sdk deploy สร้าง URL และรันบนเครื่องของ Cursor จัดการ secret/integration ใน dashboard"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "title": "เริ่มบอทแรก",
+          "code": "npx @cursor/agent-sdk init ./my-bot\ncd my-bot\nagent-sdk dev      # playground ในเครื่อง\nagent-sdk eval     # รันข้อสอบ\nagent-sdk deploy   # ขึ้นใช้งานจริง"
+        }
+      ]
+    },
+    {
+      "id": "folders",
+      "heading": "แต่ละโฟลเดอร์ทำอะไร",
+      "summary": "agent = โปรเจกต์",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ไฟล์/โฟลเดอร์",
+            "หน้าที่"
+          ],
+          "rows": [
+            [
+              "instructions.md",
+              "prompt หลักของบอท"
+            ],
+            [
+              "tools/",
+              "1 ไฟล์ = 1 action แบบมี type ที่ AI เรียกได้"
+            ],
+            [
+              "skills/",
+              "ขั้นตอนงานที่โหลดเมื่อจำเป็น (ประหยัด token)"
+            ],
+            [
+              "mcp-connections/",
+              "ต่อ tool จาก MCP server"
+            ],
+            [
+              "channels/",
+              "กำหนดที่บอทรับและตอบข้อความ"
+            ]
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทดสอบบอท GitHub โดยไม่ต้อง push",
+          "text": "agent-sdk github replay <pr-url> แปลง PR จริงเป็น webhook ส่งให้บอท — ใส่ --dry-run --fixtures-dir fixtures/ เพื่อเก็บเป็นไฟล์ eval"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "งาน dev + รายได้เสริม",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน SuperSix: บอทตรวจ PR เบื้องต้น (เช่น เช็กว่าแก้ไฟล์นอกขอบเขต) ที่ตื่นเมื่อมี PR — ให้คนอนุมัติขั้นสุดท้ายเสมอ",
+            "ใช้ cron channel ทำรายงานประจำวันอัตโนมัติ แล้วส่งเข้า Slack",
+            "Skills แยกโฟลเดอร์ = ตรงกับแนว SKILL.md ที่ใช้อยู่แล้ว ย้ายความรู้เดิมมาใช้ได้",
+            "Side income: รับทำบอท triage ticket/ตอบ Slack ให้ทีมเล็ก แล้วส่งมอบพร้อม eval เป็นหลักฐานว่าบอททำงานถูก",
+            "ข้อมูลทั้งหมดอิงหน้า changelog ของ Cursor — รายละเอียดราคา/limit ยังไม่ได้อ่าน ต้องเช็กใน docs ก่อนใช้จริง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนถามบ่อย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Agent SDK ต่างจากใช้ Cursor ปกติยังไง?",
+              "text": "Cursor ปกติเราคุยสั่งงานเอง / SDK คือสร้างบอทที่ตื่นทำงานเองตามเหตุการณ์ — ตัวอย่าง: บอทตื่นเมื่อมี PR ใหม่"
+            },
+            {
+              "title": "ต้องมี server เองไหม?",
+              "text": "ไม่จำเป็น deploy ขึ้น Cursor ได้ หรือจะรันบนเครื่องเราเองก็ได้ — ตัวอย่าง: agent-sdk deploy"
+            },
+            {
+              "title": "ต้องเปิด webhook สาธารณะไหม?",
+              "text": "สำหรับ GitHub ไม่ต้อง ดึงผ่านบัญชี Cursor — ตัวอย่าง: บอทตรวจ PR ไม่ต้องมี URL สาธารณะ"
+            },
+            {
+              "title": "eval คืออะไร?",
+              "text": "ข้อสอบอัตโนมัติ ตรวจว่าบอทเรียก tool ถูก — ตัวอย่าง: ถาม 'สรุป PR' ต้องเรียก tool อ่าน diff"
+            },
+            {
+              "title": "คุยต่อใน PR เดิมจำได้ไหม?",
+              "text": "จำได้ แต่ละบทสนทนามี session ของตัวเอง — ตัวอย่าง: follow-up ใน Slack thread เดิมต่อ session เดิม"
+            },
+            {
+              "title": "เริ่มจาก template ได้ไหม?",
+              "text": "ได้ ใช้ --template — ตัวอย่าง: PR autofixer หรือ Linear/Jira triager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "รัน npx @cursor/agent-sdk init ./my-bot บนเครื่องทดสอบ",
+            "แก้ instructions.md ให้บอทสรุป PR สั้นๆ แล้วลองใน agent-sdk dev",
+            "เขียน eval 1 ข้อ แล้วรัน agent-sdk eval"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง (18 ธ.ค. 2026)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://cursor.com/changelog"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Agent SDK ต่างจากใช้ Cursor ปกติยังไง?",
+      "simpleThai": "Cursor ปกติเราคุยสั่งงานเอง / SDK คือสร้างบอทที่ตื่นทำงานเองตามเหตุการณ์",
+      "example": "ตัวอย่าง: บอทตื่นเมื่อมี PR ใหม่"
+    },
+    {
+      "term": "ต้องมี server เองไหม?",
+      "simpleThai": "ไม่จำเป็น deploy ขึ้น Cursor ได้ หรือจะรันบนเครื่องเราเองก็ได้",
+      "example": "ตัวอย่าง: agent-sdk deploy"
+    },
+    {
+      "term": "ต้องเปิด webhook สาธารณะไหม?",
+      "simpleThai": "สำหรับ GitHub ไม่ต้อง ดึงผ่านบัญชี Cursor",
+      "example": "ตัวอย่าง: บอทตรวจ PR ไม่ต้องมี URL สาธารณะ"
+    },
+    {
+      "term": "eval คืออะไร?",
+      "simpleThai": "ข้อสอบอัตโนมัติ ตรวจว่าบอทเรียก tool ถูก",
+      "example": "ตัวอย่าง: ถาม 'สรุป PR' ต้องเรียก tool อ่าน diff"
+    },
+    {
+      "term": "คุยต่อใน PR เดิมจำได้ไหม?",
+      "simpleThai": "จำได้ แต่ละบทสนทนามี session ของตัวเอง",
+      "example": "ตัวอย่าง: follow-up ใน Slack thread เดิมต่อ session เดิม"
+    },
+    {
+      "term": "เริ่มจาก template ได้ไหม?",
+      "simpleThai": "ได้ ใช้ --template",
+      "example": "ตัวอย่าง: PR autofixer หรือ Linear/Jira triager"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ไฟล์ไหนคือ prompt ของ agent?",
+      "choices": [
+        "tools/",
+        "instructions.md",
+        "channels/",
+        "package.json"
+      ],
+      "answer": 1,
+      "explain": "changelog ระบุ instructions.md is the prompt"
+    },
+    {
+      "q": "คำสั่งไหน deploy ขึ้น Cursor?",
+      "choices": [
+        "agent-sdk dev",
+        "agent-sdk eval",
+        "agent-sdk deploy",
+        "agent-sdk info"
+      ],
+      "answer": 2,
+      "explain": "deploy สร้าง URL และรันบนเครื่อง Cursor"
+    },
+    {
+      "q": "eval ใช้ทำอะไร?",
+      "choices": [
+        "คิดเงิน",
+        "ตรวจว่าบอทเรียก tool และตอบถูก",
+        "ออกแบบ UI",
+        "ลบ session"
+      ],
+      "answer": 1,
+      "explain": "ส่งข้อความตายตัวแล้วตรวจผล"
+    }
+  ]
+}

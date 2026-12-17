@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "id": "59-threads-api-basics",
+  "slug": "threads-api-basics",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "title": "Threads API มือใหม่: โพสต์ Threads อัตโนมัติจากโค้ด (2 ขั้น: สร้าง container แล้ว publish)",
+  "subtitle": "สรุปสั้นๆ: Threads API ของ Meta ให้แอปเราโพสต์ ตอบคอมเมนต์ และดู insights ของบัญชี Threads ตัวเองได้ — ใช้ OAuth token, โพสต์ได้ไม่เกิน 250 โพสต์ต่อ 24 ชม.",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Threads API",
+    "Meta",
+    "OAuth",
+    "Auto post",
+    "Insights"
+  ],
+  "tldr": [
+    "โพสต์ = 2 ขั้น: POST /{threads-user-id}/threads สร้าง container → POST /{threads-user-id}/threads_publish",
+    "ต้องมี Meta app ที่เลือก use case Threads + permission threads_basic และ threads_content_publish",
+    "จำกัด 250 โพสต์ต่อ 24 ชม. ต่อโปรไฟล์, ข้อความ 500 ตัวอักษร, เกิน 5 ลิงก์โพสต์ไม่ผ่าน (ตั้งแต่ 22 ธ.ค. 2025)"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ให้โค้ดโพสต์ Threads แทนเรา",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Threads API คือประตูทางการที่ให้แอปเราโพสต์ข้อความ/รูป/วิดีโอ/carousel ลง Threads, อ่านและจัดการ reply, และดึงตัวเลข insights ของบัญชีตัวเอง",
+            "เหมาะกับคนที่โพสต์ทุกวัน เช่น ร้านเติมเกมที่อยากตั้งเวลาโพสต์โปรหรือข่าวเกมจากระบบหลังบ้าน"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนส่งพัสดุ: ขั้นแรกแพ็กกล่อง (สร้าง container แนบข้อความ/รูป) ขั้นสองยื่นให้ไปรษณีย์ส่ง (publish) — แพ็กแล้วยังไม่ถึงมือคนอ่านจนกว่าจะ publish"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "จากสร้างแอปถึงโพสต์แรก",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "สร้าง Meta app",
+              "text": "เลือก use case Threads แล้วใช้ Threads app ID/secret (แอปมี 2 ชุด ให้ใช้ชุดของ Threads)"
+            },
+            {
+              "title": "เชิญ tester",
+              "text": "App roles > Roles > Add People > Threads Tester แล้วไปกดรับในการตั้งค่า Threads — tester ใช้ได้เลยไม่ต้องรอ App Review"
+            },
+            {
+              "title": "ขอ token",
+              "text": "ผ่าน Authorization Window ได้ code (อายุ 1 ชม.) → แลก short-lived token (1 ชม.) → แลก long-lived token (60 วัน) และ refresh ได้"
+            },
+            {
+              "title": "สร้าง container",
+              "text": "POST /{threads-user-id}/threads ใส่ media_type=TEXT/IMAGE/VIDEO/CAROUSEL + text หรือ image_url (รูปต้องอยู่บน URL สาธารณะ)"
+            },
+            {
+              "title": "publish",
+              "text": "POST /{threads-user-id}/threads_publish ใส่ creation_id — ถ้าเป็นวิดีโอ/รูป Meta แนะนำรอประมาณ 30 วินาทีก่อน publish"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "code": "# ตัวอย่าง (ค่าใน <> เป็นตัวอย่าง)\ncurl -X POST \"https://graph.threads.net/v1.0/<THREADS_USER_ID>/threads\" \\\n  -d media_type=TEXT -d text=\"โปรเติมเกมคืนนี้\" -d access_token=<TOKEN>\n# ได้ id กลับมา แล้ว\ncurl -X POST \"https://graph.threads.net/v1.0/<THREADS_USER_ID>/threads_publish\" \\\n  -d creation_id=<ID> -d access_token=<TOKEN>",
+          "lang": "bash",
+          "title": "ตัวอย่าง request"
+        },
+        {
+          "type": "tip",
+          "title": "โพสต์ข้อความขั้นเดียว",
+          "text": "ข้อความล้วนใส่ auto_publish_text=true ตอนสร้าง container ได้เลย ไม่ต้องเรียก publish อีกรอบ"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "ข้อจำกัดที่ต้องรู้",
+      "summary": "กันโพสต์พัง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "250 โพสต์ที่เผยแพร่ ต่อโปรไฟล์ ใน 24 ชม. (carousel นับ 1 โพสต์)",
+            "ข้อความ 500 ตัวอักษร — อีโมจินับตามจำนวน byte UTF-8",
+            "carousel ได้สูงสุด 20 รูป/วิดีโอ",
+            "ตั้งแต่ 22 ธ.ค. 2025 โพสต์ที่มีลิงก์เกิน 5 ลิงก์จะ error THREADS_API__LINK_LIMIT_EXCEEDED",
+            "ผู้ใช้ทั่วไป (ไม่ใช่ tester) ต้องผ่าน App Review และแอปต้อง publish ก่อน"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ป้าย AI",
+          "text": "ถ้ารูป/ข้อความสร้างด้วย AI ใส่ is_made_with_ai=true ตอนสร้าง container เพื่อขึ้นป้าย AI info ตามที่ Meta รองรับ"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปทำเงิน/ทำงานจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ร้านเติมเกม: ทำสคริปต์โพสต์ข่าวแพ็กใหม่/อีเวนต์เกมลง Threads วันละไม่กี่โพสต์ (ไม่ spam) แล้วดึง insights มาดูว่าโพสต์แบบไหนคนสนใจ",
+            "ตั้ง reply_control เป็น followers_only ช่วงโปรแรงๆ ลดคอมเมนต์ขยะ",
+            "Side income: รับทำเครื่องมือตั้งเวลาโพสต์ Threads ให้ร้านค้าเล็กๆ ที่บัญชีเป็นของลูกค้าเอง (ลูกค้า login อนุญาตเอง)",
+            "crossreshare_to_ig=true แชร์โพสต์ Threads ไป IG Story ของบัญชีที่ลิงก์ไว้ได้ในคำสั่งเดียว"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนถามบ่อย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Threads API ฟรีไหม?",
+              "text": "เอกสารที่อ่านไม่ได้ระบุค่าใช้จ่าย แต่มีเพดานจำนวนโพสต์ — ตัวอย่าง: 250 โพสต์ต่อ 24 ชม. ต่อโปรไฟล์"
+            },
+            {
+              "title": "ใช้ Facebook token ได้ไหม?",
+              "text": "ไม่ได้ ต้องเป็น Threads user access token — ตัวอย่าง: ขอผ่าน Authorization Window ของ Threads"
+            },
+            {
+              "title": "Token อยู่ได้นานแค่ไหน?",
+              "text": "short-lived 1 ชม. / long-lived 60 วัน และ refresh ได้ — ตัวอย่าง: ตั้ง cron refresh ทุก 50 วัน"
+            },
+            {
+              "title": "ทำไมรูปโพสต์ไม่ขึ้น?",
+              "text": "Threads ต้องดาวน์โหลดรูปจาก URL สาธารณะ — ตัวอย่าง: รูปบน localhost ใช้ไม่ได้"
+            },
+            {
+              "title": "ทดสอบโดยไม่ต้องผ่าน App Review ได้ไหม?",
+              "text": "ได้ ถ้าเพิ่มบัญชีเป็น Threads Tester — ตัวอย่าง: เพิ่มบัญชีร้านเป็น tester ก่อน"
+            },
+            {
+              "title": "โพสต์ error เรื่องลิงก์?",
+              "text": "ห้ามเกิน 5 ลิงก์ต่อโพสต์ — ตัวอย่าง: ลิงก์ 6 ลิงก์ = THREADS_API__LINK_LIMIT_EXCEEDED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "สร้าง Meta app เลือก use case Threads",
+            "เพิ่มบัญชีตัวเองเป็น Threads Tester แล้วกดรับคำเชิญ",
+            "ลองยิง TEXT post 1 โพสต์ด้วย auto_publish_text=true"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง (18 ธ.ค. 2026)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.facebook.com/documentation/threads/get-started",
+            "https://developers.facebook.com/documentation/threads/reference/publishing",
+            "https://developers.facebook.com/documentation/threads/posts.md",
+            "https://developers.facebook.com/documentation/threads/llms.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Threads API ฟรีไหม?",
+      "simpleThai": "เอกสารที่อ่านไม่ได้ระบุค่าใช้จ่าย แต่มีเพดานจำนวนโพสต์",
+      "example": "ตัวอย่าง: 250 โพสต์ต่อ 24 ชม. ต่อโปรไฟล์"
+    },
+    {
+      "term": "ใช้ Facebook token ได้ไหม?",
+      "simpleThai": "ไม่ได้ ต้องเป็น Threads user access token",
+      "example": "ตัวอย่าง: ขอผ่าน Authorization Window ของ Threads"
+    },
+    {
+      "term": "Token อยู่ได้นานแค่ไหน?",
+      "simpleThai": "short-lived 1 ชม. / long-lived 60 วัน และ refresh ได้",
+      "example": "ตัวอย่าง: ตั้ง cron refresh ทุก 50 วัน"
+    },
+    {
+      "term": "ทำไมรูปโพสต์ไม่ขึ้น?",
+      "simpleThai": "Threads ต้องดาวน์โหลดรูปจาก URL สาธารณะ",
+      "example": "ตัวอย่าง: รูปบน localhost ใช้ไม่ได้"
+    },
+    {
+      "term": "ทดสอบโดยไม่ต้องผ่าน App Review ได้ไหม?",
+      "simpleThai": "ได้ ถ้าเพิ่มบัญชีเป็น Threads Tester",
+      "example": "ตัวอย่าง: เพิ่มบัญชีร้านเป็น tester ก่อน"
+    },
+    {
+      "term": "โพสต์ error เรื่องลิงก์?",
+      "simpleThai": "ห้ามเกิน 5 ลิงก์ต่อโพสต์",
+      "example": "ตัวอย่าง: ลิงก์ 6 ลิงก์ = THREADS_API__LINK_LIMIT_EXCEEDED"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "โพสต์ Threads ผ่าน API มีกี่ขั้นตามปกติ?",
+      "choices": [
+        "1 ขั้น",
+        "2 ขั้น: สร้าง container แล้ว publish",
+        "3 ขั้น",
+        "ต้องโพสต์ผ่านแอปเท่านั้น"
+      ],
+      "answer": 1,
+      "explain": "สร้าง container ที่ /threads แล้ว publish ที่ /threads_publish"
+    },
+    {
+      "q": "โปรไฟล์หนึ่งโพสต์ผ่าน API ได้สูงสุดเท่าไรใน 24 ชม.?",
+      "choices": [
+        "50",
+        "100",
+        "250",
+        "ไม่จำกัด"
+      ],
+      "answer": 2,
+      "explain": "เอกสาร Posts ระบุ 250 โพสต์ใน 24 ชม."
+    },
+    {
+      "q": "long-lived token อายุเท่าไร?",
+      "choices": [
+        "1 ชม.",
+        "7 วัน",
+        "60 วัน",
+        "ไม่หมดอายุ"
+      ],
+      "answer": 2,
+      "explain": "ตามหน้า Get started"
+    }
+  ]
+}
