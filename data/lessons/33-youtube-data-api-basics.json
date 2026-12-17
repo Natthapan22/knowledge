@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "id": "33-youtube-data-api-basics",
+  "slug": "youtube-data-api-basics",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "▶️",
+  "title": "YouTube Data API มือใหม่: ดึงข้อมูลคลิป หาเทรนด์ และทำ Dashboard ช่อง",
+  "subtitle": "สรุปสั้นๆ: ให้โปรแกรมของเราอ่านข้อมูล YouTube เอง — ยอดวิว คลิปใหม่ ผลค้นหา — ไม่ต้องนั่งก๊อปทีละคลิป",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "YouTube",
+    "Data API",
+    "API Key",
+    "OAuth",
+    "Quota"
+  ],
+  "tldr": [
+    "API key พอสำหรับข้อมูลสาธารณะ ส่วนงานในนามช่อง (อัปโหลด/ของส่วนตัว) ต้อง OAuth 2.0",
+    "โควตาเริ่มต้น: 10,000 units/วัน + search.list และ videos.insert มีถังแยก วันละ 100 ครั้ง",
+    "รีเซ็ตเที่ยงคืนเวลาแปซิฟิก (PT) — ค้นหาเปลือง ให้ดึง videos.list แทนเมื่อรู้ ID แล้ว"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ประตูข้อมูล YouTube",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> YouTube Data API คือช่องทางทางการให้โค้ดของเราขอข้อมูลจาก YouTube ได้ เช่น ชื่อคลิป ยอดวิว คอมเมนต์ รายการคลิปในช่อง",
+            "ทำไมสำคัญ: ใช้ทำเครื่องมือขายได้ เช่น Dashboard ยอดวิวของสตรีมเมอร์ หรือระบบเฝ้าคลิปรีวิวเกมใหม่ๆ"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนโทรสั่งของกับร้านส่ง — ไม่ต้องเดินไปหยิบเองทีละชิ้น แค่บอกรหัสสินค้า (ID คลิป) ร้านก็ส่งข้อมูลกลับมาเป็น JSON"
+        }
+      ]
+    },
+    {
+      "id": "get-access",
+      "heading": "ขอสิทธิ์ใช้ 4 ขั้น",
+      "summary": "Google Cloud",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. มีบัญชี Google",
+              "text": "ใช้เข้า Google Cloud console"
+            },
+            {
+              "title": "2. สร้างโปรเจกต์",
+              "text": "ใน Cloud console แล้วเปิดใช้ YouTube Data API v3"
+            },
+            {
+              "title": "3. สร้าง credential",
+              "text": "API key = อ่านข้อมูลสาธารณะ / OAuth 2.0 = ทำแทนเจ้าของช่อง (ผู้ใช้ต้องกดยอมรับ)"
+            },
+            {
+              "title": "4. ยิง request",
+              "text": "ใช้ HTTP ตรงๆ หรือ client library ของ Google ก็ได้"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "จำง่าย",
+          "text": "ข้อมูลที่ใครก็ดูได้บนเว็บ → API key พอ / ข้อมูลหรือการกระทำของช่องเรา → OAuth"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ยิงยังไง ได้อะไรกลับมา",
+      "summary": "ตัวอย่างจริง",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ค้นหาคลิป",
+              "text": "GET https://youtube.googleapis.com/youtube/v3/search?part=snippet&q=eFootball&type=video&order=date&maxResults=10&key=API_KEY"
+            },
+            {
+              "title": "ได้ ID คลิป",
+              "text": "ผลลัพธ์เป็น JSON มี videoId, ชื่อ, ช่อง"
+            },
+            {
+              "title": "ดึงสถิติ",
+              "text": "เอา ID ไปเรียก videos.list (part=statistics) เพื่อดูยอดวิว/ไลก์"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างงานร้านเติมเกม (ตัวอย่างสมมติ)",
+          "text": "ทุกเช้าให้สคริปต์ค้นคำว่า “eFootball” เรียงตามวันที่ (order=date) → ได้คลิปใหม่ 10 อัน → ส่งสรุปเข้า LINE ทีมว่าวันนี้มีกระแสอะไร"
+        }
+      ]
+    },
+    {
+      "id": "quota",
+      "heading": "โควตา: เรื่องที่มือใหม่พลาดบ่อย",
+      "summary": "นับแต้มต่อวัน",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ทุก request นับแต้ม แม้ request ผิดก็โดนอย่างน้อย 1 แต้ม (ตาม Docs)",
+            "ค่าเริ่มต้น: 10,000 units/วัน สำหรับ endpoint ทั่วไป",
+            "search.list และ videos.insert มีถังแยก วันละ 100 ครั้ง ครั้งละ 1",
+            "ตัวอย่างค่าแต้ม: videos.list = 1, channels.list = 1, comments.insert = 50, captions.insert = 400",
+            "ขอหน้าถัดไป (pageToken) = นับเป็น request ใหม่อีกรอบ",
+            "รีเซ็ตเที่ยงคืนเวลาแปซิฟิก (PT) — ช่วงหน้าหนาวตรงกับประมาณ 15:00 เวลาไทย",
+            "ไม่พอขอเพิ่มได้ผ่านแบบฟอร์มที่ Docs ให้ไว้ ค่าบริการให้เช็กใน Cloud console เอง (บทนี้ไม่ได้ยืนยันเรื่องราคา)"
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ประหยัดโควตา",
+          "text": "ค้นหาครั้งเดียว เก็บ ID ไว้ แล้วใช้ videos.list ดึงทีละหลาย ID — ไม่ต้องค้นซ้ำทุกชั่วโมง"
+        }
+      ]
+    },
+    {
+      "id": "make-money",
+      "heading": "เอาไปหาเงินยังไง",
+      "summary": "ไอเดียงานขาย",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รับทำ Dashboard ยอดวิว/คลิปใหม่ ให้สตรีมเมอร์หรือแบรนด์",
+            "ระบบเฝ้ารีวิวสินค้า affiliate: เจอคลิปใหม่ของสินค้าที่เราขาย → แจ้งเตือนให้ทำคอนเทนต์ตาม",
+            "ใช้เฉพาะ API ทางการและทำตามนโยบายของ YouTube — ห้ามดึงข้อมูลด้วยการ scrape"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "YouTube Data API คืออะไร?",
+              "text": "ช่องทางทางการให้โค้ดขอข้อมูล YouTube — ตัวอย่าง: ดึงยอดวิวคลิปรีวิวเกมมาโชว์บนเว็บ"
+            },
+            {
+              "title": "ต้องใช้ OAuth ทุกครั้งไหม?",
+              "text": "ไม่ ข้อมูลสาธารณะใช้ API key ได้ — ตัวอย่าง: ค้นหาคลิปสาธารณะ = API key / อัปโหลดคลิป = OAuth"
+            },
+            {
+              "title": "โควตาวันละเท่าไร?",
+              "text": "ค่าเริ่มต้น 10,000 units + search.list และ videos.insert วันละ 100 ครั้ง — ตัวอย่าง: videos.list 1 ครั้ง = 1 แต้ม"
+            },
+            {
+              "title": "โควตารีเซ็ตกี่โมง?",
+              "text": "เที่ยงคืนเวลาแปซิฟิก (PT) — ตัวอย่าง: หน้าหนาวประมาณ 15:00 เวลาไทย"
+            },
+            {
+              "title": "ค้นหาแล้วได้ผลเยอะ ทำไงต่อ?",
+              "text": "ใช้ pageToken ขอหน้าถัดไป แต่นับแต้มเพิ่มทุกหน้า — ตัวอย่าง: ขอ 3 หน้า = 3 request"
+            },
+            {
+              "title": "อยากรู้ยอดวิวต้องใช้อะไร?",
+              "text": "videos.list ใส่ part=statistics — ตัวอย่าง: ใส่หลาย ID คั่นด้วยคอมมา"
+            },
+            {
+              "title": "request ผิดเสียแต้มไหม?",
+              "text": "เสีย อย่างน้อย 1 แต้ม — ตัวอย่าง: ทดสอบให้ดีก่อนรันวนลูป"
+            },
+            {
+              "title": "หาเงินจากมันได้ยังไง?",
+              "text": "ทำเครื่องมือดูข้อมูลขายให้ครีเอเตอร์/ร้านค้า — ตัวอย่าง: Dashboard สรุปคลิปใหม่รายวัน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.google.com/youtube/v3/getting-started",
+            "https://developers.google.com/youtube/v3/determine_quota_cost",
+            "https://developers.google.com/youtube/v3/docs/search/list"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "สร้างโปรเจกต์ใน Google Cloud console แล้วเปิด YouTube Data API v3",
+            "สร้าง API key แล้วลองยิง search ด้วยคำว่า eFootball ในเบราว์เซอร์",
+            "เปิดหน้า Quotas ดูว่ายิงไปแล้วใช้กี่แต้ม"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "YouTube Data API คืออะไร?",
+      "simpleThai": "ช่องทางทางการให้โค้ดขอข้อมูล YouTube",
+      "example": "ตัวอย่าง: ดึงยอดวิวคลิปรีวิวเกมมาโชว์บนเว็บ"
+    },
+    {
+      "term": "ต้องใช้ OAuth ทุกครั้งไหม?",
+      "simpleThai": "ไม่ ข้อมูลสาธารณะใช้ API key ได้",
+      "example": "ตัวอย่าง: ค้นหาคลิปสาธารณะ = API key / อัปโหลดคลิป = OAuth"
+    },
+    {
+      "term": "โควตาวันละเท่าไร?",
+      "simpleThai": "ค่าเริ่มต้น 10,000 units + search.list และ videos.insert วันละ 100 ครั้ง",
+      "example": "ตัวอย่าง: videos.list 1 ครั้ง = 1 แต้ม"
+    },
+    {
+      "term": "โควตารีเซ็ตกี่โมง?",
+      "simpleThai": "เที่ยงคืนเวลาแปซิฟิก (PT)",
+      "example": "ตัวอย่าง: หน้าหนาวประมาณ 15:00 เวลาไทย"
+    },
+    {
+      "term": "ค้นหาแล้วได้ผลเยอะ ทำไงต่อ?",
+      "simpleThai": "ใช้ pageToken ขอหน้าถัดไป แต่นับแต้มเพิ่มทุกหน้า",
+      "example": "ตัวอย่าง: ขอ 3 หน้า = 3 request"
+    },
+    {
+      "term": "อยากรู้ยอดวิวต้องใช้อะไร?",
+      "simpleThai": "videos.list ใส่ part=statistics",
+      "example": "ตัวอย่าง: ใส่หลาย ID คั่นด้วยคอมมา"
+    },
+    {
+      "term": "request ผิดเสียแต้มไหม?",
+      "simpleThai": "เสีย อย่างน้อย 1 แต้ม",
+      "example": "ตัวอย่าง: ทดสอบให้ดีก่อนรันวนลูป"
+    },
+    {
+      "term": "หาเงินจากมันได้ยังไง?",
+      "simpleThai": "ทำเครื่องมือดูข้อมูลขายให้ครีเอเตอร์/ร้านค้า",
+      "example": "ตัวอย่าง: Dashboard สรุปคลิปใหม่รายวัน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ข้อมูลสาธารณะ เช่น ค้นหาคลิป ใช้ credential แบบไหนก็พอ?",
+      "choices": [
+        "OAuth เสมอ",
+        "API key",
+        "รหัสผ่าน Gmail",
+        "ไม่ต้องใช้อะไร"
+      ],
+      "answer": 1,
+      "explain": "Docs บอกว่า API key ใช้กับ request ที่ไม่ต้องให้ผู้ใช้ยืนยันสิทธิ์"
+    },
+    {
+      "q": "search.list ค่าเริ่มต้นเรียกได้วันละกี่ครั้ง?",
+      "choices": [
+        "10 ครั้ง",
+        "100 ครั้ง",
+        "10,000 ครั้ง",
+        "ไม่จำกัด"
+      ],
+      "answer": 1,
+      "explain": "search.list มีถังแยก วันละ 100 ครั้ง ครั้งละ 1"
+    },
+    {
+      "q": "ขอหน้าถัดไปด้วย pageToken นับแต้มไหม?",
+      "choices": [
+        "ไม่นับ",
+        "นับเหมือน request ใหม่",
+        "นับครึ่งเดียว",
+        "นับเฉพาะวันจันทร์"
+      ],
+      "answer": 1,
+      "explain": "ทุกหน้าเพิ่มนับค่าแต้มอีกรอบ"
+    }
+  ]
+}
