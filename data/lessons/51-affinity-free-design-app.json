@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "51-affinity-free-design-app",
+  "slug": "affinity-free-design-app",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "Graphic & Video",
+  "accentColor": "#fb923c",
+  "icon": "🖌️",
+  "title": "Affinity ฟรี (by Canva) มือใหม่: แต่งรูป วาดเวกเตอร์ จัดหน้า ในแอปเดียว ไม่ต้องจ่ายรายเดือน",
+  "subtitle": "สรุปสั้นๆ: Canva รวม Affinity Designer, Photo, Publisher เป็นแอปเดียวและให้ใช้ฟรี ต้องมีแค่บัญชี Canva ฟรี — ส่วนที่ต้องจ่ายคือเครื่องมือ AI เท่านั้น",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Affinity",
+    "Canva",
+    "กราฟิก",
+    "Vector",
+    "แต่งรูป"
+  ],
+  "tldr": [
+    "แอปเดียวมี Vector (วาดโลโก้), Pixel (แต่งรูป), Layout (จัดหน้า/PDF) — บน iPad มี Sketch เพิ่ม",
+    "ฟรีสำหรับบุคคล ต้องล็อกอินบัญชี Canva ฟรี",
+    "เครื่องมือ AI (Canva AI Studio) เช่น Generative Expand ต้องใช้แพ็กเกจ Canva premium"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "โปรแกรมออกแบบระดับโปรที่ฟรี",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Affinity คือโปรแกรมออกแบบระดับมืออาชีพ (คล้ายกลุ่ม Illustrator/Photoshop/InDesign) ที่ Canva เปิดตัวใหม่เป็นแอปเดียวและให้ใช้ฟรี บน Mac และ Windows",
+            "พ.ย. 2026 มีเวอร์ชัน iPad ฟรีด้วย เปิดไฟล์ .af เดียวกับบนคอมได้ (ตาม MacRumors)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "Canva เหมือนร้านอาหารตามสั่ง เลือกเมนู (เทมเพลต) แล้วได้เร็ว ส่วน Affinity เหมือนครัวเต็มรูปแบบ ทำได้ทุกอย่างละเอียดกว่า แต่ต้องทำเองเป็น"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง: 3 ห้องในแอปเดียว",
+      "summary": "Studios",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Vector Studio",
+              "text": "วาดด้วยเส้นและรูปทรง ขยายเท่าไรก็ไม่แตก เหมาะกับโลโก้ ไอคอน แบนเนอร์"
+            },
+            {
+              "title": "Pixel Studio",
+              "text": "แต่งรูป ตัดพื้นหลัง ปรับแสง แบบ non-destructive (แก้กลับได้ ไม่ทำลายรูปเดิม)"
+            },
+            {
+              "title": "Layout Studio",
+              "text": "จัดหน้าหลายหน้า มี master pages ทำโบรชัวร์/รายงาน/PDF พร้อมพิมพ์"
+            },
+            {
+              "title": "สลับห้องในไฟล์เดียว",
+              "text": "ทำโลโก้เวกเตอร์ + รูปแต่งแล้ว + เลย์เอาต์ ไว้ในไฟล์ .af เดียวได้ และจัดพื้นที่ทำงานเอง (custom studio) ได้"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "heading": "อะไรฟรี อะไรเสียเงิน",
+      "summary": "อ่านก่อนกดปุ่ม AI",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ฟรี: เครื่องมือหลักทั้ง vector, รูป, layout สำหรับบุคคล (ต้องมีบัญชี Canva ฟรี)",
+            "เสียเงิน: เครื่องมือ AI ใน Canva AI Studio เช่น Generative Expand, ขยายความละเอียดรูป, ลด noise, Decompose Layer — ต้องมี Canva premium plan (ตาม MacRumors)",
+            "iPad: บางฟีเจอร์ยังไม่มีตอนเปิดตัว เช่น Batch, Data Merge, macro (ตาม MacRumors อ้างเว็บ Affinity)"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "กับดัก",
+          "text": "ระวังลิงก์ 'โหลดฟรี/แคร็ก' จากเว็บอื่น ให้โหลดจากเว็บหรือ App Store ทางการเท่านั้น"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ร้านเติมเกม: ทำไอคอนเกม/โลโก้เป็นเวกเตอร์ใน Affinity แล้วเอาไปใช้ในโพสต์ Canva ได้คมทุกขนาด",
+            "รายได้เสริม: รับทำโลโก้/โบรชัวร์ PDF โดยไม่มีค่าโปรแกรมรายเดือน — ต้นทุนเหลือแค่เวลา",
+            "Portfolio: ฝึกงานกราฟิกระดับโปรฟรี เพิ่มสกิลคู่กับเว็บ/วิดีโอที่มีอยู่",
+            "ประกาศปี 2027: ยังไม่พบประกาศเฉพาะปี 2027 ในหน้าที่เปิดอ่าน — MacRumors ระบุแค่ว่า iPad จะเพิ่มฟีเจอร์ที่ขาดไปเรื่อยๆ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Affinity ฟรีจริงไหม?",
+              "text": "ฟรีสำหรับบุคคล ต้องมีบัญชี Canva ฟรี — ตัวอย่าง: โหลดแล้วล็อกอินด้วย Canva ก็ใช้ได้"
+            },
+            {
+              "title": "ต่างจาก Canva ยังไง?",
+              "text": "Canva เน้นเทมเพลตทำไว ส่วน Affinity ทำงานละเอียดระดับโปร — ตัวอย่าง: วาดโลโก้ใหม่เองทีละเส้นใน Vector Studio"
+            },
+            {
+              "title": "ส่วนไหนต้องจ่าย?",
+              "text": "เครื่องมือ AI ใน Canva AI Studio — ตัวอย่าง: Generative Expand ขยายพื้นหลังรูป"
+            },
+            {
+              "title": "Vector กับ Pixel ต่างกันยังไง?",
+              "text": "Vector ขยายไม่แตก, Pixel คือรูปถ่ายที่ขยายมากจะแตก — ตัวอย่าง: โลโก้ใช้ Vector, รูปสินค้าแต่งใน Pixel"
+            },
+            {
+              "title": "ใช้บน iPad ได้ไหม?",
+              "text": "ได้ ฟรีตั้งแต่ พ.ย. 2026 มี Sketch Studio เพิ่ม — ตัวอย่าง: สเก็ตช์ด้วย Apple Pencil แล้วแปลงเป็นเวกเตอร์"
+            },
+            {
+              "title": "Non-destructive คืออะไร?",
+              "text": "แก้รูปแบบย้อนกลับได้ ไม่ทับรูปต้นฉบับ — ตัวอย่าง: ปรับแสงแล้วปิดเลเยอร์ปรับ รูปกลับเหมือนเดิม"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "โหลด Affinity จากเว็บทางการ/App Store แล้วล็อกอินด้วยบัญชี Canva",
+            "ลองวาดโลโก้ร้านง่ายๆ ใน Vector Studio แล้ว export เป็น SVG/PNG",
+            "ตั้ง custom studio เก็บเฉพาะเครื่องมือที่ใช้บ่อย"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://www.canva.com/newsroom/news/all-new-affinity/",
+            "https://www.macrumors.com/2026/11/02/canva-free-affinity-app-ipad/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Affinity ฟรีจริงไหม?",
+      "simpleThai": "ฟรีสำหรับบุคคล ต้องมีบัญชี Canva ฟรี",
+      "example": "ตัวอย่าง: โหลดแล้วล็อกอินด้วย Canva ก็ใช้ได้"
+    },
+    {
+      "term": "ต่างจาก Canva ยังไง?",
+      "simpleThai": "Canva เน้นเทมเพลตทำไว ส่วน Affinity ทำงานละเอียดระดับโปร",
+      "example": "ตัวอย่าง: วาดโลโก้ใหม่เองทีละเส้นใน Vector Studio"
+    },
+    {
+      "term": "ส่วนไหนต้องจ่าย?",
+      "simpleThai": "เครื่องมือ AI ใน Canva AI Studio",
+      "example": "ตัวอย่าง: Generative Expand ขยายพื้นหลังรูป"
+    },
+    {
+      "term": "Vector กับ Pixel ต่างกันยังไง?",
+      "simpleThai": "Vector ขยายไม่แตก, Pixel คือรูปถ่ายที่ขยายมากจะแตก",
+      "example": "ตัวอย่าง: โลโก้ใช้ Vector, รูปสินค้าแต่งใน Pixel"
+    },
+    {
+      "term": "ใช้บน iPad ได้ไหม?",
+      "simpleThai": "ได้ ฟรีตั้งแต่ พ.ย. 2026 มี Sketch Studio เพิ่ม",
+      "example": "ตัวอย่าง: สเก็ตช์ด้วย Apple Pencil แล้วแปลงเป็นเวกเตอร์"
+    },
+    {
+      "term": "Non-destructive คืออะไร?",
+      "simpleThai": "แก้รูปแบบย้อนกลับได้ ไม่ทับรูปต้นฉบับ",
+      "example": "ตัวอย่าง: ปรับแสงแล้วปิดเลเยอร์ปรับ รูปกลับเหมือนเดิม"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ใช้ Affinity ฟรีต้องมีอะไร?",
+      "choices": [
+        "บัตรเครดิต",
+        "บัญชี Canva ฟรี",
+        "Adobe ID",
+        "ไม่ต้องมีอะไร"
+      ],
+      "answer": 1,
+      "explain": "ต้องล็อกอินด้วยบัญชี Canva ฟรี"
+    },
+    {
+      "q": "งานโลโก้ที่ต้องขยายได้ไม่แตก ควรทำใน Studio ไหน?",
+      "choices": [
+        "Pixel",
+        "Vector",
+        "Layout",
+        "Sketch"
+      ],
+      "answer": 1,
+      "explain": "Vector ทำจากเส้นและรูปทรง ขยายแล้วไม่แตก"
+    },
+    {
+      "q": "ข้อใดเป็นฟีเจอร์ที่ต้องจ่าย?",
+      "choices": [
+        "Pen tool",
+        "Master pages",
+        "Generative Expand",
+        "Export PDF"
+      ],
+      "answer": 2,
+      "explain": "เครื่องมือ AI อยู่ใน Canva AI Studio ต้องมี premium"
+    }
+  ]
+}
