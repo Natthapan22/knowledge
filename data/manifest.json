@@ -1712,6 +1712,69 @@
         "UI/UX"
       ],
       "file": "data/lessons/78-figma-make-ai-prototype-webapp.json"
+    },
+    {
+      "id": "79-meta-conversions-api-capi-basics",
+      "slug": "meta-conversions-api-capi-basics",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "title": "Meta Conversions API (CAPI) มือใหม่: ส่งยอดซื้อจาก Server คู่กับ Pixel ให้แอด Facebook แม่นขึ้น",
+      "subtitle": "สรุปสั้นๆ: Conversions API ให้เซิร์ฟเวอร์เว็บเราส่งเหตุการณ์ซื้อ (Purchase) ไปให้ Meta โดยตรงคู่กับ Meta Pixel — กันข้อมูลหล่นจากเบราว์เซอร์ แต่ต้องใส่ event_id ให้ตรงกันเพื่อไม่ให้นับซ้ำ",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Meta",
+        "Conversions API",
+        "CAPI",
+        "Meta Pixel",
+        "Tracking"
+      ],
+      "file": "data/lessons/79-meta-conversions-api-capi-basics.json"
+    },
+    {
+      "id": "80-claude-agent-sdk-overview",
+      "slug": "claude-agent-sdk-overview",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "title": "Claude Agent SDK มือใหม่: เอาสมองและเครื่องมือของ Claude Code มาฝังในแอป Python/TypeScript ของเราเอง",
+      "subtitle": "สรุปสั้นๆ: Claude Agent SDK ให้เราเรียกใช้ agent loop, เครื่องมืออ่าน/แก้ไฟล์, Hooks, Subagents และ MCP แบบเดียวกับ Claude Code ในโค้ด Python หรือ TypeScript ของเรา (ต้องใช้ API key)",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Claude",
+        "Agent SDK",
+        "AI Agent",
+        "Python",
+        "TypeScript"
+      ],
+      "file": "data/lessons/80-claude-agent-sdk-overview.json"
+    },
+    {
+      "id": "81-google-merchant-center-free-listings",
+      "slug": "google-merchant-center-free-listings",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "title": "Google Merchant Center Free Listings มือใหม่: โชว์สินค้าฟรีบน Google Search, Shopping, YouTube และ Gemini",
+      "subtitle": "สรุปสั้นๆ: Free listings ใน Google Merchant Center ช่วยให้หน้าสินค้าของเราขึ้นโชว์ฟรีบน Google Search, Shopping, Images, Lens, Maps, YouTube และ Gemini — แค่ส่งข้อมูลสินค้าให้ครบและทำตามนโยบาย",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Merchant Center",
+        "Free Listings",
+        "SEO",
+        "Ecommerce",
+        "Shopping"
+      ],
+      "file": "data/lessons/81-google-merchant-center-free-listings.json"
     }
   ]
 }
