@@ -1292,6 +1292,153 @@
         "Context caching"
       ],
       "file": "data/lessons/58-gemini-api-free-tier-2027.json"
+    },
+    {
+      "id": "59-threads-api-basics",
+      "slug": "threads-api-basics",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "title": "Threads API มือใหม่: โพสต์ Threads อัตโนมัติจากโค้ด (2 ขั้น: สร้าง container แล้ว publish)",
+      "subtitle": "สรุปสั้นๆ: Threads API ของ Meta ให้แอปเราโพสต์ ตอบคอมเมนต์ และดู insights ของบัญชี Threads ตัวเองได้ — ใช้ OAuth token, โพสต์ได้ไม่เกิน 250 โพสต์ต่อ 24 ชม.",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Threads API",
+        "Meta",
+        "OAuth",
+        "Auto post",
+        "Insights"
+      ],
+      "file": "data/lessons/59-threads-api-basics.json"
+    },
+    {
+      "id": "60-x-api-pay-per-use",
+      "slug": "x-api-pay-per-use",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "title": "X API แบบจ่ายตามใช้ (Pay-per-use): เติมเครดิต ยิงเท่าไรจ่ายเท่านั้น",
+      "subtitle": "สรุปสั้นๆ: X API ตอนนี้ไม่มีแพ็กรายเดือนแบบเดิม — เติมเครดิตใน Developer Console แล้วถูกหักตามจำนวนโพสต์/ผู้ใช้ที่อ่าน หรือจำนวนครั้งที่เขียน",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "X API",
+        "Pay-per-use",
+        "Bearer token",
+        "Owned Reads",
+        "ค่าใช้จ่าย API"
+      ],
+      "file": "data/lessons/60-x-api-pay-per-use.json"
+    },
+    {
+      "id": "61-nano-banana-3-ad-creatives",
+      "slug": "nano-banana-3-ad-creatives",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "title": "Nano Banana 3 ใน Gemini: ทำรูปโฆษณา สติกเกอร์ และสไตล์แบรนด์ในไม่กี่นาที",
+      "subtitle": "สรุปสั้นๆ: Nano Banana 3 คือโมเดลสร้าง/แก้รูปตัวใหม่ของ Google (เปิด 8 ธ.ค. 2026) — เซฟสไตล์แบรนด์แล้วเรียกด้วย @ชื่อสไตล์, แก้เฉพาะวัตถุ, ทำพื้นหลังโปร่งใสได้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Nano Banana 3",
+        "Gemini",
+        "AI image",
+        "Ad creative",
+        "Custom style"
+      ],
+      "file": "data/lessons/61-nano-banana-3-ad-creatives.json"
+    },
+    {
+      "id": "62-meta-creative-diversification-andromeda",
+      "slug": "meta-creative-diversification-andromeda",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "title": "ยิงแอด Meta ยุค Andromeda: ทำครีเอทีฟให้ \"ต่างจริง\" ไม่ใช่แค่เปลี่ยนสี",
+      "subtitle": "สรุปสั้นๆ: ระบบแอด Meta (Andromeda) คัดแอดจากหลายสิบล้านตัวเหลือไม่กี่พัน และจัดกลุ่มแอดที่หน้าตาคล้ายกันเป็นครีเอทีฟเดียว — อยากเข้าถึงคนใหม่ ต้องทำแอดที่ต่างกันจริงตามกลุ่มลูกค้า",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Meta Ads",
+        "Andromeda",
+        "Creative diversification",
+        "Advantage+",
+        "Facebook Ads"
+      ],
+      "file": "data/lessons/62-meta-creative-diversification-andromeda.json"
+    },
+    {
+      "id": "63-cursor-agent-sdk",
+      "slug": "cursor-agent-sdk",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "title": "Cursor Agent SDK: สร้างบอท AI เป็นโฟลเดอร์โค้ด ทดสอบด้วย eval แล้ว deploy คำสั่งเดียว",
+      "subtitle": "สรุปสั้นๆ: Agent SDK ของ Cursor (เปิดใช้ 20 ต.ค. 2026) ให้เราเขียน agent เป็นโปรเจกต์: instructions.md = prompt, tools/ = ปุ่มที่ AI กดได้ แล้ว deploy ขึ้น Cursor หรือเซิร์ฟเวอร์ตัวเอง",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Cursor",
+        "Agent SDK",
+        "AI Agent",
+        "Evals",
+        "Automation"
+      ],
+      "file": "data/lessons/63-cursor-agent-sdk.json"
+    },
+    {
+      "id": "64-deepseek-api-v4-off-peak",
+      "slug": "deepseek-api-v4-off-peak",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🐳",
+      "title": "DeepSeek API มือใหม่: V4 Flash/Pro ราคาถูก ใช้ช่วง off-peak ลดครึ่ง และต่อกับโค้ดเดิมได้",
+      "subtitle": "สรุปสั้นๆ: DeepSeek API มี 2 โมเดลหลัก deepseek-flash และ deepseek-v4-pro (context 1M) เรียกได้ทั้งรูปแบบ OpenAI และ Anthropic — ราคานอกช่วง peak ถูกลงครึ่งหนึ่ง",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "DeepSeek",
+        "API",
+        "ประหยัด Token",
+        "Off-peak",
+        "LLM"
+      ],
+      "file": "data/lessons/64-deepseek-api-v4-off-peak.json"
+    },
+    {
+      "id": "65-google-account-at-risk-sign-in",
+      "slug": "google-account-at-risk-sign-in",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Security",
+      "accentColor": "#f87171",
+      "icon": "🛡️",
+      "title": "Google แจ้ง 'At-risk sign-in method': ทำไมวิธีล็อกอินถูกล็อก และแก้ยังไง",
+      "subtitle": "สรุปสั้นๆ: ถ้า Google สงสัยว่ามีคนแอบเพิ่มวิธีล็อกอิน จะจำกัดการใช้และติดป้าย at-risk — ไม่ยืนยันใน 30 วันจะถูกลบเอง การกู้คืนหรือเร่งเปิดใช้ต้องมี passkey หรือ security key ที่ถูกเชื่อถือแล้ว",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Account",
+        "Passkey",
+        "Security key",
+        "2FA",
+        "กันแฮ็ก"
+      ],
+      "file": "data/lessons/65-google-account-at-risk-sign-in.json"
     }
   ]
 }
