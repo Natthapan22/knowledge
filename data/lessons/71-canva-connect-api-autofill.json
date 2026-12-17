@@ -1,0 +1,241 @@
+{
+ "schemaVersion": 1,
+ "id": "71-canva-connect-api-autofill",
+ "slug": "canva-connect-api-autofill",
+ "day": 6,
+ "date": "2026-12-18",
+ "category": "API & Integrations",
+ "accentColor": "#2dd4bf",
+ "icon": "🔌",
+ "title": "Canva Connect API (Autofill) มือใหม่: เติมข้อความ/รูปลงเทมเพลต Canva อัตโนมัติ ทำรูปโปรทีละหลายสิบแบบ",
+ "subtitle": "สรุปสั้นๆ: Canva REST API (Connect) ให้แอปเราสร้างดีไซน์จาก Brand Template ด้วย POST /v1/autofills — ส่งข้อความ รูป กราฟ เข้าไป แล้วรอ job เสร็จ ต้องใช้บัญชี Canva แบบเสียเงิน",
+ "readTime": 4,
+ "level": "มือใหม่",
+ "tags": [
+  "Canva",
+  "Connect API",
+  "Autofill",
+  "Brand Template",
+  "OAuth"
+ ],
+ "tldr": [
+  "Canva REST API ใช้สร้าง/อัปโหลด/export ดีไซน์จากแอปเราเอง",
+  "Autofill = ส่งข้อมูลไปเติมช่องในเทมเพลต เป็น job แบบ async ต้องเช็กสถานะทีหลัง",
+  "ใช้ได้เมื่อแอปทำงานแทนผู้ใช้ Canva Pro/Teams/Enterprise (รวม Education, Nonprofits)"
+ ],
+ "sections": [
+  {
+   "id": "short-summary",
+   "heading": "สรุปสั้นๆ: มันคืออะไร",
+   "summary": "เข้าใจใน 1 นาที",
+   "blocks": [
+    {
+     "type": "paragraphs",
+     "items": [
+      "<b>สรุปสั้นๆ:</b> Canva มี REST API (เรียกว่า Connect API) ให้แอปของเราคุยกับ Canva ได้ เช่น อัปโหลดรูป สร้างดีไซน์ และ export งานกลับมา",
+      "ฟีเจอร์ที่คนทำการตลาดชอบคือ <b>Autofill</b>: ทำเทมเพลตไว้ 1 แบบ แล้วส่งชื่อสินค้า ราคา รูป เข้าไปทีละแถว ได้ดีไซน์ใหม่ออกมาเรื่อยๆ"
+     ]
+    },
+    {
+     "type": "analogy",
+     "title": "เปรียบง่ายๆ",
+     "text": "เหมือนจดหมายเวียนใน Word: ทำแบบฟอร์มไว้ครั้งเดียว มีช่อง {ชื่อ} {ราคา} แล้วให้คอมเติมชื่อแต่ละคนให้เอง"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "ทำงานยังไง ทีละขั้น",
+   "summary": "ขั้นตอนแบบง่าย",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "title": "ขั้นที่ 1",
+       "text": "สร้างแอปใน Canva Developer Portal และขอ access token แบบ OAuth (scope ที่ต้องใช้: design:content:write)"
+      },
+      {
+       "title": "ขั้นที่ 2",
+       "text": "ทำ Brand Template ใน Canva ที่มีช่องข้อมูล (data fields) เช่น ข้อความ รูป กราฟ ตาราง"
+      },
+      {
+       "title": "ขั้นที่ 3",
+       "text": "เรียก Get brand template dataset เพื่อดูชื่อช่องจริงก่อน (ชื่อผิด = ถูกข้ามเงียบๆ)"
+      },
+      {
+       "title": "ขั้นที่ 4",
+       "text": "ส่ง POST https://api.canva.com/rest/v1/autofills พร้อม brand_template_id และ data"
+      },
+      {
+       "title": "ขั้นที่ 5",
+       "text": "Autofill เป็น job แบบ async: เช็กผลด้วย Get design autofill job แล้วค่อย export เป็นรูป"
+      }
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "Canva ระบุว่า Autofill ใช้ได้เมื่อแอปทำแทนผู้ใช้ Canva Pro/Teams/Enterprise (รวม Education, Nonprofits) และจะมี usage limits ในอนาคต — ถ้าโควตาฟรีหมดจะได้ error quota_exceeded API ที่ติดป้าย Preview อาจเปลี่ยนแบบไม่แจ้ง ไม่ควรใช้ production และเก็บ token เป็นความลับ ห้ามใส่ในโค้ดที่ขึ้น GitHub",
+     "title": "ระวังก่อนใช้จริง"
+    }
+   ]
+  },
+  {
+   "id": "use-2027",
+   "heading": "ใช้ยังไงในปี 2027",
+   "summary": "งาน รายได้เสริม ร้านเติมเกม",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "2027: Canva ระบุว่าจะมี usage limits ของ Autofill ในอนาคต (ยังไม่ประกาศตัวเลขในหน้าที่เปิดอ่าน) — ออกแบบระบบให้ทำทีละน้อยและจัดการ error 429",
+      "งาน: ทำรูปโปรรายวันจากไฟล์ราคา (CSV) อัตโนมัติ แทนการพิมพ์แก้ทีละรูป",
+      "รายได้เสริม: รับทำระบบ “ใส่ข้อมูล ได้รูปโพสต์” ให้ร้านที่มี Canva Pro อยู่แล้ว",
+      "ร้านเติมเกม: เทมเพลต 1 แบบ ต่อเกม เติมชื่อแพ็ก/ราคา (ตัวเลขตัวอย่างต้องเปลี่ยนเป็นราคาจริงจากระบบ) ได้รูปครบทุกเกม — ให้คนตรวจก่อนโพสต์ทุกครั้ง"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qa-easy",
+   "heading": "Q&A ง่ายๆ",
+   "summary": "คำถามที่คนถามบ่อย",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Canva Connect API คืออะไร?",
+       "text": "REST API ให้แอปเราสร้าง/อัปโหลด/export ดีไซน์ Canva — ตัวอย่าง: ระบบหลังบ้านสร้างรูปโปรเอง"
+      },
+      {
+       "title": "Autofill คืออะไร?",
+       "text": "เติมข้อมูลลงช่องในเทมเพลต ได้ดีไซน์ใหม่ — ตัวอย่าง: ชื่อแพ็ก + ราคา + รูปเกม"
+      },
+      {
+       "title": "ใช้ endpoint ไหน?",
+       "text": "POST https://api.canva.com/rest/v1/autofills — ตัวอย่าง: ส่ง brand_template_id + data"
+      },
+      {
+       "title": "ต้องใช้ Canva ฟรีได้ไหม?",
+       "text": "Autofill ต้องเป็น Pro/Teams/Enterprise (รวม Education, Nonprofits) — ตัวอย่าง: บัญชีฟรีอาจได้ permission_denied"
+      },
+      {
+       "title": "ส่งชื่อช่องผิดเกิดอะไร?",
+       "text": "ถูกข้ามเงียบๆ ไม่ error — ตัวอย่าง: เช็กด้วย Get dataset ก่อนเสมอ"
+      },
+      {
+       "title": "rate limit เท่าไร?",
+       "text": "แอปแทนผู้ใช้ 60 ครั้ง/นาที/ผู้ใช้; service app 100 ครั้ง/นาที — ตัวอย่าง: ทำ 200 รูป ต้องแบ่งรอบ"
+      },
+      {
+       "title": "ทำไมต้องรอ?",
+       "text": "เป็น job แบบ async ต้องเช็กสถานะด้วย Get design autofill job — ตัวอย่าง: วนเช็กทุกไม่กี่วินาที"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start-today",
+   "heading": "เริ่มได้วันนี้",
+   "summary": "3 อย่างทำได้เลย",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "อ่านหน้า About Canva's REST APIs และ Create design autofill job",
+      "ทำ Brand Template 1 แบบ มีช่อง ชื่อแพ็ก/ราคา/รูป",
+      "ลองรัน starter kit ของ Canva ในเครื่องตัวเอง (ไม่ใช่เครื่องงาน) ด้วยบัญชีทดสอบ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "heading": "แหล่งที่มา",
+   "summary": "ลิงก์ที่เปิดอ่านจริง",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "https://www.canva.dev/docs/connect/",
+      "https://www.canva.dev/docs/connect/api-reference/autofills/create-design-autofill-job/"
+     ]
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Canva Connect API คืออะไร?",
+   "simpleThai": "REST API ให้แอปเราสร้าง/อัปโหลด/export ดีไซน์ Canva",
+   "example": "ตัวอย่าง: ระบบหลังบ้านสร้างรูปโปรเอง"
+  },
+  {
+   "term": "Autofill คืออะไร?",
+   "simpleThai": "เติมข้อมูลลงช่องในเทมเพลต ได้ดีไซน์ใหม่",
+   "example": "ตัวอย่าง: ชื่อแพ็ก + ราคา + รูปเกม"
+  },
+  {
+   "term": "ใช้ endpoint ไหน?",
+   "simpleThai": "POST https://api.canva.com/rest/v1/autofills",
+   "example": "ตัวอย่าง: ส่ง brand_template_id + data"
+  },
+  {
+   "term": "ต้องใช้ Canva ฟรีได้ไหม?",
+   "simpleThai": "Autofill ต้องเป็น Pro/Teams/Enterprise (รวม Education, Nonprofits)",
+   "example": "ตัวอย่าง: บัญชีฟรีอาจได้ permission_denied"
+  },
+  {
+   "term": "ส่งชื่อช่องผิดเกิดอะไร?",
+   "simpleThai": "ถูกข้ามเงียบๆ ไม่ error",
+   "example": "ตัวอย่าง: เช็กด้วย Get dataset ก่อนเสมอ"
+  },
+  {
+   "term": "rate limit เท่าไร?",
+   "simpleThai": "แอปแทนผู้ใช้ 60 ครั้ง/นาที/ผู้ใช้; service app 100 ครั้ง/นาที",
+   "example": "ตัวอย่าง: ทำ 200 รูป ต้องแบ่งรอบ"
+  },
+  {
+   "term": "ทำไมต้องรอ?",
+   "simpleThai": "เป็น job แบบ async ต้องเช็กสถานะด้วย Get design autofill job",
+   "example": "ตัวอย่าง: วนเช็กทุกไม่กี่วินาที"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Autofill ใช้ HTTP method อะไร?",
+   "choices": [
+    "GET",
+    "POST",
+    "DELETE",
+    "PATCH"
+   ],
+   "answer": 1,
+   "explain": "POST /rest/v1/autofills"
+  },
+  {
+   "q": "ถ้าใส่ชื่อ data field ที่ไม่มีในเทมเพลต?",
+   "choices": [
+    "error ทันที",
+    "ถูกข้ามเงียบๆ",
+    "สร้างช่องใหม่ให้",
+    "ลบเทมเพลต"
+   ],
+   "answer": 1,
+   "explain": "Docs ระบุว่า silently skipped"
+  },
+  {
+   "q": "scope ของแอปที่ทำแทนผู้ใช้คือ?",
+   "choices": [
+    "design:content:write",
+    "ads:write",
+    "user:delete",
+    "ไม่ต้องใช้ scope"
+   ],
+   "answer": 0,
+   "explain": "ตามหน้า API reference"
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "schemaVersion": 1,
+ "id": "70-tiktok-symphony-agent-video-ads",
+ "slug": "tiktok-symphony-agent-video-ads",
+ "day": 6,
+ "date": "2026-12-18",
+ "category": "Graphic & Video",
+ "accentColor": "#fb923c",
+ "icon": "🎨",
+ "title": "TikTok Symphony Agent มือใหม่: ให้ AI ทำคลิปโฆษณาแนว TikTok จาก brief ถึงคลิปจริง",
+ "subtitle": "สรุปสั้นๆ: Symphony Agent ใน Symphony Creative Studio รับรูปสินค้า+จุดขาย แล้วทำ brief → storyboard → คลิปโฆษณาให้ แก้ได้ด้วยการพิมพ์ แล้วส่งเข้า TikTok Ads Manager ได้",
+ "readTime": 4,
+ "level": "มือใหม่",
+ "tags": [
+  "TikTok",
+  "Symphony",
+  "AI Video",
+  "Ads Creative",
+  "Seedance"
+ ],
+ "tldr": [
+  "Symphony = ชุดเครื่องมือ AI ทำแอดของ TikTok (Creative Studio, Automation, API)",
+  "Agent พาเดิน: product brief → insight report → storyboard → คลิป (TikTok ระบุว่าคลิป 15 วิใช้ราว 5 นาที)",
+  "สิทธิ์ใช้ Agent ขึ้นกับยอดใช้จ่ายโฆษณาของบัญชี Ads Manager ที่ผูกไว้ และคลิปถูกติดป้าย AI-generated"
+ ],
+ "sections": [
+  {
+   "id": "short-summary",
+   "heading": "สรุปสั้นๆ: มันคืออะไร",
+   "summary": "เข้าใจใน 1 นาที",
+   "blocks": [
+    {
+     "type": "paragraphs",
+     "items": [
+      "<b>สรุปสั้นๆ:</b> TikTok Symphony คือชุดเครื่องมือ AI สำหรับทำครีเอทีฟโฆษณาของ TikTok for Business ส่วน <b>Symphony Agent</b> คือผู้ช่วยแบบแชตที่พาเราจากไอเดียไปจนได้คลิปโฆษณาแนว TikTok",
+      "หน้า Help ของ TikTok (อัปเดต พ.ย. 2026) บอกว่าทำคลิป 15 วิได้ในราว 5 นาที และทำได้ครั้งละสูงสุด 3 เวอร์ชันไว้เทส A/B",
+      "TikTok Blog ระบุว่าผลงานจาก Creative Studio จะถูกติดป้าย “AI-generated”"
+     ]
+    },
+    {
+     "type": "analogy",
+     "title": "เปรียบง่ายๆ",
+     "text": "เหมือนจ้างทีมตัดต่อที่ดูแอดฮิตบน TikTok มาทั้งวัน: เราบอกว่าขายอะไร ใครซื้อ อยากได้โทนไหน ทีมร่าง storyboard มาให้ดู เราติ ก็แก้ให้ใหม่"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "ทำงานยังไง ทีละขั้น",
+   "summary": "ขั้นตอนแบบง่าย",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "title": "ขั้นที่ 1",
+       "text": "เข้า Symphony Creative Studio ผ่านคอมด้วยบัญชี TikTok for Business แล้วกดเมนู Agent ทางซ้าย"
+      },
+      {
+       "title": "ขั้นที่ 2",
+       "text": "เลือกแรงบันดาลใจ: เทรนด์แอดยอดนิยม, เทมเพลต TikTok, คลิป/รูปอ้างอิงของเรา หรือพิมพ์เอง"
+      },
+      {
+       "title": "ขั้นที่ 3",
+       "text": "ใส่ข้อมูล: รูปสินค้า จุดขาย กลุ่มเป้าหมาย โทนแบรนด์ และข้อห้าม เช่น “ไม่มีคน”"
+      },
+      {
+       "title": "ขั้นที่ 4",
+       "text": "ตรวจ brief → insight report → storyboard → คลิป แก้ได้ทั้งพิมพ์สั่ง (AI Edit) หรือปรับใน side panel"
+      },
+      {
+       "title": "ขั้นที่ 5",
+       "text": "พอใจแล้ว Export หรือ sync เข้า TikTok Ads Manager (มี Auto Mode ข้ามขั้นตรวจได้ แต่มือใหม่ควรใช้ Manual)"
+      }
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "Agent ไม่ได้เปิดให้ทุกบัญชี — TikTok ระบุว่าสิทธิ์ขึ้นกับ ad spend ของบัญชี Ads Manager ที่ผูกไว้ ภาพ/ข้อความผิดนโยบายจะถูกบล็อกก่อนสร้าง และหน้าคนในรูปสินค้าจะถูก flag ให้ตรวจ AI ทำแล้วต้องให้คนเช็กความถูกต้องทุกครั้งก่อนลงแอด",
+     "title": "ระวังก่อนใช้จริง"
+    }
+   ]
+  },
+  {
+   "id": "use-2027",
+   "heading": "ใช้ยังไงในปี 2027",
+   "summary": "งาน รายได้เสริม ร้านเติมเกม",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "อัปเดตที่ควรรู้: บทความ gradezilla.org (15 พ.ย. 2026) รายงานว่า TikTok ประกาศ 8 พ.ย. 2026 ให้ Agent ใช้โมเดล Dreamina Seedance 2.5 ทำคลิปได้ถึง 30 วิ และใส่ reference ได้ถึง 50 ไฟล์ — เป็นข้อมูลจากบทความภายนอก ยังไม่ได้เปิดประกาศต้นฉบับ ให้เช็กในบัญชีจริงก่อน",
+      "งาน: ทำคลิปแนวตั้งหลายเวอร์ชันไว้เทส hook (ครั้งละ 3 เวอร์ชัน) แทนการถ่ายใหม่ทุกครั้ง",
+      "รายได้เสริม: รับทำคลิปแอด TikTok ให้ร้านค้าเล็กๆ แต่ต้องบอกลูกค้าตรงๆ ว่าเป็นคลิป AI และมีป้าย AI-generated",
+      "ร้านเติมเกม: ใส่ภาพหน้าเว็บ/ขั้นตอนเติม + จุดขาย (เช่น เติมไว ปลอดภัย) แล้วตั้งข้อห้าม “ห้ามอ้างเรื่องที่ไม่จริง” — ห้ามใช้ภาพตัวละครเกมที่ไม่มีสิทธิ์"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qa-easy",
+   "heading": "Q&A ง่ายๆ",
+   "summary": "คำถามที่คนถามบ่อย",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Symphony คืออะไร?",
+       "text": "ชุด AI ทำครีเอทีฟโฆษณาของ TikTok for Business — ตัวอย่าง: Creative Studio, Automation, API"
+      },
+      {
+       "title": "Symphony Agent ทำอะไร?",
+       "text": "พาจากไอเดียเป็นคลิปแอด ผ่าน brief → storyboard → คลิป — ตัวอย่าง: ใส่รูปสินค้า ได้คลิป 15 วิ"
+      },
+      {
+       "title": "ทุกคนใช้ Agent ได้ไหม?",
+       "text": "ไม่ — ขึ้นกับ ad spend ของบัญชี Ads Manager ที่ผูก — ตัวอย่าง: บัญชีใหม่อาจยังไม่เห็นเมนู Agent"
+      },
+      {
+       "title": "แก้คลิปยังไง?",
+       "text": "พิมพ์สั่งใน AI Edit หรือแก้ใน side panel — ตัวอย่าง: “เปลี่ยน CTA เป็น สั่งเลย”"
+      },
+      {
+       "title": "Auto Mode คืออะไร?",
+       "text": "ข้ามขั้นตรวจ brief/storyboard แล้วทำคลิปเลย — ตัวอย่าง: ใช้เมื่อคุ้นแล้ว"
+      },
+      {
+       "title": "Agent ก๊อปแอดคนอื่นไหม?",
+       "text": "TikTok ระบุว่าวิเคราะห์ hook/เรื่องเล่า/CTA แล้วสร้างใหม่ ไม่ได้ก๊อป — ตัวอย่าง: ได้โครงคล้ายแอดฮิต แต่ภาพใหม่"
+      },
+      {
+       "title": "คลิปมีป้ายอะไรไหม?",
+       "text": "ผลงาน Creative Studio ติดป้าย AI-generated — ตัวอย่าง: คนดูจะเห็นว่าเป็นคลิป AI"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start-today",
+   "heading": "เริ่มได้วันนี้",
+   "summary": "3 อย่างทำได้เลย",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "อ่านหน้า About Symphony Agent ให้จบ (5 นาที)",
+      "เตรียมรูปสินค้า 3 รูป + จุดขาย 3 ข้อ + ข้อห้าม 2 ข้อ",
+      "ลองเข้า Creative Studio ดูว่าบัญชีเห็นเมนู Agent ไหม (ยังไม่ต้องลงเงิน)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "heading": "แหล่งที่มา",
+   "summary": "ลิงก์ที่เปิดอ่านจริง",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "https://ads.tiktok.com/help/article/about-symphony-agent-in-symphony-creative-studio",
+      "https://ads.tiktok.com/business/en/blog/tiktok-symphony-ai-creative-suite",
+      "https://gradezilla.org/tiktok-symphony-creative-studio/"
+     ]
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Symphony คืออะไร?",
+   "simpleThai": "ชุด AI ทำครีเอทีฟโฆษณาของ TikTok for Business",
+   "example": "ตัวอย่าง: Creative Studio, Automation, API"
+  },
+  {
+   "term": "Symphony Agent ทำอะไร?",
+   "simpleThai": "พาจากไอเดียเป็นคลิปแอด ผ่าน brief → storyboard → คลิป",
+   "example": "ตัวอย่าง: ใส่รูปสินค้า ได้คลิป 15 วิ"
+  },
+  {
+   "term": "ทุกคนใช้ Agent ได้ไหม?",
+   "simpleThai": "ไม่ — ขึ้นกับ ad spend ของบัญชี Ads Manager ที่ผูก",
+   "example": "ตัวอย่าง: บัญชีใหม่อาจยังไม่เห็นเมนู Agent"
+  },
+  {
+   "term": "แก้คลิปยังไง?",
+   "simpleThai": "พิมพ์สั่งใน AI Edit หรือแก้ใน side panel",
+   "example": "ตัวอย่าง: “เปลี่ยน CTA เป็น สั่งเลย”"
+  },
+  {
+   "term": "Auto Mode คืออะไร?",
+   "simpleThai": "ข้ามขั้นตรวจ brief/storyboard แล้วทำคลิปเลย",
+   "example": "ตัวอย่าง: ใช้เมื่อคุ้นแล้ว"
+  },
+  {
+   "term": "Agent ก๊อปแอดคนอื่นไหม?",
+   "simpleThai": "TikTok ระบุว่าวิเคราะห์ hook/เรื่องเล่า/CTA แล้วสร้างใหม่ ไม่ได้ก๊อป",
+   "example": "ตัวอย่าง: ได้โครงคล้ายแอดฮิต แต่ภาพใหม่"
+  },
+  {
+   "term": "คลิปมีป้ายอะไรไหม?",
+   "simpleThai": "ผลงาน Creative Studio ติดป้าย AI-generated",
+   "example": "ตัวอย่าง: คนดูจะเห็นว่าเป็นคลิป AI"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "ขั้นตอนของ Symphony Agent เรียงถูกข้อไหน?",
+   "choices": [
+    "คลิป → brief → storyboard",
+    "brief → insight report → storyboard → คลิป",
+    "storyboard → brief → คลิป",
+    "คลิปเลยไม่มีขั้น"
+   ],
+   "answer": 1,
+   "explain": "Help ระบุ brief, insight report, storyboard แล้วคลิป"
+  },
+  {
+   "q": "สิทธิ์ใช้ Agent ขึ้นกับอะไร?",
+   "choices": [
+    "จำนวนผู้ติดตาม",
+    "ยอดใช้จ่ายโฆษณาของบัญชี Ads Manager ที่ผูก",
+    "จำนวนคลิปที่โพสต์",
+    "ไม่มีเงื่อนไข"
+   ],
+   "answer": 1,
+   "explain": "Availability ขึ้นกับ ad spend"
+  },
+  {
+   "q": "ทำเวอร์ชันไว้เทส A/B ได้ครั้งละกี่คลิป?",
+   "choices": [
+    "1",
+    "3",
+    "10",
+    "50"
+   ],
+   "answer": 1,
+   "explain": "Help ระบุสูงสุด 3 เวอร์ชันต่อครั้ง"
+  }
+ ]
+}
