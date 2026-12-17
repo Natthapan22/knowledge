@@ -893,6 +893,48 @@
         "Commercial Use"
       ],
       "file": "data/lessons/39-adobe-firefly-ad-creatives.json"
+    },
+    {
+      "id": "40-google-ads-api-basics",
+      "slug": "google-ads-api-basics",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "📊",
+      "title": "Google Ads API มือใหม่: ดึงรายงานแคมเปญอัตโนมัติด้วย GAQL",
+      "subtitle": "สรุปสั้นๆ: ช่องทางให้โค้ดคุยกับบัญชี Google Ads — ดึงยอด จัดการแคมเปญ โดยไม่ต้องคลิกในหน้าเว็บ",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Ads API",
+        "GAQL",
+        "OAuth 2.0",
+        "Service Account",
+        "Reporting"
+      ],
+      "file": "data/lessons/40-google-ads-api-basics.json"
+    },
+    {
+      "id": "41-google-search-console-seo-basics",
+      "slug": "google-search-console-seo-basics",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "🔎",
+      "title": "Google Search Console มือใหม่: ดูว่าคนค้นอะไรเจอเว็บเรา (SEO ฟรี)",
+      "subtitle": "สรุปสั้นๆ: เครื่องมือฟรีของ Google บอกว่าเว็บเราโผล่ในผลค้นหากี่ครั้ง คนพิมพ์คำไหน และหน้าไหนมีปัญหา",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Search Console",
+        "SEO",
+        "Sitemap",
+        "Organic Traffic",
+        "Google Search"
+      ],
+      "file": "data/lessons/41-google-search-console-seo-basics.json"
     }
   ]
 }
