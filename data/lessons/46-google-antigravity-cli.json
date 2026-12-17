@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "id": "46-google-antigravity-cli",
+  "slug": "google-antigravity-cli",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "🛸",
+  "title": "Google Antigravity มือใหม่: ตัวแทน Gemini CLI ที่ต้องย้ายไปใช้ในปี 2027",
+  "subtitle": "สรุปสั้นๆ: Google เลิกให้คนทั่วไปใช้ Gemini CLI แล้ว (ตั้งแต่ 18 มิ.ย. 2026) และย้ายทุกอย่างไป Antigravity — แพลตฟอร์ม AI agent ที่มีทั้งแอป, CLI, IDE และ SDK",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Google Antigravity",
+    "Gemini CLI",
+    "AI Agent",
+    "CLI",
+    "Migration"
+  ],
+  "tldr": [
+    "Gemini CLI หยุดให้บริการบัญชีฟรี/AI Pro/Ultra ตั้งแต่ 18 มิ.ย. 2026 — ตัวแทนคือ Antigravity CLI",
+    "Antigravity มี 4 ทาง: App (คุมหลาย agent), CLI (เทอร์มินัล), IDE, SDK (Python)",
+    "ฟีเจอร์หลักที่ยกมา: Agent Skills, Hooks, Subagents และ Extensions (กลายเป็น plugins)"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ของใหม่แทนของเก่า",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Antigravity คือแพลตฟอร์ม AI agent ของ Google ที่ให้ AI วางแผน เขียน และเช็กโค้ดให้ — มาแทน Gemini CLI สำหรับคนใช้ฟรีและคนใช้ AI Pro/Ultra",
+            "ทำไมสำคัญ: ถ้ายังจำวิธีใช้ Gemini CLI แบบเดิม ปี 2027 จะเจอว่าบัญชีส่วนตัวใช้ไม่ได้แล้ว ต้องย้ายมาที่นี่"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนร้านย้ายสาขา: เมนูเด็ด (Skills, Hooks, Subagents) ยังอยู่ แต่ต้องไปกินที่ร้านใหม่ และร้านใหม่มีโต๊ะเยอะขึ้น (รันหลาย agent พร้อมกัน)"
+        }
+      ]
+    },
+    {
+      "id": "what-changed",
+      "heading": "เกิดอะไรขึ้น ทีละขั้น",
+      "summary": "ไทม์ไลน์จาก Google",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. 19 พ.ค. 2026",
+              "text": "Google ประกาศย้าย Gemini CLI ไป Antigravity CLI และเปิดให้ทุกคนใช้ Antigravity CLI ตั้งแต่วันนั้น"
+            },
+            {
+              "title": "2. 18 มิ.ย. 2026",
+              "text": "Gemini CLI และส่วนเสริม IDE ของ Gemini Code Assist หยุดรับคำขอจากบัญชีฟรี, Google AI Pro และ Ultra"
+            },
+            {
+              "title": "3. ใครยังใช้ Gemini CLI ได้",
+              "text": "องค์กรที่มี license Gemini Code Assist Standard/Enterprise และคนที่ใช้ API key แบบเสียเงิน"
+            },
+            {
+              "title": "4. ตอนนี้ (ธ.ค. 2026)",
+              "text": "หน้าเว็บ geminicli.com เขียนชัดว่า Gemini CLI ถูกแทนด้วย Antigravity และแนะนำ gemini-api ถ้าแค่อยากเรียก Gemini API จากเทอร์มินัล"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "heading": "Antigravity มีอะไรบ้าง",
+      "summary": "4 ทางเข้า",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Antigravity App",
+              "text": "ศูนย์คุมหลาย agent พร้อมกัน จัดเป็น Project และตั้งข้อความตามเวลาได้ (ตามหน้าเว็บ Google)"
+            },
+            {
+              "title": "Antigravity CLI",
+              "text": "ใช้ในเทอร์มินัล สร้างด้วยภาษา Go เร็วขึ้น สั่ง agent ทำงานเบื้องหลังได้ไม่ล็อกหน้าจอ"
+            },
+            {
+              "title": "Antigravity IDE",
+              "text": "โปรแกรมเขียนโค้ดเต็มตัว มี agent manager และ artifacts"
+            },
+            {
+              "title": "Antigravity SDK",
+              "text": "เขียนสคริปต์ Python สร้าง agent ของเราเองบน harness ของ Antigravity"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "คำสั่ง",
+          "text": "บทความของ traversaal.ai (ไม่ใช่ Google) ระบุว่า Antigravity CLI เรียกด้วยคำสั่ง agy ส่วน gemini ยังเป็นของสายองค์กร — ให้เช็กในเอกสารทางการตอนติดตั้งจริง"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "heading": "เทียบของเก่า vs ของใหม่",
+      "summary": "อะไรเปลี่ยน",
+      "blocks": [
+        {
+          "type": "compare",
+          "title": "Gemini CLI vs Antigravity CLI",
+          "left": {
+            "title": "Gemini CLI (เดิม)",
+            "items": [
+              "open source",
+              "บัญชีฟรีเคยได้ 1,000 requests/วัน (ตามหน้า quota เดิม)",
+              "ใช้ GEMINI.md เป็นไฟล์บอกบริบท",
+              "ตอนนี้เหลือสายองค์กร/API key เสียเงิน"
+            ]
+          },
+          "right": {
+            "title": "Antigravity CLI (ใหม่)",
+            "items": [
+              "ใช้ได้ทุกคน (Google ระบุว่า available at no charge)",
+              "รันหลาย agent เบื้องหลัง",
+              "ใช้ harness เดียวกับ Antigravity 2.0 desktop",
+              "ฟีเจอร์ไม่เท่ากัน 1:1 ตอนเริ่ม (Google บอกเอง)"
+            ]
+          }
+        },
+        {
+          "type": "warning",
+          "title": "ระวังบทความเก่า",
+          "text": "คลิป/บทความสอน Gemini CLI แบบใช้บัญชีฟรี ส่วนใหญ่ล้าสมัยแล้ว อ่านแล้วอย่าเพิ่งทำตาม"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน dev: ใช้ Antigravity เป็นตัวเลือกเสริม Cursor/Codex สำหรับงานใหญ่ เช่น ให้ agent หลายตัวช่วย refactor หรือค้นข้อมูลหลายเรื่องพร้อมกัน แล้วเราตรวจผลเอง",
+            "ร้านเติมเกม: ใช้ App ตั้งงานตามเวลา เช่น ให้ agent สรุปไฟล์รายงานยอดเป็นภาษาไทยทุกเช้า (ใช้ข้อมูลที่เรามีอยู่แล้ว ไม่แตะบัญชีโฆษณา)",
+            "รายได้เสริม: รับช่วยทีมเล็กย้ายจาก Gemini CLI มา Antigravity (ย้าย skills/hooks/extensions ไปเป็น plugins)",
+            "ประกาศที่พบ: ไม่เจอวันเปลี่ยนแปลงเฉพาะปี 2027 ในโพสต์ทางการ — ที่แน่ชัดคือ Gemini CLI ฝั่งบุคคลจบไปแล้วตั้งแต่ปี 2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Antigravity คืออะไร?",
+              "text": "แพลตฟอร์ม AI agent ของ Google มี App, CLI, IDE, SDK — ตัวอย่าง: สั่งให้ agent เขียนหน้าเว็บแล้วเช็กเอง"
+            },
+            {
+              "title": "Gemini CLI ใช้ไม่ได้แล้วเหรอ?",
+              "text": "บัญชีฟรี/AI Pro/Ultra ใช้ไม่ได้ตั้งแต่ 18 มิ.ย. 2026 — ตัวอย่าง: องค์กรที่มี license Standard/Enterprise ยังใช้ได้"
+            },
+            {
+              "title": "ต้องจ่ายเงินไหม?",
+              "text": "หน้าเว็บ Antigravity เขียนว่า available at no charge — ตัวอย่าง: เริ่มลองได้ด้วยบัญชี Google ก่อน ลิมิตให้ดูในแอป"
+            },
+            {
+              "title": "Skills กับ Hooks ที่เคยทำ ย้ายได้ไหม?",
+              "text": "Google บอกว่า CLI ใหม่เก็บ Agent Skills, Hooks, Subagents และ Extensions (เป็น plugins) — ตัวอย่าง: SKILL.md ที่ใช้อยู่เอาไปปรับใช้ต่อได้"
+            },
+            {
+              "title": "Antigravity CLI ต่างจาก Cursor ยังไง?",
+              "text": "CLI อยู่ในเทอร์มินัล เน้นรันหลาย agent เบื้องหลัง — ตัวอย่าง: Cursor แก้ไฟล์ตรงหน้า, Antigravity ปล่อยงานยาวให้วิ่งเอง"
+            },
+            {
+              "title": "SDK เอาไว้ทำอะไร?",
+              "text": "เขียน Python สร้าง agent ของเราเอง — ตัวอย่าง: สคริปต์ให้ agent ตรวจโค้ดก่อน merge"
+            },
+            {
+              "title": "ถ้าแค่อยากยิง Gemini API จากเทอร์มินัล?",
+              "text": "geminicli.com แนะนำ gemini-api — ตัวอย่าง: สคริปต์ถาม-ตอบสั้นๆ ไม่ต้องใช้ agent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "อ่านโพสต์ทางการของ Google เรื่องย้าย Gemini CLI ไป Antigravity CLI",
+            "เปิด antigravity.google ดูว่าอยากเริ่มจาก App หรือ CLI",
+            "ลิสต์ skills/hooks ที่ใช้อยู่ ว่าตัวไหนอยากย้ายไปลองก่อน"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+            "https://antigravity.google/",
+            "https://geminicli.com/",
+            "https://google-gemini.github.io/gemini-cli/docs/quota-and-pricing.html",
+            "https://blog.traversaal.ai/gemini-cli-vs-antigravity-cli-vs-gemini-api-cli-which-google-terminal-tool-for-w/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Antigravity คืออะไร?",
+      "simpleThai": "แพลตฟอร์ม AI agent ของ Google มี App, CLI, IDE, SDK",
+      "example": "ตัวอย่าง: สั่งให้ agent เขียนหน้าเว็บแล้วเช็กเอง"
+    },
+    {
+      "term": "Gemini CLI ใช้ไม่ได้แล้วเหรอ?",
+      "simpleThai": "บัญชีฟรี/AI Pro/Ultra ใช้ไม่ได้ตั้งแต่ 18 มิ.ย. 2026",
+      "example": "ตัวอย่าง: องค์กรที่มี license Standard/Enterprise ยังใช้ได้"
+    },
+    {
+      "term": "ต้องจ่ายเงินไหม?",
+      "simpleThai": "หน้าเว็บ Antigravity เขียนว่า available at no charge",
+      "example": "ตัวอย่าง: เริ่มลองได้ด้วยบัญชี Google ก่อน ลิมิตให้ดูในแอป"
+    },
+    {
+      "term": "Skills กับ Hooks ที่เคยทำ ย้ายได้ไหม?",
+      "simpleThai": "Google บอกว่า CLI ใหม่เก็บ Agent Skills, Hooks, Subagents และ Extensions (เป็น plugins)",
+      "example": "ตัวอย่าง: SKILL.md ที่ใช้อยู่เอาไปปรับใช้ต่อได้"
+    },
+    {
+      "term": "Antigravity CLI ต่างจาก Cursor ยังไง?",
+      "simpleThai": "CLI อยู่ในเทอร์มินัล เน้นรันหลาย agent เบื้องหลัง",
+      "example": "ตัวอย่าง: Cursor แก้ไฟล์ตรงหน้า, Antigravity ปล่อยงานยาวให้วิ่งเอง"
+    },
+    {
+      "term": "SDK เอาไว้ทำอะไร?",
+      "simpleThai": "เขียน Python สร้าง agent ของเราเอง",
+      "example": "ตัวอย่าง: สคริปต์ให้ agent ตรวจโค้ดก่อน merge"
+    },
+    {
+      "term": "ถ้าแค่อยากยิง Gemini API จากเทอร์มินัล?",
+      "simpleThai": "geminicli.com แนะนำ gemini-api",
+      "example": "ตัวอย่าง: สคริปต์ถาม-ตอบสั้นๆ ไม่ต้องใช้ agent"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Gemini CLI หยุดให้บริการบัญชีฟรี/AI Pro/Ultra เมื่อไร?",
+      "choices": [
+        "1 ม.ค. 2026",
+        "18 มิ.ย. 2026",
+        "31 ธ.ค. 2027",
+        "ยังไม่หยุด"
+      ],
+      "answer": 1,
+      "explain": "Google Developers Blog ระบุวันที่ 18 มิ.ย. 2026"
+    },
+    {
+      "q": "ข้อไหนไม่ใช่ส่วนของ Antigravity?",
+      "choices": [
+        "App",
+        "CLI",
+        "SDK",
+        "Gemini Code Assist for GitHub"
+      ],
+      "answer": 3,
+      "explain": "Gemini Code Assist for GitHub เป็นของเดิม และไม่รับติดตั้งใหม่ตั้งแต่ 18 มิ.ย. 2026"
+    },
+    {
+      "q": "Extensions ของ Gemini CLI กลายเป็นอะไรใน Antigravity CLI?",
+      "choices": [
+        "Themes",
+        "Plugins",
+        "Widgets",
+        "ไม่มีแล้ว"
+      ],
+      "answer": 1,
+      "explain": "Google ระบุว่า Extensions มาเป็น Antigravity plugins"
+    }
+  ]
+}

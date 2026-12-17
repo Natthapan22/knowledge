@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "48-amazon-creators-api-basics",
+  "slug": "amazon-creators-api-basics",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "📦",
+  "title": "Amazon Creators API มือใหม่: API ใหม่แทน PA-API ดึงข้อมูลสินค้าทำลิงก์ Affiliate",
+  "subtitle": "สรุปสั้นๆ: PA-API 5.0 ถูกปิดไปแล้วเมื่อ 15 พ.ค. 2026 ตอนนี้ API ทางการของ Amazon Associates คือ Creators API — ใช้ OAuth 2.0 แทน AWS key และต้องมียอดขายจริงก่อนถึงจะสมัครได้",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Amazon",
+    "Creators API",
+    "PA-API",
+    "Affiliate",
+    "OAuth 2.0"
+  ],
+  "tldr": [
+    "Creators API ทำได้เหมือน PA-API 5.0 (ค้นสินค้า ดึงข้อมูลสินค้า) แต่ล็อกอินแบบ OAuth 2.0",
+    "key เก่าของ PA-API ใช้ไม่ได้ ต้องสร้าง Credential ใหม่ใน Associates Central",
+    "ต้องเป็น Associate ที่ผ่านการอนุมัติและมียอดขายที่เข้าเงื่อนไขก่อน"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "API สินค้าของ Amazon รุ่นใหม่",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Creators API คือช่องทางทางการให้เว็บ/แอปของเราดึงชื่อสินค้า รูป ราคา จาก Amazon มาทำหน้ารีวิวพร้อมลิงก์ Affiliate",
+            "ทำไมสำคัญ: บทความ/โค้ดเก่าที่สอน PA-API ใช้ไม่ได้แล้วในปี 2027 — ต้องเรียนตัวนี้แทน"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "PA-API เหมือนต้องเซ็นชื่อทุกครั้งที่หยิบของ (เซ็น AWS ทุก request) ส่วน Creators API เหมือนได้บัตรผ่าน 1 ชั่วโมง (Bearer token) โชว์บัตรแล้วหยิบได้เรื่อยๆ จนบัตรหมดอายุ"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "heading": "เกิดอะไรขึ้นกับ PA-API",
+      "summary": "วันที่สำคัญ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "31 ม.ค. 2026: Offers V1 ใน PA-API เลิกใช้ — ราคา/สต็อกย้ายไป OffersV2 (ตาม FreshStore)",
+            "30 เม.ย. 2026: PA-API 5.0 ถูก deprecate (ตาม FreshStore)",
+            "15 พ.ค. 2026: endpoint PA-API ถูกปิด แอปที่ยังเรียกอยู่ใช้ไม่ได้ (ตาม FreshStore)",
+            "เอกสาร Amazon: ลูกค้า PA-API ต้องย้ายไป Creators API และ key เก่าใช้กับ API ใหม่ไม่ได้"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "heading": "ขอสิทธิ์ยังไง ทีละขั้น",
+      "summary": "จาก Associates Central",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เป็น Associate ที่ผ่านการอนุมัติ",
+              "text": "Amazon ระบุว่าต้องได้ final acceptance และเคยมี qualified sales แล้ว — FreshStore สรุปว่าต้องมี 10 ยอดขายใน 30 วันล่าสุด"
+            },
+            {
+              "title": "2. ไปที่ Tools > Creators API",
+              "text": "ต้องเป็นเจ้าของบัญชีหลัก (primary account owner) เท่านั้น"
+            },
+            {
+              "title": "3. Create Application",
+              "text": "ตั้งชื่อแอป (สร้างได้สูงสุด 2 แอปต่อร้าน)"
+            },
+            {
+              "title": "4. Create Credential",
+              "text": "ได้ Credential ID, Credential Secret, Version — Secret โชว์ครั้งเดียว เก็บให้ดี (แต่ละแอปมีได้ 2 ชุด)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "heading": "ตัวอย่าง request เล็กๆ",
+      "summary": "จากเอกสาร Amazon",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้น 1: ขอ token",
+              "text": "ส่ง client_id/client_secret แบบ client_credentials ไปที่ token endpoint ตาม Version ของ credential ได้ token ใช้ได้ 1 ชั่วโมง (3600 วินาที) — ควร cache ไว้"
+            },
+            {
+              "title": "ขั้น 2: เรียก API",
+              "text": "แนบ Authorization: Bearer และ header x-marketplace ชื่อ field เป็น lowerCamelCase เช่น keywords, partnerTag"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "ค้นสินค้า (ตัวอย่างจากหน้า migration ของ Amazon)",
+          "lang": "bash",
+          "code": "curl -X POST https://creatorsapi.amazon/catalog/v1/searchItems \\\n  -H \"Authorization: Bearer YOUR_ACCESS_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-marketplace: www.amazon.com\" \\\n  -d '{\n    \"keywords\": \"headphones\",\n    \"partnerTag\": \"yourtag-20\",\n    \"marketplace\": \"www.amazon.com\",\n    \"resources\": [\"images.primary.small\", \"itemInfo.title\"]\n  }'"
+        },
+        {
+          "type": "tip",
+          "title": "ทางลัด",
+          "text": "Amazon มี SDK ให้ Node.js, Python, PHP, Java ที่จัดการ token ให้เอง — แนะนำให้ใช้แทนการเขียน OAuth เอง"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รายได้เสริม: ทำเว็บรีวิว/เทียบสินค้าเกมมิ่งเกียร์ (หูฟัง เมาส์ จอยเกม) ดึงรูปและชื่อสินค้าจาก API แทนการก๊อปเอง — ระวังเรื่องค่าคอม/กฎตาม Associates (มีบทเรียน Amazon Associates แยกแล้ว)",
+            "งาน dev: รับย้ายปลั๊กอิน/เว็บเก่าที่ยังเรียก PA-API มาเป็น Creators API (เปลี่ยน auth, endpoint, ชื่อ field)",
+            "เริ่มจากลิงก์ธรรมดาก่อนจนมียอดขายพอ แล้วค่อยขอ API — เพราะไม่มียอดขายก็ขอสิทธิ์ไม่ได้",
+            "ประกาศปี 2027: ไม่พบประกาศเปลี่ยนแปลงใหม่ในเอกสารที่เปิดอ่าน — การเปลี่ยนใหญ่เกิดในปี 2026 แล้ว"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "กับดัก",
+          "text": "ห้ามดึงข้อมูลด้วยการ scrape หน้า Amazon แทน API — ใช้เฉพาะ API และ SDK ทางการ"
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Creators API คืออะไร?",
+              "text": "API ทางการของ Amazon Associates สำหรับดึงข้อมูลสินค้า — ตัวอย่าง: ค้นคำว่า headphones แล้วได้ชื่อ+รูปสินค้า"
+            },
+            {
+              "title": "PA-API ยังใช้ได้ไหม?",
+              "text": "ไม่ได้ ถูกปิด 15 พ.ค. 2026 (ตาม FreshStore) — ตัวอย่าง: ปลั๊กอินเก่าที่ใช้ PA-API จะดึงข้อมูลไม่ขึ้น"
+            },
+            {
+              "title": "ใช้ key เก่าได้ไหม?",
+              "text": "ไม่ได้ ต้องสร้าง Credential ใหม่ — ตัวอย่าง: AWS Access Key เดิมใช้กับ Creators API ไม่ได้"
+            },
+            {
+              "title": "ใครสมัครได้?",
+              "text": "Associate ที่ผ่านการอนุมัติและมียอดขายที่เข้าเงื่อนไข เฉพาะเจ้าของบัญชีหลัก — ตัวอย่าง: บัญชีใหม่ยังไม่มียอดขาย = ยังขอไม่ได้"
+            },
+            {
+              "title": "Token อยู่ได้นานแค่ไหน?",
+              "text": "1 ชั่วโมง — ตัวอย่าง: cache token ไว้ ไม่ต้องขอใหม่ทุก request"
+            },
+            {
+              "title": "ราคาสินค้าดึงยังไง?",
+              "text": "ใช้ OffersV2 (Offers เดิมไม่มีแล้ว) — ตัวอย่าง: ขอ resource ฝั่ง offersV2 ตามเอกสาร"
+            },
+            {
+              "title": "ต้องเขียน OAuth เองไหม?",
+              "text": "ไม่จำเป็น ใช้ SDK ของ Amazon ได้ — ตัวอย่าง: Python SDK ใส่ credential_id, secret, version"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "อ่านหน้า Migrating to Creators API ของ Amazon",
+            "เช็กว่าบัญชี Associates ผ่าน final acceptance และมียอดขายหรือยัง",
+            "ถ้ามีโค้ดเก่าที่เรียก paapi5 ให้จดไว้ว่าต้องย้าย 3 จุด: auth, endpoint, ชื่อ field"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/migrating-to-creatorsapi-from-paapi",
+            "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/onboarding/register-for-creators-api",
+            "https://blog.freshstore.com/amazon-creators-api-pa-api-retirement/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Creators API คืออะไร?",
+      "simpleThai": "API ทางการของ Amazon Associates สำหรับดึงข้อมูลสินค้า",
+      "example": "ตัวอย่าง: ค้นคำว่า headphones แล้วได้ชื่อ+รูปสินค้า"
+    },
+    {
+      "term": "PA-API ยังใช้ได้ไหม?",
+      "simpleThai": "ไม่ได้ ถูกปิด 15 พ.ค. 2026 (ตาม FreshStore)",
+      "example": "ตัวอย่าง: ปลั๊กอินเก่าที่ใช้ PA-API จะดึงข้อมูลไม่ขึ้น"
+    },
+    {
+      "term": "ใช้ key เก่าได้ไหม?",
+      "simpleThai": "ไม่ได้ ต้องสร้าง Credential ใหม่",
+      "example": "ตัวอย่าง: AWS Access Key เดิมใช้กับ Creators API ไม่ได้"
+    },
+    {
+      "term": "ใครสมัครได้?",
+      "simpleThai": "Associate ที่ผ่านการอนุมัติและมียอดขายที่เข้าเงื่อนไข เฉพาะเจ้าของบัญชีหลัก",
+      "example": "ตัวอย่าง: บัญชีใหม่ยังไม่มียอดขาย = ยังขอไม่ได้"
+    },
+    {
+      "term": "Token อยู่ได้นานแค่ไหน?",
+      "simpleThai": "1 ชั่วโมง",
+      "example": "ตัวอย่าง: cache token ไว้ ไม่ต้องขอใหม่ทุก request"
+    },
+    {
+      "term": "ราคาสินค้าดึงยังไง?",
+      "simpleThai": "ใช้ OffersV2 (Offers เดิมไม่มีแล้ว)",
+      "example": "ตัวอย่าง: ขอ resource ฝั่ง offersV2 ตามเอกสาร"
+    },
+    {
+      "term": "ต้องเขียน OAuth เองไหม?",
+      "simpleThai": "ไม่จำเป็น ใช้ SDK ของ Amazon ได้",
+      "example": "ตัวอย่าง: Python SDK ใส่ credential_id, secret, version"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Creators API ใช้การยืนยันตัวแบบไหน?",
+      "choices": [
+        "AWS Signature V4",
+        "OAuth 2.0",
+        "รหัสผ่านบัญชี Amazon",
+        "ไม่ต้องยืนยัน"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร Amazon: Creators API ใช้ OAuth 2.0 (Credential ID + Secret)"
+    },
+    {
+      "q": "Access token ของ Creators API ใช้ได้นานเท่าไร?",
+      "choices": [
+        "5 นาที",
+        "1 ชั่วโมง",
+        "1 วัน",
+        "ตลอดไป"
+      ],
+      "answer": 1,
+      "explain": "ใช้ได้ 3600 วินาที ควร cache ไว้"
+    },
+    {
+      "q": "ชื่อ field ใน Creators API เขียนแบบไหน?",
+      "choices": [
+        "PascalCase เช่น ItemIds",
+        "lowerCamelCase เช่น itemIds",
+        "snake_case",
+        "ตัวพิมพ์ใหญ่ทั้งหมด"
+      ],
+      "answer": 1,
+      "explain": "Amazon เปลี่ยนทุก field เป็น lowerCamelCase"
+    }
+  ]
+}
