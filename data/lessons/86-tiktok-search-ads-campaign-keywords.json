@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "id": "86-tiktok-search-ads-campaign-keywords",
+  "slug": "tiktok-search-ads-campaign-keywords",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "Marketing & Ads",
+  "accentColor": "#f472b6",
+  "icon": "📣",
+  "title": "TikTok Search Ads Campaign มือใหม่: ยิงแอดดักคนกำลังค้นหาด้วย Keyword",
+  "subtitle": "สรุปสั้นๆ: TikTok Search Ads Campaign คือแคมเปญยิงโฆษณาไปโผล่หน้าผลการค้นหาของ TikTok โดยตรง ด้วยการเลือก Keyword ดักคนที่กำลังพิมพ์หาสินค้าหรือบริการของเราอยู่พอดี",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "TikTok Ads",
+    "Search Ads",
+    "Keywords",
+    "Affiliate",
+    "Marketing"
+  ],
+  "tldr": [
+    "ยิงแอดโผล่เฉพาะหน้าผลการค้นหา (Search Results Page) บน TikTok โดยแยกแคมเปญเองได้ ไม่ต้องเปิดแอดฟีดอื่นไว้ก่อน",
+    "รองรับ Spark Ads, คลิปวิดีโอหลายชิ้นต่อ Ad Group และ Carousel Image Ads แนะนำใส่อย่างน้อย 20 keywords ต่อ Ad Group",
+    "เริ่มด้วย Broad Match ให้ระบบเรียนรู้ก่อน แล้วค่อยเปิด Search Terms report มาเติม Negative Keyword และคัดคำทำยอดดี"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ยิงแอดดักคนที่พิมพ์ค้นหาบน TikTok เอง ไม่ต้องรอเลื่อนฟีดเจอแบบสุ่ม",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "คนยุคนี้ใช้ช่องค้นหา (Search) บน TikTok เหมือน Google เวลากำลังจะซื้อของ เช่น พิมพ์หารีวิวสินค้า วิธีเติมเกม หรือร้านแนะนำ — TikTok Search Ads Campaign เลยเปิดให้เราเลือก Keyword เพื่อส่งคลิปหรือภาพโฆษณาไปโผล่ในหน้าผลการค้นหา (Search Results Page) โดยตรง",
+            "ข้อดีคือมันมีหน้าสร้างแคมเปญแยกของตัวเองใน TikTok Ads Manager จัดการงบ ใส่ Keyword และลงชิ้นงานได้อิสระโดยไม่ต้องมีแอดตัวอื่นรันอยู่ก่อน และรองรับทั้ง Spark Ads, วิดีโอหลายชิ้น และ Carousel Image Ads"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เทียบให้เห็นภาพง่ายๆ",
+          "text": "แอดบนฟีดปกติ (In-Feed) เหมือนยืนแจกใบปลิวริมถนนให้คนเดินผ่าน ส่วน Search Ads Campaign เหมือนตั้งป้ายร้านตรงหน้าลูกค้าที่เดินเข้ามาถามหาสินค้านั้นเอง — ตัวอย่าง: ร้านเติมเกมหรือสาย Affiliate ที่ทำคลิปตอบคำถามตรงกับคำค้นหา จะได้คนที่พร้อมซื้อมากกว่า"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "4 ขั้นตั้งแคมเปญ Search Ads บน TikTok ให้ระบบเรียนรู้ไวและไม่เปลืองงบ",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1",
+              "text": "สร้างแคมเปญแบบ Search Ads Campaign ใน TikTok Ads Manager แล้วเลือกตั้งค่า Keyword ในระดับ Ad Group (TikTok แนะนำให้ใส่เริ่มต้นอย่างน้อย 20 keywords ต่อ Ad Group และใส่ได้สูงสุด 1,000 keywords)"
+            },
+            {
+              "title": "ขั้นที่ 2",
+              "text": "ใช้ TikTok Keyword Suggestion Tool ช่วยหาคำที่คนค้นหาจริง และเริ่มด้วย Broad Match เพื่อเปิดโอกาสให้แอดแสดงเยอะและระบบเรียนรู้ได้เร็วขึ้น"
+            },
+            {
+              "title": "ขั้นที่ 3",
+              "text": "เตรียมชิ้นงานวิดีโอ (หรือ Spark Ads จากโพสต์ที่มีอยู่ / Carousel Image Ads) ให้เนื้อหาตรงกับกลุ่มคำค้นหานั้นๆ เมื่อคนเลื่อนเจอในหน้า Search คลิปจะเล่นอัตโนมัติ (Autoplay) และนับทั้ง impression กับ view"
+            },
+            {
+              "title": "ขั้นที่ 4",
+              "text": "หลังแอดรันผ่านช่วงเรียนรู้ ให้เปิดดู Search Terms report เพื่อดูคำค้นหาจริงที่คนพิมพ์ แล้วนำคำที่ไม่เกี่ยวข้องไปใส่ใน Negative Keywords (ใส่ได้สูงสุด 10,000 คำต่อ Ad Group) ส่วนคำที่ทำผลงานดีค่อยปรับเป็น Phrase หรือ Exact Match เพื่อคุมความแม่น"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อควรระวังก่อนลุย",
+          "text": "เอกสารทางการของ TikTok ระบุว่า Keyword-level bidding รองรับเฉพาะ objective แบบ Traffic เท่านั้น และ Interactive Add-on ใน Search Ads Campaign รองรับเฉพาะ Display Card (ยังไม่รองรับสติกเกอร์หรือลูกเล่นอื่น)"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "จับกลุ่มลูกค้าที่ตั้งใจซื้อสูงทั้งงานร้านเติมเกม งาน Affiliate และรับยิงแอด",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "สายร้านเติมเกม: แยก Ad Group ตามชื่อเกม (ตัวอย่างเช่น กลุ่มคำค้นหาเกี่ยวกับวิธีเติมเกมหรือแพ็กคุ้มค่าแต่ละเกม) แล้วส่งคลิปสั้นที่โชว์ขั้นตอนเติมง่ายๆ ไปดักหน้า Search — ไม่ต้องหว่านงบให้คนไม่เล่นเกมเห็น",
+            "สาย Affiliate (TikTok Shop / Shopee): เอาคลิปรีวิวสินค้าที่ทำยอดออร์แกนิกดีอยู่แล้วมายิงเป็น Spark Ads ใน Search Ads Campaign ดักคำค้นหาแนว 'รีวิว...' หรือ 'แก้ปัญหา...' เพื่อเก็บยอดคนพร้อมกดซื้อ",
+            "สายรับจ้างยิงแอดปี 2027: ใช้ Search Terms report เป็นตัวขายงานลูกค้าได้ เพราะเห็นคำค้นหาจริงของตลาดว่าลูกค้าพิมพ์หาอะไรและควรทำคลิปเรื่องไหนต่อ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "6 คำถามยอดฮิตเรื่อง TikTok Search Ads Campaign",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "TikTok Search Ads Campaign คืออะไร?",
+              "text": "แคมเปญโฆษณาบน TikTok ที่ให้เราเลือก Keyword เพื่อยิงแอดไปแสดงเฉพาะในหน้าผลการค้นหา (Search Results Page) ของคนที่กำลังพิมพ์หาสินค้านั้นๆ"
+            },
+            {
+              "title": "ต้องยิงแอดฟีดปกติก่อนถึงจะใช้ Search Ads ได้ไหม?",
+              "text": "ไม่ต้อง เอกสารทางการของ TikTok ระบุว่า Search Ads Campaign มีขั้นตอนสร้างแคมเปญของตัวเอง ไม่จำเป็นต้องมีแอดอื่นเปิดรันอยู่ก่อน"
+            },
+            {
+              "title": "ควรใส่ Keyword กี่คำต่อ Ad Group?",
+              "text": "TikTok แนะนำอย่างน้อย 20 keywords ต่อ Ad Group ตอนเริ่มเปิดแคมเปญ และรองรับสูงสุด 1,000 keywords ต่อ Ad Group"
+            },
+            {
+              "title": "Negative Keywords เอาไว้ทำอะไร?",
+              "text": "เอาไว้กันไม่ให้แอดไปโผล่กับคำค้นหาที่ไม่ตรงกลุ่มเป้าหมาย (เช่น คำว่า 'ฟรี' หรือชื่อแบรนด์อื่นที่ไม่เกี่ยว) ใส่ได้สูงสุด 10,000 คำต่อ Ad Group"
+            },
+            {
+              "title": "Match Type ควรเริ่มแบบไหนดี?",
+              "text": "TikTok แนะนำเริ่มด้วย Broad Match เพื่อช่วยให้ระบบเรียนรู้เร็ว แล้วหลังพ้นช่วงเรียนรู้ค่อยดู Search Terms report เพื่อปรับบางคำเป็น Phrase หรือ Exact Match"
+            },
+            {
+              "title": "ใช้รูปภาพอย่างเดียวได้ไหม หรือต้องเป็นวิดีโอเท่านั้น?",
+              "text": "ใช้ได้ทั้งวิดีโอ (รวมถึง Spark Ads) และ Carousel Image Ads โดยถ้าเป็นภาพนิ่งระบบจะนับเฉพาะ impression ส่วนวิดีโอที่ Autoplay จะนับทั้ง impression และ video view"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นเตรียมตัวก่อนเปิดแคมเปญจริง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "ลิสต์คำค้นหาอย่างน้อย 20 คำที่ลูกค้ามักพิมพ์หาเวลาจะซื้อสินค้าหรือบริการของเรา (แบ่งตามกลุ่มสินค้าหรือชื่อเกม)",
+            "ลิสต์คำต้องห้ามสำหรับใส่ใน Negative Keywords เช่น คำที่คนหาของฟรีหรือหัวข้อที่ไม่เกี่ยวกับสิ่งที่เราขาย",
+            "เลือกคลิปสั้นที่เนื้อหาตอบโจทย์คำค้นหาตรงๆ 2–3 คลิป เพื่อใช้ทดสอบใน Ad Group แรกและคอยตรวจ Search Terms report หลังเริ่มรัน"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการของ TikTok Ads Manager ที่เปิดอ่านจริงในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://ads.tiktok.com/help/article/about-search-ads-campaign?lang=en",
+            "https://ads.tiktok.com/help/article/search-ads-keywords?lang=en"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "TikTok Search Ads Campaign คืออะไร?",
+      "simpleThai": "แคมเปญโฆษณาบน TikTok ที่ใช้ Keyword ยิงแอดไปโผล่เฉพาะหน้าผลการค้นหา (Search Results Page) ของคนที่กำลังค้นหา",
+      "example": "ตัวอย่าง: คนพิมพ์หาวิธีเติมเกมหรือรีวิวหูฟัง แอดของเราที่ผูกกับ Keyword นั้นจะขึ้นมาในหน้าผลค้นหา"
+    },
+    {
+      "term": "ต้องมีแอดฟีดปกติรันอยู่ก่อนไหม?",
+      "simpleThai": "ไม่ต้อง เพราะ Search Ads Campaign มีขั้นตอนสร้างและจัดการงบแยกของตัวเองได้เลย",
+      "example": "ตัวอย่าง: ร้านใหม่สามารถเปิดเฉพาะ Search Ads Campaign เพื่อจับคนค้นหาตรงๆ ได้ทันที"
+    },
+    {
+      "term": "ควรใส่ Keyword เริ่มต้นกี่คำต่อ Ad Group?",
+      "simpleThai": "TikTok แนะนำอย่างน้อย 20 keywords ต่อ Ad Group และใส่ได้สูงสุด 1,000 keywords",
+      "example": "ตัวอย่าง: แยก Ad Group ละ 1 กลุ่มสินค้า แล้วใส่คำค้นหาย่อยๆ 20–30 คำที่เกี่ยวข้องกัน"
+    },
+    {
+      "term": "Negative Keywords คืออะไร?",
+      "simpleThai": "คำต้องห้ามที่ตั้งไว้เพื่อไม่ให้แอดไปแสดงเมื่อคนพิมพ์คำนั้น ใส่ได้สูงสุด 10,000 คำต่อ Ad Group",
+      "example": "ตัวอย่าง: ใส่คำว่า 'แจกฟรี' หรือ 'เถื่อน' เป็น Negative Keyword เพื่อไม่ให้เสียเงินค่าคลิกกับคนที่ไม่ซื้อ"
+    },
+    {
+      "term": "Search Terms report มีประโยชน์ยังไง?",
+      "simpleThai": "รายงานที่บอกว่าคนบน TikTok พิมพ์คำจริงว่าอะไรบ้างแล้วมาเจอแอดเรา",
+      "example": "ตัวอย่าง: เอาคำที่ไม่เกี่ยวไปเพิ่มเป็น Negative Keyword และเอาคำที่คนค้นหาบ่อยไปขยายเป็น Keyword ใหม่"
+    },
+    {
+      "term": "รองรับชิ้นงานแบบไหนบ้าง?",
+      "simpleThai": "รองรับ Spark Ads, วิดีโอหลายชิ้นต่อ Ad Group และ Carousel Image Ads ส่วน Add-on รองรับเฉพาะ Display Card",
+      "example": "ตัวอย่าง: เอาคลิปรีวิว Affiliate ที่คนคอมเมนต์เยอะอยู่แล้วมายิงต่อแบบ Spark Ads ในหน้า Search"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "TikTok แนะนำให้ใส่ Keyword เริ่มต้นอย่างน้อยกี่คำต่อ 1 Ad Group ใน Search Ads Campaign?",
+      "choices": [
+        "อย่างน้อย 20 keywords",
+        "อย่างน้อย 2 keywords",
+        "อย่างน้อย 200 keywords",
+        "ใส่ไม่ได้ ระบบสุ่มให้เอง"
+      ],
+      "answer": 0,
+      "explain": "เอกสารทางการของ TikTok ระบุว่าแนะนำให้ใช้อย่างน้อย 20 keywords ต่อ Ad Group ตอนเริ่มแคมเปญ และรองรับสูงสุด 1,000 keywords"
+    },
+    {
+      "q": "รายงานใดใน TikTok Ads Manager ที่ช่วยดูคำค้นหาจริงของลูกค้าเพื่อนำไปเติม Negative Keywords?",
+      "choices": [
+        "Search Terms report",
+        "Creator Marketplace",
+        "Billing Summary",
+        "Audience Overlap"
+      ],
+      "answer": 0,
+      "explain": "Search Terms report แสดงคำค้นหาจริง (organic queries) ที่จับคู่กับแอดเรา ใช้คัดทั้ง Negative Keywords และหาคำขยายเพิ่มได้"
+    },
+    {
+      "q": "ข้อใดถูกต้องเกี่ยวกับ TikTok Search Ads Campaign ตามเอกสารทางการ?",
+      "choices": [
+        "สร้างแคมเปญแยกได้โดยไม่ต้องมีแอดอื่นรันอยู่ก่อน และรองรับทั้ง Spark Ads กับ Carousel Image Ads",
+        "ต้องเปิดแอด In-Feed ค้างไว้อย่างน้อย 30 วันก่อนถึงจะสร้างได้",
+        "รองรับเฉพาะภาพนิ่ง ไม่รองรับวิดีโอ",
+        "ไม่รองรับการใช้ Negative Keywords"
+      ],
+      "answer": 0,
+      "explain": "Search Ads Campaign มี flow สร้างแยกของตัวเอง ไม่ต้องพึ่งแอดอื่น และรองรับทั้งวิดีโอ Spark Ads และ Carousel Image Ads"
+    }
+  ]
+}

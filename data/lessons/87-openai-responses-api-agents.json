@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "id": "87-openai-responses-api-agents",
+  "slug": "openai-responses-api-agents",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "title": "OpenAI Responses API มือใหม่: API ตัวหลักสร้าง AI Agent แทน Assistants API ที่ปิดตัวแล้ว",
+  "subtitle": "สรุปสั้นๆ: OpenAI ปิดตัว Assistants API แล้วเมื่อ 26 ส.ค. 2026 และแนะนำให้ใช้ Responses API เป็นตัวหลักสำหรับสร้าง AI Agent ที่เรียกเครื่องมืออย่าง Web Search, File Search และ MCP ได้ในคำขอเดียว",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "OpenAI",
+    "Responses API",
+    "AI Agent",
+    "MCP",
+    "Backend"
+  ],
+  "tldr": [
+    "Assistants API ถูกปิดตัว (sunset) อย่างเป็นทางการแล้วเมื่อ 26 ส.ค. 2026 — OpenAI แนะนำ Responses API สำหรับทุกโปรเจกต์ใหม่",
+    "Responses API มี Agentic Loop และ Built-in Tools ในตัว (web_search, file_search, computer_use, code_interpreter, image_generation และ Remote MCP)",
+    "OpenAI ระบุผลทดสอบภายในว่า Responses API ใช้ Cache ดีขึ้น 40%–80% เทียบกับ Chat Completions ช่วยลดค่า API ในงาน Agent หลายรอบ"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "API ยุคใหม่ของ OpenAI ที่รวมความง่ายของ Chat Completions เข้ากับพลัง Agent ของ Assistants API",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "เมื่อก่อนถ้าจะสร้าง AI Agent บน OpenAI คนมักสับสนว่าจะใช้ Chat Completions API (ง่ายแต่ต้องเขียนลูปเรียกเครื่องมือเอง) หรือ Assistants API (จำบทสนทนาได้แต่โครงสร้างซับซ้อน) — ล่าสุด OpenAI ประกาศปิดตัว Assistants API อย่างเป็นทางการเมื่อวันที่ 26 สิงหาคม 2026 และให้ย้ายมาใช้ Responses API แทนทั้งหมด",
+            "Responses API ถูกออกแบบมาให้เป็นตัวหลักสำหรับงาน Agent โดยเฉพาะ ส่ง input เข้าไปและได้ output กลับมาแบบตรงไปตรงมา พร้อมเครื่องมือสำเร็จรูปในตัว เช่น ค้นเว็บ (web_search), ค้นไฟล์ (file_search), รันโค้ด (code_interpreter), สร้างรูป (image_generation), คุมคอมพิวเตอร์ (computer_use) และต่อ Remote MCP servers ได้ในคำขอเดียว"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เทียบให้เห็นภาพง่ายๆ",
+          "text": "Chat Completions เหมือนพนักงานที่ตอบทีละคำถาม ถ้าอยากให้ค้นเว็บหรือเปิดไฟล์เราต้องไปทำเองแล้วยื่นให้ดูทีละรอบ ส่วน Responses API เหมือนผู้ช่วยที่ถือเครื่องมือครบชุดในมือ สั่งงานครั้งเดียวเขาค้นเว็บ เปิดไฟล์ และสรุปคำตอบกลับมาให้เสร็จในรอบเดียว"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "เข้าใจ 4 แนวคิดหลักของ Responses API และสิ่งที่เปลี่ยนจาก Assistants API",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1",
+              "text": "เก็บค่า config ไว้ในโค้ดแอปเราเอง (model, instructions, tools) แล้วส่งไปพร้อมคำขอ `client.responses.create` แทนการสร้างอ็อบเจกต์ Assistant ทิ้งไว้บนเซิร์ฟเวอร์แบบเก่า"
+            },
+            {
+              "title": "ขั้นที่ 2",
+              "text": "จัดการบทสนทนาต่อเนื่องด้วย `Conversations` (แทน `Threads` เก่า) โดยสร้าง Conversation แล้วส่ง `conversation: 'conv_...'` ในรอบถัดไป หรือใช้ `store: true` เพื่อเก็บ state และ reasoning ข้ามรอบ"
+            },
+            {
+              "title": "ขั้นที่ 3",
+              "text": "ใส่เครื่องมือที่ต้องการใน `tools` เช่น `web_search`, `file_search`, Remote MCP หรือฟังก์ชันของเราเอง — โมเดลสามารถวนเรียกหลายเครื่องมือได้เองใน 1 API request (Agentic Loop)"
+            },
+            {
+              "title": "ขั้นที่ 4",
+              "text": "อ่านผลลัพธ์จาก `output` ที่แยกเป็น `Items` ชัดเจน (เช่น `reasoning`, `message`, `function_call`, `function_call_output`) หรือดึงข้อความสรุปไวๆ จาก `response.output_text`"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อควรระวังก่อนลุย",
+          "text": "Responses API ตั้งค่าเก็บผลลัพธ์ (store) เป็นค่าเริ่มต้น และเรื่องเสียง (Audio) รองรับเฉพาะขาเข้า (input) เท่านั้น ถ้าต้องการให้โมเดลตอบกลับเป็นเสียงพูด OpenAI ระบุให้ใช้โมเดลเสียงผ่าน Chat Completions แทน"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "ต่อยอดทำเว็บ AI, บอทช่วยงานร้าน และรับงานอัปเกรดระบบลูกค้าในปี 2027",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รับงานฟรีแลนซ์ย้ายระบบ (Migration): ธุรกิจที่เคยสร้างแชตบอทด้วย Assistants API เก่าใช้งานไม่ได้แล้วหลัง 26 ส.ค. 2026 — เราสามารถรับงานย้ายโค้ดมาเป็น Responses API + Conversations API ได้เลย",
+            "ลดต้นทุนค่า API ในโปรเจกต์จริง: OpenAI ระบุในเอกสารว่าผลทดสอบภายในพบ Responses API ใช้ Cache ดีขึ้น 40%–80% เทียบกับ Chat Completions และโมเดลสายคิดทำคะแนน SWE-bench ดีขึ้น 3% ด้วย prompt เดิม",
+            "ทำบอทช่วยงานร้านเติมเกมหรือสาย Marketing: ใช้ Responses API คู่กับ `file_search` (อ่านคู่มือราคา/กติการ้าน) หรือ Remote MCP (เชื่อม Notion/ฐานข้อมูล) โดยไม่ต้องเขียนโค้ดจัดการลูปเครื่องมือเองตั้งแต่ศูนย์"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "6 คำถามยอดฮิตเรื่อง OpenAI Responses API",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Assistants API ยังใช้ได้อยู่ไหม?",
+              "text": "ไม่ได้แล้ว เอกสารทางการของ OpenAI ระบุว่า Assistants API ถูกปิดตัว (sunset) อย่างเป็นทางการเมื่อวันที่ 26 สิงหาคม 2026 และให้ใช้ Responses API แทน"
+            },
+            {
+              "title": "Chat Completions API ถูกปิดด้วยไหม?",
+              "text": "ยังไม่ปิด ยังรองรับอยู่ แต่ OpenAI แนะนำให้ทุกโปรเจกต์ใหม่เริ่มด้วย Responses API เพื่อรองรับโมเดลและฟีเจอร์ Agent ใหม่ๆ ในอนาคต"
+            },
+            {
+              "title": "Threads และ Runs ของเก่าเปลี่ยนเป็นอะไร?",
+              "text": "Threads เปลี่ยนเป็น Conversations, Runs เปลี่ยนเป็น Responses และ Run steps เปลี่ยนเป็น Items (แยกเป็น message, function_call, output ชัดเจน)"
+            },
+            {
+              "title": "Responses API มีเครื่องมือในตัว (Built-in Tools) อะไรบ้าง?",
+              "text": "มี web_search, file_search, computer_use, code_interpreter, image_generation และรองรับการเชื่อมต่อ Remote MCP servers"
+            },
+            {
+              "title": "ทำไม OpenAI บอกว่าใช้แล้วประหยัดกว่า Chat Completions?",
+              "text": "จากผลทดสอบภายในของ OpenAI พบว่า Responses API ใช้ Prompt Cache ได้ดีขึ้น 40%–80% เมื่อเทียบกับ Chat Completions ทำให้ต้นทุนรวมในงานคุยหลายรอบลดลง"
+            },
+            {
+              "title": "ถ้าอยากให้ AI ตอบกลับเป็นเสียงพูด ใช้ Responses API ได้ไหม?",
+              "text": "ตามตารางเปรียบเทียบทางการ Responses API รองรับ Audio เฉพาะขาเข้า (ส่งไฟล์เสียงให้ AI ฟังแล้วตอบเป็นข้อความ) ถ้าต้องการเสียงขาออกให้ใช้โมเดลเสียงผ่าน Chat Completions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นลองใช้ Responses API ภายใน 15 นาที",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดหน้า Migrate to the Responses API ดูตารางเปรียบเทียบฟีเจอร์กับ Chat Completions และโครงสร้าง Items (5 นาที)",
+            "ลองเรียก `client.responses.create` ในโปรเจกต์ Node/TypeScript โดยส่ง `instructions` และเปิด built-in tool อย่าง `web_search` 1 ตัว",
+            "เช็กโค้ดเก่าของตัวเองหรือลูกค้าว่ายังมีส่วนไหนเรียก Assistants/Threads API ค้างอยู่หรือไม่ เพื่อวางแผนย้ายเป็น Conversations + Responses API"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการของ OpenAI ที่เปิดอ่านจริงในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://platform.openai.com/docs/assistants/migration",
+            "https://platform.openai.com/docs/guides/responses-vs-chat-completions"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Responses API คืออะไร?",
+      "simpleThai": "API ตัวหลักยุคใหม่ของ OpenAI สำหรับสร้างแอปและ AI Agent ที่เรียกเครื่องมือในตัวได้ในคำขอเดียว",
+      "example": "ตัวอย่าง: ส่งคำถามลูกค้าครั้งเดียว ให้โมเดลค้นไฟล์คู่มือ + ค้นเว็บ แล้วตอบกลับทันที"
+    },
+    {
+      "term": "Assistants API ปิดตัวเมื่อไหร่?",
+      "simpleThai": "ปิดตัว (sunset) อย่างเป็นทางการเมื่อวันที่ 26 สิงหาคม 2026 และไม่สามารถใช้งานได้แล้ว",
+      "example": "ตัวอย่าง: โค้ดเก่าที่ใช้ Assistants/Threads ต้องย้ายมาใช้ Responses API + Conversations API"
+    },
+    {
+      "term": "Conversations แทนอะไรในระบบเก่า?",
+      "simpleThai": "แทน Threads ใน Assistants API ใช้เก็บลำดับ Items ของบทสนทนาข้ามรอบโดยส่ง conversation ID",
+      "example": "ตัวอย่าง: เก็บ conversation ID คู่กับ user_id ในฐานข้อมูลเพื่อให้บอทจำบริบทลูกค้าได้"
+    },
+    {
+      "term": "Items ต่างจาก Messages ยังไง?",
+      "simpleThai": "Items แยกประเภทเหตุการณ์ชัดเจน เช่น message, reasoning, function_call และ function_call_output ไม่จับยัดรวมในก้อนเดียว",
+      "example": "ตัวอย่าง: เวลาเขียนโค้ดจับผลลัพธ์จาก tool call จะจัดการง่ายและอ่านสถานะชัดกว่าเดิม"
+    },
+    {
+      "term": "Built-in Tools มีอะไรบ้าง?",
+      "simpleThai": "web_search, file_search, computer_use, code_interpreter, image_generation และ Remote MCP",
+      "example": "ตัวอย่าง: เปิด web_search ให้ Agent ดึงข้อมูลอัปเดตล่าสุดมาตอบโดยไม่ต้องเขียนตัวดึงเว็บเอง"
+    },
+    {
+      "term": "ข้อจำกัดเรื่อง Audio ใน Responses API คืออะไร?",
+      "simpleThai": "รองรับ Audio เฉพาะขาเข้า (ให้ AI ฟังแล้วตอบเป็นข้อความ) ยังไม่รองรับการตอบกลับเป็นไฟล์เสียงโดยตรง",
+      "example": "ตัวอย่าง: ถ้าทำระบบตอบกลับด้วยเสียงพูด ให้เรียกโมเดลเสียงผ่าน Chat Completions แทน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "OpenAI ปิดตัว (sunset) Assistants API อย่างเป็นทางการเมื่อวันที่เท่าไร และแนะนำให้ใช้อะไรแทน?",
+      "choices": [
+        "26 สิงหาคม 2026 — แนะนำให้ใช้ Responses API แทน",
+        "1 มกราคม 2028 — แนะนำให้ใช้ Completions v1 แทน",
+        "ยังไม่ปิดตัว และยังแนะนำให้ใช้ Assistants API เป็นหลัก",
+        "26 สิงหาคม 2026 — แนะนำให้ใช้ Fine-tuning API แทน"
+      ],
+      "answer": 0,
+      "explain": "เอกสาร Assistants migration guide ระบุชัดว่า Assistants API ถูก sunset วันที่ 26 สิงหาคม 2026 และให้ใช้ Responses API สำหรับทุกโปรเจกต์ใหม่"
+    },
+    {
+      "q": "ใน Responses API อ็อบเจกต์ใดที่เข้ามาแทน `Threads` ของ Assistants API?",
+      "choices": [
+        "Conversations",
+        "Assistants",
+        "Choices",
+        "Prompts"
+      ],
+      "answer": 0,
+      "explain": "ตารางเทียบการย้ายระบบของ OpenAI ระบุว่า Threads เปลี่ยนเป็น Conversations, Runs เปลี่ยนเป็น Responses และ Run steps เปลี่ยนเป็น Items"
+    },
+    {
+      "q": "ผลทดสอบภายในของ OpenAI ระบุว่า Responses API ช่วยให้ใช้ Cache ดีขึ้นเท่าไรเมื่อเทียบกับ Chat Completions?",
+      "choices": [
+        "40% ถึง 80%",
+        "1% ถึง 2%",
+        "ไม่ต่างกันเลย",
+        "ลดลง 50%"
+      ],
+      "answer": 0,
+      "explain": "หน้า Migrate to the Responses API ระบุว่า internal tests พบการปรับปรุง cache utilization 40%–80% ช่วยลดต้นทุนได้"
+    }
+  ]
+}
