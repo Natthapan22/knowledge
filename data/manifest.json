@@ -1019,6 +1019,69 @@
         "Conversion"
       ],
       "file": "data/lessons/45-meta-advantage-plus-sales-campaigns.json"
+    },
+    {
+      "id": "46-google-antigravity-cli",
+      "slug": "google-antigravity-cli",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🛸",
+      "title": "Google Antigravity มือใหม่: ตัวแทน Gemini CLI ที่ต้องย้ายไปใช้ในปี 2027",
+      "subtitle": "สรุปสั้นๆ: Google เลิกให้คนทั่วไปใช้ Gemini CLI แล้ว (ตั้งแต่ 18 มิ.ย. 2026) และย้ายทุกอย่างไป Antigravity — แพลตฟอร์ม AI agent ที่มีทั้งแอป, CLI, IDE และ SDK",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Antigravity",
+        "Gemini CLI",
+        "AI Agent",
+        "CLI",
+        "Migration"
+      ],
+      "file": "data/lessons/46-google-antigravity-cli.json"
+    },
+    {
+      "id": "47-instagram-edits-app-reels",
+      "slug": "instagram-edits-app-reels",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎬",
+      "title": "Edits ของ Instagram มือใหม่: ตัดคลิป Reels ฟรีในมือถือ ไม่มีลายน้ำ",
+      "subtitle": "สรุปสั้นๆ: Edits คือแอปตัดต่อวิดีโอของ Instagram (Meta) — ใช้ฟรี ส่งออกไม่มีลายน้ำ มีเทเลพรอมเตอร์ ซับอัตโนมัติ เทมเพลต และไอเดียคอนเทนต์ในแอปเดียว",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Edits",
+        "Instagram Reels",
+        "ตัดต่อวิดีโอ",
+        "Short-form",
+        "Meta"
+      ],
+      "file": "data/lessons/47-instagram-edits-app-reels.json"
+    },
+    {
+      "id": "48-amazon-creators-api-basics",
+      "slug": "amazon-creators-api-basics",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "📦",
+      "title": "Amazon Creators API มือใหม่: API ใหม่แทน PA-API ดึงข้อมูลสินค้าทำลิงก์ Affiliate",
+      "subtitle": "สรุปสั้นๆ: PA-API 5.0 ถูกปิดไปแล้วเมื่อ 15 พ.ค. 2026 ตอนนี้ API ทางการของ Amazon Associates คือ Creators API — ใช้ OAuth 2.0 แทน AWS key และต้องมียอดขายจริงก่อนถึงจะสมัครได้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Amazon",
+        "Creators API",
+        "PA-API",
+        "Affiliate",
+        "OAuth 2.0"
+      ],
+      "file": "data/lessons/48-amazon-creators-api-basics.json"
     }
   ]
 }
