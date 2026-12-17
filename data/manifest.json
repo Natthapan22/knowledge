@@ -1859,6 +1859,69 @@
         "API"
       ],
       "file": "data/lessons/85-tiktok-events-api-2-server-tracking.json"
+    },
+    {
+      "id": "86-tiktok-search-ads-campaign-keywords",
+      "slug": "tiktok-search-ads-campaign-keywords",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "title": "TikTok Search Ads Campaign มือใหม่: ยิงแอดดักคนกำลังค้นหาด้วย Keyword",
+      "subtitle": "สรุปสั้นๆ: TikTok Search Ads Campaign คือแคมเปญยิงโฆษณาไปโผล่หน้าผลการค้นหาของ TikTok โดยตรง ด้วยการเลือก Keyword ดักคนที่กำลังพิมพ์หาสินค้าหรือบริการของเราอยู่พอดี",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "TikTok Ads",
+        "Search Ads",
+        "Keywords",
+        "Affiliate",
+        "Marketing"
+      ],
+      "file": "data/lessons/86-tiktok-search-ads-campaign-keywords.json"
+    },
+    {
+      "id": "87-openai-responses-api-agents",
+      "slug": "openai-responses-api-agents",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "title": "OpenAI Responses API มือใหม่: API ตัวหลักสร้าง AI Agent แทน Assistants API ที่ปิดตัวแล้ว",
+      "subtitle": "สรุปสั้นๆ: OpenAI ปิดตัว Assistants API แล้วเมื่อ 26 ส.ค. 2026 และแนะนำให้ใช้ Responses API เป็นตัวหลักสำหรับสร้าง AI Agent ที่เรียกเครื่องมืออย่าง Web Search, File Search และ MCP ได้ในคำขอเดียว",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "OpenAI",
+        "Responses API",
+        "AI Agent",
+        "MCP",
+        "Backend"
+      ],
+      "file": "data/lessons/87-openai-responses-api-agents.json"
+    },
+    {
+      "id": "88-heygen-avatar-iv-video-ads",
+      "slug": "heygen-avatar-iv-video-ads",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "title": "HeyGen Avatar IV มือใหม่: เปลี่ยนรูปใบเดียวเป็นคลิปคนหรือมาสคอตพูดได้ ทำคลิปโฆษณาไวๆ",
+      "subtitle": "สรุปสั้นๆ: HeyGen Avatar IV เปลี่ยนภาพนิ่งใบเดียว (คนจริง การ์ตูน 3D หรือมาสคอต) + สคริปต์หรือไฟล์เสียง ให้เป็นคลิปพูดที่มีสีหน้าและอารมณ์ธรรมชาติ เหมาะทำคลิปโฆษณาและ UGC โดยไม่ต้องตั้งกล้องถ่ายเอง",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "HeyGen",
+        "Avatar IV",
+        "AI Video",
+        "UGC Ads",
+        "Short Video"
+      ],
+      "file": "data/lessons/88-heygen-avatar-iv-video-ads.json"
     }
   ],
   "updatedAt": "2026-12-18"
