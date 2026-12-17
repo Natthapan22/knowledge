@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "53-google-ads-ai-max-search",
+  "slug": "google-ads-ai-max-search",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "Marketing & Ads",
+  "accentColor": "#f472b6",
+  "icon": "🔍",
+  "title": "AI Max for Search มือใหม่: ปุ่ม AI ในแคมเปญ Search ของ Google Ads เปิดแล้วเกิดอะไรขึ้น",
+  "subtitle": "สรุปสั้นๆ: AI Max ไม่ใช่แคมเปญแบบใหม่ แต่เป็น 'ชั้น AI' ที่เปิดในแคมเปญ Search เดิม ช่วยหาคำค้นใหม่ เขียนข้อความโฆษณาให้ตรงคนค้น และเลือกหน้าเว็บปลายทางให้ — แคมเปญ Search ใหม่เปิดไว้เป็นค่าเริ่มต้น",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Google Ads",
+    "AI Max",
+    "Search Ads",
+    "Smart Bidding",
+    "DSA"
+  ],
+  "tldr": [
+    "2 ส่วนหลัก: Search term matching (หาคำค้นเพิ่ม) + Asset optimization (ปรับข้อความ/URL ให้)",
+    "แคมเปญ Search ใหม่เปิด AI Max ให้อัตโนมัติ ปิดแยกทีละส่วนได้",
+    "ต้องมีงบพอและใช้ Smart Bidding แบบเน้น conversion ถึงจะทำงานได้ดี"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ชั้น AI บนแคมเปญ Search",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> AI Max คือชุดฟีเจอร์ AI ที่ Google ใส่ลงไปในแคมเปญ Search เดิม ให้โฆษณาเจอคำค้นที่เราไม่ได้ใส่ keyword ไว้ และปรับข้อความให้ตรงกับสิ่งที่คนค้นมากขึ้น",
+            "Google เตือนเองว่าถ้าแคมเปญติด 'Limited by budget' AI Max จะไม่ได้ผล"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "keyword เดิมเหมือนป้ายบอกทางที่เราปักเอง ส่วน AI Max เหมือนพนักงานที่ฟังคำถามลูกค้าแล้วพาไปถูกชั้นวาง แม้ลูกค้าจะใช้คำไม่ตรงป้าย"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละส่วน",
+      "summary": "ฟีเจอร์หลักใน AI Max",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. Search term matching",
+              "text": "ใช้ broad match + เทคโนโลยีแบบไม่ใช้ keyword เรียนรู้จาก keyword ข้อความ และ URL ที่มี เพื่อหาคำค้นที่เกี่ยวข้องเพิ่ม (ปิดได้ที่ระดับ ad group)"
+            },
+            {
+              "title": "2. Text customization",
+              "text": "(ชื่อเดิม automatically created assets) ใช้ข้อความโฆษณา หน้าเว็บ และ AI สร้างข้อความให้ตรงคำค้นแต่ละครั้ง"
+            },
+            {
+              "title": "3. Final URL expansion",
+              "text": "ส่งคนไปหน้าในเว็บเราที่น่าจะได้ผลที่สุด ต้องเปิด text customization ด้วย และถ้าเปิด ระบบจะไม่สนการ pin ข้อความ RSA"
+            },
+            {
+              "title": "4. ตัวคุม",
+              "text": "Text guidelines (ห้ามใช้คำ/ข้อความไหน), brand controls, locations of interest และลบ asset ที่ AI สร้างได้"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ดูว่า AI ทำอะไรไป",
+          "text": "รายงานคำค้นจะมีหัวข้อและ URL ที่แสดงจริง และมีคอลัมน์ match type/source ของ AI Max บอกว่าทำไมโฆษณาขึ้น"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "heading": "เปิด/ปิดตรงไหน",
+      "summary": "ตามหน้า Help",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "แคมเปญใหม่: Create > Campaign > Search — ตัวเลือก AI Max ถูกติ๊กไว้แล้ว เลือกฟีเจอร์ที่ต้องการ",
+            "แคมเปญเดิม: Campaigns > Settings > เลือกแคมเปญ > AI Max > เปิด toggle",
+            "ใช้ DSA อยู่: มีปุ่ม Upgrade เป็น AI Max — ad group แบบ dynamic จะเปลี่ยนเป็นแบบปกติ และ DSA จะกลายเป็น RSA",
+            "ฟีเจอร์อย่าง search term matching, Final URL expansion, text customization ต้องใช้ Smart Bidding แบบเน้น conversion"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ก่อนแตะบัญชีจริง",
+          "text": "การเปิด AI Max หรือ upgrade DSA เปลี่ยนว่าโฆษณาขึ้นที่ไหนและใช้เงินอย่างไร — ต้องได้รับอนุมัติก่อนทำในบัญชีจริงเสมอ"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ร้านเติมเกม: เวลาเปิดแคมเปญ Search ใหม่ ให้รู้ว่า AI Max ถูกเปิดไว้แล้ว — ตรวจ text guidelines ใส่คำต้องห้าม (เช่น คำที่ผิดนโยบาย หรือสัญญาเรื่องราคาที่เราไม่ได้ให้)",
+            "เช็กรายงานคำค้นทุกสัปดาห์ แล้วใส่ negative keyword สำหรับคำที่ไม่เกี่ยว",
+            "ถ้า URL ปลายทางสำคัญ (เช่น หน้าเติมเกมเฉพาะ) ให้พิจารณาปิด Final URL expansion ใน ad group นั้น",
+            "ปี 2027: เอกสาร Google Ads API เรื่อง AI Max อัปเดต ธ.ค. 2026 — ยังไม่พบประกาศเปลี่ยนเฉพาะปี 2027 ในหน้าที่เปิดอ่าน"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "AI Max เป็นแคมเปญใหม่ไหม?",
+              "text": "ไม่ใช่ เป็นชั้น AI ที่เปิดในแคมเปญ Search เดิม — ตัวอย่าง: แคมเปญ Search เดิมเปิด toggle AI Max"
+            },
+            {
+              "title": "Search term matching ทำอะไร?",
+              "text": "หาคำค้นที่เกี่ยวข้องเพิ่ม นอกเหนือ keyword ที่ใส่ — ตัวอย่าง: ใส่ 'เติมเกม' แต่โฆษณาขึ้นกับคำค้นที่ใกล้เคียง"
+            },
+            {
+              "title": "Text customization คืออะไร?",
+              "text": "AI สร้างข้อความโฆษณาให้ตรงคำค้น จากข้อความและหน้าเว็บเรา — ตัวอย่าง: หัวข้อปรับตามชื่อเกมที่คนค้น"
+            },
+            {
+              "title": "คุมคำที่ AI เขียนได้ไหม?",
+              "text": "ได้ ด้วย Text guidelines: ห้ามคำ/ห้ามแนวข้อความ — ตัวอย่าง: ห้ามใช้คำว่า 'ถูกที่สุด'"
+            },
+            {
+              "title": "ทำไมเปิดแล้วไม่เห็นผล?",
+              "text": "Google ระบุว่าถ้าติด limited by budget AI Max จะไม่ได้ผล — ตัวอย่าง: งบหมดตั้งแต่บ่าย AI ก็ขยายคำค้นไม่ได้"
+            },
+            {
+              "title": "DSA จะเป็นยังไง?",
+              "text": "upgrade เป็น AI Max ได้ DSA จะกลายเป็น RSA — ตัวอย่าง: dynamic ad group เปลี่ยนเป็น ad group ปกติ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "อ่านหน้า Help 'How AI Max for Search campaigns works' ให้จบ 1 รอบ",
+            "ดูแบบอ่านอย่างเดียวว่าแคมเปญ Search ที่มีอยู่เปิด AI Max หรือไม่ (ยังไม่ต้องเปลี่ยนอะไร)",
+            "ร่างรายการคำต้องห้ามสำหรับ Text guidelines ไว้เสนอก่อนเปิดใช้จริง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://support.google.com/google-ads/answer/15910187",
+            "https://support.google.com/google-ads/answer/15909989?hl=en",
+            "https://developers.google.com/google-ads/api/docs/campaigns/ai-max-for-search-campaigns/getting-started"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "AI Max เป็นแคมเปญใหม่ไหม?",
+      "simpleThai": "ไม่ใช่ เป็นชั้น AI ที่เปิดในแคมเปญ Search เดิม",
+      "example": "ตัวอย่าง: แคมเปญ Search เดิมเปิด toggle AI Max"
+    },
+    {
+      "term": "Search term matching ทำอะไร?",
+      "simpleThai": "หาคำค้นที่เกี่ยวข้องเพิ่ม นอกเหนือ keyword ที่ใส่",
+      "example": "ตัวอย่าง: ใส่ 'เติมเกม' แต่โฆษณาขึ้นกับคำค้นที่ใกล้เคียง"
+    },
+    {
+      "term": "Text customization คืออะไร?",
+      "simpleThai": "AI สร้างข้อความโฆษณาให้ตรงคำค้น จากข้อความและหน้าเว็บเรา",
+      "example": "ตัวอย่าง: หัวข้อปรับตามชื่อเกมที่คนค้น"
+    },
+    {
+      "term": "คุมคำที่ AI เขียนได้ไหม?",
+      "simpleThai": "ได้ ด้วย Text guidelines: ห้ามคำ/ห้ามแนวข้อความ",
+      "example": "ตัวอย่าง: ห้ามใช้คำว่า 'ถูกที่สุด'"
+    },
+    {
+      "term": "ทำไมเปิดแล้วไม่เห็นผล?",
+      "simpleThai": "Google ระบุว่าถ้าติด limited by budget AI Max จะไม่ได้ผล",
+      "example": "ตัวอย่าง: งบหมดตั้งแต่บ่าย AI ก็ขยายคำค้นไม่ได้"
+    },
+    {
+      "term": "DSA จะเป็นยังไง?",
+      "simpleThai": "upgrade เป็น AI Max ได้ DSA จะกลายเป็น RSA",
+      "example": "ตัวอย่าง: dynamic ad group เปลี่ยนเป็น ad group ปกติ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "AI Max คืออะไร?",
+      "choices": [
+        "แคมเปญประเภทใหม่",
+        "ชั้น AI ในแคมเปญ Search",
+        "แอปมือถือ",
+        "ปลั๊กอิน Chrome"
+      ],
+      "answer": 1,
+      "explain": "Google ระบุชัดว่าไม่ใช่ campaign type ใหม่"
+    },
+    {
+      "q": "Final URL expansion ต้องเปิดคู่กับอะไร?",
+      "choices": [
+        "Text customization",
+        "Display network",
+        "Call ads",
+        "Manual CPC"
+      ],
+      "answer": 0,
+      "explain": "เพื่อให้ข้อความตรงกับหน้าปลายทาง"
+    },
+    {
+      "q": "แคมเปญ Search ใหม่ AI Max เป็นยังไง?",
+      "choices": [
+        "ปิดไว้เสมอ",
+        "เปิดเป็นค่าเริ่มต้น",
+        "ใช้ไม่ได้",
+        "ต้องจ่ายเพิ่ม"
+      ],
+      "answer": 1,
+      "explain": "หน้า Help ระบุว่าแคมเปญใหม่เปิด AI Max ไว้ default"
+    }
+  ]
+}

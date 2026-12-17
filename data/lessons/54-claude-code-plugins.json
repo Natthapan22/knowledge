@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "id": "54-claude-code-plugins",
+  "slug": "claude-code-plugins",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "🧩",
+  "title": "Plugins ใน Claude Code: รวม Skills, Agents, Hooks, MCP เป็นแพ็กเดียว ติดตั้งคำสั่งเดียว",
+  "subtitle": "สรุปสั้นๆ: Plugin คือโฟลเดอร์ที่รวม skills, subagents, hooks, MCP servers ไว้ด้วยกัน ติดตั้งจาก marketplace ด้วย /plugin — เหมาะเวลาอยากแจกชุดเครื่องมือเดียวกันให้ทั้งทีมหรือหลายโปรเจกต์",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Claude Code",
+    "Plugins",
+    "Agent Skills",
+    "Marketplace",
+    "MCP"
+  ],
+  "tldr": [
+    "Plugin = แพ็กรวม skills/agents/hooks/MCP โหลดเป็นก้อนเดียว",
+    "พิมพ์ /plugin ใน Claude Code แล้วเลือกจากแท็บ Discover หรือ /plugin install ชื่อ@marketplace",
+    "marketplace ทางการคือ claude-plugins-official — claude-community และ claude-code-plugins ถูก deprecate แล้ว"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "แพ็กเครื่องมือของ AI",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> ถ้า skill คือสูตรอาหาร 1 สูตร plugin คือ 'ชุดครัว' ที่มีสูตร พ่อครัวผู้ช่วย (subagent) กฎความสะอาด (hooks) และอุปกรณ์ (MCP) มาครบในกล่องเดียว",
+            "เอกสาร Claude Code บอกว่าทั้งหมดนี้ใช้แยกเดี่ยวได้ — ใช้ plugin เมื่ออยากแชร์หลายชิ้นพร้อมกัน"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนลงแอปในมือถือจาก App Store: marketplace คือร้านแอป plugin คือแอป กดติดตั้งทีเดียวได้ทุกอย่างที่แอปต้องใช้"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ข้างในมีอะไร",
+      "summary": "ส่วนประกอบของ plugin",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Manifest",
+              "text": "ไฟล์ .claude-plugin/plugin.json บอกชื่อ เวอร์ชัน คำอธิบาย"
+            },
+            {
+              "title": "Skills",
+              "text": "ไฟล์ SKILL.md ที่ Claude โหลดเมื่อเกี่ยวข้อง หรือเรียกเป็นคำสั่งได้"
+            },
+            {
+              "title": "Agents",
+              "text": "นิยาม subagent ที่ Claude ส่งงานให้ได้"
+            },
+            {
+              "title": "Hooks",
+              "text": "คำสั่งที่รันเองตามจังหวะ เช่น หลังแก้ไฟล์ทุกครั้ง"
+            },
+            {
+              "title": "MCP servers",
+              "text": "ต่อเครื่องมือภายนอกตอนที่ plugin เปิดอยู่"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "install",
+      "heading": "ติดตั้งยังไง",
+      "summary": "คำสั่งที่ใช้บ่อย",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "code": "/plugin                       # เปิดหน้า Discover\n/plugin install commit-commands@claude-plugins-official\n/plugin marketplace add anthropics/skills\nclaude plugin list            # ดูที่ติดตั้งแล้ว (ใน shell)"
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง marketplace ที่เลิกใช้",
+          "text": "claude-community (anthropics/claude-plugins-community) และ claude-code-plugins ใน anthropics/claude-code ถูก deprecate — plugin ที่ลงจากที่นั่นอาจหยุดโหลด ให้ย้ายไป official marketplace หรือ marketplace ของผู้ทำ"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน dev: รวม skills/hooks ที่ทีมใช้ร่วมกัน (เช่น กฎโค้ด ทดสอบเฉพาะไฟล์ที่แก้) เป็น plugin เดียว ให้ทุกเครื่องได้ชุดเดียวกัน",
+            "ประหยัด token: skill ใน plugin โหลดเมื่อเกี่ยวข้องเท่านั้น ไม่ต้องยัดทุกกฎในแชต",
+            "รายได้เสริม: ทำ plugin เฉพาะงาน (เช่น ทำรายงานโฆษณา) แจกเป็น marketplace ของตัวเองใน GitHub ให้ลูกค้าติดตั้ง",
+            "ปี 2027: เอกสารอัปเดต ธ.ค. 2026 ประกาศเลิก marketplace เก่า 2 แห่ง — ปีหน้าควรติดตั้งจาก official หรือ claude.ai/plugins"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Plugin คืออะไร?",
+              "text": "โฟลเดอร์รวม skills, agents, hooks, MCP ที่โหลดเป็นก้อนเดียว — ตัวอย่าง: plugin commit-commands"
+            },
+            {
+              "title": "ต่างจาก skill ยังไง?",
+              "text": "skill คือคำสั่ง 1 ชุด ส่วน plugin รวมได้หลายอย่าง — ตัวอย่าง: skill ใน ~/.claude/skills/ ใช้ได้โดยไม่ต้องมี plugin"
+            },
+            {
+              "title": "Marketplace คืออะไร?",
+              "text": "แคตตาล็อก plugin ที่ repo กำหนดใน .claude-plugin/marketplace.json — ตัวอย่าง: anthropics/claude-plugins-official"
+            },
+            {
+              "title": "ติดตั้งยังไง?",
+              "text": "พิมพ์ /plugin แล้วเลือกจาก Discover หรือใช้ /plugin install — ตัวอย่าง: /plugin install ชื่อ@claude-plugins-official"
+            },
+            {
+              "title": "plugin เก่าหยุดโหลด ทำไง?",
+              "text": "ถ้ามาจาก marketplace ที่ deprecate ให้ติดตั้งจากแหล่งใหม่แล้ว disable ตัวเก่า — ตัวอย่าง: claude plugin disable ชื่อ@claude-community"
+            },
+            {
+              "title": "Plugin ของ Claude Code = ปลั๊กอิน VS Code ไหม?",
+              "text": "ไม่ใช่ คนละอย่างกัน — ตัวอย่าง: extension VS Code คือการใช้ Claude Code ใน IDE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิด Claude Code พิมพ์ /plugin ดูแท็บ Discover",
+            "รัน claude plugin list เช็กว่ามี plugin จาก marketplace ที่ deprecate ไหม",
+            "ลิสต์ skills/hooks ที่ใช้ซ้ำทุกโปรเจกต์ ไว้คิดว่าจะรวมเป็น plugin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://code.claude.com/docs/en/plugins/overview",
+            "https://code.claude.com/docs/en/plugins/anthropic-marketplaces"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Plugin คืออะไร?",
+      "simpleThai": "โฟลเดอร์รวม skills, agents, hooks, MCP ที่โหลดเป็นก้อนเดียว",
+      "example": "ตัวอย่าง: plugin commit-commands"
+    },
+    {
+      "term": "ต่างจาก skill ยังไง?",
+      "simpleThai": "skill คือคำสั่ง 1 ชุด ส่วน plugin รวมได้หลายอย่าง",
+      "example": "ตัวอย่าง: skill ใน ~/.claude/skills/ ใช้ได้โดยไม่ต้องมี plugin"
+    },
+    {
+      "term": "Marketplace คืออะไร?",
+      "simpleThai": "แคตตาล็อก plugin ที่ repo กำหนดใน .claude-plugin/marketplace.json",
+      "example": "ตัวอย่าง: anthropics/claude-plugins-official"
+    },
+    {
+      "term": "ติดตั้งยังไง?",
+      "simpleThai": "พิมพ์ /plugin แล้วเลือกจาก Discover หรือใช้ /plugin install",
+      "example": "ตัวอย่าง: /plugin install ชื่อ@claude-plugins-official"
+    },
+    {
+      "term": "plugin เก่าหยุดโหลด ทำไง?",
+      "simpleThai": "ถ้ามาจาก marketplace ที่ deprecate ให้ติดตั้งจากแหล่งใหม่แล้ว disable ตัวเก่า",
+      "example": "ตัวอย่าง: claude plugin disable ชื่อ@claude-community"
+    },
+    {
+      "term": "Plugin ของ Claude Code = ปลั๊กอิน VS Code ไหม?",
+      "simpleThai": "ไม่ใช่ คนละอย่างกัน",
+      "example": "ตัวอย่าง: extension VS Code คือการใช้ Claude Code ใน IDE"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ไฟล์ manifest ของ plugin อยู่ที่ไหน?",
+      "choices": [
+        ".claude-plugin/plugin.json",
+        "package.json",
+        "AGENTS.md",
+        "README.md"
+      ],
+      "answer": 0,
+      "explain": "เอกสารระบุ .claude-plugin/plugin.json"
+    },
+    {
+      "q": "marketplace ไหนเป็นของทางการ?",
+      "choices": [
+        "claude-community",
+        "claude-code-plugins",
+        "claude-plugins-official",
+        "npm"
+      ],
+      "answer": 2,
+      "explain": "อีกสองตัวถูก deprecate"
+    },
+    {
+      "q": "ควรใช้ plugin เมื่อไร?",
+      "choices": [
+        "มี skill เดียวใช้คนเดียว",
+        "อยากแชร์หลายส่วนประกอบพร้อมกัน",
+        "ไม่เคยใช้ Claude Code",
+        "อยากเปลี่ยนธีม"
+      ],
+      "answer": 1,
+      "explain": "ส่วนประกอบเดี่ยวใช้ได้เองอยู่แล้ว plugin เหมาะกับการแพ็กรวม"
+    }
+  ]
+}
