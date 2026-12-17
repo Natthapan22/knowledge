@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "id": "67-youtube-shorts-create-video-ai",
+  "slug": "youtube-shorts-create-video-ai",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "Graphic & Video",
+  "accentColor": "#fb923c",
+  "icon": "🎨",
+  "title": "YouTube Shorts 'Create Video': ใส่รูป 3 รูป ให้ AI ทำคลิปแนวตั้ง 10 วิ ฟรี",
+  "subtitle": "สรุปสั้นๆ: ฟีเจอร์ Create Video ใน YouTube Shorts และแอป YouTube Create ใช้โมเดล Gemini Omni Flash (อัปเกรดจาก Veo 3.1 เมื่อ 25 มิ.ย. 2026) สร้างคลิปแนวตั้งได้ถึง 10 วินาทีจากรูปอ้างอิงสูงสุด 3 รูป",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "YouTube Shorts",
+    "AI Video",
+    "Gemini Omni",
+    "YouTube Create",
+    "Veo"
+  ],
+  "tldr": [
+    "อัปรูปอ้างอิงได้สูงสุด 3 รูป (คน/ของ/ฉาก) + พิมพ์ prompt → คลิปแนวตั้ง",
+    "ใน Shorts ต้องตั้งภาษาเครื่องเป็นอังกฤษ และเปิดในบางประเทศ (select markets) — ไทยยังไม่ยืนยัน",
+    "ใช้ฟรีตามประกาศ TeamYouTube และต้องทำตาม Community Guidelines"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "AI ทำคลิปจากรูปในแอป YouTube",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> เดิมเปิดตัว ม.ค. 2026 เป็น Veo 3.1 'Ingredients to Video' ต่อมา 25 มิ.ย. 2026 อัปเกรดเป็น Create Video ด้วย Gemini Omni Flash ภาพและการเคลื่อนไหวดีขึ้น และยาวได้ถึง 10 วินาที",
+            "ข้อมูลทั้งหมดมาจากประกาศของ TeamYouTube ใน YouTube Community (แก้ไขล่าสุด 20 พ.ย. 2026)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนให้ทีมถ่ายทำดูรูปนักแสดง พร็อพ และฉากหลังอย่างละใบ แล้วสั่งว่า 'ถ่ายฉากนี้ให้หน่อย 10 วิ'"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "เปิดใช้ยังไง",
+      "summary": "ตามประกาศ TeamYouTube",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Shorts",
+              "text": "กด Create (+) แล้วเลือก Create Video ใน media gallery หรือเปิด AI playground"
+            },
+            {
+              "title": "แอป YouTube Create",
+              "text": "แตะแบนเนอร์หน้าแรก หรือ Generate Video ในแถบเครื่องมือ (ใช้ได้ทุกภาษา ในประเทศที่เปิด)"
+            },
+            {
+              "title": "ใส่รูปอ้างอิง",
+              "text": "สูงสุด 3 รูป (รวม avatar ถ้ามี) แล้วบอกให้ชัดว่าแต่ละรูปใช้ทำอะไร"
+            },
+            {
+              "title": "ขอเสียง",
+              "text": "ถ้าอยากได้เสียง ต้องสั่งใน prompt ให้ชัด"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ตัวอย่าง prompt (ตัวอย่าง)",
+          "text": "\"Use image 1 as the character, image 2 as the phone, image 3 as the background. Character taps the phone and smiles, upbeat music, vertical.\""
+        },
+        {
+          "type": "warning",
+          "title": "ระวังลิขสิทธิ์/ตัวละครเกม",
+          "text": "อย่าใช้ภาพตัวละครหรือโลโก้เกมที่ไม่มีสิทธิ์ และอย่าทำคลิปที่ทำให้คนเข้าใจผิดว่าเป็นของจริง"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน: ทำ B-roll แนวตั้งสั้นๆ ไปต่อใน CapCut/Premiere แทนการถ่ายใหม่",
+            "รายได้เสริม: ทำ intro/hook 3–5 วิแรกของ Shorts ให้หยุดนิ้วคนดู แล้วต่อด้วยเนื้อหาจริง",
+            "ร้านเติมเกม: ทำคลิปบรรยากาศ 'เติมเสร็จ ได้ของ' จากภาพที่ร้านมีสิทธิ์ใช้ แล้วใส่ข้อความ/ลิงก์ร้านตอนตัดต่อ (ไม่ใส่โค้ดโปรในข้อความโฆษณา)",
+            "ปี 2027: ประกาศบอกแค่ว่าจะขยายประเทศต่อ ยังไม่มีวันที่สำหรับไทย — ไม่มีการคาดการณ์เพิ่ม"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Create Video คืออะไร?",
+              "text": "ฟีเจอร์ AI ทำคลิปแนวตั้งจากรูปอ้างอิง + prompt — ตัวอย่าง: รูปคน+มือถือ+ฉาก → คลิป 10 วิ"
+            },
+            {
+              "title": "ใช้โมเดลอะไร?",
+              "text": "Gemini Omni Flash (อัปเกรดจาก Veo 3.1) — ตัวอย่าง: อัปเกรดเมื่อ 25 มิ.ย. 2026"
+            },
+            {
+              "title": "ใส่รูปได้กี่รูป?",
+              "text": "สูงสุด 3 รูป — ตัวอย่าง: avatar 1 + ของ 1 + ฉาก 1"
+            },
+            {
+              "title": "คนไทยใช้ได้ไหม?",
+              "text": "ประกาศบอก select markets — ไทยยังไม่ยืนยัน — ตัวอย่าง: ลองตั้งภาษาเครื่องเป็นอังกฤษแล้วดูว่ามีปุ่มไหม"
+            },
+            {
+              "title": "เสียค่าใช้จ่ายไหม?",
+              "text": "ประกาศบอกว่าใช้ได้ฟรีใน Shorts และ YouTube Create — ตัวอย่าง: ไม่ต้องสมัคร Gemini แบบเสียเงิน"
+            },
+            {
+              "title": "ยาวได้เท่าไร?",
+              "text": "สูงสุด 10 วินาทีต่อคลิป — ตัวอย่าง: ทำหลายคลิปแล้วต่อกัน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิด Shorts > Create (+) ดูว่ามี Create Video หรือไม่",
+            "เตรียมรูปที่มีสิทธิ์ใช้ 3 รูป (คน/ของ/ฉาก)",
+            "เขียน prompt บอกหน้าที่ของแต่ละรูป แล้วลองทำ 1 คลิป"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://support.google.com/youtube/thread/400398403/veo-3-1-%E2%80%9Cingredients-to-video%E2%80%9D-is-now-available-on-shorts-youtube-create?hl=en"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Create Video คืออะไร?",
+      "simpleThai": "ฟีเจอร์ AI ทำคลิปแนวตั้งจากรูปอ้างอิง + prompt",
+      "example": "ตัวอย่าง: รูปคน+มือถือ+ฉาก → คลิป 10 วิ"
+    },
+    {
+      "term": "ใช้โมเดลอะไร?",
+      "simpleThai": "Gemini Omni Flash (อัปเกรดจาก Veo 3.1)",
+      "example": "ตัวอย่าง: อัปเกรดเมื่อ 25 มิ.ย. 2026"
+    },
+    {
+      "term": "ใส่รูปได้กี่รูป?",
+      "simpleThai": "สูงสุด 3 รูป",
+      "example": "ตัวอย่าง: avatar 1 + ของ 1 + ฉาก 1"
+    },
+    {
+      "term": "คนไทยใช้ได้ไหม?",
+      "simpleThai": "ประกาศบอก select markets — ไทยยังไม่ยืนยัน",
+      "example": "ตัวอย่าง: ลองตั้งภาษาเครื่องเป็นอังกฤษแล้วดูว่ามีปุ่มไหม"
+    },
+    {
+      "term": "เสียค่าใช้จ่ายไหม?",
+      "simpleThai": "ประกาศบอกว่าใช้ได้ฟรีใน Shorts และ YouTube Create",
+      "example": "ตัวอย่าง: ไม่ต้องสมัคร Gemini แบบเสียเงิน"
+    },
+    {
+      "term": "ยาวได้เท่าไร?",
+      "simpleThai": "สูงสุด 10 วินาทีต่อคลิป",
+      "example": "ตัวอย่าง: ทำหลายคลิปแล้วต่อกัน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Create Video ใส่รูปอ้างอิงได้สูงสุดกี่รูป?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "สูงสุด 3 รูป"
+    },
+    {
+      "q": "คลิปยาวได้สูงสุดเท่าไร?",
+      "choices": [
+        "5 วิ",
+        "10 วิ",
+        "30 วิ",
+        "60 วิ"
+      ],
+      "answer": 1,
+      "explain": "หลังอัปเกรดได้ถึง 10 วินาที"
+    },
+    {
+      "q": "เงื่อนไขภาษาใน Shorts คือ?",
+      "choices": [
+        "ไทย",
+        "อังกฤษ",
+        "ภาษาใดก็ได้",
+        "ญี่ปุ่น"
+      ],
+      "answer": 1,
+      "explain": "Shorts ต้องตั้งภาษาเครื่องเป็นอังกฤษ"
+    }
+  ]
+}

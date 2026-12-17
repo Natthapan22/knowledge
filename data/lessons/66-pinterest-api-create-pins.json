@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "id": "66-pinterest-api-create-pins",
+  "slug": "pinterest-api-create-pins",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "title": "Pinterest API v5 มือใหม่: สร้าง Pin รูป/วิดีโอจากโค้ด พร้อมลิงก์กลับเว็บ",
+  "subtitle": "สรุปสั้นๆ: Pinterest API v5 ให้แอปสร้างบอร์ดและ Pin แทนผู้ใช้ที่อนุญาตแล้ว ผ่าน POST /pins ใส่ชื่อ คำอธิบาย ลิงก์ และรูปหรือวิดีโอ — ใช้โพสต์ผลงานของเราเอง ไม่ใช่ไปเก็บของคนอื่น",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Pinterest",
+    "API v5",
+    "OAuth",
+    "Pin",
+    "Traffic"
+  ],
+  "tldr": [
+    "ต้องมี access token scope boards:read/write และ pins:read/write",
+    "POST /pins: title ≤100 ตัว, description ≤800, link ≤2048, alt_text ≤500",
+    "แอปที่ลงทะเบียนตั้งแต่ 14 ก.ย. 2026 อาจเจอ 403 PINNER_DATA_ACCESS_DENIED กับบัญชีที่ไม่ใช่ business"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "โพสต์ Pin อัตโนมัติ",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Pin = โพสต์รูป/วิดีโอที่ถูกเก็บไว้ในบอร์ด แต่ละ Pin ใส่ลิงก์กลับเว็บได้ API ช่วยให้โพสต์ซ้ำๆ เป็นระบบ",
+            "เอกสาร Pinterest ระบุว่า Create Pin ใช้สำหรับเผยแพร่คอนเทนต์ใหม่ที่ผู้ใช้สร้างเอง ถ้าจะเก็บของคนอื่นให้ใช้ปุ่ม Save"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "บอร์ด = แฟ้ม, Pin = รูปที่แปะในแฟ้มพร้อมป้ายบอกทางไปร้าน — API คือผู้ช่วยที่แปะรูปให้ตามรายการที่เราเตรียมไว้"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง",
+      "summary": "ขั้นตอนหลัก",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เชื่อมแอป + OAuth",
+              "text": "ขอ token ที่มี scope boards:read, boards:write, pins:read, pins:write"
+            },
+            {
+              "title": "2. เตรียมบอร์ด",
+              "text": "POST Create board หรือดึงบอร์ดเดิม (บอร์ดมี section ย่อยได้)"
+            },
+            {
+              "title": "3. สร้าง Pin รูป",
+              "text": "POST /pins ใส่ board_id, title, description, link, alt_text และ media_source (เช่น รูปแบบ Base64)"
+            },
+            {
+              "title": "4. Pin วิดีโอ",
+              "text": "ต้องลงทะเบียนการอัปโหลดก่อน ได้ media_id และ upload_url แล้วอัปวิดีโอ + รูปปก — หลังสร้างอาจใช้เวลาประมวลผลสักครู่"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "code": "POST /v5/pins\n{\n  \"board_id\": \"<BOARD_ID>\",\n  \"title\": \"ตัวอย่าง: วิธีเติมเกมใน 3 ขั้น\",\n  \"description\": \"ตัวอย่างคำอธิบาย\",\n  \"link\": \"https://example.com\",\n  \"alt_text\": \"ภาพขั้นตอนเติมเกม\",\n  \"media_source\": { \"source_type\": \"image_base64\", \"content_type\": \"image/png\", \"data\": \"...\" }\n}"
+        },
+        {
+          "type": "tip",
+          "title": "ตัวอย่างโค้ดเป็นตัวอย่าง",
+          "text": "ชื่อ field ใน media_source ให้เช็กกับ API reference ล่าสุดก่อนใช้จริง"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "ข้อจำกัดที่ควรรู้",
+      "summary": "จากเอกสารทางการ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "บอร์ดสูงสุด 2,000 บอร์ดต่อบัญชี (รวม public/private/secret/group)",
+            "Pin สูงสุด 200,000 Pin สำหรับบัญชีส่วนตัว",
+            "Create Pin อยู่ในหมวด rate limit org_write และมี Sandbox ให้ทดสอบ",
+            "มี field ai_disclosures สำหรับประกาศว่า Pin ใช้ AI",
+            "is_removable=true = Pin เฉพาะโฆษณา (ad-only) ไม่ต้องระบุบอร์ด"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ไม่ spam",
+          "text": "อย่ายิง Pin ซ้ำๆ เนื้อหาเดิมจำนวนมาก — ทำตาม creator code ของ Pinterest และใช้ Sandbox ทดสอบก่อน"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน dev: ต่อระบบให้รูปโปร/บทความใหม่บนเว็บ สร้าง Pin ลิงก์กลับหน้านั้นอัตโนมัติ (ผ่านการอนุมัติก่อนโพสต์จริง)",
+            "รายได้เสริม: ทำ Pin รวมไอเดีย/สินค้าที่มีลิงก์ affiliate ตามกฎของโปรแกรมนั้นๆ",
+            "ร้านเติมเกม: ทดลองทำ Pin แบบ 'วิธีเติม' 'ตารางแพ็ก' ลิงก์ไปหน้าเกม แล้ววัดผลใน GA4 ว่าคุ้มไหม (ยังไม่มีข้อมูลว่าได้ผลกับร้านเติมเกม)",
+            "ปี 2027: ไม่พบประกาศเฉพาะปี 2027 — เปลี่ยนแปลงล่าสุดคือแอปใหม่ (ตั้งแต่ 14 ก.ย. 2026) อาจถูกจำกัดการอ่านข้อมูลบัญชีที่ไม่ใช่ business"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Pin คืออะไร?",
+              "text": "โพสต์รูป/วิดีโอบน Pinterest ที่อยู่ในบอร์ด — ตัวอย่าง: รูปตารางราคาแพ็กเกมลิงก์ไปเว็บ"
+            },
+            {
+              "title": "ต้องใช้ scope อะไร?",
+              "text": "boards:read/write และ pins:read/write — ตัวอย่าง: ขอใน OAuth ตอนผู้ใช้อนุญาต"
+            },
+            {
+              "title": "ข้อความยาวได้เท่าไร?",
+              "text": "title 100, description 800, alt_text 500 ตัวอักษร — ตัวอย่าง: ตัดคำอธิบายให้ไม่เกิน 800"
+            },
+            {
+              "title": "Pin วิดีโอทำยังไง?",
+              "text": "ลงทะเบียนอัปโหลด ได้ media_id + upload_url แล้วอัปวิดีโอพร้อมปก — ตัวอย่าง: คลิป 15 วิ + ภาพปก"
+            },
+            {
+              "title": "403 PINNER_DATA_ACCESS_DENIED?",
+              "text": "แอปใหม่ (ตั้งแต่ 14 ก.ย. 2026) อ่านบอร์ด/Pin ของบัญชีที่ไม่ใช่ business ไม่ได้ถ้าไม่ได้รับอนุญาต — ตัวอย่าง: ใช้บัญชี business ทดสอบ"
+            },
+            {
+              "title": "Save Pin ต่างจาก Create Pin?",
+              "text": "Save = เก็บ Pin ที่มีอยู่, Create = โพสต์ของใหม่ของเรา — ตัวอย่าง: คัดสรรของคนอื่นใช้ Save"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดหน้า Create boards and Pins อ่าน scope ที่ต้องใช้",
+            "เลือก 3 รูปผลงานของเราเองที่เหมาะทำ Pin พร้อมลิงก์",
+            "ลองยิง POST /pins ใน Sandbox ก่อนบัญชีจริง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.pinterest.com/docs/api-features/content-overview/",
+            "https://developers.pinterest.com/docs/api/v5/pins-create/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Pin คืออะไร?",
+      "simpleThai": "โพสต์รูป/วิดีโอบน Pinterest ที่อยู่ในบอร์ด",
+      "example": "ตัวอย่าง: รูปตารางราคาแพ็กเกมลิงก์ไปเว็บ"
+    },
+    {
+      "term": "ต้องใช้ scope อะไร?",
+      "simpleThai": "boards:read/write และ pins:read/write",
+      "example": "ตัวอย่าง: ขอใน OAuth ตอนผู้ใช้อนุญาต"
+    },
+    {
+      "term": "ข้อความยาวได้เท่าไร?",
+      "simpleThai": "title 100, description 800, alt_text 500 ตัวอักษร",
+      "example": "ตัวอย่าง: ตัดคำอธิบายให้ไม่เกิน 800"
+    },
+    {
+      "term": "Pin วิดีโอทำยังไง?",
+      "simpleThai": "ลงทะเบียนอัปโหลด ได้ media_id + upload_url แล้วอัปวิดีโอพร้อมปก",
+      "example": "ตัวอย่าง: คลิป 15 วิ + ภาพปก"
+    },
+    {
+      "term": "403 PINNER_DATA_ACCESS_DENIED?",
+      "simpleThai": "แอปใหม่ (ตั้งแต่ 14 ก.ย. 2026) อ่านบอร์ด/Pin ของบัญชีที่ไม่ใช่ business ไม่ได้ถ้าไม่ได้รับอนุญาต",
+      "example": "ตัวอย่าง: ใช้บัญชี business ทดสอบ"
+    },
+    {
+      "term": "Save Pin ต่างจาก Create Pin?",
+      "simpleThai": "Save = เก็บ Pin ที่มีอยู่, Create = โพสต์ของใหม่ของเรา",
+      "example": "ตัวอย่าง: คัดสรรของคนอื่นใช้ Save"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Create Pin ใช้กับคอนเทนต์แบบไหน?",
+      "choices": [
+        "ของคนอื่น",
+        "คอนเทนต์ใหม่ที่ผู้ใช้สร้างเอง",
+        "โฆษณาคู่แข่ง",
+        "ข้อความแชท"
+      ],
+      "answer": 1,
+      "explain": "เอกสารระบุใช้เผยแพร่คอนเทนต์ใหม่ที่ผู้ใช้สร้าง"
+    },
+    {
+      "q": "description ยาวสุดกี่ตัวอักษร?",
+      "choices": [
+        "100",
+        "500",
+        "800",
+        "2048"
+      ],
+      "answer": 2,
+      "explain": "description ≤ 800"
+    },
+    {
+      "q": "บัญชีส่วนตัวมี Pin ได้สูงสุดเท่าไร?",
+      "choices": [
+        "2,000",
+        "20,000",
+        "200,000",
+        "ไม่จำกัด"
+      ],
+      "answer": 2,
+      "explain": "Volume limit 200,000 Pin"
+    }
+  ]
+}
