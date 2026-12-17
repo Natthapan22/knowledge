@@ -1,0 +1,228 @@
+{
+ "schemaVersion": 1,
+ "id": "83-google-adk-agent-development-kit",
+ "slug": "google-adk-agent-development-kit",
+ "day": 6,
+ "date": "2026-12-18",
+ "category": "AI & Automation",
+ "accentColor": "#a78bfa",
+ "icon": "🤖",
+ "title": "Google ADK (Agent Development Kit) มือใหม่: เฟรมเวิร์ก Open-Source สร้าง AI Agent แบบมี Workflow และ Graph",
+ "subtitle": "สรุปสั้นๆ: Google ADK คือเฟรมเวิร์ก open-source สำหรับสร้าง AI Agent ที่คุมงานได้จริง รองรับ Python, TypeScript, Go, Java, Kotlin ใช้ได้หลายโมเดล และมี Graph-based workflow ใน ADK 2.0",
+ "readTime": 4,
+ "level": "มือใหม่",
+ "tags": [
+  "Google ADK",
+  "AI Agent",
+  "Python",
+  "TypeScript",
+  "Workflow"
+ ],
+ "tldr": [
+  "ADK เป็นเฟรมเวิร์ก open-source จาก Google ใช้สร้าง Agent จากตัวเดียวแล้วขยายเป็น Multi-agent workflow ได้",
+  "รองรับหลายภาษา (Python, TypeScript, Go, Java, Kotlin) และไม่ได้ล็อกแค่ Gemini — ต่อโมเดลอื่นหรือโมเดลในเครื่องได้",
+  "ADK 2.0 เพิ่ม Graph-based workflow ผสมโค้ดที่แน่นอนกับ AI ที่คิดยืดหยุ่น เหมาะกับงานโปรดักชันที่ห้ามเพี้ยน"
+ ],
+ "sections": [
+  {
+   "id": "short-summary",
+   "heading": "สรุปสั้นๆ: มันคืออะไร",
+   "summary": "ชุดเครื่องมือเขียนโค้ดสร้าง AI Agent ที่เป็นระบบ ไม่ใช่แค่โยน prompt เดียวให้ AI เดาเอาเอง",
+   "blocks": [
+    {
+     "type": "paragraphs",
+     "items": [
+      "เวลาเขียน AI Agent เองจากศูนย์ พอเริ่มมีเครื่องมือหลายตัว มีหลายขั้นตอน และต้องส่งต่องานระหว่าง Agent หลายบทบาท โค้ดมักพันกันยุ่งและดีบักยาก Google เลยปล่อย Agent Development Kit (ADK) แบบ open-source ออกมาให้สร้าง ทดสอบ ประเมินผล (eval) และ deploy เป็นระบบเดียว",
+      "จุดเด่นคือเริ่มง่ายมาก (โค้ดแค่ ~10 บรรทัดก็ได้ Agent ที่มี model + instruction + tools) แต่พอระบบโตขึ้น สามารถแตกเป็น Multi-agent และใน ADK 2.0 มี Graph-based workflow ที่ให้เราคุมเส้นทางการทำงานด้วยโค้ดจริงได้เป๊ะๆ"
+     ]
+    },
+    {
+     "type": "analogy",
+     "title": "เทียบให้เห็นภาพง่ายๆ",
+     "text": "เหมือนการทำครัวร้านอาหาร: ถ้าทำกินเองคนเดียวก็ผัดเองจบ (Single Agent) แต่ถ้าเปิดร้านจริงต้องแบ่งสถานี เตรียมของ -> ผัด -> เช็กออเดอร์ -> เสิร์ฟ โดยมีใบสั่งงานชัดเจนว่าขั้นไหนห้ามข้าม (Graph Workflow) — ADK คือโครงครัวสำเร็จรูปนั้น"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "ทำงานยังไง ทีละขั้น",
+   "summary": "4 ขั้นจากศูนย์สู่ Agent ที่รันงานจริงได้",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "title": "ขั้นที่ 1",
+       "text": "ติดตั้งแพ็กเกจตามภาษาที่ถนัด เช่น Python ใช้ pip install google-adk หรือ TypeScript ใช้ @google/adk (รองรับ Go, Java, Kotlin ด้วย)"
+      },
+      {
+       "title": "ขั้นที่ 2",
+       "text": "นิยาม Agent ตัวแรกด้วย 3 อย่างหลัก: name, model (เช่น gemini-flash-latest หรือโมเดลอื่นผ่าน adapter), instruction (บทบาทและกติกา) และ tools (เช่น Google Search หรือฟังก์ชัน API ของเราเอง)"
+      },
+      {
+       "title": "ขั้นที่ 3",
+       "text": "พอเริ่มซับซ้อน ค่อยแยกเป็นหลาย Agent เฉพาะทาง (เช่น ตัวค้นข้อมูล + ตัวสรุป + ตัวตรวจคำผิด) แล้วเชื่อมด้วย Workflow / Graph เพื่อกำหนดเส้นทางที่แน่นอนและคุมขอบเขต context ไม่ให้เปลือง token"
+      },
+      {
+       "title": "ขั้นที่ 4",
+       "text": "ทดสอบ ประเมินผล (evaluation) และ deploy ขึ้นระบบจริง โดยเอกสาร ADK ยังมี developer Skills ให้ต่อกับ AI coding assistant (เช่น Cursor, Codex) ช่วยเขียนโครงได้ไวขึ้นด้วย"
+      }
+     ]
+    },
+    {
+     "type": "warning",
+     "title": "ข้อควรระวังก่อนลุย",
+     "text": "อย่าเพิ่งแตกเป็น Multi-agent ตั้งแต่แรกถ้าง่ายๆ จบใน Agent ตัวเดียวได้ เพราะทุกการส่งต่องานคือการเรียกโมเดลเพิ่มซึ่งกินทั้งเวลาและค่า token"
+    }
+   ]
+  },
+  {
+   "id": "use-2027",
+   "heading": "ใช้ยังไงในปี 2027",
+   "summary": "ทักษะสร้าง Agent ที่มีโครงสร้างแน่นอนกำลังกลายเป็นมาตรฐานงาน Dev และรับทำระบบปี 2027",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "อัปเดต 2026–2027: ADK 2.0 ชูจุดขาย Graph-based workflow (เช่น ADK for Java 2.0 และเอกสารหลัก ADK 2.0) ที่ผสม deterministic code กับ AI reasoning — ตอบโจทย์องค์กรที่ต้องการความนิ่งและตรวจสอบได้",
+      "งาน Full-stack / Dev ประจำ: ใช้ @google/adk (TypeScript) หรือ google-adk (Python) สร้างระบบช่วยทำงานหลังบ้าน เช่น ดึงข้อมูล GA4/ยอดขาย สรุปรายงาน และตรวจความผิดปกติอัตโนมัติ",
+      "ร้านเติมเกมและการตลาด: ทำ Agent 2 ขั้น — ขั้นโค้ดดึงตัวเลขแคมเปญ/ออเดอร์แบบเป๊ะๆ ขั้น AI ช่วยสรุปข้อสังเกตและร่างไอเดียคอนเทนต์ส่งให้คนอนุมัติ (ไม่ให้ AI ยิงแอดหรือส่งข้อความเอง)",
+      "รายได้เสริม / Portfolio สมัครงาน: โปรเจกต์ Agent ที่วางโครงเป็น Workflow + มีชุดทดสอบ (eval) ดูเป็นมืออาชีพกว่าโปรเจกต์แชตบอตธรรมดามาก และตอนนี้เลือกเทียบได้ครบกับ OpenAI Agents SDK (บทที่ 68) และ Claude Agent SDK (บทที่ 80)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qa-easy",
+   "heading": "Q&A ง่ายๆ",
+   "summary": "6 คำถามยอดฮิตเรื่อง Google ADK",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Google ADK คืออะไร แบบสั้นที่สุด?",
+       "text": "เฟรมเวิร์ก open-source จาก Google สำหรับสร้าง ทดสอบ และ deploy AI Agent ที่พร้อมใช้งานจริง ไม่ใช่แค่เดโม — ตัวอย่าง: ติดตั้งฝั่ง Python ด้วยคำสั่ง pip install google-adk"
+      },
+      {
+       "title": "Google ADK รองรับภาษาเขียนโปรแกรมอะไรบ้าง?",
+       "text": "รองรับ Python, TypeScript, Go, Java และ Kotlin — ตัวอย่าง: ทีมเว็บใช้ @google/adk บน TypeScript ส่วนทีมดาต้าใช้ google-adk บน Python ได้เลย"
+      },
+      {
+       "title": "ต้องใช้คู่กับโมเดล Gemini อย่างเดียวหรือเปล่า?",
+       "text": "ไม่จำเป็น ADK ออกแบบให้ใช้ได้เกือบทุกโมเดล มีทั้ง Gemini ในตัวและ adapter ต่อกับผู้ให้บริการอื่นหรือโมเดลที่รันในเครื่องได้ — ตัวอย่าง: ใช้ Gemini Flash สำหรับงานเร็ว แล้วสลับไปโมเดลอื่นในขั้นตอนที่ต้องการได้"
+      },
+      {
+       "title": "ADK 2.0 มีอะไรใหม่ที่เด่น?",
+       "text": "มีสถาปัตยกรรมแบบ Graph-based workflow ผสมโค้ดที่แน่นอน (deterministic) เข้ากับ AI ที่คิดยืดหยุ่น ทำให้คุมลำดับงานได้เป๊ะขึ้น — ตัวอย่าง: ขั้นแรกเช็กเงื่อนไขด้วยโค้ดปกติ ขั้นสองให้ AI สรุป ขั้นสามเรียก API ส่งรายงาน"
+      },
+      {
+       "title": "มือใหม่ต้องเริ่มจาก Multi-agent เลยไหม?",
+       "text": "ไม่ต้อง เริ่มจาก Agent ตัวเดียวที่มีโมเดล + คำสั่ง (instruction) + เครื่องมือ (tools) ก่อน แล้วค่อยแตกเป็นหลายตัวเมื่อระบบใหญ่ขึ้น — ตัวอย่าง: สร้าง researcher agent ตัวเดียวที่ติดเครื่องมือ google_search ก่อน"
+      },
+      {
+       "title": "ADK ใช้ร่วมกับผู้ช่วยเขียนโค้ดอย่าง Cursor หรือ Codex ได้ไหม?",
+       "text": "ได้ เอกสารทางการระบุว่า ADK มี developer Skills สำหรับให้ AI coding assistant ช่วยสร้างโครง agent ได้เร็วขึ้น — ตัวอย่าง: ต่อ ADK skill เข้ากับ Cursor/Codex เพื่อเจนโค้ด workflow ลดเวลาพิมพ์เอง"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start-today",
+   "heading": "เริ่มได้วันนี้",
+   "summary": "3 ขั้นลองจับของจริงใน 15 นาที",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "เปิดหน้าเอกสารหลัก https://google.github.io/adk-docs/ ดูตัวอย่างโค้ด Python หรือ TypeScript (5 นาที)",
+      "ลองสร้าง Agent ตัวเล็ก 1 ตัวในเครื่อง (เช่น ตัวสรุปข่าวหรือตัวช่วยตรวจข้อความ) ให้มีแค่ 1 tool ก่อน",
+      "จดเปรียบเทียบว่างานแบบไหนควรใช้ Google ADK vs Claude Agent SDK vs OpenAI Agents SDK หรือ n8n (No-code) เพื่อเลือกเครื่องมือให้ถูกงาน"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "heading": "แหล่งที่มา",
+   "summary": "เอกสารทางการที่เปิดอ่านจริงในรอบนี้",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "https://google.github.io/adk-docs/",
+      "https://google.github.io/adk-docs/agents/"
+     ]
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Google ADK คืออะไร แบบสั้นที่สุด?",
+   "simpleThai": "เฟรมเวิร์ก open-source จาก Google สำหรับสร้าง ทดสอบ และ deploy AI Agent ที่พร้อมใช้งานจริง ไม่ใช่แค่เดโม",
+   "example": "ตัวอย่าง: ติดตั้งฝั่ง Python ด้วยคำสั่ง pip install google-adk"
+  },
+  {
+   "term": "Google ADK รองรับภาษาเขียนโปรแกรมอะไรบ้าง?",
+   "simpleThai": "รองรับ Python, TypeScript, Go, Java และ Kotlin",
+   "example": "ตัวอย่าง: ทีมเว็บใช้ @google/adk บน TypeScript ส่วนทีมดาต้าใช้ google-adk บน Python ได้เลย"
+  },
+  {
+   "term": "ต้องใช้คู่กับโมเดล Gemini อย่างเดียวหรือเปล่า?",
+   "simpleThai": "ไม่จำเป็น ADK ออกแบบให้ใช้ได้เกือบทุกโมเดล มีทั้ง Gemini ในตัวและ adapter ต่อกับผู้ให้บริการอื่นหรือโมเดลที่รันในเครื่องได้",
+   "example": "ตัวอย่าง: ใช้ Gemini Flash สำหรับงานเร็ว แล้วสลับไปโมเดลอื่นในขั้นตอนที่ต้องการได้"
+  },
+  {
+   "term": "ADK 2.0 มีอะไรใหม่ที่เด่น?",
+   "simpleThai": "มีสถาปัตยกรรมแบบ Graph-based workflow ผสมโค้ดที่แน่นอน (deterministic) เข้ากับ AI ที่คิดยืดหยุ่น ทำให้คุมลำดับงานได้เป๊ะขึ้น",
+   "example": "ตัวอย่าง: ขั้นแรกเช็กเงื่อนไขด้วยโค้ดปกติ ขั้นสองให้ AI สรุป ขั้นสามเรียก API ส่งรายงาน"
+  },
+  {
+   "term": "มือใหม่ต้องเริ่มจาก Multi-agent เลยไหม?",
+   "simpleThai": "ไม่ต้อง เริ่มจาก Agent ตัวเดียวที่มีโมเดล + คำสั่ง (instruction) + เครื่องมือ (tools) ก่อน แล้วค่อยแตกเป็นหลายตัวเมื่อระบบใหญ่ขึ้น",
+   "example": "ตัวอย่าง: สร้าง researcher agent ตัวเดียวที่ติดเครื่องมือ google_search ก่อน"
+  },
+  {
+   "term": "ADK ใช้ร่วมกับผู้ช่วยเขียนโค้ดอย่าง Cursor หรือ Codex ได้ไหม?",
+   "simpleThai": "ได้ เอกสารทางการระบุว่า ADK มี developer Skills สำหรับให้ AI coding assistant ช่วยสร้างโครง agent ได้เร็วขึ้น",
+   "example": "ตัวอย่าง: ต่อ ADK skill เข้ากับ Cursor/Codex เพื่อเจนโค้ด workflow ลดเวลาพิมพ์เอง"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "องค์ประกอบพื้นฐาน 3 อย่างของ Agent 1 ตัวใน Google ADK คืออะไร?",
+   "choices": [
+    "AI model, task instructions และ tools (optional)",
+    "ฐานข้อมูล SQL, Docker และ Kubernetes เท่านั้น",
+    "บัญชีโฆษณา, พิกเซล และโดเมน",
+    "รูปภาพ, วิดีโอ และไฟล์เสียง"
+   ],
+   "answer": 0,
+   "explain": "เอกสาร ADK Agents ระบุชัดว่า basic components of an Agent คือ AI model, task instructions และ optionally a set of tools"
+  },
+  {
+   "q": "Google ADK บังคับให้ใช้เฉพาะโมเดล Gemini เท่านั้นใช่หรือไม่?",
+   "choices": [
+    "ใช่ ใช้ได้แค่ Gemini Pro เท่านั้น",
+    "ไม่ใช่ สามารถใช้โมเดลอื่นหรือโมเดลที่รันในเครื่องผ่าน adapter ได้ด้วย",
+    "ใช้ได้เฉพาะโมเดลแบบเสียเงินรายปี",
+    "ใช้ได้เฉพาะภาษา Python เท่านั้น"
+   ],
+   "answer": 1,
+   "explain": "FAQ ของ ADK ระบุว่า ADK ทำงานได้กับเกือบทุก generative AI model ทั้ง Gemini, ผู้ให้บริการอื่น และโมเดลที่รันในเครื่อง"
+  },
+  {
+   "q": "ฟีเจอร์เด่นที่ ADK 2.0 เพิ่มเข้ามาเพื่อให้งานโปรดักชันคุมผลลัพธ์ได้แน่นอนขึ้นคืออะไร?",
+   "choices": [
+    "ตัดการใช้เครื่องมือ (tools) ออกทั้งหมด",
+    "Graph-based workflow ที่ผสมโค้ดแบบ deterministic เข้ากับ AI reasoning",
+    "เปลี่ยนเป็นโปรแกรมตัดต่อวิดีโอ",
+    "ลบการรองรับ TypeScript"
+   ],
+   "answer": 1,
+   "explain": "หน้าหลัก ADK ระบุว่า ADK 2.0 เพิ่ม graph-based architectures ที่ผสาน deterministic code กับ adaptive AI reasoning"
+  }
+ ]
+}

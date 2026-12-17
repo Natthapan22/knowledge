@@ -1,0 +1,228 @@
+{
+ "schemaVersion": 1,
+ "id": "85-tiktok-events-api-2-server-tracking",
+ "slug": "tiktok-events-api-2-server-tracking",
+ "day": 6,
+ "date": "2026-12-18",
+ "category": "API & Integrations",
+ "accentColor": "#2dd4bf",
+ "icon": "🔌",
+ "title": "TikTok Events API 2.0 มือใหม่: ส่งยอดซื้อจาก Server เข้า TikTok Ads ให้แม่นขึ้นคู่กับ Pixel",
+ "subtitle": "สรุปสั้นๆ: TikTok Events API 2.0 ใช้ endpoint เดียว (/event/track/) ส่งยอดซื้อและเหตุการณ์จาก Server ไปหา TikTok โดยตรง คู่กับ Pixel เพื่อวัดผลแม่นขึ้นและช่วย AI แอดหาลูกค้าเก่งขึ้น",
+ "readTime": 4,
+ "level": "มือใหม่",
+ "tags": [
+  "TikTok Events API",
+  "Server-Side Tracking",
+  "TikTok Ads",
+  "Pixel",
+  "API"
+ ],
+ "tldr": [
+  "Events API 2.0 รวมทุกแหล่งข้อมูล (web, app, offline, CRM) ไว้ที่ endpoint เดียวคือ /event/track/ แทนของเก่า 1.0",
+  "ส่งจาก Server คู่กับ TikTok Pixel แล้วใส่ event_id เดียวกัน เพื่อให้ TikTok ตัดยอดซ้ำ (deduplication) และไม่เสียข้อมูลจาก ad blocker",
+  "ประกาศสำคัญปี 2027: ตั้งแต่ 1 ม.ค. 2027 TikTok API จะเลิกให้สร้างแคมเปญ Legacy Manual Flow (non-Search) สำหรับ Sales/App/Lead ให้ย้ายไป Upgraded Smart+ APIs"
+ ],
+ "sections": [
+  {
+   "id": "short-summary",
+   "heading": "สรุปสั้นๆ: มันคืออะไร",
+   "summary": "คู่แฝดฝั่ง TikTok ของ Meta Conversions API (CAPI) ที่ส่งยอดซื้อจากหลังบ้านเว็บเราโดยตรง",
+   "blocks": [
+    {
+     "type": "paragraphs",
+     "items": [
+      "ปกติเวลาเรายิงแอด TikTok เราติด TikTok Pixel ไว้ที่หน้าเว็บ (ฝั่งเบราว์เซอร์ลูกค้า) แต่ปัจจุบันเบราว์เซอร์จำนวนมากจำกัดคุกกี้หรือมีตัวบล็อกโฆษณา ทำให้บางออเดอร์ที่ลูกค้าจ่ายเงินจริงไม่ถูกส่งกลับไปบอก TikTok — ผลคือรายงานแอดเพี้ยนและระบบแอดเรียนรู้ช้าลง",
+      "TikTok Events API 2.0 แก้ปัญหานี้ด้วยการให้ Server หลังบ้านของเราส่งเหตุการณ์ (เช่น หยิบใส่ตะกร้า, จ่ายเงินสำเร็จ) ตรงไปที่ endpoint /event/track/ ของ TikTok เลย โดยรองรับทั้ง web, app, offline และ CRM ในโครงสร้างเดียว"
+     ]
+    },
+    {
+     "type": "analogy",
+     "title": "เทียบให้เห็นภาพง่ายๆ",
+     "text": "TikTok Pixel เหมือนพนักงานหน้าร้านคอยนับลูกค้าเดินออก (บางทีคนเดินเร็วหรือมองไม่ทันก็นับตกหล่น) ส่วน Events API 2.0 เหมือนเครื่องคิดเงินหลังเคาน์เตอร์ส่งใบเสร็จตรงไปฝ่ายบัญชี — ใช้คู่กันแล้วใส่เลขใบเสร็จ (event_id) ตรงกันจะได้ไม่นับเบิ้ล"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "ทำงานยังไง ทีละขั้น",
+   "summary": "4 ขั้นเชื่อมต่อ Events API 2.0 แบบสะอาดและไม่นับยอดซ้ำ",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "title": "ขั้นที่ 1",
+       "text": "สร้าง Access Token ใน TikTok Events Manager (วิธีที่ TikTok แนะนำ) และเก็บ Event Source ID (เช่น Pixel ID) ไว้ในตัวแปรลับบน Server"
+      },
+      {
+       "title": "ขั้นที่ 2",
+       "text": "เลือก Standard Events ที่ตรงกับจุดสำคัญของร้าน เช่น AddToCart, AddPaymentInfo, CompletePayment ตามคู่มือ Standard Events ของ TikTok"
+      },
+      {
+       "title": "ขั้นที่ 3",
+       "text": "เมื่อเกิดเหตุการณ์จริงบน Server (เช่น ชำระเงินสำเร็จแล้ว) ให้ยิง POST ไปที่ /event/track/ พร้อมฟิลด์บังคับ: event_source ('web'), event_source_id และ array data ที่มี event, event_time (Unix timestamp), event_id, user และ properties (มูลค่า value, currency, content_ids)"
+      },
+      {
+       "title": "ขั้นที่ 4",
+       "text": "ส่ง event_id เดียวกันทั้งฝั่ง Pixel หน้าเว็บและฝั่ง Events API หลังบ้าน เพื่อให้ TikTok ทำ deduplication ตัดยอดซ้ำอัตโนมัติ และตรวจผลใน Events Manager"
+      }
+     ]
+    },
+    {
+     "type": "warning",
+     "title": "ข้อควรระวังก่อนลุย",
+     "text": "ห้ามส่งข้อมูลอ่อนไหว (sensitive data) ของผู้ใช้งานเด็ดขาดตาม TikTok Business Products (Data) Terms และห้ามเอา Access Token ไปวางในโค้ดฝั่งหน้าเว็บ (Frontend)"
+    }
+   ]
+  },
+  {
+   "id": "use-2027",
+   "heading": "ใช้ยังไงในปี 2027",
+   "summary": "เตรียมระบบวัดผลและอัปเกรด API ให้ทันการเปลี่ยนแปลงวันที่ 1 ม.ค. 2027",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "ประกาศสำคัญ 1 ม.ค. 2027 บนหน้าเอกสาร TikTok Business API: endpoint สร้างแคมเปญแบบ Legacy Manual Flow (non-Search) สำหรับ Sales, App Promotion และ Lead Generation จะไม่รองรับอีก ต้องย้ายไป Upgraded Smart+ APIs — ซึ่ง Smart+ พึ่งพาข้อมูล Conversion ที่แม่นจาก Events API 2.0 มาก",
+      "ร้านเติมเกมและเว็บอีคอมเมิร์ซ: ยิง event จ่ายเงินสำเร็จจาก webhook ของระบบชำระเงินบน Server โดยตรง ทำให้ยอดซื้อไม่หายแม้ลูกค้าปิดหน้าจอก่อนหน้าขอบคุณ (Thank-you page) โหลดเสร็จ",
+      "งาน Full-stack / Dev ประจำ: ออกแบบตัวส่ง conversion กลาง 1 ชุดบน Backend ที่พอยืนยันออเดอร์แล้วกระจายส่งทั้ง Meta CAPI (บทที่ 79) และ TikTok Events API 2.0 พร้อมกัน ประหยัดเวลาดูแลระยะยาว",
+      "รายได้เสริม / รับวางระบบ Tracking: หลายร้านติดแค่ Pixel แล้วบ่นว่าแอด TikTok ไม่แม่น การรับวางระบบ Server-side tracking (Pixel + Events API 2.0 + Deduplication) เป็นบริการเทคนิคที่คิดค่าบริการได้ดีในปี 2027"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qa-easy",
+   "heading": "Q&A ง่ายๆ",
+   "summary": "6 คำถามยอดฮิตเรื่อง TikTok Events API 2.0",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "TikTok Events API 2.0 คืออะไร?",
+       "text": "ช่องทางส่งข้อมูลเหตุการณ์ (เช่น หยิบใส่ตะกร้า ซื้อสำเร็จ) จาก Server ของเว็บหรือแอปเราไปหา TikTok โดยตรง — ตัวอย่าง: ถึงลูกค้าเปิดบล็อกโฆษณาหรือใช้ iOS ที่จำกัดคุกกี้ Server ของเราก็ยังส่งยอดซื้อไปบอก TikTok ได้"
+      },
+      {
+       "title": "ใช้ Events API 2.0 แล้วต้องถอด TikTok Pixel ออกไหม?",
+       "text": "ไม่จำเป็น แนะนำให้ใช้คู่กันแล้วส่ง event_id เดียวกันทั้งฝั่ง Pixel และ Events API เพื่อให้ TikTok ตัดยอดซ้ำ (deduplication) — ตัวอย่าง: ส่ง event_id = 'order_98765' ทั้งสองฝั่ง ระบบจะนับเป็น 1 ออเดอร์ไม่เบิ้ล"
+      },
+      {
+       "title": "Events API 2.0 ต่างจากเวอร์ชัน 1.0 ยังไง?",
+       "text": "รวมทุกแหล่งข้อมูล (web, app, offline, CRM) ไว้ที่ endpoint เดียวคือ /event/track/ แทน 6 endpoint เก่าที่ทยอยปิดตัวไปแล้ว — ตัวอย่าง: ระบุแค่ event_source เป็น 'web' หรือ 'crm' ใน payload เดียวกัน"
+      },
+      {
+       "title": "Standard Events ที่ร้านค้าควรส่งมีอะไรบ้าง?",
+       "text": "เช่น ViewContent, AddToCart, AddPaymentInfo, CompletePayment (หรือ Purchase) พร้อมพารามิเตอร์ value, currency และ content_ids — ตัวอย่าง: ส่งมูลค่าออเดอร์ (value) กับสกุลเงิน THB เพื่อให้ระบบแอดหาคนที่ยอมจ่ายสูงขึ้น"
+      },
+      {
+       "title": "ต้องขอ Access Token จากไหน?",
+       "text": "สร้าง Access Token ได้โดยตรงจากหน้า Events Manager ใน TikTok Ads Manager (วิธีที่ TikTok แนะนำ) หรือผ่าน Developer App — ตัวอย่าง: เก็บ Token ไว้ใน environment variable บน Server ห้ามเอาไปแปะฝั่งหน้าเว็บเด็ดขาด"
+      },
+      {
+       "title": "ปี 2027 มีประกาศเปลี่ยน API ฝั่ง TikTok Ads อะไรที่ควรรู้?",
+       "text": "TikTok ประกาศในหน้าเอกสารว่าตั้งแต่ 1 ม.ค. 2027 endpoint สร้างแคมเปญแบบ Legacy Manual Flow เดิม (non-Search) สำหรับ Sales, App Promotion, Lead Generation จะไม่รองรับอีก ให้ย้ายไป Upgraded Smart+ APIs — ตัวอย่าง: ถ้าร้านทำสคริปต์ยิงแอด TikTok อัตโนมัติ ต้องวางแผนใช้ Smart+ APIs ตั้งแต่ปลายปี 2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start-today",
+   "heading": "เริ่มได้วันนี้",
+   "summary": "3 ขั้นเริ่มต้นใน 15 นาที",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "เปิดหน้า Events API 2.0 Overview อ่านโครงสร้างฟิลด์ event_source, event_source_id, event_id และ data (5 นาที)",
+      "เช็กตาราง Standard Events ของ TikTok เพื่อเลือกชื่อ event และพารามิเตอร์ (value, currency, content_ids) ให้ตรงกับขั้นตอนซื้อของเว็บเรา",
+      "วางแผนสร้าง event_id แบบไม่ซ้ำ (เช่น รหัสออเดอร์) ให้ใช้ตรงกันทั้งหน้าเว็บและหลังบ้านก่อนเริ่มเขียนโค้ดจริง"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "heading": "แหล่งที่มา",
+   "summary": "เอกสารทางการของ TikTok ที่เปิดอ่านจริงในรอบนี้",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "https://business-api.tiktok.com/portal/docs/events-api-2.0/v1.3",
+      "https://ads.tiktok.com/help/article/standard-events-parameters"
+     ]
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "TikTok Events API 2.0 คืออะไร?",
+   "simpleThai": "ช่องทางส่งข้อมูลเหตุการณ์ (เช่น หยิบใส่ตะกร้า ซื้อสำเร็จ) จาก Server ของเว็บหรือแอปเราไปหา TikTok โดยตรง",
+   "example": "ตัวอย่าง: ถึงลูกค้าเปิดบล็อกโฆษณาหรือใช้ iOS ที่จำกัดคุกกี้ Server ของเราก็ยังส่งยอดซื้อไปบอก TikTok ได้"
+  },
+  {
+   "term": "ใช้ Events API 2.0 แล้วต้องถอด TikTok Pixel ออกไหม?",
+   "simpleThai": "ไม่จำเป็น แนะนำให้ใช้คู่กันแล้วส่ง event_id เดียวกันทั้งฝั่ง Pixel และ Events API เพื่อให้ TikTok ตัดยอดซ้ำ (deduplication)",
+   "example": "ตัวอย่าง: ส่ง event_id = 'order_98765' ทั้งสองฝั่ง ระบบจะนับเป็น 1 ออเดอร์ไม่เบิ้ล"
+  },
+  {
+   "term": "Events API 2.0 ต่างจากเวอร์ชัน 1.0 ยังไง?",
+   "simpleThai": "รวมทุกแหล่งข้อมูล (web, app, offline, CRM) ไว้ที่ endpoint เดียวคือ /event/track/ แทน 6 endpoint เก่าที่ทยอยปิดตัวไปแล้ว",
+   "example": "ตัวอย่าง: ระบุแค่ event_source เป็น 'web' หรือ 'crm' ใน payload เดียวกัน"
+  },
+  {
+   "term": "Standard Events ที่ร้านค้าควรส่งมีอะไรบ้าง?",
+   "simpleThai": "เช่น ViewContent, AddToCart, AddPaymentInfo, CompletePayment (หรือ Purchase) พร้อมพารามิเตอร์ value, currency และ content_ids",
+   "example": "ตัวอย่าง: ส่งมูลค่าออเดอร์ (value) กับสกุลเงิน THB เพื่อให้ระบบแอดหาคนที่ยอมจ่ายสูงขึ้น"
+  },
+  {
+   "term": "ต้องขอ Access Token จากไหน?",
+   "simpleThai": "สร้าง Access Token ได้โดยตรงจากหน้า Events Manager ใน TikTok Ads Manager (วิธีที่ TikTok แนะนำ) หรือผ่าน Developer App",
+   "example": "ตัวอย่าง: เก็บ Token ไว้ใน environment variable บน Server ห้ามเอาไปแปะฝั่งหน้าเว็บเด็ดขาด"
+  },
+  {
+   "term": "ปี 2027 มีประกาศเปลี่ยน API ฝั่ง TikTok Ads อะไรที่ควรรู้?",
+   "simpleThai": "TikTok ประกาศในหน้าเอกสารว่าตั้งแต่ 1 ม.ค. 2027 endpoint สร้างแคมเปญแบบ Legacy Manual Flow เดิม (non-Search) สำหรับ Sales, App Promotion, Lead Generation จะไม่รองรับอีก ให้ย้ายไป Upgraded Smart+ APIs",
+   "example": "ตัวอย่าง: ถ้าร้านทำสคริปต์ยิงแอด TikTok อัตโนมัติ ต้องวางแผนใช้ Smart+ APIs ตั้งแต่ปลายปี 2026"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Endpoint หลักที่ TikTok แนะนำให้ใช้ใน Events API 2.0 สำหรับส่งข้อมูลทั้ง web, app, offline และ CRM คืออะไร?",
+   "choices": [
+    "/event/track/",
+    "/pixel/batch/ เท่านั้น",
+    "/ad/create/",
+    "/user/login/"
+   ],
+   "answer": 0,
+   "explain": "เอกสาร Events API 2.0 ระบุว่า /event/track/ คือ unified endpoint ที่แนะนำแทน 6 endpoint เก่าของเวอร์ชัน 1.0"
+  },
+  {
+   "q": "ฟิลด์ใดใช้จับคู่ตัดยอดซ้ำ (deduplication) เมื่อส่งเหตุการณ์เดียวกันทั้งจาก Pixel และ Events API?",
+   "choices": [
+    "event_source",
+    "event_id",
+    "limited_data_use",
+    "currency"
+   ],
+   "answer": 1,
+   "explain": "event_id คือรหัสเฉพาะของเหตุการณ์ที่ใช้ให้ TikTok ตัดยอดซ้ำเมื่อส่งคู่กับ Pixel"
+  },
+  {
+   "q": "ตามประกาศในเอกสาร TikTok Business API ตั้งแต่วันที่ 1 ม.ค. 2027 จะเกิดการเปลี่ยนแปลงใด?",
+   "choices": [
+    "ปิดบริการ TikTok Pixel ทั้งหมด",
+    "endpoint สร้างแคมเปญ Legacy Manual Flow (non-Search) สำหรับ Sales, App Promotion, Lead Generation จะไม่รองรับอีก ให้ย้ายไป Upgraded Smart+ APIs",
+    "เปลี่ยนชื่อสกุลเงินเป็น USD อย่างเดียว",
+    "ไม่ต้องใช้ Access Token แล้ว"
+   ],
+   "answer": 1,
+   "explain": "แบนเนอร์ประกาศบนหน้าเอกสารระบุชัดเจนว่าตั้งแต่ 1 ม.ค. 2027 ให้ย้ายจาก Legacy Manual Flow APIs ไป Upgraded Smart+ APIs"
+  }
+ ]
+}
