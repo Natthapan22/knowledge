@@ -1,0 +1,241 @@
+{
+ "schemaVersion": 1,
+ "id": "76-pmax-channel-level-reporting",
+ "slug": "pmax-channel-level-reporting",
+ "day": 6,
+ "date": "2026-12-18",
+ "category": "Marketing & Ads",
+ "accentColor": "#f472b6",
+ "icon": "📣",
+ "title": "Performance Max ดูแยกช่องทางได้แล้ว: เช็กว่าเงินไหลไป Search, YouTube หรือ Display เท่าไร",
+ "subtitle": "สรุปสั้นๆ: Google Ads และ API v23 (ม.ค. 2026) เปิดรายงานแยกช่องทางให้ Performance Max — เห็นชัดว่าแอดวิ่งไป Search, YouTube, Gmail, Display, Discover หรือ Maps กี่บาท ไม่ใช่รวมเป็นก้อนเดียวแล้ว",
+ "readTime": 4,
+ "level": "มือใหม่",
+ "tags": [
+  "Google Ads",
+  "Performance Max",
+  "Channel Report",
+  "Google Ads API v23",
+  "Analytics"
+ ],
+ "tldr": [
+  "เมื่อก่อน PMax เหมือนกล่องดำ — ตอนนี้ดู Channel Performance Report แยก 7 ช่องทางได้แล้ว",
+  "ใน API v23 ดูได้ถึงระดับ asset group (เฉพาะ API) และใช้คู่กับ ad_using_video / ad_using_product_data",
+  "PMax ใช้ Smart Bidding และต้องการช่วงเรียนรู้ 2–3 สัปดาห์ หลังแก้ใหญ่ห้ามปรับงบถี่ๆ"
+ ],
+ "sections": [
+  {
+   "id": "short-summary",
+   "heading": "สรุปสั้นๆ: มันคืออะไร",
+   "summary": "เข้าใจใน 1 นาที",
+   "blocks": [
+    {
+     "type": "paragraphs",
+     "items": [
+      "<b>สรุปสั้นๆ:</b> Performance Max (PMax) คือแคมเปญของ Google ที่ยิงแอดหลายช่องทางพร้อมกัน เมื่อก่อนคนบ่นว่าไม่รู้เงินไปลงช่องไหน ตอนนี้ Google เปิด <b>Channel Performance Report</b> ให้ดูแยกได้เลยว่าไป Search, Search Partners, Gmail, YouTube, Display, Discover หรือ Maps",
+      "ฝั่งนักพัฒนา: Google Ads API v23 (เปิดตัว 29 ม.ค. 2026) เปลี่ยนค่า <code>ad_network_type</code> ของ PMax จาก <code>MIXED</code> เป็นชื่อช่องทางจริง และมีข้อมูลย้อนหลังตั้งแต่วันที่ 1 มิ.ย. 2025 เป็นต้นไป"
+     ]
+    },
+    {
+     "type": "analogy",
+     "title": "เปรียบง่ายๆ",
+     "text": "เหมือนเมื่อก่อนฝากเงินให้เชฟซื้อวัตถุดิบแล้วเห็นแค่ยอดรวมบิลเดียว ตอนนี้ได้ใบเสร็จแยกหมวดว่าซื้อผักกี่บาท เนื้อกี่บาท เครื่องปรุงกี่บาท จะได้รู้ว่าคุ้มตรงไหน"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "ทำงานยังไง ทีละขั้น",
+   "summary": "ขั้นตอนแบบง่าย",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "title": "ขั้นที่ 1",
+       "text": "เปิดรายงาน Channel Performance ในแคมเปญ PMax (อ่านอย่างเดียวก่อน) เพื่อดูสัดส่วนงบและผลลัพธ์แต่ละช่อง"
+      },
+      {
+       "title": "ขั้นที่ 2",
+       "text": "เช็กคอลัมน์ Status ก่อนเสมอ: ถ้าช่องไหนไม่วิ่ง อาจติดปัญหา feed หรือสิทธิ์ ไม่ใช่เพราะระบบลืมยิง"
+      },
+      {
+       "title": "ขั้นที่ 3",
+       "text": "ดูคู่กับ Combinations report (ดูชุดครีเอทีฟที่เวิร์กสุด) และ Search terms report (คัดคำค้นที่ไม่ตรงกลุ่ม)"
+      },
+      {
+       "title": "ขั้นที่ 4",
+       "text": "ถ้าดึงผ่าน Google Ads API v23 สามารถใช้ segment ad_using_product_data (ใช้ฟีดสินค้าไหม) และ ad_using_video (มีวิดีโอไหม) แยกได้ละเอียดขึ้น"
+      },
+      {
+       "title": "ขั้นที่ 5",
+       "text": "ถ้าจะปรับแคมเปญหรือเติม Audience Signals (เช่น Customer Match / remarketing) ให้รอช่วงเรียนรู้ 2–3 สัปดาห์ อย่ารีบขยับงบทุกวัน"
+      }
+     ]
+    },
+    {
+     "type": "warning",
+     "title": "ระวังก่อนใช้จริง",
+     "text": "Google Ads ช่วยวิเคราะห์ได้ แต่อย่าแก้แคมเปญ งบ หรือ bid ในบัญชีจริงเองโดยไม่ได้รับอนุมัติจากหัวหน้า และถ้าระบบรายงานเก่าเคยเช็กค่า MIXED ใน API v22 ลงไป เมื่ออัปเป็น v23 โค้ดอาจแตกต้องแก้ให้รองรับชื่อช่องทางใหม่"
+    }
+   ]
+  },
+  {
+   "id": "use-2027",
+   "heading": "ใช้ยังไงในปี 2027",
+   "summary": "งาน รายได้เสริม ร้านเติมเกม",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "อัปเดตปี 2027: รายงานแยกช่องทางระดับ asset group มีให้เฉพาะผ่าน Google Ads API v23+ (ไม่มีในหน้าเว็บ Google Ads) — สายทำ Dashboard อัตโนมัติได้เปรียบมาก",
+      "งาน: ทำรายงานอ่านอย่างเดียวเทียบ CPA/ROAS ระหว่าง Search กับ YouTube/Display ใน PMax เพื่อเสนอหัวหน้าว่าควรทำคลิปหรือรูปเพิ่มช่องไหน",
+      "รายได้เสริม: รับทำ Google Ads Looker/Dashboard ให้ร้านอีคอมเมิร์ซที่ยังดู PMax ไม่ออกว่าเงินรั่วไป Display หรือเปล่า",
+      "ร้านเติมเกม: ใช้เช็กว่าแอด PMax ของร้านดึงคนซื้อจริงจาก Search หรือ YouTube มากกว่ากัน แล้วค่อยเตรียมครีเอทีฟให้ตรงช่อง (ไม่ใส่โค้ดโปรในข้อความโฆษณา)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qa-easy",
+   "heading": "Q&A ง่ายๆ",
+   "summary": "คำถามที่คนถามบ่อย",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "PMax Channel Report ดูช่องไหนได้บ้าง?",
+       "text": "Google Search, Search Partners, Gmail, YouTube, Display, Discover, Maps — ตัวอย่าง: เห็นชัดว่า YouTube ใช้เงินกี่บาท"
+      },
+      {
+       "title": "ทำไมบางช่องใน PMax ไม่ค่อยวิ่ง?",
+       "text": "อาจติดปัญหาในคอลัมน์ Status หรือ AI มองว่าช่องอื่นให้ ROI ดีกว่า — ตัวอย่าง: งบไหลไป Search เพราะคนซื้อเยอะกว่า"
+      },
+      {
+       "title": "API v23 ต่างจากเดิมยังไง?",
+       "text": "ad_network_type แยกชื่อช่องจริง แทนที่จะคืนค่า MIXED — ตัวอย่าง: แยกยอด Display ออกจาก YouTube ได้"
+      },
+      {
+       "title": "ดูข้อมูลย้อนหลังได้ถึงเมื่อไร?",
+       "text": "Google ระบุว่าข้อมูลแยกช่องทางใน API เริ่มตั้งแต่ 1 มิ.ย. 2025 — ตัวอย่าง: ย้อนก่อนหน้านั้นจะไม่มีแยก"
+      },
+      {
+       "title": "Asset group level ดูในหน้าเว็บได้ไหม?",
+       "text": "ไม่ได้ — Google ระบุว่าแยกช่องระดับ asset group มีเฉพาะใน API — ตัวอย่าง: ต้องดึงด้วย GAQL ผ่าน API v23"
+      },
+      {
+       "title": "หลังแก้แคมเปญต้องรอนานแค่ไหน?",
+       "text": "ช่วงเรียนรู้ของ Smart Bidding ราว 2–3 สัปดาห์ — ตัวอย่าง: อย่ารีบปรับงบทุก 2 วัน"
+      },
+      {
+       "title": "ad_using_video ใช้ทำอะไร?",
+       "text": "แยกดูผลของแอดที่มีวิดีโอออกจากแอดที่ไม่มีวิดีโอ — ตัวอย่าง: เทียบยอดขายคลิปบน YouTube vs Display"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start-today",
+   "heading": "เริ่มได้วันนี้",
+   "summary": "3 อย่างทำได้เลย",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "อ่านหน้า Google Developers Blog เรื่อง Channel-Level Reporting (5 นาที)",
+      "เปิดดูคอลัมน์ Status และ Channel report ในบัญชีแบบอ่านอย่างเดียว (ห้ามแก้ค่า)",
+      "ถ้ามีสคริปต์ดึง Google Ads API อยู่แล้ว เช็กเวอร์ชันว่าอัปเป็น v23 หรือยัง"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "heading": "แหล่งที่มา",
+   "summary": "ลิงก์ที่เปิดอ่านจริง",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "https://developers.google.com/ads/blog/posts/2026/01/introducing-channel-level-reporting-for",
+      "https://support.google.com/google-ads/answer/16258333?hl=en"
+     ]
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "PMax Channel Report ดูช่องไหนได้บ้าง?",
+   "simpleThai": "Google Search, Search Partners, Gmail, YouTube, Display, Discover, Maps",
+   "example": "ตัวอย่าง: เห็นชัดว่า YouTube ใช้เงินกี่บาท"
+  },
+  {
+   "term": "ทำไมบางช่องใน PMax ไม่ค่อยวิ่ง?",
+   "simpleThai": "อาจติดปัญหาในคอลัมน์ Status หรือ AI มองว่าช่องอื่นให้ ROI ดีกว่า",
+   "example": "ตัวอย่าง: งบไหลไป Search เพราะคนซื้อเยอะกว่า"
+  },
+  {
+   "term": "API v23 ต่างจากเดิมยังไง?",
+   "simpleThai": "ad_network_type แยกชื่อช่องจริง แทนที่จะคืนค่า MIXED",
+   "example": "ตัวอย่าง: แยกยอด Display ออกจาก YouTube ได้"
+  },
+  {
+   "term": "ดูข้อมูลย้อนหลังได้ถึงเมื่อไร?",
+   "simpleThai": "Google ระบุว่าข้อมูลแยกช่องทางใน API เริ่มตั้งแต่ 1 มิ.ย. 2025",
+   "example": "ตัวอย่าง: ย้อนก่อนหน้านั้นจะไม่มีแยก"
+  },
+  {
+   "term": "Asset group level ดูในหน้าเว็บได้ไหม?",
+   "simpleThai": "ไม่ได้ — Google ระบุว่าแยกช่องระดับ asset group มีเฉพาะใน API",
+   "example": "ตัวอย่าง: ต้องดึงด้วย GAQL ผ่าน API v23"
+  },
+  {
+   "term": "หลังแก้แคมเปญต้องรอนานแค่ไหน?",
+   "simpleThai": "ช่วงเรียนรู้ของ Smart Bidding ราว 2–3 สัปดาห์",
+   "example": "ตัวอย่าง: อย่ารีบปรับงบทุก 2 วัน"
+  },
+  {
+   "term": "ad_using_video ใช้ทำอะไร?",
+   "simpleThai": "แยกดูผลของแอดที่มีวิดีโอออกจากแอดที่ไม่มีวิดีโอ",
+   "example": "ตัวอย่าง: เทียบยอดขายคลิปบน YouTube vs Display"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "ใน Google Ads API v23 ค่า ad_network_type ของ PMax เปลี่ยนจากอะไร?",
+   "choices": [
+    "จาก MIXED เป็นชื่อช่องทางจริง",
+    "จาก Search เป็น Display",
+    "ถูกลบทิ้ง",
+    "ไม่เปลี่ยน"
+   ],
+   "answer": 0,
+   "explain": "บล็อก Google Developers 29 ม.ค. 2026 ระบุว่าเดิมคืน MIXED"
+  },
+  {
+   "q": "รายงานแยกช่องระดับ asset group ดูได้ที่ไหน?",
+   "choices": [
+    "เฉพาะหน้าเว็บ Google Ads",
+    "เฉพาะผ่าน Google Ads API",
+    "ใน GA4",
+    "ดูไม่ได้เลย"
+   ],
+   "answer": 1,
+   "explain": "Google ระบุว่า asset group level exclusive to the API"
+  },
+  {
+   "q": "ช่วงเรียนรู้ (learning phase) ของ PMax หลังแก้ใหญ่ประมาณกี่สัปดาห์?",
+   "choices": [
+    "1–2 วัน",
+    "2–3 สัปดาห์",
+    "6 เดือน",
+    "ไม่มีช่วงเรียนรู้"
+   ],
+   "answer": 1,
+   "explain": "Google Ads Help ระบุ 2–3 สัปดาห์"
+  }
+ ]
+}
