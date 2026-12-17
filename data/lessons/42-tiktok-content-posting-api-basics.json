@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "id": "42-tiktok-content-posting-api-basics",
+  "slug": "tiktok-content-posting-api-basics",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "📤",
+  "title": "TikTok Content Posting API มือใหม่: โพสต์คลิปลง TikTok จากแอปเราเอง",
+  "subtitle": "สรุปสั้นๆ: API ทางการของ TikTok ให้แอปเราส่งคลิป/รูปขึ้นบัญชี TikTok ของคนที่อนุญาต — โพสต์ตรงหรือส่งเป็นดราฟต์ก็ได้",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "TikTok API",
+    "Content Posting API",
+    "Direct Post",
+    "OAuth",
+    "Login Kit"
+  ],
+  "tldr": [
+    "ส่งคลิป/รูปขึ้น TikTok จากแอปเรา ได้ 2 แบบ: Direct Post (โพสต์เลย) กับ Upload (ส่งเป็นดราฟต์)",
+    "ผู้ใช้ต้องล็อกอินอนุญาตผ่าน Login Kit ก่อน (scope video.publish หรือ video.upload)",
+    "ก่อนผ่าน audit ของ TikTok ทุกโพสต์ตรงจะเห็นได้แค่เจ้าของ (private)"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ปุ่ม “ส่งขึ้น TikTok” ในแอปเรา",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Content Posting API คือทางการของ TikTok ที่ให้แอปเรา (เช่น เครื่องมือตัดต่อ ระบบจัดการคอนเทนต์) ส่งคลิปและรูปขึ้นบัญชี TikTok ของผู้ใช้ที่กดอนุญาต",
+            "ทำไมสำคัญ: ทำคอนเทนต์ทีละเยอะ (เช่น คลิปโปรเกม) แล้วส่งขึ้นจากระบบเดียว ไม่ต้องอัปทีละคลิปในมือถือ"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนฝากพนักงานส่งของ: ลูกค้า (เจ้าของบัญชี) เซ็นใบมอบอำนาจ (OAuth) ก่อน แล้วเราถึงเอาของ (คลิป) ไปวางหน้าร้าน TikTok ให้ได้"
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "heading": "2 โหมด: โพสต์เลย vs ส่งเป็นดราฟต์",
+      "summary": "ตามเอกสาร TikTok",
+      "blocks": [
+        {
+          "type": "compare",
+          "title": "Direct Post vs Upload",
+          "left": {
+            "title": "Direct Post",
+            "items": [
+              "แอปเราโพสต์ให้เลย",
+              "ใช้ scope video.publish",
+              "ต้องดึง creator info มาโชว์ก่อนทุกครั้ง",
+              "มีลิมิตจำนวนโพสต์ต่อวันต่อคน"
+            ]
+          },
+          "right": {
+            "title": "Upload (ดราฟต์)",
+            "items": [
+              "ส่งเข้ากล่องใน TikTok ให้ผู้ใช้แก้แล้วกดโพสต์เอง",
+              "ใช้ scope video.upload",
+              "ไม่ต้องดึง creator info",
+              "ดราฟต์ค้างได้ไม่เกิน 5 อันใน 24 ชม."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "6 ขั้นจากเอกสาร",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. สมัครแอปใน Developer Portal",
+              "text": "กด Add products → Content Posting API แล้วเปิด Direct Post (ถ้าจะโพสต์ตรง)"
+            },
+            {
+              "title": "2. ผู้ใช้ล็อกอินอนุญาต",
+              "text": "ผ่าน Login Kit ได้ access token (กุญแจชั่วคราว) + open ID ของผู้ใช้"
+            },
+            {
+              "title": "3. ดึง creator info",
+              "text": "เรียก creator_info/query เอาตัวเลือกความเป็นส่วนตัวมาให้ผู้ใช้เลือกเอง"
+            },
+            {
+              "title": "4. เริ่มโพสต์ (init)",
+              "text": "เลือก FILE_UPLOAD (ส่งไฟล์เป็นชิ้นๆ) หรือ PULL_FROM_URL (ให้ TikTok ดึงจาก URL โดเมนที่ยืนยันแล้ว) ได้ publish_id กลับมา"
+            },
+            {
+              "title": "5. TikTok ประมวลผล",
+              "text": "ทำแบบเบื้องหลัง (async) ไม่เสร็จทันที"
+            },
+            {
+              "title": "6. เช็กสถานะ",
+              "text": "เรียก status/fetch จนได้ PUBLISH_COMPLETE หรือรับ webhook แทนการถามซ้ำ"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "ตัวอย่างคำขอ: ดึง creator info (จากเอกสาร TikTok)",
+          "lang": "bash",
+          "code": "curl -X POST 'https://open.tiktokapis.com/v2/post/publish/creator_info/query/' \\\n  -H 'Authorization: Bearer ACCESS_TOKEN' \\\n  -H 'Content-Type: application/json; charset=UTF-8'"
+        },
+        {
+          "type": "warning",
+          "title": "ต้องรู้ก่อนเริ่ม",
+          "text": "แอปที่ยังไม่ผ่าน audit โพสต์ตรงได้แค่แบบ private (เห็นแค่เจ้าของบัญชี) — ทดสอบกับบัญชีตัวเองก่อน แล้วค่อยขอ audit"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "heading": "ข้อจำกัดที่ต้องจำ",
+      "summary": "กันโดนปฏิเสธ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รูปส่งได้จาก URL เท่านั้น และทุก URL ต้องอยู่บนโดเมนที่ยืนยันกับแอปแล้ว",
+            "วิดีโอต้องตรงสเปก เช่น MP4 แบบ H.264",
+            "ต้องให้ผู้ใช้เลือก caption/ความเป็นส่วนตัวเอง และกดยินยอมก่อนส่ง (Content Sharing Guidelines)",
+            "เพลงจาก Commercial Music Library ใช้ได้กับ Direct Post (ต้องได้ scope discovery.cml.read เพื่อดึงเพลงฮิต)",
+            "TikTok จำกัดจำนวนโพสต์ต่อคนต่อวัน และจำนวนผู้ใช้ที่แอปโพสต์ให้ได้ต่อวัน"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน dev: ทำปุ่ม “ส่งขึ้น TikTok เป็นดราฟต์” ในเครื่องมือภายในร้าน — ทีมตัดคลิปเสร็จ ส่งเข้ากล่อง TikTok ให้แอดมินเติม caption แล้วกดโพสต์เอง",
+            "รายได้เสริม: รับทำระบบตั้งคิวคลิปสั้นให้ร้านค้า/ครีเอเตอร์ (เริ่มจากโหมด Upload เพราะง่ายกว่าและไม่ต้องดึง creator info)",
+            "ร้านเติมเกม: ผลิตคลิปโปรหลายเกมในครั้งเดียว แล้วส่งเป็นดราฟต์ทีละเกม — ห้ามโพสต์สแปมหรือเกินลิมิต",
+            "หมายเหตุ: หน้าเอกสารอัปเดต 16 ธ.ค. 2026 ไม่พบประกาศเปลี่ยนแปลงเฉพาะปี 2027 — เช็กหน้า overview ก่อนเริ่มโปรเจกต์ทุกครั้ง"
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "เริ่มแบบไหนดี",
+          "text": "มือใหม่เริ่ม Upload (ดราฟต์) ก่อน: คนยังกดโพสต์เอง ปลอดภัยกว่า แล้วค่อยขยับไป Direct Post เมื่อพร้อมขอ audit"
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Content Posting API คืออะไร?",
+              "text": "API ทางการของ TikTok ให้แอปเราส่งคลิป/รูปขึ้นบัญชีผู้ใช้ — ตัวอย่าง: ปุ่ม “แชร์ไป TikTok” ในเว็บตัดต่อ"
+            },
+            {
+              "title": "Direct Post กับ Upload ต่างกันยังไง?",
+              "text": "Direct Post โพสต์เลย · Upload ส่งเป็นดราฟต์ให้ผู้ใช้กดโพสต์เอง — ตัวอย่าง: ร้านอยากตรวจ caption ก่อน → ใช้ Upload"
+            },
+            {
+              "title": "ต้องได้รับอนุญาตไหม?",
+              "text": "ต้อง ผู้ใช้ต้องล็อกอินผ่าน Login Kit และให้ scope ที่ใช้ — ตัวอย่าง: video.upload สำหรับดราฟต์"
+            },
+            {
+              "title": "ทำไมโพสต์แล้วคนอื่นไม่เห็น?",
+              "text": "แอปที่ยังไม่ผ่าน audit โพสต์ตรงได้แค่ private — ตัวอย่าง: ทดสอบกับบัญชีตัวเองก่อน แล้วขอ audit"
+            },
+            {
+              "title": "publish_id คืออะไร?",
+              "text": "เลขติดตามโพสต์ที่ได้ตอน init — ตัวอย่าง: เอาไปถามสถานะจนได้ PUBLISH_COMPLETE"
+            },
+            {
+              "title": "ส่งรูปจากเครื่องได้ไหม?",
+              "text": "ไม่ได้ รูปส่งได้จาก URL บนโดเมนที่ยืนยันแล้วเท่านั้น — ตัวอย่าง: อัปรูปไว้บนโดเมนร้านก่อน"
+            },
+            {
+              "title": "ดราฟต์ค้างได้กี่อัน?",
+              "text": "ไม่เกิน 5 อันที่ยังไม่โพสต์ ใน 24 ชั่วโมง — ตัวอย่าง: ส่งวันละ 3–4 คลิปพอ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เปิดหน้า Content Posting API Overview อ่านตาราง Direct Post vs Upload",
+            "สร้างแอปทดสอบใน TikTok Developer Portal แล้วเพิ่ม Content Posting API",
+            "ลองเรียก creator_info/query ด้วยบัญชีตัวเอง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.tiktok.com/docs/en/content-posting-api-overview",
+            "https://developers.tiktok.com/docs/en/content-posting-api-get-started"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Content Posting API คืออะไร?",
+      "simpleThai": "API ทางการของ TikTok ให้แอปเราส่งคลิป/รูปขึ้นบัญชีผู้ใช้",
+      "example": "ตัวอย่าง: ปุ่ม “แชร์ไป TikTok” ในเว็บตัดต่อ"
+    },
+    {
+      "term": "Direct Post กับ Upload ต่างกันยังไง?",
+      "simpleThai": "Direct Post โพสต์เลย · Upload ส่งเป็นดราฟต์ให้ผู้ใช้กดโพสต์เอง",
+      "example": "ตัวอย่าง: ร้านอยากตรวจ caption ก่อน → ใช้ Upload"
+    },
+    {
+      "term": "ต้องได้รับอนุญาตไหม?",
+      "simpleThai": "ต้อง ผู้ใช้ต้องล็อกอินผ่าน Login Kit และให้ scope ที่ใช้",
+      "example": "ตัวอย่าง: video.upload สำหรับดราฟต์"
+    },
+    {
+      "term": "ทำไมโพสต์แล้วคนอื่นไม่เห็น?",
+      "simpleThai": "แอปที่ยังไม่ผ่าน audit โพสต์ตรงได้แค่ private",
+      "example": "ตัวอย่าง: ทดสอบกับบัญชีตัวเองก่อน แล้วขอ audit"
+    },
+    {
+      "term": "publish_id คืออะไร?",
+      "simpleThai": "เลขติดตามโพสต์ที่ได้ตอน init",
+      "example": "ตัวอย่าง: เอาไปถามสถานะจนได้ PUBLISH_COMPLETE"
+    },
+    {
+      "term": "ส่งรูปจากเครื่องได้ไหม?",
+      "simpleThai": "ไม่ได้ รูปส่งได้จาก URL บนโดเมนที่ยืนยันแล้วเท่านั้น",
+      "example": "ตัวอย่าง: อัปรูปไว้บนโดเมนร้านก่อน"
+    },
+    {
+      "term": "ดราฟต์ค้างได้กี่อัน?",
+      "simpleThai": "ไม่เกิน 5 อันที่ยังไม่โพสต์ ใน 24 ชั่วโมง",
+      "example": "ตัวอย่าง: ส่งวันละ 3–4 คลิปพอ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "อยากให้แอดมินตรวจ caption ก่อนโพสต์ ควรใช้โหมดไหน?",
+      "choices": [
+        "Direct Post",
+        "Upload (ดราฟต์)",
+        "ไม่ต้องใช้ API",
+        "Share ใน LINE"
+      ],
+      "answer": 1,
+      "explain": "Upload ส่งเข้ากล่อง TikTok ให้ผู้ใช้แก้แล้วโพสต์เอง"
+    },
+    {
+      "q": "แอปยังไม่ผ่าน audit โพสต์ตรงจะเป็นยังไง?",
+      "choices": [
+        "โพสต์ไม่ได้เลย",
+        "เห็นแค่เจ้าของบัญชี (private)",
+        "เห็นทุกคน",
+        "โดนแบนทันที"
+      ],
+      "answer": 1,
+      "explain": "ทุกโพสต์ตรงถูกจำกัดเป็น private จนกว่าจะผ่าน audit"
+    },
+    {
+      "q": "ส่งรูปด้วย API ต้องทำยังไง?",
+      "choices": [
+        "อัปจากเครื่องได้เลย",
+        "ส่งจาก URL บนโดเมนที่ยืนยันแล้ว",
+        "ส่งทาง LINE",
+        "ส่งเป็น ZIP"
+      ],
+      "answer": 1,
+      "explain": "รูปส่งได้จาก URL เท่านั้น และต้องอยู่บนโดเมนที่ยืนยัน"
+    }
+  ]
+}

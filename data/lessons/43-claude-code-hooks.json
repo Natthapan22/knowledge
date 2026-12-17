@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "43-claude-code-hooks",
+  "slug": "claude-code-hooks",
+  "day": 5,
+  "date": "2026-12-17",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "🪝",
+  "title": "Hooks ใน Claude Code: ให้คำสั่งรันเองทุกครั้ง ไม่ต้องหวังให้ AI จำ",
+  "subtitle": "สรุปสั้นๆ: Hook คือคำสั่งที่ Claude Code รันอัตโนมัติตอนเกิดเหตุการณ์ เช่น หลังแก้ไฟล์ ก่อนรันคำสั่ง หรือตอนรอเราตอบ",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Claude Code",
+    "Hooks",
+    "Automation",
+    "AI Coding",
+    "settings.json"
+  ],
+  "tldr": [
+    "Hook = กฎที่ “ต้องเกิดทุกครั้ง” ไม่ขึ้นกับว่า AI จะจำได้ไหม",
+    "ตั้งใน settings.json: เลือกเหตุการณ์ (event) + ตัวกรอง (matcher) + คำสั่ง",
+    "ใช้บ่อย: จัดฟอร์แมตหลังแก้ไฟล์, บล็อกการแก้ .env, แจ้งเตือนตอน AI รอเรา"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "สวิตช์อัตโนมัติรอบตัว AI",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Hooks คือคำสั่ง shell (หรือ HTTP, MCP, prompt) ที่ Claude Code รันเองตามจังหวะที่กำหนด",
+            "ทำไมสำคัญ: เขียนใน rules ว่า “อย่าแตะ .env” AI อาจลืม แต่ hook บล็อกได้ 100% ทุกครั้ง"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนเซ็นเซอร์ประตูร้าน: ไม่ต้องสั่งพนักงานให้จำว่าต้องกดกริ่ง — คนเดินเข้าเมื่อไร กริ่งดังเอง"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "ทำงานยังไง",
+      "summary": "event → matcher → คำสั่ง",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เกิดเหตุการณ์ (event)",
+              "text": "เช่น PreToolUse (ก่อนใช้เครื่องมือ), PostToolUse (หลังใช้), Notification (AI รอเรา), SessionStart (เริ่ม/หลังย่อแชต)"
+            },
+            {
+              "title": "2. เช็ก matcher",
+              "text": "ตัวกรองชื่อเครื่องมือ เช่น \"Edit|Write\" = เฉพาะตอนแก้/เขียนไฟล์"
+            },
+            {
+              "title": "3. ส่งข้อมูลให้ hook",
+              "text": "Claude Code ส่ง JSON ของเหตุการณ์เข้า stdin เช่น path ไฟล์ที่จะแก้"
+            },
+            {
+              "title": "4. hook ตัดสิน",
+              "text": "exit 0 = ผ่าน · exit 2 = บล็อก แล้วข้อความ error จะถูกส่งกลับให้ AI รู้ว่าทำไม"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "ตัวอย่าง: จัดฟอร์แมตไฟล์ด้วย Prettier ทุกครั้งที่ AI แก้ (จากเอกสาร)",
+          "lang": "json",
+          "code": "{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Edit|Write\",\n        \"hooks\": [{ \"type\": \"command\", \"command\": \"f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \\\"$f\\\"\" }]\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "heading": "ตั้งที่ไหน เช็กยังไง",
+      "summary": "3 ขั้นสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ของทุกโปรเจกต์: ~/.claude/settings.json · ของโปรเจกต์เดียว: .claude/settings.json",
+            "มี hooks อยู่แล้ว ให้เพิ่ม event ใหม่ข้างๆ อย่าเขียนทับทั้งก้อน",
+            "พิมพ์ /hooks ใน Claude Code เพื่อดูว่า hook ขึ้นรายการไหม",
+            "สคริปต์ hook ต้อง chmod +x ก่อน ไม่งั้นรันไม่ได้",
+            "อยากให้ AI ตัดสินเอง (ไม่ใช่กฎตายตัว) ใช้ prompt-based หรือ agent-based hook ได้"
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ใช้คู่กับอะไร",
+          "text": "Skills = สอนวิธีทำ · Subagents = แบ่งงาน · Hooks = บังคับให้เกิดทุกครั้ง · Plugins = แพ็กทั้งหมดไปแชร์"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "heading": "ตัวอย่างที่ใช้จริงได้",
+      "summary": "จากงาน dev ของเรา",
+      "blocks": [
+        {
+          "type": "example",
+          "title": "ตัวอย่างสมมติ: กันแก้ไฟล์สำคัญใน monorepo",
+          "text": "ตั้ง PreToolUse + matcher \"Edit|Write\" เรียกสคริปต์เช็ก path ถ้าตรง .env, package-lock.json หรือ .git/ ให้ exit 2 → AI โดนบล็อกและได้เหตุผลกลับไป แก้ทางอื่นเอง"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Notification: เด้งแจ้งเตือนบน Mac ตอน AI รอให้กดอนุญาต ไม่ต้องนั่งเฝ้าจอ",
+            "SessionStart + matcher \"compact\": ย้ำกฎโปรเจกต์หลังแชตถูกย่อ กัน AI ลืมบริบท",
+            "PostToolUse: รัน lint เฉพาะไฟล์ที่เพิ่งแก้ (ตรงกับนิสัยเทสต์เฉพาะจุด)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน dev: ใส่ hook กันแตะไฟล์ต้องห้าม + lint เฉพาะไฟล์ที่แก้ ช่วยคุมขอบเขตงานโดยไม่ต้องพิมพ์ย้ำทุกแชต",
+            "ประหยัด token: แทนที่จะเขียนกฎยาวๆ ให้ AI อ่านทุกรอบ ย้ายกฎที่ “ตรวจได้ด้วยโค้ด” ไปเป็น hook",
+            "รายได้เสริม: รับตั้งค่า Claude Code ให้ทีมเล็ก (hooks + skills + settings) เป็นแพ็กเกจ",
+            "ตามเอกสารล่าสุด hooks รันได้ทั้งใน terminal, IDE, Desktop app และ cloud sessions — ไม่พบประกาศเปลี่ยนแปลงเฉพาะปี 2027"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "hook รันคำสั่งด้วยสิทธิ์เครื่องเรา — อย่าก๊อป hook จากแหล่งที่ไม่รู้จักมาใช้โดยไม่อ่าน"
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Hook คืออะไร?",
+              "text": "คำสั่งที่ Claude Code รันเองตอนเกิดเหตุการณ์ — ตัวอย่าง: รัน Prettier ทุกครั้งที่แก้ไฟล์"
+            },
+            {
+              "title": "ต่างจากเขียนกฎใน CLAUDE.md ยังไง?",
+              "text": "กฎ = AI อาจลืม · hook = เกิดทุกครั้งแน่นอน — ตัวอย่าง: บล็อก .env ด้วย hook ชัวร์กว่า"
+            },
+            {
+              "title": "matcher คืออะไร?",
+              "text": "ตัวกรองว่า hook ทำงานกับเครื่องมือไหน — ตัวอย่าง: \"Edit|Write\" = เฉพาะตอนแก้ไฟล์"
+            },
+            {
+              "title": "บล็อกคำสั่งยังไง?",
+              "text": "ให้สคริปต์ exit 2 แล้วเขียนเหตุผลลง stderr — ตัวอย่าง: \"Blocked: แก้ .env ไม่ได้\""
+            },
+            {
+              "title": "ตั้งไฟล์ไหน?",
+              "text": "~/.claude/settings.json (ทุกโปรเจกต์) หรือ .claude/settings.json (โปรเจกต์เดียว) — ตัวอย่าง: กฎของ repo ร้านไว้ในโปรเจกต์"
+            },
+            {
+              "title": "เช็กว่าตั้งติดไหม?",
+              "text": "พิมพ์ /hooks ใน Claude Code — ตัวอย่าง: เห็น Notification อยู่ในรายการ = ติดแล้ว"
+            },
+            {
+              "title": "ใช้ AI ตัดสินใน hook ได้ไหม?",
+              "text": "ได้ ใช้ prompt-based หรือ agent-based hook — ตัวอย่าง: ให้โมเดลเช็กว่างานเสร็จจริงก่อนหยุด"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่าง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้",
+          "items": [
+            "เพิ่ม Notification hook ใน ~/.claude/settings.json ให้เด้งเตือนบน Mac",
+            "เขียน protect-files.sh บล็อก .env แล้ว chmod +x",
+            "พิมพ์ /hooks เช็กว่าทั้งสองตัวขึ้นรายการ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://code.claude.com/docs/en/hooks-guide",
+            "https://code.claude.com/docs/en/hooks"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Hook คืออะไร?",
+      "simpleThai": "คำสั่งที่ Claude Code รันเองตอนเกิดเหตุการณ์",
+      "example": "ตัวอย่าง: รัน Prettier ทุกครั้งที่แก้ไฟล์"
+    },
+    {
+      "term": "ต่างจากเขียนกฎใน CLAUDE.md ยังไง?",
+      "simpleThai": "กฎ = AI อาจลืม · hook = เกิดทุกครั้งแน่นอน",
+      "example": "ตัวอย่าง: บล็อก .env ด้วย hook ชัวร์กว่า"
+    },
+    {
+      "term": "matcher คืออะไร?",
+      "simpleThai": "ตัวกรองว่า hook ทำงานกับเครื่องมือไหน",
+      "example": "ตัวอย่าง: \"Edit|Write\" = เฉพาะตอนแก้ไฟล์"
+    },
+    {
+      "term": "บล็อกคำสั่งยังไง?",
+      "simpleThai": "ให้สคริปต์ exit 2 แล้วเขียนเหตุผลลง stderr",
+      "example": "ตัวอย่าง: \"Blocked: แก้ .env ไม่ได้\""
+    },
+    {
+      "term": "ตั้งไฟล์ไหน?",
+      "simpleThai": "~/.claude/settings.json (ทุกโปรเจกต์) หรือ .claude/settings.json (โปรเจกต์เดียว)",
+      "example": "ตัวอย่าง: กฎของ repo ร้านไว้ในโปรเจกต์"
+    },
+    {
+      "term": "เช็กว่าตั้งติดไหม?",
+      "simpleThai": "พิมพ์ /hooks ใน Claude Code",
+      "example": "ตัวอย่าง: เห็น Notification อยู่ในรายการ = ติดแล้ว"
+    },
+    {
+      "term": "ใช้ AI ตัดสินใน hook ได้ไหม?",
+      "simpleThai": "ได้ ใช้ prompt-based หรือ agent-based hook",
+      "example": "ตัวอย่าง: ให้โมเดลเช็กว่างานเสร็จจริงก่อนหยุด"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "อยากให้ AI ห้ามแก้ .env แบบชัวร์ 100% ใช้อะไร?",
+      "choices": [
+        "เขียนขอร้องใน prompt",
+        "PreToolUse hook ที่ exit 2",
+        "เปลี่ยนชื่อไฟล์",
+        "ปิดคอม"
+      ],
+      "answer": 1,
+      "explain": "hook รันทุกครั้งและบล็อกได้จริง"
+    },
+    {
+      "q": "event ไหนเหมาะกับรันฟอร์แมตหลังแก้ไฟล์?",
+      "choices": [
+        "PostToolUse",
+        "SessionStart",
+        "Notification",
+        "ไม่มี"
+      ],
+      "answer": 0,
+      "explain": "PostToolUse รันหลังเครื่องมือทำงาน เช่น Edit/Write"
+    },
+    {
+      "q": "matcher \"Edit|Write\" หมายถึงอะไร?",
+      "choices": [
+        "ทุกเครื่องมือ",
+        "เฉพาะตอนแก้หรือเขียนไฟล์",
+        "เฉพาะตอนเปิดแชต",
+        "เฉพาะคำสั่ง git"
+      ],
+      "answer": 1,
+      "explain": "กรองให้ hook ทำงานแค่ตอนใช้ Edit หรือ Write"
+    }
+  ]
+}
