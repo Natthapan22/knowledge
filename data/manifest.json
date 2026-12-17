@@ -1481,6 +1481,48 @@
         "Veo"
       ],
       "file": "data/lessons/67-youtube-shorts-create-video-ai.json"
+    },
+    {
+      "id": "68-openai-agents-sdk-python",
+      "slug": "openai-agents-sdk-python",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "title": "OpenAI Agents SDK มือใหม่: สร้าง AI Agent ด้วย Python — tools, handoffs, guardrails, sandbox",
+      "subtitle": "สรุปสั้นๆ: OpenAI Agents SDK (pip install openai-agents) คือชุดเครื่องมือเล็กๆ สำหรับสร้าง agent ที่ใช้ tool, ส่งงานต่อให้ agent อื่น และมีด่านตรวจ (guardrails) — ระบบวนลูปให้จนงานเสร็จ",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "OpenAI",
+        "Agents SDK",
+        "Python",
+        "Multi-agent",
+        "MCP"
+      ],
+      "file": "data/lessons/68-openai-agents-sdk-python.json"
+    },
+    {
+      "id": "69-google-demand-gen-display-migration",
+      "slug": "google-demand-gen-display-migration",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "title": "Google Display กำลังย้ายเข้า Demand Gen: แอดบน YouTube Shorts, Discover, Gmail, Maps ในแคมเปญเดียว",
+      "subtitle": "สรุปสั้นๆ: Google ประกาศย้ายแคมเปญ Display ไปอยู่ใน Demand Gen — มิ.ย. 2026 เริ่มย้ายเองได้ด้วยเครื่องมือ migration และภายหลังจะสร้างใหม่ได้เฉพาะใน Demand Gen ส่วนที่เหลือย้ายอัตโนมัติ",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Ads",
+        "Demand Gen",
+        "Display",
+        "YouTube Shorts",
+        "Lookalike"
+      ],
+      "file": "data/lessons/69-google-demand-gen-display-migration.json"
     }
   ]
 }
