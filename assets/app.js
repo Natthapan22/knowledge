@@ -127,8 +127,6 @@ function renderHome() {
   app.innerHTML = '<div class="view">' +
     '<section class="hero" id="hero"><canvas id="scene" aria-label="กลุ่มดาวความรู้ 3 มิติ"></canvas>' +
     '<div class="hero-inner"><span class="eyebrow">💎 คลังความรู้ติดตัว · อัปเดตทุกวัน</span>' +
-    '<h1>เรียนวันละนิด <span class="grad">เก่งขึ้นทุกวัน</span></h1>' +
-    '<p>สรุปความรู้ที่จะเป็นสกิลติดตัว Boss ในอนาคต — อธิบายภาษาคน มีตัวอย่างจริงจากร้านเติมเกม แฟลชการ์ดทวนศัพท์ และควิซวัดผล</p>' +
     '<div class="stats">' +
     '<div class="stat"><b>' + list.length + '</b><span>บทเรียน</span></div>' +
     '<div class="stat"><b>' + readN + '/' + list.length + '</b><span>อ่านจบแล้ว</span><div class="meter"><i id="meterBar"></i></div></div>' +
