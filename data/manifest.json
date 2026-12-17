@@ -1523,6 +1523,48 @@
         "Lookalike"
       ],
       "file": "data/lessons/69-google-demand-gen-display-migration.json"
+    },
+    {
+      "id": "70-tiktok-symphony-agent-video-ads",
+      "slug": "tiktok-symphony-agent-video-ads",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "title": "TikTok Symphony Agent มือใหม่: ให้ AI ทำคลิปโฆษณาแนว TikTok จาก brief ถึงคลิปจริง",
+      "subtitle": "สรุปสั้นๆ: Symphony Agent ใน Symphony Creative Studio รับรูปสินค้า+จุดขาย แล้วทำ brief → storyboard → คลิปโฆษณาให้ แก้ได้ด้วยการพิมพ์ แล้วส่งเข้า TikTok Ads Manager ได้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "TikTok",
+        "Symphony",
+        "AI Video",
+        "Ads Creative",
+        "Seedance"
+      ],
+      "file": "data/lessons/70-tiktok-symphony-agent-video-ads.json"
+    },
+    {
+      "id": "71-canva-connect-api-autofill",
+      "slug": "canva-connect-api-autofill",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "title": "Canva Connect API (Autofill) มือใหม่: เติมข้อความ/รูปลงเทมเพลต Canva อัตโนมัติ ทำรูปโปรทีละหลายสิบแบบ",
+      "subtitle": "สรุปสั้นๆ: Canva REST API (Connect) ให้แอปเราสร้างดีไซน์จาก Brand Template ด้วย POST /v1/autofills — ส่งข้อความ รูป กราฟ เข้าไป แล้วรอ job เสร็จ ต้องใช้บัญชี Canva แบบเสียเงิน",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Canva",
+        "Connect API",
+        "Autofill",
+        "Brand Template",
+        "OAuth"
+      ],
+      "file": "data/lessons/71-canva-connect-api-autofill.json"
     }
   ]
 }
