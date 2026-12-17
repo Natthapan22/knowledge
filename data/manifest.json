@@ -1250,6 +1250,48 @@
         "Firefly"
       ],
       "file": "data/lessons/56-adobe-premiere-mobile-free.json"
+    },
+    {
+      "id": "57-ga4-data-api-basics",
+      "slug": "ga4-data-api-basics",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "📈",
+      "title": "Google Analytics Data API มือใหม่: ดึงตัวเลข GA4 อัตโนมัติด้วย runReport",
+      "subtitle": "สรุปสั้นๆ: GA4 Data API ให้โค้ดของเราขอรายงาน GA4 (เช่น ผู้ใช้วันนี้ แยกตามช่องทาง) แบบเดียวกับหน้า Reports — ใช้เมธอด runReport ใส่ property ID, ช่วงวันที่, dimension, metric",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "GA4",
+        "Google Analytics Data API",
+        "runReport",
+        "Dashboard",
+        "Python"
+      ],
+      "file": "data/lessons/57-ga4-data-api-basics.json"
+    },
+    {
+      "id": "58-gemini-api-free-tier-2027",
+      "slug": "gemini-api-free-tier-2027",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "✨",
+      "title": "Gemini API ฟรีใช้ได้แค่ไหน: Free tier, rate limit และการเปลี่ยนราคา cache 12 ม.ค. 2027",
+      "subtitle": "สรุปสั้นๆ: Google AI Studio ให้เรียก Gemini API ฟรีบางโมเดล (เช่น Gemini 4 Hydrogen) แต่ข้อมูลฝั่งฟรีถูกใช้พัฒนาผลิตภัณฑ์ และมี rate limit ต่อโปรเจกต์ — ตั้งแต่ 12 ม.ค. 2027 การเขียน cache ของ Gemini 4 มีค่าใช้จ่ายเพิ่ม",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Gemini API",
+        "Google AI Studio",
+        "Rate limit",
+        "ประหยัด Token",
+        "Context caching"
+      ],
+      "file": "data/lessons/58-gemini-api-free-tier-2027.json"
     }
   ]
 }
