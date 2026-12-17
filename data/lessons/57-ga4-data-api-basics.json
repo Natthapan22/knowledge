@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "id": "57-ga4-data-api-basics",
+  "slug": "ga4-data-api-basics",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "API & Integrations",
+  "accentColor": "#2dd4bf",
+  "icon": "📈",
+  "title": "Google Analytics Data API มือใหม่: ดึงตัวเลข GA4 อัตโนมัติด้วย runReport",
+  "subtitle": "สรุปสั้นๆ: GA4 Data API ให้โค้ดของเราขอรายงาน GA4 (เช่น ผู้ใช้วันนี้ แยกตามช่องทาง) แบบเดียวกับหน้า Reports — ใช้เมธอด runReport ใส่ property ID, ช่วงวันที่, dimension, metric",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "GA4",
+    "Google Analytics Data API",
+    "runReport",
+    "Dashboard",
+    "Python"
+  ],
+  "tldr": [
+    "1 คำขอ = 1 ตาราง: dimension (แยกตามอะไร) × metric (นับอะไร)",
+    "ต้องมี property ID, ช่วงวันที่, อย่างน้อย 1 dimension และ 1 metric",
+    "ใช้สิทธิ์แค่ analytics.readonly ก็อ่านรายงานได้ — ไม่แตะการตั้งค่า"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "API อ่านรายงาน GA4",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> แทนที่จะเปิดหน้า GA4 แล้วจดตัวเลขทุกวัน ให้สคริปต์เรียก Data API ดึงตัวเลขมาทำรายงาน/รูป/แจ้งเตือนเอง",
+            "Google แนะนำ runReport เป็นเมธอดหลัก และมี Realtime กับ Funnel reporting แยกด้วย"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนสั่งตารางจากร้านถ่ายเอกสาร: บอกว่าอยากได้แถว (dimension เช่น ประเทศ) คอลัมน์ (metric เช่น activeUsers) และช่วงวันที่ — ได้ตารางกลับมาเลย"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ตั้งค่าทีละขั้น",
+      "summary": "ตาม Quickstart ของ Google",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เตรียมเครื่องมือและสิทธิ์",
+              "text": "ติดตั้ง gcloud CLI แล้ว login แบบ application-default พร้อม scope analytics.readonly — และให้บัญชีนี้มีสิทธิ์ใน property GA4"
+            },
+            {
+              "title": "2. เปิด API",
+              "text": "สร้าง/เลือก Google Cloud project แล้ว Enable Google Analytics Data API v1"
+            },
+            {
+              "title": "3. ติดตั้ง SDK",
+              "text": "มีให้ Python, Node.js, Java, PHP, .NET, Ruby, Go หรือเรียก REST ตรง"
+            },
+            {
+              "title": "4. เรียก runReport",
+              "text": "ตั้งค่า PROPERTY_ID แล้วรันตัวอย่าง — ผลลัพธ์คือ active users ของ property"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "POST https://analyticsdata.googleapis.com/v1beta/properties/GA_PROPERTY_ID:runReport\n{\n  \"dateRanges\": [{\"startDate\": \"7daysAgo\", \"endDate\": \"today\"}],\n  \"dimensions\": [{\"name\": \"country\"}],\n  \"metrics\": [{\"name\": \"activeUsers\"}]\n}"
+        },
+        {
+          "type": "tip",
+          "title": "ทดลองก่อนเขียนโค้ด",
+          "text": "ใช้ Query Explorer ของ Google ลองคำขอก่อน ถ้าตัวเลขไม่ตรงหน้า GA4 ให้อ่าน Reporting data expectations"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "กฎที่ต้องรู้",
+      "summary": "จากหน้า Create a report",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ใส่ dimension ได้สูงสุด 9 ตัว",
+            "ค่าเริ่มต้นได้ 10,000 แถว ถ้ามากกว่านั้นใช้ limit + offset แบ่งหน้า",
+            "ใส่หลายช่วงวันที่เพื่อเทียบกันได้ในคำขอเดียว",
+            "ใช้ filter เลือกเฉพาะแถวที่ต้องการ"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ความปลอดภัย",
+          "text": "เก็บไฟล์ service account key ไว้นอก git และให้สิทธิ์แค่ readonly — อย่าแชร์ key ในแชต"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ร้านเติมเกม: สคริปต์ดึง activeUsers/conversions แยกตามช่องทาง 1/3/7 วัน มาใส่รูปรายงานประจำวันอัตโนมัติ แทนการเปิดหน้า GA4",
+            "งาน dev: ทำ dashboard ภายในบริษัทที่รวม GA4 + ยอดขายจากฐานข้อมูลในหน้าเดียว",
+            "รายได้เสริม: รับทำรายงานอัตโนมัติให้ร้านออนไลน์เล็กๆ (อ่านอย่างเดียว ไม่แตะการตั้งค่า)",
+            "ปี 2027: Quickstart อัปเดต ธ.ค. 2026 — ยังไม่พบประกาศเปลี่ยนแปลงปี 2027 ในหน้าที่เปิดอ่าน (API ยังเป็น v1beta)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "GA4 Data API คืออะไร?",
+              "text": "API สำหรับดึงรายงาน GA4 ด้วยโค้ด — ตัวอย่าง: ดึงผู้ใช้ 7 วันแยกประเทศ"
+            },
+            {
+              "title": "runReport คืออะไร?",
+              "text": "เมธอดหลักที่ Google แนะนำสำหรับขอรายงาน — ตัวอย่าง: POST .../properties/ID:runReport"
+            },
+            {
+              "title": "Dimension กับ Metric ต่างกันยังไง?",
+              "text": "dimension = แยกตามอะไร, metric = นับ/วัดอะไร — ตัวอย่าง: country (dimension) กับ activeUsers (metric)"
+            },
+            {
+              "title": "ต้องใช้สิทธิ์อะไร?",
+              "text": "scope analytics.readonly และสิทธิ์เข้า property ใน GA4 — ตัวอย่าง: เพิ่มอีเมล service account เป็น Viewer"
+            },
+            {
+              "title": "ได้กี่แถวต่อครั้ง?",
+              "text": "ค่าเริ่มต้น 10,000 แถว ใช้ limit/offset ดึงต่อ — ตัวอย่าง: offset 10000 ดึงหน้าถัดไป"
+            },
+            {
+              "title": "ตัวเลขไม่ตรงหน้า GA4 ทำไง?",
+              "text": "อ่าน Reporting data expectations ของ Google — ตัวอย่าง: ข้อมูลวันนี้อาจยังไม่ครบ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "หา property ID ของ GA4 ใน Admin > Property details",
+            "เปิด Query Explorer ลองขอ activeUsers 7 วันแยก country",
+            "จดรายการตัวเลขที่ทำรายงานด้วยมือทุกวัน ไว้เปลี่ยนเป็นสคริปต์"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart",
+            "https://developers.google.com/analytics/devguides/reporting/data/v1/basics"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "GA4 Data API คืออะไร?",
+      "simpleThai": "API สำหรับดึงรายงาน GA4 ด้วยโค้ด",
+      "example": "ตัวอย่าง: ดึงผู้ใช้ 7 วันแยกประเทศ"
+    },
+    {
+      "term": "runReport คืออะไร?",
+      "simpleThai": "เมธอดหลักที่ Google แนะนำสำหรับขอรายงาน",
+      "example": "ตัวอย่าง: POST .../properties/ID:runReport"
+    },
+    {
+      "term": "Dimension กับ Metric ต่างกันยังไง?",
+      "simpleThai": "dimension = แยกตามอะไร, metric = นับ/วัดอะไร",
+      "example": "ตัวอย่าง: country (dimension) กับ activeUsers (metric)"
+    },
+    {
+      "term": "ต้องใช้สิทธิ์อะไร?",
+      "simpleThai": "scope analytics.readonly และสิทธิ์เข้า property ใน GA4",
+      "example": "ตัวอย่าง: เพิ่มอีเมล service account เป็น Viewer"
+    },
+    {
+      "term": "ได้กี่แถวต่อครั้ง?",
+      "simpleThai": "ค่าเริ่มต้น 10,000 แถว ใช้ limit/offset ดึงต่อ",
+      "example": "ตัวอย่าง: offset 10000 ดึงหน้าถัดไป"
+    },
+    {
+      "term": "ตัวเลขไม่ตรงหน้า GA4 ทำไง?",
+      "simpleThai": "อ่าน Reporting data expectations ของ Google",
+      "example": "ตัวอย่าง: ข้อมูลวันนี้อาจยังไม่ครบ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "คำขอ runReport ต้องมีอะไรบ้าง?",
+      "choices": [
+        "แค่ property ID",
+        "property ID + ช่วงวันที่ + dimension + metric",
+        "รหัสผ่าน GA4",
+        "ไม่ต้องมีอะไร"
+      ],
+      "answer": 1,
+      "explain": "ต้องมีครบทั้ง 4 อย่าง"
+    },
+    {
+      "q": "ใส่ dimension ได้สูงสุดกี่ตัว?",
+      "choices": [
+        "3",
+        "5",
+        "9",
+        "20"
+      ],
+      "answer": 2,
+      "explain": "หน้า Create a report ระบุสูงสุด 9"
+    },
+    {
+      "q": "activeUsers เป็นอะไร?",
+      "choices": [
+        "Dimension",
+        "Metric",
+        "Filter",
+        "Property ID"
+      ],
+      "answer": 1,
+      "explain": "เป็นตัวเลขที่วัด จึงเป็น metric"
+    }
+  ]
+}

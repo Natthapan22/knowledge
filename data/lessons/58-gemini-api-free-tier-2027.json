@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "id": "58-gemini-api-free-tier-2027",
+  "slug": "gemini-api-free-tier-2027",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "✨",
+  "title": "Gemini API ฟรีใช้ได้แค่ไหน: Free tier, rate limit และการเปลี่ยนราคา cache 12 ม.ค. 2027",
+  "subtitle": "สรุปสั้นๆ: Google AI Studio ให้เรียก Gemini API ฟรีบางโมเดล (เช่น Gemini 4 Hydrogen) แต่ข้อมูลฝั่งฟรีถูกใช้พัฒนาผลิตภัณฑ์ และมี rate limit ต่อโปรเจกต์ — ตั้งแต่ 12 ม.ค. 2027 การเขียน cache ของ Gemini 4 มีค่าใช้จ่ายเพิ่ม",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Gemini API",
+    "Google AI Studio",
+    "Rate limit",
+    "ประหยัด Token",
+    "Context caching"
+  ],
+  "tldr": [
+    "Free tier: Gemini 4 Hydrogen ฟรีทั้ง input/output — Gemini 4 Carbon ไม่มีในฟรี (ตามหน้า Pricing ที่เปิดอ่าน)",
+    "Rate limit นับต่อโปรเจกต์ ไม่ใช่ต่อ API key; โควตารายวันรีเซ็ตเที่ยงคืนเวลาแปซิฟิก (ราว 15:00 เวลาไทย)",
+    "12 ม.ค. 2027: cache write ของ Gemini 4 คิด 1.25 เท่าของราคา input แลกกับ TTL ขั้นต่ำ 5 นาที ส่วนลดอ่าน cache 95%"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ใช้ Gemini ผ่านโค้ด ฟรีได้แค่ไหน",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Gemini API คือการเรียก AI ของ Google จากโค้ดเรา สร้าง key ใน Google AI Studio แล้วเริ่มใช้ฟรีได้ แต่มีเพดานจำนวนครั้ง และข้อมูลในโหมดฟรีถูกใช้ปรับปรุงผลิตภัณฑ์ของ Google",
+            "อยากได้ limit สูงขึ้น/ข้อมูลไม่ถูกเอาไปใช้ ต้องเปิด billing เป็น Paid"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "Free tier เหมือนบุฟเฟต์ชิมฟรีที่จำกัดจานต่อนาทีต่อวัน และร้านขอเอาความเห็นเราไปปรับสูตร — จ่ายเงิน (Paid) ได้กินเยอะขึ้นและร้านไม่เอาข้อมูลไปใช้"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "Rate limit ทำงานยังไง",
+      "summary": "3 มิติหลัก",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "RPM",
+              "text": "จำนวนคำขอต่อนาที — ถ้า limit 20 แล้วยิงครั้งที่ 21 ในนาทีเดียวจะ error ทันที"
+            },
+            {
+              "title": "TPM",
+              "text": "จำนวน token ขาเข้าต่อนาที"
+            },
+            {
+              "title": "RPD",
+              "text": "จำนวนคำขอต่อวัน รีเซ็ตเที่ยงคืนเวลาแปซิฟิก"
+            },
+            {
+              "title": "นับต่อโปรเจกต์",
+              "text": "สร้างหลาย key ในโปรเจกต์เดียวไม่ได้เพิ่มโควตา โมเดล preview/experimental มี limit เข้มกว่า"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "โดน 429 ทำไง",
+          "text": "รอแล้วลองใหม่, ลด context/ความยาวคำตอบ — บัญชีที่จ่ายเงินยังมี spend limit ต่อ 10 นาที (Tier 1 = $10)"
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "heading": "ราคาที่เห็นในหน้า Pricing (เปิดอ่าน 18 ธ.ค. 2026)",
+      "summary": "ตัวเลขจากหน้า Google — อาจเปลี่ยน",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Gemini 4 Hydrogen: Free tier ฟรี / Paid $1.50 input, $7.50 output ต่อ 1M token",
+            "Gemini 4 Carbon: ไม่มีใน Free tier / Paid $4.00 input, $20.00 output ต่อ 1M token",
+            "Grounding with Google Search: Free tier ไม่มี / Paid ฟรี 5,000 คำขอ/เดือน แล้ว $14 ต่อ 1,000",
+            "Thinking tokens นับเงินด้วย — prompt ยาวและให้คิดนานจะแพงขึ้น"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ประกาศปี 2027",
+          "text": "Google ระบุว่าเริ่ม 12 ม.ค. 2027 cache write ของ Gemini 4 ทุกรุ่นคิด 1.25x ราคา input ของ tier แลกกับ TTL ขั้นต่ำ 5 นาทีและส่วนลดอ่าน 95% (0.05x) — เลือก opt out ล่วงหน้าได้"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน dev: ทำต้นแบบ (เช่น บอทสรุปแชต/เขียนแคปชัน) บน Free tier ก่อน แล้วค่อยเปิด billing ตอนใช้จริง",
+            "ข้อมูลลูกค้าจริงของร้าน: อย่าส่งเข้า Free tier เพราะข้อมูลถูกใช้พัฒนาผลิตภัณฑ์ — ใช้ Paid หรือตัดข้อมูลส่วนตัวออกก่อน",
+            "ประหยัด token: prompt ที่ใช้ซ้ำบ่อย (system prompt ยาว) ได้ประโยชน์จาก cache — แต่หลัง 12 ม.ค. 2027 ถ้าเรียกห่างกันนาน cache write อาจเสียเงินเปล่า ลองคำนวณก่อน",
+            "รายได้เสริม: รับทำเครื่องมือ AI เล็กๆ ให้ร้านค้า โดยคิดค่า API แยกตามการใช้จริง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Gemini API ฟรีไหม?",
+              "text": "มี Free tier สำหรับบางโมเดล แต่จำกัดจำนวนและข้อมูลถูกใช้พัฒนาผลิตภัณฑ์ — ตัวอย่าง: Gemini 4 Hydrogen ฟรีใน Free tier"
+            },
+            {
+              "title": "Rate limit นับต่อ key ไหม?",
+              "text": "ไม่ นับต่อโปรเจกต์ — ตัวอย่าง: 3 key ในโปรเจกต์เดียวใช้โควตาเดียวกัน"
+            },
+            {
+              "title": "RPD รีเซ็ตเมื่อไร?",
+              "text": "เที่ยงคืนเวลาแปซิฟิก — ตัวอย่าง: ราว 15:00 เวลาไทย (16:00 ช่วงเวลาออมแสงของสหรัฐฯ)"
+            },
+            {
+              "title": "Error 429 คืออะไร?",
+              "text": "เกิน limit (RESOURCE_EXHAUSTED) — ตัวอย่าง: ยิง 21 ครั้งในนาทีที่ limit 20"
+            },
+            {
+              "title": "12 ม.ค. 2027 เปลี่ยนอะไร?",
+              "text": "cache write ของ Gemini 4 คิด 1.25x ราคา input แต่ cache อยู่อย่างน้อย 5 นาที อ่านลด 95% — ตัวอย่าง: system prompt ยาวที่เรียกถี่ๆ ยังคุ้ม"
+            },
+            {
+              "title": "ต่างจาก Paid ยังไง?",
+              "text": "Paid limit สูงกว่า มี Batch API ลด 50% และข้อมูลไม่ถูกใช้พัฒนาผลิตภัณฑ์ — ตัวอย่าง: งานที่มีข้อมูลลูกค้าควรใช้ Paid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิด AI Studio ดู rate limit ของโปรเจกต์ตัวเองในหน้า console",
+            "ทำ list งานไหนใช้ข้อมูลลูกค้า (ห้ามใช้ Free tier) งานไหนใช้ทดลองได้",
+            "อ่านหน้า Upcoming Gemini 4 caching and pricing changes ก่อน 12 ม.ค. 2027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://ai.google.dev/gemini-api/docs/pricing",
+            "https://ai.google.dev/gemini-api/docs/rate-limits"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Gemini API ฟรีไหม?",
+      "simpleThai": "มี Free tier สำหรับบางโมเดล แต่จำกัดจำนวนและข้อมูลถูกใช้พัฒนาผลิตภัณฑ์",
+      "example": "ตัวอย่าง: Gemini 4 Hydrogen ฟรีใน Free tier"
+    },
+    {
+      "term": "Rate limit นับต่อ key ไหม?",
+      "simpleThai": "ไม่ นับต่อโปรเจกต์",
+      "example": "ตัวอย่าง: 3 key ในโปรเจกต์เดียวใช้โควตาเดียวกัน"
+    },
+    {
+      "term": "RPD รีเซ็ตเมื่อไร?",
+      "simpleThai": "เที่ยงคืนเวลาแปซิฟิก",
+      "example": "ตัวอย่าง: ราว 15:00 เวลาไทย (16:00 ช่วงเวลาออมแสงของสหรัฐฯ)"
+    },
+    {
+      "term": "Error 429 คืออะไร?",
+      "simpleThai": "เกิน limit (RESOURCE_EXHAUSTED)",
+      "example": "ตัวอย่าง: ยิง 21 ครั้งในนาทีที่ limit 20"
+    },
+    {
+      "term": "12 ม.ค. 2027 เปลี่ยนอะไร?",
+      "simpleThai": "cache write ของ Gemini 4 คิด 1.25x ราคา input แต่ cache อยู่อย่างน้อย 5 นาที อ่านลด 95%",
+      "example": "ตัวอย่าง: system prompt ยาวที่เรียกถี่ๆ ยังคุ้ม"
+    },
+    {
+      "term": "ต่างจาก Paid ยังไง?",
+      "simpleThai": "Paid limit สูงกว่า มี Batch API ลด 50% และข้อมูลไม่ถูกใช้พัฒนาผลิตภัณฑ์",
+      "example": "ตัวอย่าง: งานที่มีข้อมูลลูกค้าควรใช้ Paid"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Rate limit ของ Gemini API นับต่ออะไร?",
+      "choices": [
+        "ต่อ API key",
+        "ต่อโปรเจกต์",
+        "ต่อเบราว์เซอร์",
+        "ต่อประเทศ"
+      ],
+      "answer": 1,
+      "explain": "หน้า Rate limits ระบุว่านับต่อโปรเจกต์"
+    },
+    {
+      "q": "ข้อมูลที่ส่งใน Free tier เป็นยังไง?",
+      "choices": [
+        "ไม่มีใครเห็น",
+        "ถูกใช้ปรับปรุงผลิตภัณฑ์ของ Google",
+        "ลบทันที",
+        "ส่งให้ลูกค้า"
+      ],
+      "answer": 1,
+      "explain": "หน้า Pricing ระบุ Content used to improve our products"
+    },
+    {
+      "q": "เริ่ม 12 ม.ค. 2027 อะไรเปลี่ยน?",
+      "choices": [
+        "Free tier ปิด",
+        "cache write ของ Gemini 4 คิด 1.25x",
+        "ราคา output ลดครึ่ง",
+        "เลิก AI Studio"
+      ],
+      "answer": 1,
+      "explain": "ตามคำเตือนในหน้า Pricing"
+    }
+  ]
+}
