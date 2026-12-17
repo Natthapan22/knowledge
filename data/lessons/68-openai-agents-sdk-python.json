@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "id": "68-openai-agents-sdk-python",
+  "slug": "openai-agents-sdk-python",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "AI & Automation",
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "title": "OpenAI Agents SDK มือใหม่: สร้าง AI Agent ด้วย Python — tools, handoffs, guardrails, sandbox",
+  "subtitle": "สรุปสั้นๆ: OpenAI Agents SDK (pip install openai-agents) คือชุดเครื่องมือเล็กๆ สำหรับสร้าง agent ที่ใช้ tool, ส่งงานต่อให้ agent อื่น และมีด่านตรวจ (guardrails) — ระบบวนลูปให้จนงานเสร็จ",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "OpenAI",
+    "Agents SDK",
+    "Python",
+    "Multi-agent",
+    "MCP"
+  ],
+  "tldr": [
+    "ชิ้นส่วนหลักน้อย: Agent, Handoff/Agent-as-tool, Guardrail",
+    "มี Sandbox agents (ทำงานใน workspace แยก), Sessions (ความจำ), Human in the loop และ Tracing",
+    "ใช้ Responses API ตรงๆ ถ้าอยากคุมลูปเอง ใช้ SDK ถ้าอยากให้ runtime จัดการให้"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "กรอบงานสร้าง agent แบบเบา",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> เอกสารทางการบอกว่าเป็นรุ่นพร้อมใช้งานจริงที่ต่อยอดจาก Swarm (ตัวทดลองเดิม) เน้นชิ้นส่วนน้อย เรียนเร็ว แต่ปรับแต่งได้",
+            "ฟีเจอร์ล่าสุดในหน้าแรก: Sandbox agents, Realtime agents ด้วย gpt-realtime-2.1, Voice agents และต่อ MCP server ได้ในตัว"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนร้านที่มีหัวหน้า (agent หลัก) รับออเดอร์ แล้วส่งต่อให้ช่างเฉพาะทาง (handoff) มี รปภ. ตรวจของเข้า-ออก (guardrails) และกล้องวงจรปิดย้อนดูได้ (tracing)"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "เริ่มเขียนทีละขั้น",
+      "summary": "จาก Hello world ในเอกสาร",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. ติดตั้ง",
+              "text": "pip install openai-agents และตั้ง OPENAI_API_KEY ใน environment (อย่าใส่ key ลงโค้ดที่ commit)"
+            },
+            {
+              "title": "2. สร้าง Agent",
+              "text": "กำหนด name + instructions + tools"
+            },
+            {
+              "title": "3. รัน",
+              "text": "Runner.run_sync(agent, \"ข้อความ\") แล้วอ่าน result.final_output"
+            },
+            {
+              "title": "4. ต่อยอด",
+              "text": "เพิ่ม function tools (แปลงฟังก์ชัน Python เป็น tool อัตโนมัติ ตรวจด้วย Pydantic), handoffs, guardrails, sessions"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "from agents import Agent, Runner\n\nagent = Agent(name=\"Assistant\", instructions=\"You are a helpful assistant\")\nresult = Runner.run_sync(agent, \"Write a haiku about recursion in programming.\")\nprint(result.final_output)"
+        },
+        {
+          "type": "tip",
+          "title": "SDK หรือ Responses API?",
+          "text": "Responses API: อยากคุมลูป/การเรียก tool/state เอง หรืองานสั้นๆ — Agents SDK: อยากให้ระบบจัดการหลายขั้น guardrails handoffs sessions หรือต้องใช้ workspace จริง ใช้ทั้งสองแบบในแอปเดียวได้"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน dev: ทำ agent ภายในทีม เช่น อ่าน issue แล้วร่างแผนงาน ใช้ Human in the loop ให้คนอนุมัติก่อนทำจริง",
+            "รายได้เสริม: รับทำบอทตอบคำถาม/สรุปเอกสารให้ร้านเล็กๆ ด้วย function tools + guardrails กันตอบนอกเรื่อง",
+            "ร้านเติมเกม: agent ช่วยร่างคำตอบแชท/สรุปยอดรายวันจากข้อมูลอ่านอย่างเดียว ให้คนตรวจก่อนส่งลูกค้าเสมอ",
+            "เทียบกับ Cursor Agent SDK (บทก่อน): เลือกตามว่าจะอยู่ระบบนิเวศไหน — ปี 2027 ไม่พบประกาศเฉพาะ จึงไม่คาดการณ์"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ค่าใช้จ่าย",
+          "text": "ทุกการรันเรียกโมเดลและคิดเงินตาม token — ตั้งขีดจำกัดงบในบัญชีก่อนรันลูปยาว"
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Agent คืออะไรใน SDK นี้?",
+              "text": "LLM ที่มี instructions และ tools — ตัวอย่าง: agent สรุปรีวิวลูกค้า"
+            },
+            {
+              "title": "Handoff คืออะไร?",
+              "text": "ส่งงานต่อให้ agent อื่นที่ถนัดกว่า — ตัวอย่าง: agent รับเรื่อง → agent คืนเงิน"
+            },
+            {
+              "title": "Guardrail คืออะไร?",
+              "text": "ด่านตรวจ input/output รันคู่ขนาน ถ้าไม่ผ่านหยุดทันที — ตัวอย่าง: กันคำขอที่ไม่เกี่ยวกับร้าน"
+            },
+            {
+              "title": "Sandbox agent คืออะไร?",
+              "text": "agent ที่ทำงานใน workspace แยก ต่อ session ได้ — ตัวอย่าง: agent แก้ไฟล์ในโฟลเดอร์ทดลอง"
+            },
+            {
+              "title": "Tracing มีไว้ทำไม?",
+              "text": "ย้อนดูการเรียกโมเดล tool และ handoff เพื่อดีบัก — ตัวอย่าง: หาว่าทำไมบอทตอบผิด"
+            },
+            {
+              "title": "ติดตั้งยังไง?",
+              "text": "pip install openai-agents — ตัวอย่าง: แล้ว export OPENAI_API_KEY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "อ่านหน้าแรกเอกสาร OpenAI Agents SDK",
+            "ลองรัน Hello world ในโฟลเดอร์ทดลองบนเครื่องตัวเอง",
+            "เขียน function tool 1 ตัว (เช่น คำนวณราคาแพ็ก) ให้ agent เรียก"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://openai.github.io/openai-agents-python/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Agent คืออะไรใน SDK นี้?",
+      "simpleThai": "LLM ที่มี instructions และ tools",
+      "example": "ตัวอย่าง: agent สรุปรีวิวลูกค้า"
+    },
+    {
+      "term": "Handoff คืออะไร?",
+      "simpleThai": "ส่งงานต่อให้ agent อื่นที่ถนัดกว่า",
+      "example": "ตัวอย่าง: agent รับเรื่อง → agent คืนเงิน"
+    },
+    {
+      "term": "Guardrail คืออะไร?",
+      "simpleThai": "ด่านตรวจ input/output รันคู่ขนาน ถ้าไม่ผ่านหยุดทันที",
+      "example": "ตัวอย่าง: กันคำขอที่ไม่เกี่ยวกับร้าน"
+    },
+    {
+      "term": "Sandbox agent คืออะไร?",
+      "simpleThai": "agent ที่ทำงานใน workspace แยก ต่อ session ได้",
+      "example": "ตัวอย่าง: agent แก้ไฟล์ในโฟลเดอร์ทดลอง"
+    },
+    {
+      "term": "Tracing มีไว้ทำไม?",
+      "simpleThai": "ย้อนดูการเรียกโมเดล tool และ handoff เพื่อดีบัก",
+      "example": "ตัวอย่าง: หาว่าทำไมบอทตอบผิด"
+    },
+    {
+      "term": "ติดตั้งยังไง?",
+      "simpleThai": "pip install openai-agents",
+      "example": "ตัวอย่าง: แล้ว export OPENAI_API_KEY"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Agents SDK ต่อยอดมาจากโปรเจกต์ทดลองชื่ออะไร?",
+      "choices": [
+        "Swarm",
+        "LangChain",
+        "AutoGPT",
+        "Codex"
+      ],
+      "answer": 0,
+      "explain": "เอกสารระบุเป็น production-ready upgrade ของ Swarm"
+    },
+    {
+      "q": "ถ้าอยากคุมลูปและ state เองทั้งหมด ควรใช้อะไร?",
+      "choices": [
+        "Agents SDK",
+        "Responses API ตรงๆ",
+        "Sandbox agent",
+        "Tracing"
+      ],
+      "answer": 1,
+      "explain": "เอกสารแนะนำ Responses API เมื่ออยากคุมลูปเอง"
+    },
+    {
+      "q": "อะไรใช้ตรวจ input/output แล้วหยุดเร็วถ้าไม่ผ่าน?",
+      "choices": [
+        "Handoff",
+        "Session",
+        "Guardrail",
+        "Runner"
+      ],
+      "answer": 2,
+      "explain": "Guardrails ตรวจคู่ขนานและ fail fast"
+    }
+  ]
+}

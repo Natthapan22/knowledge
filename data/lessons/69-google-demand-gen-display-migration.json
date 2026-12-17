@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "id": "69-google-demand-gen-display-migration",
+  "slug": "google-demand-gen-display-migration",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "Marketing & Ads",
+  "accentColor": "#f472b6",
+  "icon": "📣",
+  "title": "Google Display กำลังย้ายเข้า Demand Gen: แอดบน YouTube Shorts, Discover, Gmail, Maps ในแคมเปญเดียว",
+  "subtitle": "สรุปสั้นๆ: Google ประกาศย้ายแคมเปญ Display ไปอยู่ใน Demand Gen — มิ.ย. 2026 เริ่มย้ายเองได้ด้วยเครื่องมือ migration และภายหลังจะสร้างใหม่ได้เฉพาะใน Demand Gen ส่วนที่เหลือย้ายอัตโนมัติ",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Google Ads",
+    "Demand Gen",
+    "Display",
+    "YouTube Shorts",
+    "Lookalike"
+  ],
+  "tldr": [
+    "Demand Gen ลงแอดได้ที่ YouTube (รวม Shorts), Discover, Gmail, Maps และ Display Network",
+    "มีควบคุม Channel prioritization, Lookalike segments, A/B experiment, product feed",
+    "Display แบบเดิมจะถูกรวมเข้า Demand Gen — ควรเรียนรู้ก่อนถูกย้ายอัตโนมัติ"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "แคมเปญภาพ/วิดีโอสร้างความต้องการ",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Demand Gen คือแคมเปญที่เน้นภาพและวิดีโอ ดึงคนที่ยังไม่ได้ค้นหา ให้สนใจและลงมือ (คล้ายแอดโซเชียล) Google ระบุว่าเข้าถึงได้มากกว่า 3 พันล้านผู้ใช้ต่อเดือน",
+            "ข่าวสำคัญ: Display Ads กำลังย้ายมาอยู่ใน Demand Gen (ตามหน้า Google Ads Help)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "Search ads = ป้ายหน้าร้านที่คนเดินมาหา, Demand Gen = แจกใบปลิวสวยๆ ในห้างหลายชั้น (YouTube, Gmail, Discover) ให้คนที่ยังไม่รู้จักร้านอยากเข้ามา"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "มีอะไรให้ใช้",
+      "summary": "ฟีเจอร์หลักจากหน้า Help",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Channel prioritization: เลือกเน้นช่องทาง Google หรือ Display Network (Google ระบุว่าการแบ่งงบรายวันจะมาภายหลัง)",
+            "Lookalike segments: หาคนคล้ายลูกค้าเดิม ผู้เข้าเว็บ หรือคนดูช่อง YouTube",
+            "A/B experiments: ทดสอบครีเอทีฟ",
+            "Product feed + promotion assets: โชว์สินค้าและป้ายส่วนลดบน Shorts (ต้องใช้ feed จาก Merchant Center)",
+            "Bidding: value-based และ Maximize Clicks วัดผลด้วย brand/search/conversion lift"
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "มิ.ย. 2026",
+              "text": "ผู้ลงโฆษณาที่มีสิทธิ์เริ่มย้ายแคมเปญ Display เองด้วยเครื่องมือ migration"
+            },
+            {
+              "title": "ภายหลัง (ยังไม่ระบุวัน)",
+              "text": "สร้างแคมเปญใหม่ได้เฉพาะใน Demand Gen และแคมเปญที่เหลือย้ายอัตโนมัติ"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ก่อนแตะบัญชีจริง",
+          "text": "การสร้าง/ย้ายแคมเปญและเปลี่ยนงบ = เรื่องเงิน ต้องสรุปสิ่งที่จะเปลี่ยนให้หัวหน้าอนุมัติก่อนทุกครั้ง"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งาน: ถ้าบัญชีมีแคมเปญ Display เดิม ให้ลิสต์ไว้และอ่านคู่มือ migration ก่อนถูกย้ายอัตโนมัติ (วันชัดเจนยังไม่ประกาศในหน้านี้)",
+            "รายได้เสริม: รับทำครีเอทีฟแนวตั้ง+แนวนอนชุดเดียวใช้ได้หลายช่อง (Shorts/Discover/Gmail)",
+            "ร้านเติมเกม: ทดสอบ Demand Gen ด้วยคลิป Shorts + Lookalike จากผู้ซื้อเดิม เทียบต้นทุนต่อผู้ซื้อกับ Search (ตัวเลขเป้าต้องมาจากข้อมูลจริงของร้าน)",
+            "ข้อความโฆษณาตัวอย่าง (ตัวอย่าง): 'เติมเกมไว จ่ายง่าย ปลอดภัย' — ไม่ใส่โค้ดโปรในข้อความแอด"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Demand Gen คืออะไร?",
+              "text": "แคมเปญภาพ/วิดีโอบน YouTube, Discover, Gmail, Maps, Display — ตัวอย่าง: คลิป Shorts 15 วิ ชวนเข้าเว็บ"
+            },
+            {
+              "title": "Display จะหายไหม?",
+              "text": "ย้ายเข้า Demand Gen — ภายหลังสร้างใหม่ได้เฉพาะใน Demand Gen — ตัวอย่าง: แคมเปญเก่าถูกย้ายอัตโนมัติ"
+            },
+            {
+              "title": "ย้ายเองได้เมื่อไร?",
+              "text": "ตั้งแต่ มิ.ย. 2026 สำหรับผู้ที่มีสิทธิ์ ผ่าน migration tool — ตัวอย่าง: ดูในบัญชีว่ามีเครื่องมือนี้ไหม"
+            },
+            {
+              "title": "Lookalike segment คืออะไร?",
+              "text": "กลุ่มคนคล้ายลูกค้าเดิม/ผู้เข้าเว็บ/คนดูช่อง — ตัวอย่าง: คล้ายคนที่เคยซื้อ"
+            },
+            {
+              "title": "Channel prioritization?",
+              "text": "เลือกเน้นช่องทาง Google หรือ Display Network — ตัวอย่าง: เน้น YouTube ก่อน"
+            },
+            {
+              "title": "ต้องขออนุมัติไหม?",
+              "text": "การสร้าง/ย้าย/เปลี่ยนงบคือเรื่องเงิน ต้องได้รับอนุมัติก่อน — ตัวอย่าง: ส่งสรุปการเปลี่ยนให้หัวหน้าดูก่อน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "อ่านหน้า About Demand Gen campaigns",
+            "ลิสต์แคมเปญ Display ที่มีอยู่ (อ่านอย่างเดียว)",
+            "เตรียมคลิปแนวตั้ง 1 ชิ้น + รูป 2 ขนาด ไว้ทดสอบเมื่อได้รับอนุมัติ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://support.google.com/google-ads/answer/13695777?hl=en"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Demand Gen คืออะไร?",
+      "simpleThai": "แคมเปญภาพ/วิดีโอบน YouTube, Discover, Gmail, Maps, Display",
+      "example": "ตัวอย่าง: คลิป Shorts 15 วิ ชวนเข้าเว็บ"
+    },
+    {
+      "term": "Display จะหายไหม?",
+      "simpleThai": "ย้ายเข้า Demand Gen — ภายหลังสร้างใหม่ได้เฉพาะใน Demand Gen",
+      "example": "ตัวอย่าง: แคมเปญเก่าถูกย้ายอัตโนมัติ"
+    },
+    {
+      "term": "ย้ายเองได้เมื่อไร?",
+      "simpleThai": "ตั้งแต่ มิ.ย. 2026 สำหรับผู้ที่มีสิทธิ์ ผ่าน migration tool",
+      "example": "ตัวอย่าง: ดูในบัญชีว่ามีเครื่องมือนี้ไหม"
+    },
+    {
+      "term": "Lookalike segment คืออะไร?",
+      "simpleThai": "กลุ่มคนคล้ายลูกค้าเดิม/ผู้เข้าเว็บ/คนดูช่อง",
+      "example": "ตัวอย่าง: คล้ายคนที่เคยซื้อ"
+    },
+    {
+      "term": "Channel prioritization?",
+      "simpleThai": "เลือกเน้นช่องทาง Google หรือ Display Network",
+      "example": "ตัวอย่าง: เน้น YouTube ก่อน"
+    },
+    {
+      "term": "ต้องขออนุมัติไหม?",
+      "simpleThai": "การสร้าง/ย้าย/เปลี่ยนงบคือเรื่องเงิน ต้องได้รับอนุมัติก่อน",
+      "example": "ตัวอย่าง: ส่งสรุปการเปลี่ยนให้หัวหน้าดูก่อน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Demand Gen ไม่ได้ลงแอดที่ไหน?",
+      "choices": [
+        "YouTube Shorts",
+        "Gmail",
+        "Discover",
+        "ผลค้นหา Google Search แบบข้อความ"
+      ],
+      "answer": 3,
+      "explain": "Help ระบุ YouTube, Discover, Gmail, Maps, Display Network"
+    },
+    {
+      "q": "เริ่มย้าย Display ไป Demand Gen เองได้เมื่อไร?",
+      "choices": [
+        "ม.ค. 2026",
+        "มิ.ย. 2026",
+        "ม.ค. 2027",
+        "ยังไม่เปิด"
+      ],
+      "answer": 1,
+      "explain": "มิ.ย. 2026 สำหรับผู้มีสิทธิ์"
+    },
+    {
+      "q": "ป้ายส่วนลดบน Shorts ต้องใช้อะไร?",
+      "choices": [
+        "promotion assets + product feed จาก Merchant Center",
+        "โค้ดโปรในข้อความ",
+        "Search ads",
+        "GA4"
+      ],
+      "answer": 0,
+      "explain": "Promotion assets ใช้กับ product feed ของ Merchant Center"
+    }
+  ]
+}
