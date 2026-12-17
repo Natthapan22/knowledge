@@ -1775,6 +1775,91 @@
         "Shopping"
       ],
       "file": "data/lessons/81-google-merchant-center-free-listings.json"
+    },
+    {
+      "id": "82-google-ads-ai-mode-ai-overviews",
+      "slug": "google-ads-ai-mode-ai-overviews",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "title": "โฆษณาใน Google AI Mode และ AI Overviews มือใหม่: แอดขึ้นในคำตอบ AI ได้ยังไง โดยไม่ต้องสร้างแคมเปญใหม่",
+      "subtitle": "สรุปสั้นๆ: Google เริ่มแสดงโฆษณา (ติดป้าย Sponsored) ในคำตอบ AI Overviews และ AI Mode โดยดึงจากแคมเปญ Search, Shopping และ Performance Max เดิมอัตโนมัติ — ต.ค. 2026 ขยายเพิ่มอีก 10 ประเทศแล้ว",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Ads",
+        "AI Mode",
+        "AI Overviews",
+        "Search Ads",
+        "Performance Max"
+      ],
+      "file": "data/lessons/82-google-ads-ai-mode-ai-overviews.json"
+    },
+    {
+      "id": "83-google-adk-agent-development-kit",
+      "slug": "google-adk-agent-development-kit",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "title": "Google ADK (Agent Development Kit) มือใหม่: เฟรมเวิร์ก Open-Source สร้าง AI Agent แบบมี Workflow และ Graph",
+      "subtitle": "สรุปสั้นๆ: Google ADK คือเฟรมเวิร์ก open-source สำหรับสร้าง AI Agent ที่คุมงานได้จริง รองรับ Python, TypeScript, Go, Java, Kotlin ใช้ได้หลายโมเดล และมี Graph-based workflow ใน ADK 2.0",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google ADK",
+        "AI Agent",
+        "Python",
+        "TypeScript",
+        "Workflow"
+      ],
+      "file": "data/lessons/83-google-adk-agent-development-kit.json"
+    },
+    {
+      "id": "84-elevenlabs-ai-dubbing-voiceover-ads",
+      "slug": "elevenlabs-ai-dubbing-voiceover-ads",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "title": "ElevenLabs Dubbing v2.5 & Studio มือใหม่: พากย์เสียงคลิปโฆษณาและแปลเสียง 90+ ภาษาให้คงอารมณ์เดิม",
+      "subtitle": "สรุปสั้นๆ: ElevenLabs Dubbing v2.5 แปลและพากย์เสียงวิดีโอได้กว่า 90 ภาษาแบบ audio-to-audio คงน้ำเสียง อารมณ์ และดนตรีประกอบเดิม พร้อมแผน Starter ที่เริ่มใช้เชิงพาณิชย์ได้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "ElevenLabs",
+        "AI Dubbing",
+        "Voiceover",
+        "Video Ads",
+        "Audio"
+      ],
+      "file": "data/lessons/84-elevenlabs-ai-dubbing-voiceover-ads.json"
+    },
+    {
+      "id": "85-tiktok-events-api-2-server-tracking",
+      "slug": "tiktok-events-api-2-server-tracking",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "title": "TikTok Events API 2.0 มือใหม่: ส่งยอดซื้อจาก Server เข้า TikTok Ads ให้แม่นขึ้นคู่กับ Pixel",
+      "subtitle": "สรุปสั้นๆ: TikTok Events API 2.0 ใช้ endpoint เดียว (/event/track/) ส่งยอดซื้อและเหตุการณ์จาก Server ไปหา TikTok โดยตรง คู่กับ Pixel เพื่อวัดผลแม่นขึ้นและช่วย AI แอดหาลูกค้าเก่งขึ้น",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "TikTok Events API",
+        "Server-Side Tracking",
+        "TikTok Ads",
+        "Pixel",
+        "API"
+      ],
+      "file": "data/lessons/85-tiktok-events-api-2-server-tracking.json"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-18"
 }
