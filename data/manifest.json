@@ -1649,6 +1649,69 @@
         "Content Seal"
       ],
       "file": "data/lessons/75-meta-muse-video-2-image-2.json"
+    },
+    {
+      "id": "76-pmax-channel-level-reporting",
+      "slug": "pmax-channel-level-reporting",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "title": "Performance Max ดูแยกช่องทางได้แล้ว: เช็กว่าเงินไหลไป Search, YouTube หรือ Display เท่าไร",
+      "subtitle": "สรุปสั้นๆ: Google Ads และ API v23 (ม.ค. 2026) เปิดรายงานแยกช่องทางให้ Performance Max — เห็นชัดว่าแอดวิ่งไป Search, YouTube, Gmail, Display, Discover หรือ Maps กี่บาท ไม่ใช่รวมเป็นก้อนเดียวแล้ว",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Google Ads",
+        "Performance Max",
+        "Channel Report",
+        "Google Ads API v23",
+        "Analytics"
+      ],
+      "file": "data/lessons/76-pmax-channel-level-reporting.json"
+    },
+    {
+      "id": "77-n8n-agents-nocode-automation",
+      "slug": "n8n-agents-nocode-automation",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "title": "n8n Agents (Preview) มือใหม่: สร้าง AI Agent แบบ No-Code มี Tools, Knowledge Base และ Sub-agents",
+      "subtitle": "สรุปสั้นๆ: n8n เพิ่มฟีเจอร์ Agents (Preview) แยกเป็นของตัวเองข้างๆ Workflow — ใส่โมเดล คำสั่ง Tools ไฟล์ความรู้ และตั้งตารางรันได้ ใช้บน Cloud ทุกแพ็กเกจ หรือ Self-hosted ตั้งแต่เวอร์ชัน 2.32.3",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "n8n",
+        "No-Code",
+        "AI Agent",
+        "Automation",
+        "Workflow"
+      ],
+      "file": "data/lessons/77-n8n-agents-nocode-automation.json"
+    },
+    {
+      "id": "78-figma-make-ai-prototype-webapp",
+      "slug": "figma-make-ai-prototype-webapp",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "title": "Figma Make มือใหม่: แชตสั่ง AI สร้างเว็บและ Prototype กดเล่นได้จริง จากไฟล์ Figma หรือ Prompt",
+      "subtitle": "สรุปสั้นๆ: Figma Make ให้เราพิมพ์แชตหรือแปะหน้าจอ Figma แล้ว AI เขียนโค้ดสร้าง Prototype/เว็บแอปที่กดใช้งานได้จริง แก้ต่อได้ทั้งแชตและโค้ด และคัดลอกกลับเป็น Design layers ได้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Figma",
+        "Figma Make",
+        "AI Prototype",
+        "Web Design",
+        "UI/UX"
+      ],
+      "file": "data/lessons/78-figma-make-ai-prototype-webapp.json"
     }
   ]
 }
