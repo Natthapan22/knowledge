@@ -1439,6 +1439,48 @@
         "กันแฮ็ก"
       ],
       "file": "data/lessons/65-google-account-at-risk-sign-in.json"
+    },
+    {
+      "id": "66-pinterest-api-create-pins",
+      "slug": "pinterest-api-create-pins",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "title": "Pinterest API v5 มือใหม่: สร้าง Pin รูป/วิดีโอจากโค้ด พร้อมลิงก์กลับเว็บ",
+      "subtitle": "สรุปสั้นๆ: Pinterest API v5 ให้แอปสร้างบอร์ดและ Pin แทนผู้ใช้ที่อนุญาตแล้ว ผ่าน POST /pins ใส่ชื่อ คำอธิบาย ลิงก์ และรูปหรือวิดีโอ — ใช้โพสต์ผลงานของเราเอง ไม่ใช่ไปเก็บของคนอื่น",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Pinterest",
+        "API v5",
+        "OAuth",
+        "Pin",
+        "Traffic"
+      ],
+      "file": "data/lessons/66-pinterest-api-create-pins.json"
+    },
+    {
+      "id": "67-youtube-shorts-create-video-ai",
+      "slug": "youtube-shorts-create-video-ai",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "title": "YouTube Shorts 'Create Video': ใส่รูป 3 รูป ให้ AI ทำคลิปแนวตั้ง 10 วิ ฟรี",
+      "subtitle": "สรุปสั้นๆ: ฟีเจอร์ Create Video ใน YouTube Shorts และแอป YouTube Create ใช้โมเดล Gemini Omni Flash (อัปเกรดจาก Veo 3.1 เมื่อ 25 มิ.ย. 2026) สร้างคลิปแนวตั้งได้ถึง 10 วินาทีจากรูปอ้างอิงสูงสุด 3 รูป",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "YouTube Shorts",
+        "AI Video",
+        "Gemini Omni",
+        "YouTube Create",
+        "Veo"
+      ],
+      "file": "data/lessons/67-youtube-shorts-create-video-ai.json"
     }
   ]
 }
