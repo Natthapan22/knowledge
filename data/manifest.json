@@ -809,6 +809,90 @@
         "รับงานตัดต่อ"
       ],
       "file": "data/lessons/35-davinci-resolve-free-basics.json"
+    },
+    {
+      "id": "36-meta-marketing-api-basics",
+      "slug": "meta-marketing-api-basics",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "📊",
+      "title": "Meta Marketing API มือใหม่: ดึงยอดโฆษณา Facebook/IG อัตโนมัติ",
+      "subtitle": "สรุปสั้นๆ: ประตูให้โปรแกรมของเราคุยกับ Ads Manager — ดึงยอด Insights ทำรายงานเอง ไม่ต้องนั่งก๊อปตัวเลข",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Meta",
+        "Marketing API",
+        "Ads Insights",
+        "Graph API",
+        "Access Token"
+      ],
+      "file": "data/lessons/36-meta-marketing-api-basics.json"
+    },
+    {
+      "id": "37-amazon-associates-start",
+      "slug": "amazon-associates-start",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "🛒",
+      "title": "เริ่ม Amazon Associates: Affiliate ของ Amazon ทำงานยังไง ค่าคอมแต่ละหมวดเท่าไร",
+      "subtitle": "สรุปสั้นๆ: แชร์ลิงก์สินค้า Amazon แล้วได้ค่าคอมเมื่อมีคนซื้อ — หน้าแรกโปรแกรมบอกว่าได้ถึง 10% แต่แต่ละหมวดไม่เท่ากัน",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Amazon Associates",
+        "Affiliate",
+        "ค่าคอม",
+        "รีวิวสินค้า",
+        "Amazon.com"
+      ],
+      "file": "data/lessons/37-amazon-associates-start.json"
+    },
+    {
+      "id": "38-codex-agents-md",
+      "slug": "codex-agents-md",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "📜",
+      "title": "AGENTS.md ใน Codex: สั่งงาน AI ครั้งเดียว ใช้ได้ทุกโปรเจกต์",
+      "subtitle": "สรุปสั้นๆ: ไฟล์คำสั่งที่ Codex อ่านก่อนเริ่มงานทุกครั้ง — ใส่กฎของเราไว้ ไม่ต้องพิมพ์ซ้ำทุกแชต",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Codex",
+        "AGENTS.md",
+        "OpenAI",
+        "Custom Instructions",
+        "ประหยัด Token"
+      ],
+      "file": "data/lessons/38-codex-agents-md.json"
+    },
+    {
+      "id": "39-adobe-firefly-ad-creatives",
+      "slug": "adobe-firefly-ad-creatives",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🔥",
+      "title": "Adobe Firefly ทำรูปโฆษณาด้วย AI: ใช้เชิงพาณิชย์ได้ไหม และทำงานยังไง",
+      "subtitle": "สรุปสั้นๆ: AI สร้างและแก้รูป/วิดีโอของ Adobe ที่ออกแบบให้ใช้งานเชิงพาณิชย์ได้ — เหมาะทำภาพโฆษณาให้ลูกค้า",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Adobe Firefly",
+        "AI Image",
+        "Generative Fill",
+        "Ad Creative",
+        "Commercial Use"
+      ],
+      "file": "data/lessons/39-adobe-firefly-ad-creatives.json"
     }
   ]
 }
