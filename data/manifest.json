@@ -746,6 +746,69 @@
         "ประหยัด Token"
       ],
       "file": "data/lessons/32-claude-code-subagents.json"
+    },
+    {
+      "id": "33-youtube-data-api-basics",
+      "slug": "youtube-data-api-basics",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "▶️",
+      "title": "YouTube Data API มือใหม่: ดึงข้อมูลคลิป หาเทรนด์ และทำ Dashboard ช่อง",
+      "subtitle": "สรุปสั้นๆ: ให้โปรแกรมของเราอ่านข้อมูล YouTube เอง — ยอดวิว คลิปใหม่ ผลค้นหา — ไม่ต้องนั่งก๊อปทีละคลิป",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "YouTube",
+        "Data API",
+        "API Key",
+        "OAuth",
+        "Quota"
+      ],
+      "file": "data/lessons/33-youtube-data-api-basics.json"
+    },
+    {
+      "id": "34-lazada-affiliate-start",
+      "slug": "lazada-affiliate-start",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "🛒",
+      "title": "เริ่ม Lazada Affiliate: สมัคร ทำลิงก์ ได้ค่าคอมยังไง และกฎที่ห้ามพลาด",
+      "subtitle": "สรุปสั้นๆ: แชร์ลิงก์สินค้า Lazada แล้วมีคนซื้อ เราได้ส่วนแบ่ง — แต่ออเดอร์ที่ยกเลิก/คืนของ/โกง ไม่ได้เงิน",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Lazada",
+        "Affiliate",
+        "ค่าคอม",
+        "Deeplink",
+        "รายได้เสริม"
+      ],
+      "file": "data/lessons/34-lazada-affiliate-start.json"
+    },
+    {
+      "id": "35-davinci-resolve-free-basics",
+      "slug": "davinci-resolve-free-basics",
+      "day": 5,
+      "date": "2026-12-17",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎬",
+      "title": "DaVinci Resolve ฟรี มือใหม่: ตัดคลิปให้ลื่น ไม่ต้องจ่ายค่าโปรแกรม",
+      "subtitle": "สรุปสั้นๆ: โปรแกรมตัดต่อระดับมืออาชีพที่มีเวอร์ชันฟรี — ตัด ใส่สี ใส่เสียง ส่งออก ครบในตัวเดียว",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "DaVinci Resolve",
+        "ตัดต่อวิดีโอ",
+        "Cut Page",
+        "ฟรี",
+        "รับงานตัดต่อ"
+      ],
+      "file": "data/lessons/35-davinci-resolve-free-basics.json"
     }
   ]
 }
