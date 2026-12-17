@@ -1607,6 +1607,48 @@
         "Demand Gen"
       ],
       "file": "data/lessons/73-google-ads-asset-studio-prompt.json"
+    },
+    {
+      "id": "74-gemini-notebook-research-audio",
+      "slug": "gemini-notebook-research-audio",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "title": "Gemini Notebook (ชื่อใหม่ของ NotebookLM) มือใหม่: ใส่เอกสาร แล้วให้ AI สรุป ตอบคำถาม และทำเสียงสรุปให้ฟัง",
+      "subtitle": "สรุปสั้นๆ: Google เปลี่ยนชื่อ NotebookLM เป็น Gemini Notebook (16 ก.ค. 2026) — ยังเป็นเครื่องมือค้นคว้าจากเอกสารของเราเอง เพิ่มการรันโค้ดวิเคราะห์ข้อมูล และ 16 ธ.ค. 2026 เพิ่ม Immersive Audio Overviews (beta)",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Gemini Notebook",
+        "NotebookLM",
+        "Research",
+        "Audio Overviews",
+        "Google"
+      ],
+      "file": "data/lessons/74-gemini-notebook-research-audio.json"
+    },
+    {
+      "id": "75-meta-muse-video-2-image-2",
+      "slug": "meta-muse-video-2-image-2",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Graphic & Video",
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "title": "Meta Muse Video 2 / Image 2 มือใหม่: ทำคลิป 30 วิพร้อมเสียง และรูปสินค้า ด้วย AI ของ Meta",
+      "subtitle": "สรุปสั้นๆ: Meta เปิดตัว Muse Video 2 และ Muse Image 2 (16 ธ.ค. 2026) — สั่งเป็นข้อความได้คลิปถึง 30 วิพร้อมเสียงตรงภาพ แก้ทีละเฟรม และจะใช้ใน Advantage+ creative กับ Ads Creative Studio",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Meta",
+        "Muse",
+        "AI Video",
+        "Advantage+",
+        "Content Seal"
+      ],
+      "file": "data/lessons/75-meta-muse-video-2-image-2.json"
     }
   ]
 }
