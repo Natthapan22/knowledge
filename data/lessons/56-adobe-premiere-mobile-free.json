@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "id": "56-adobe-premiere-mobile-free",
+  "slug": "adobe-premiere-mobile-free",
+  "day": 6,
+  "date": "2026-12-18",
+  "category": "Graphic & Video",
+  "accentColor": "#fb923c",
+  "icon": "🎞️",
+  "title": "Adobe Premiere บนมือถือ ฟรี: ตัดคลิป 4K บน iPhone/Android ทำ Shorts ได้ไว",
+  "subtitle": "สรุปสั้นๆ: Adobe ปล่อย Premiere บนมือถือฟรี (iPhone ก่อน แล้ว Android ก.ย. 2026) ตัดต่อหลายแทร็ก export ได้ถึง 4K ไม่ต้องมีบัญชี Creative Cloud — จ่ายเฉพาะเครดิต AI ถ้าใช้เยอะ (ตาม Ars Technica)",
+  "readTime": 4,
+  "level": "มือใหม่",
+  "tags": [
+    "Adobe Premiere",
+    "ตัดต่อวิดีโอ",
+    "มือถือ",
+    "YouTube Shorts",
+    "Firefly"
+  ],
+  "tldr": [
+    "ฟรีสำหรับตัดต่อพื้นฐาน: แทร็กวิดีโอได้หลายแทร็ก, ตัด, แยกเสียง, ลดเสียงรบกวน, พากย์เสียง, export 4K",
+    "AI สร้างภาพ/วิดีโอใช้เครดิต — Ars Technica รายงานว่ามีฟรี 250 เครดิต/เดือน",
+    "Android ต้องมี RAM อย่างน้อย 5GB และ Premiere Rush กำลังจะเลิก"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "Premiere ฉบับมือถือ",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "<b>สรุปสั้นๆ:</b> Premiere บนมือถือคือแอปตัดต่อของ Adobe ที่ใช้ฟรี เน้นคลิปแนวตั้งแบบ YouTube Shorts แต่ปรับเป็นแนวนอนได้",
+            "มาแทน Premiere Rush ที่กำลังจะเลิกใช้ (ตาม Ars Technica) — ถ้ายังใช้ Rush อยู่ ควรย้ายมาตัวนี้"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบง่ายๆ",
+          "text": "เหมือนได้โต๊ะตัดต่อเล็กๆ ของมืออาชีพใส่กระเป๋า: ฟรีสำหรับงานตัดต่อ แต่ถ้าอยากให้ AI ช่วยวาด/สร้างคลิป ต้องใช้ 'เหรียญ' (เครดิต)"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ตัดคลิปทีละขั้น",
+      "summary": "ฟีเจอร์ในหน้า Help ของ Adobe",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. นำเข้าคลิป",
+              "text": "เลือกวิดีโอ/รูปสร้างโปรเจกต์ใหม่ เพิ่มฟอนต์เองได้"
+            },
+            {
+              "title": "2. ตัดและเรียง",
+              "text": "Split, Replace, Rearrange, ย้ายคลิปไปแทร็ก overlay, Auto reframe ให้เป็นขนาดอื่น"
+            },
+            {
+              "title": "3. ตัวหนังสือและซับ",
+              "text": "Add titles, Create captions, ใส่แอนิเมชันตัวหนังสือ"
+            },
+            {
+              "title": "4. เสียง",
+              "text": "Enhance audio, ใส่เพลงจากคลัง, อัดเสียงพากย์, Beat Detection ตัดตามจังหวะ"
+            },
+            {
+              "title": "5. Export",
+              "text": "ส่งออกวิดีโอ หรือส่งโปรเจกต์ไปทำต่อใน Premiere บนคอม"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-credits",
+      "heading": "AI และเครดิต",
+      "summary": "ส่วนที่อาจเสียเงิน",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "มี Generate image/stickers, image to video, generate sound effects, ขยายภาพด้วย AI และใช้ partner models (ตามเมนูหน้า Help)",
+            "Ars Technica: วิดีโอ AI เลือกได้ทั้ง Firefly และโมเดลพาร์ทเนอร์ เช่น Google Veo, Luma Ray, Kling",
+            "Ars Technica: ฟรี 250 เครดิต/เดือน — Veo Fast ใช้ 80 เครดิต/คลิป; แพ็กจ่าย $8/เดือน หรือ $70/ปี ได้ 1,200 เครดิต/เดือน (ราคาตามบทความ ก.ย. 2026 อาจเปลี่ยน)"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "เรื่องเพลง",
+          "text": "Adobe แยกเพลงสำหรับใช้ส่วนตัวกับเชิงพาณิชย์ — คลิปโฆษณาร้านให้เช็ก Music licensing FAQ ก่อนใช้เพลง"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปใช้จริงปีหน้า",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ร้านเติมเกม: ถ่ายหน้าจอขั้นตอนเติมเกม ตัดเป็น Shorts/Reels บนมือถือ ใส่ซับอัตโนมัติ แล้วโพสต์ได้เลย",
+            "ใช้คู่กับ Premiere บนคอม: ตัดคร่าวบนมือถือ แล้วส่งโปรเจกต์ไปเก็บงานละเอียดบนคอม",
+            "รายได้เสริม: รับตัดคลิปสั้นให้ร้านเล็ก ต้นทุนโปรแกรม 0 บาท (จ่ายเฉพาะถ้าใช้ AI เยอะ)",
+            "ปี 2027: ยังไม่พบประกาศเฉพาะปี 2027 — ข่าวล่าสุดคือ Android เปิดตัว ก.ย. 2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ถาม-ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Premiere มือถือฟรีจริงไหม?",
+              "text": "ตัดต่อฟรี ไม่ต้องสมัคร Creative Cloud ส่วน AI ใช้เครดิต (ตาม Ars Technica) — ตัวอย่าง: ตัดคลิป 4K แล้ว export ได้โดยไม่จ่าย"
+            },
+            {
+              "title": "มีบน Android ไหม?",
+              "text": "มี ตั้งแต่ ก.ย. 2026 ต้องมี RAM 5GB ขึ้นไป — ตัวอย่าง: มือถือ RAM 4GB อาจลงไม่ได้"
+            },
+            {
+              "title": "Premiere Rush ยังใช้ได้ไหม?",
+              "text": "Ars Technica ระบุว่ากำลังจะเลิกใช้ — ตัวอย่าง: ย้ายโปรเจกต์ใหม่มาทำใน Premiere มือถือ"
+            },
+            {
+              "title": "ทำซับได้ไหม?",
+              "text": "ได้ มีเมนู Create captions — ตัวอย่าง: ใส่ซับคลิปสอนเติมเกม"
+            },
+            {
+              "title": "เครดิต AI คืออะไร?",
+              "text": "หน่วยที่ใช้แลกการสร้างภาพ/วิดีโอด้วย AI — ตัวอย่าง: คลิป Veo Fast ใช้ 80 เครดิต (ตาม Ars Technica)"
+            },
+            {
+              "title": "ทำงานต่อบนคอมได้ไหม?",
+              "text": "ได้ ส่งโปรเจกต์ไป Premiere บนเดสก์ท็อป — ตัวอย่าง: ตัดคร่าวบนรถ แล้วเกรดสีต่อบนคอม"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้เลย",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "ลง Adobe Premiere จาก App Store/Play Store ทางการ",
+            "ตัด Shorts 15–30 วิ 1 คลิปจากคลิปหน้าจอที่มี ใส่ซับอัตโนมัติ",
+            "อ่าน Music licensing FAQ ก่อนใส่เพลงในคลิปของร้าน"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ที่เปิดอ่านจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://helpx.adobe.com/premiere/mobile/get-started/common-questions.html",
+            "https://arstechnica.com/gadgets/2026/09/adobe-premiere-finally-brings-powerful-video-editing-to-android-and-its-free/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Premiere มือถือฟรีจริงไหม?",
+      "simpleThai": "ตัดต่อฟรี ไม่ต้องสมัคร Creative Cloud ส่วน AI ใช้เครดิต (ตาม Ars Technica)",
+      "example": "ตัวอย่าง: ตัดคลิป 4K แล้ว export ได้โดยไม่จ่าย"
+    },
+    {
+      "term": "มีบน Android ไหม?",
+      "simpleThai": "มี ตั้งแต่ ก.ย. 2026 ต้องมี RAM 5GB ขึ้นไป",
+      "example": "ตัวอย่าง: มือถือ RAM 4GB อาจลงไม่ได้"
+    },
+    {
+      "term": "Premiere Rush ยังใช้ได้ไหม?",
+      "simpleThai": "Ars Technica ระบุว่ากำลังจะเลิกใช้",
+      "example": "ตัวอย่าง: ย้ายโปรเจกต์ใหม่มาทำใน Premiere มือถือ"
+    },
+    {
+      "term": "ทำซับได้ไหม?",
+      "simpleThai": "ได้ มีเมนู Create captions",
+      "example": "ตัวอย่าง: ใส่ซับคลิปสอนเติมเกม"
+    },
+    {
+      "term": "เครดิต AI คืออะไร?",
+      "simpleThai": "หน่วยที่ใช้แลกการสร้างภาพ/วิดีโอด้วย AI",
+      "example": "ตัวอย่าง: คลิป Veo Fast ใช้ 80 เครดิต (ตาม Ars Technica)"
+    },
+    {
+      "term": "ทำงานต่อบนคอมได้ไหม?",
+      "simpleThai": "ได้ ส่งโปรเจกต์ไป Premiere บนเดสก์ท็อป",
+      "example": "ตัวอย่าง: ตัดคร่าวบนรถ แล้วเกรดสีต่อบนคอม"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Premiere บนมือถือ export ได้สูงสุดเท่าไร (ตาม Ars Technica)?",
+      "choices": [
+        "720p",
+        "1080p",
+        "4K",
+        "8K"
+      ],
+      "answer": 2,
+      "explain": "Export ได้ถึง 4K"
+    },
+    {
+      "q": "ส่วนไหนอาจต้องจ่ายเงิน?",
+      "choices": [
+        "ตัดคลิป",
+        "ใส่ซับ",
+        "AI สร้างวิดีโอเมื่อเครดิตฟรีหมด",
+        "Export"
+      ],
+      "answer": 2,
+      "explain": "ตัดต่อฟรี AI ใช้เครดิต"
+    },
+    {
+      "q": "แอปไหนของ Adobe กำลังจะเลิก?",
+      "choices": [
+        "Photoshop",
+        "Premiere Rush",
+        "Illustrator",
+        "Acrobat"
+      ],
+      "answer": 1,
+      "explain": "Ars Technica ระบุว่า Premiere Rush กำลังจะเลิก"
+    }
+  ]
+}
