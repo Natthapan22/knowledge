@@ -1,0 +1,241 @@
+{
+ "schemaVersion": 1,
+ "id": "81-google-merchant-center-free-listings",
+ "slug": "google-merchant-center-free-listings",
+ "day": 6,
+ "date": "2026-12-18",
+ "category": "Marketing & Ads",
+ "accentColor": "#f472b6",
+ "icon": "📣",
+ "title": "Google Merchant Center Free Listings มือใหม่: โชว์สินค้าฟรีบน Google Search, Shopping, YouTube และ Gemini",
+ "subtitle": "สรุปสั้นๆ: Free listings ใน Google Merchant Center ช่วยให้หน้าสินค้าของเราขึ้นโชว์ฟรีบน Google Search, Shopping, Images, Lens, Maps, YouTube และ Gemini — แค่ส่งข้อมูลสินค้าให้ครบและทำตามนโยบาย",
+ "readTime": 4,
+ "level": "มือใหม่",
+ "tags": [
+  "Google Merchant Center",
+  "Free Listings",
+  "SEO",
+  "Ecommerce",
+  "Shopping"
+ ],
+ "tldr": [
+  "Free listings = โชว์สินค้าฟรี (organic) ไม่เสียค่าคลิก คู่กับแอด Shopping/PMax ได้",
+  "ขึ้นได้หลายที่: Search, Shopping tab, Images, Lens, Maps, YouTube, Gemini และ Business Profile",
+  "ก.ย. 2026 Google รวมคู่มือนโยบาย Shopping ads กับ Free listings เป็นชุดเดียวให้อ่านง่ายขึ้น (ไม่ได้เพิ่มข้อจำกัดใหม่)"
+ ],
+ "sections": [
+  {
+   "id": "short-summary",
+   "heading": "สรุปสั้นๆ: มันคืออะไร",
+   "summary": "เข้าใจใน 1 นาที",
+   "blocks": [
+    {
+     "type": "paragraphs",
+     "items": [
+      "<b>สรุปสั้นๆ:</b> หลายคนคิดว่า Google Merchant Center ใช้เฉพาะตอนเสียเงินยิง Shopping Ads แต่จริงๆ มีฟีเจอร์ <b>Free listings</b> ที่ช่วยให้หน้าสินค้าบนเว็บเราไปโผล่ฟรีๆ บนหน้าค้นหา Google, แท็บ Shopping, รูปภาพ, Lens, Maps, YouTube และ Gemini ได้",
+      "ข้อสำคัญที่ต้องรู้: ใช้ได้กับ “หน้าสินค้า” (product pages) เท่านั้น ไม่ใช่หน้าแรกหรือหน้าหมวดหมู่ และการเปิดสถานะไว้คือการขออนุญาต ไม่ได้การันตีว่าจะขึ้นทุกคำค้น — ขึ้นกับคุณภาพข้อมูลสินค้าที่เราส่งให้ Google"
+     ]
+    },
+    {
+     "type": "analogy",
+     "title": "เปรียบง่ายๆ",
+     "text": "เหมือนเอาแค็ตตาล็อกสินค้าของเราไปวางที่โต๊ะประชาสัมพันธ์ของห้าง Google ฟรีๆ ถ้าป้ายราคา รูป และรายละเอียดชัดเจน พนักงานก็หยิบไปแนะนำลูกค้าที่เดินมาถามหาได้ง่ายขึ้น"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "ทำงานยังไง ทีละขั้น",
+   "summary": "ขั้นตอนแบบง่าย",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "title": "ขั้นที่ 1",
+       "text": "สร้างบัญชี Google Merchant Center (บัญชีใหม่มักเปิด Free listings ไว้ให้อัตโนมัติ ดู/แก้ได้ในหน้า Free listings โดยต้องมีสิทธิ์ Admin)"
+      },
+      {
+       "title": "ขั้นที่ 2",
+       "text": "อัปโหลดข้อมูลสินค้า (Product data / feed) ให้ครบถ้วน: ชื่อสินค้าชัดเจน รูปสวย ราคาตรงหน้าเว็บ ลิงก์หน้าสินค้า และสถานะสต็อก"
+      },
+      {
+       "title": "ขั้นที่ 3",
+       "text": "ใส่นโยบายการคืนสินค้า (Return policy) บนหน้าเว็บและใน Merchant Center เพราะมีผลต่อการตัดสินใจซื้อของลูกค้า"
+      },
+      {
+       "title": "ขั้นที่ 4",
+       "text": "ตั้งค่าการจัดส่ง (Shipping settings หรือ attribute [shipping]) ให้ชัดเจน โดยเฉพาะประเทศที่ Google บังคับ"
+      },
+      {
+       "title": "ขั้นที่ 5",
+       "text": "ตรวจสถานะและนโยบายใน Merchant Center สม่ำเสมอ เพื่อให้สินค้าผ่านเกณฑ์และไม่โดนระงับ"
+      }
+     ]
+    },
+    {
+     "type": "warning",
+     "title": "ระวังก่อนใช้จริง",
+     "text": "Free listings ต้องทำตาม Shopping policies อย่างเคร่งครัด — ราคาและสต็อกใน feed ต้องตรงกับหน้าเว็บจริง ห้ามใส่ข้อมูลหลอกลวงหรือสินค้าต้องห้าม (สินค้าดิจิทัล/เกมบางประเภทมีเงื่อนไขเฉพาะ ต้องเช็กนโยบายสินค้าของ Google ก่อนลงทุกครั้ง)"
+    }
+   ]
+  },
+  {
+   "id": "use-2027",
+   "heading": "ใช้ยังไงในปี 2027",
+   "summary": "งาน รายได้เสริม ร้านเติมเกม",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "อัปเดต 2026–2027: ก.ย. 2026 Google รวมนโยบาย Shopping ads และ Free listings เป็น “Shopping policies” ชุดเดียว (ประกาศ 15 ก.ค. 2026) เพื่อให้อ่านง่ายขึ้น และตอนนี้ Free listings โผล่ใน <b>Gemini</b> กับ YouTube ด้วย ทำให้ข้อมูลสินค้าที่สะอาดยิ่งสำคัญในปี 2027",
+      "งาน: ถ้าทำเว็บอีคอมเมิร์ซให้ลูกค้า การเปิด Merchant Center + Free listings คือของแถมที่ได้ทราฟฟิกฟรีตั้งแต่ยังไม่ลงงบแอด",
+      "รายได้เสริม: รับเซ็ตอัป Merchant Center, แก้ feed สินค้า, ใส่นโยบายคืนสินค้า/ค่าส่ง ให้ร้านค้าออนไลน์ไทยที่อยากได้ยอดขายจาก Google ฟรี",
+      "ร้านเติมเกม: ก่อนคิดเชื่อม Merchant Center ต้องเช็กนโยบาย Shopping ของ Google ว่าสินค้าดิจิทัล/บริการเติมเกมเข้าเกณฑ์ไหม ถ้าไม่เข้าเกณฑ์ให้โฟกัส SEO ปกติ (Search Console บท 41) แทน ไม่ฝืนส่งให้โดนแบนบัญชี"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qa-easy",
+   "heading": "Q&A ง่ายๆ",
+   "summary": "คำถามที่คนถามบ่อย",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Free listings เสียค่าคลิกไหม?",
+       "text": "ไม่เสีย — เป็นทราฟฟิกฟรี (organic) แยกจากแอดที่จ่ายเงิน — ตัวอย่าง: ใช้คู่กับ Shopping Ads ได้"
+      },
+      {
+       "title": "สินค้าจะไปโผล่ที่ไหนได้บ้าง?",
+       "text": "Search, Shopping tab, Images, Lens, Maps, YouTube, Gemini และ Business Profile — ตัวอย่าง: คนถ่ายรูปด้วย Lens แล้วเจอสินค้าเรา"
+      },
+      {
+       "title": "ส่งหน้าแรกของเว็บขึ้นได้ไหม?",
+       "text": "ไม่ได้ — ใช้ได้เฉพาะหน้าสินค้า (product pages) — ตัวอย่าง: ลิงก์ต้องชี้ไปหน้ารายละเอียดสินค้านั้นๆ"
+      },
+      {
+       "title": "เปิดแล้วการันตีว่าจะติดหน้าแรกไหม?",
+       "text": "ไม่การันตี — Google จับคู่จากคุณภาพข้อมูลสินค้ากับคำค้น — ตัวอย่าง: ชื่อและรายละเอียดครบยิ่งมีโอกาสสูง"
+      },
+      {
+       "title": "ต้องใส่ข้อมูลอะไรที่คนชอบลืม?",
+       "text": "นโยบายคืนสินค้า (Return policy) และการตั้งค่าค่าส่ง (Shipping) — ตัวอย่าง: ใส่ทั้งบนเว็บและใน Merchant Center"
+      },
+      {
+       "title": "อัปเดตนโยบาย ก.ย. 2026 มีผลอะไร?",
+       "text": "Google รวมนโยบาย Shopping ads กับ Free listings เป็นชุดเดียวให้อ่านง่ายขึ้น ไม่ได้เพิ่มข้อห้ามใหม่ — ตัวอย่าง: เช็กจากหน้า Shopping policies เดียวจบ"
+      },
+      {
+       "title": "ใครแก้การเปิด-ปิด Free listings ได้?",
+       "text": "ผู้ใช้ที่มีสิทธิ์ Admin ใน Merchant Center — ตัวอย่าง: ดูในแท็บ Free listings"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start-today",
+   "heading": "เริ่มได้วันนี้",
+   "summary": "3 อย่างทำได้เลย",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "อ่านหน้า Free listings for products ของ Google Merchant Center Help (5 นาที)",
+      "เช็กเว็บขายของที่ดูแลว่ามีหน้าสินค้าชัด ราคาตรง และมีหน้านโยบายคืนสินค้า/ค่าส่งครบไหม",
+      "ตรวจ Shopping policies ของ Google ก่อนส่ง feed จริง โดยเฉพาะถ้าเป็นสินค้าดิจิทัล"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "heading": "แหล่งที่มา",
+   "summary": "ลิงก์ที่เปิดอ่านจริง",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "https://support.google.com/merchants/answer/9826670/",
+      "https://support.google.com/merchants/answer/17263064?hl=en"
+     ]
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Free listings เสียค่าคลิกไหม?",
+   "simpleThai": "ไม่เสีย — เป็นทราฟฟิกฟรี (organic) แยกจากแอดที่จ่ายเงิน",
+   "example": "ตัวอย่าง: ใช้คู่กับ Shopping Ads ได้"
+  },
+  {
+   "term": "สินค้าจะไปโผล่ที่ไหนได้บ้าง?",
+   "simpleThai": "Search, Shopping tab, Images, Lens, Maps, YouTube, Gemini และ Business Profile",
+   "example": "ตัวอย่าง: คนถ่ายรูปด้วย Lens แล้วเจอสินค้าเรา"
+  },
+  {
+   "term": "ส่งหน้าแรกของเว็บขึ้นได้ไหม?",
+   "simpleThai": "ไม่ได้ — ใช้ได้เฉพาะหน้าสินค้า (product pages)",
+   "example": "ตัวอย่าง: ลิงก์ต้องชี้ไปหน้ารายละเอียดสินค้านั้นๆ"
+  },
+  {
+   "term": "เปิดแล้วการันตีว่าจะติดหน้าแรกไหม?",
+   "simpleThai": "ไม่การันตี — Google จับคู่จากคุณภาพข้อมูลสินค้ากับคำค้น",
+   "example": "ตัวอย่าง: ชื่อและรายละเอียดครบยิ่งมีโอกาสสูง"
+  },
+  {
+   "term": "ต้องใส่ข้อมูลอะไรที่คนชอบลืม?",
+   "simpleThai": "นโยบายคืนสินค้า (Return policy) และการตั้งค่าค่าส่ง (Shipping)",
+   "example": "ตัวอย่าง: ใส่ทั้งบนเว็บและใน Merchant Center"
+  },
+  {
+   "term": "อัปเดตนโยบาย ก.ย. 2026 มีผลอะไร?",
+   "simpleThai": "Google รวมนโยบาย Shopping ads กับ Free listings เป็นชุดเดียวให้อ่านง่ายขึ้น ไม่ได้เพิ่มข้อห้ามใหม่",
+   "example": "ตัวอย่าง: เช็กจากหน้า Shopping policies เดียวจบ"
+  },
+  {
+   "term": "ใครแก้การเปิด-ปิด Free listings ได้?",
+   "simpleThai": "ผู้ใช้ที่มีสิทธิ์ Admin ใน Merchant Center",
+   "example": "ตัวอย่าง: ดูในแท็บ Free listings"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "หน้าเว็บแบบใดที่ Free listings รองรับ?",
+   "choices": [
+    "หน้าสินค้า (product pages)",
+    "หน้าแรกของเว็บ (homepage)",
+    "หน้านโยบายคืนสินค้าอย่างเดียว",
+    "หน้าหมวดหมู่รวม"
+   ],
+   "answer": 0,
+   "explain": "Help ระบุชัดว่า help your product pages appear, not homepages or category pages"
+  },
+  {
+   "q": "ข้อใดไม่ใช่ช่องทางที่ Free listings สามารถแสดงผลได้ตามหน้า Google Help?",
+   "choices": [
+    "Google Search และ Shopping tab",
+    "YouTube และ Gemini",
+    "Google Images และ Lens",
+    "แชตส่วนตัวใน LINE"
+   ],
+   "answer": 3,
+   "explain": "ช่องทางของ Google ได้แก่ Search, Shopping, Images, Lens, Maps, YouTube, Gemini, Business Profile"
+  },
+  {
+   "q": "การรวมนโยบาย Shopping ads และ Free listings ในเดือน ก.ย. 2026 มีจุดประสงค์เพื่ออะไร?",
+   "choices": [
+    "จัดระเบียบให้อ่านง่ายขึ้น โดยไม่ได้เพิ่มข้อจำกัดใหม่",
+    "ยกเลิก Free listings ทั้งหมด",
+    "เก็บค่าคลิกทุกอัน",
+    "บังคับใช้เฉพาะในยุโรป"
+   ],
+   "answer": 0,
+   "explain": "ประกาศ 15 ก.ค. 2026 ระบุว่า simplify and clarify, no additional restrictions"
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "schemaVersion": 1,
+ "id": "79-meta-conversions-api-capi-basics",
+ "slug": "meta-conversions-api-capi-basics",
+ "day": 6,
+ "date": "2026-12-18",
+ "category": "API & Integrations",
+ "accentColor": "#2dd4bf",
+ "icon": "🔌",
+ "title": "Meta Conversions API (CAPI) มือใหม่: ส่งยอดซื้อจาก Server คู่กับ Pixel ให้แอด Facebook แม่นขึ้น",
+ "subtitle": "สรุปสั้นๆ: Conversions API ให้เซิร์ฟเวอร์เว็บเราส่งเหตุการณ์ซื้อ (Purchase) ไปให้ Meta โดยตรงคู่กับ Meta Pixel — กันข้อมูลหล่นจากเบราว์เซอร์ แต่ต้องใส่ event_id ให้ตรงกันเพื่อไม่ให้นับซ้ำ",
+ "readTime": 4,
+ "level": "มือใหม่",
+ "tags": [
+  "Meta",
+  "Conversions API",
+  "CAPI",
+  "Meta Pixel",
+  "Tracking"
+ ],
+ "tldr": [
+  "Meta แนะนำส่งคู่กันทั้ง Pixel (ฝั่งหน้าเว็บ) + Conversions API (ฝั่งเซิร์ฟเวอร์) เรียกว่า Redundant setup",
+  "ต้องส่ง event_name เหมือนกัน + ใส่ event_id (หรือ external_id + fbp) ให้ Meta ตัดซ้ำ (Deduplication)",
+  "ส่งข้อมูลลูกค้าเพิ่ม (เช่น อีเมล เบอร์โทร IP) ช่วยเพิ่ม Event Match Quality — เฉพาะ event ที่จับคู่ได้ถึงจะใช้จูนแอดได้"
+ ],
+ "sections": [
+  {
+   "id": "short-summary",
+   "heading": "สรุปสั้นๆ: มันคืออะไร",
+   "summary": "เข้าใจใน 1 นาที",
+   "blocks": [
+    {
+     "type": "paragraphs",
+     "items": [
+      "<b>สรุปสั้นๆ:</b> ปกติ Meta Pixel ทำงานบนเบราว์เซอร์ลูกค้า ถ้าเน็ตหลุด หน้าเว็บโหลดไม่จบ หรือเบราว์เซอร์บล็อก ข้อมูลการซื้ออาจหายไป <b>Conversions API (CAPI)</b> แก้เรื่องนี้ด้วยการให้เซิร์ฟเวอร์ของเราส่งข้อมูลตรงไปหา Meta แทน",
+      "นอกจากกันข้อมูลหล่นแล้ว CAPI ยังส่งเหตุการณ์ที่เกิดทีหลังหรือเกิดนอกเว็บได้ด้วย (เช่น ออเดอร์โอนเงินที่เพิ่งอนุมัติในระบบหลังบ้าน)"
+     ]
+    },
+    {
+     "type": "analogy",
+     "title": "เปรียบง่ายๆ",
+     "text": "Meta Pixel เหมือนพนักงานจดยอดหน้าร้านที่บางทีจดไม่ทันถ้าลูกค้าเดินออกไว ส่วน CAPI เหมือนเครื่องคิดเงินหลังร้านที่ส่งใบเสร็จตรงเข้าบัญชี เมื่อส่งทั้งคู่แล้วติดเลขใบเสร็จเดียวกัน (event_id) บัญชีจะรวมเป็น 1 บิล ไม่นับเบิ้ล"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "ทำงานยังไง ทีละขั้น",
+   "summary": "ขั้นตอนแบบง่าย",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "title": "ขั้นที่ 1",
+       "text": "วางแผน Redundant setup: เลือก event สำคัญที่ Pixel ส่งอยู่แล้ว (เช่น Purchase, Initiate Checkout, Contact) ให้เซิร์ฟเวอร์ส่งชุดเดียวกันด้วย"
+      },
+      {
+       "title": "ขั้นที่ 2",
+       "text": "ใส่ค่าที่ Meta บังคับสำหรับเว็บ: action_source (ทุก event), event_source_url และ client_user_agent (ทุก website event)"
+      },
+      {
+       "title": "ขั้นที่ 3",
+       "text": "ทำ Deduplication: สร้าง event_id เดียวกันส่งไปทั้งฝั่ง Pixel และฝั่ง CAPI พร้อม event_name ที่ตรงกันเป๊ะ เพื่อไม่ให้ Meta นับยอดซื้อซ้ำ 2 ครั้ง"
+      },
+      {
+       "title": "ขั้นที่ 4",
+       "text": "เพิ่ม Event Match Quality (EMQ): ส่งข้อมูลลูกค้าที่เหมาะสม (เช่น อีเมล em, เบอร์โทร ph, ชื่อ fn/ln, client_ip_address) ตามนโยบายความเป็นส่วนตัวของเว็บ"
+      },
+      {
+       "title": "ขั้นที่ 5",
+       "text": "ทดสอบด้วย Test Events Tool ใน Events Manager ก่อนเปิดใช้งานจริง เพื่อตรวจว่า event เข้าครบและตัดซ้ำได้จริง"
+      }
+     ]
+    },
+    {
+     "type": "warning",
+     "title": "ระวังก่อนใช้จริง",
+     "text": "อย่าส่งข้อมูลส่วนตัวลูกค้าโดยไม่มีนโยบายความเป็นส่วนตัว/ความยินยอมที่ถูกต้อง และห้ามเปิด CAPI โดยไม่ทำ Deduplication เพราะจะทำให้ยอด Purchase เบิ้ลและระบบยิงแอดเรียนรู้เพี้ยน การแก้ค่าใน Events Manager ของบัญชีจริงต้องให้หัวหน้าอนุมัติก่อน"
+    }
+   ]
+  },
+  {
+   "id": "use-2027",
+   "heading": "ใช้ยังไงในปี 2027",
+   "summary": "งาน รายได้เสริม ร้านเติมเกม",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "2027: เบราว์เซอร์คุม cookie เข้มขึ้นเรื่อยๆ เว็บที่พึ่งแค่ Pixel อย่างเดียวจะวัดผลตกหล่น — CAPI คู่กับ Pixel เป็นมาตรฐานที่คนทำเว็บและคนยิงแอดต้องทำเป็น",
+      "งาน: ในเว็บ Next.js/Node ที่เราดูแล สามารถยิง CAPI จากฝั่ง backend ตอนออเดอร์จ่ายเงินสำเร็จ (พร้อม event_id เดียวกับหน้า Thank You) ทำให้ข้อมูลแอดแม่นกว่าเดิมมาก",
+      "รายได้เสริม: รับติดตั้ง Pixel + CAPI + Deduplication ให้ร้านค้าออนไลน์ (เป็นงานเทคนิคที่เอเจนซี่ยิงแอดมักต้องการคนช่วยทำ)",
+      "ร้านเติมเกม: เมื่อลูกค้าเติมเกมผ่านเว็บแล้วระบบยืนยันยอดสำเร็จ ฝั่งเซิร์ฟเวอร์สามารถส่ง Purchase ผ่าน CAPI คู่กับ Pixel เพื่อวัดว่าแอดไหนได้ลูกค้าซื้อจริง (ทำเมื่อได้รับอนุมัติเท่านั้น)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qa-easy",
+   "heading": "Q&A ง่ายๆ",
+   "summary": "คำถามที่คนถามบ่อย",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "CAPI ใช้แทน Pixel เลยได้ไหม?",
+       "text": "Meta แนะนำให้ใช้คู่กัน (Redundant setup) ไม่ใช่แทนกันอย่างเดียว — ตัวอย่าง: ส่ง Purchase ทั้งจาก Pixel และ CAPI"
+      },
+      {
+       "title": "ส่งทั้งคู่แล้วจะนับยอดซื้อซ้ำไหม?",
+       "text": "ไม่ซ้ำถ้าทำ Deduplication ด้วย event_name + event_id เดียวกัน — ตัวอย่าง: ใบเสร็จ #1001 ส่ง id เดียวกันทั้ง 2 ทาง"
+      },
+      {
+       "title": "3 ค่าที่บังคับส่งสำหรับเว็บคืออะไร?",
+       "text": "action_source, event_source_url และ client_user_agent — ตัวอย่าง: ขาดค่าใดค่าหนึ่งอาจไม่ผ่าน"
+      },
+      {
+       "title": "Event Match Quality (EMQ) คืออะไร?",
+       "text": "คะแนนว่า Meta จับคู่ event ของเรากับผู้ใช้บนแพลตฟอร์มได้ดีแค่ไหน — ตัวอย่าง: ใส่อีเมล+เบอร์โทรช่วยให้จับคู่แม่นขึ้น"
+      },
+      {
+       "title": "ถ้า event จับคู่ไม่ได้เกิดอะไร?",
+       "text": "ใช้วัดผลพื้นฐานได้ แต่เอาไปใช้จูนการส่งแอดและ attribution ไม่ได้ — ตัวอย่าง: แอดจะหาคนซื้อเก่งน้อยลง"
+      },
+      {
+       "title": "CAPI ส่งยอดที่เกิดทีหลังได้ไหม?",
+       "text": "ได้ — ส่งเหตุการณ์ออฟไลน์หรือหลังบ้านที่ Pixel จับไม่ได้ — ตัวอย่าง: แอดมินกดยืนยันสลิปแล้วค่อยส่ง"
+      },
+      {
+       "title": "เช็กยังไงว่าส่งถูก?",
+       "text": "ใช้ Test Events Tool ใน Meta Events Manager — ตัวอย่าง: ดูสถานะ Deduplicated ในหน้าทดสอบ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start-today",
+   "heading": "เริ่มได้วันนี้",
+   "summary": "3 อย่างทำได้เลย",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "อ่านหน้า Conversions API Best Practices ของ Meta ให้จบ (5 นาที)",
+      "เช็กเว็บที่ดูแลอยู่ว่าหน้า Thank You มี Pixel event อะไรบ้าง และมี order/event id ไหม",
+      "วางแผนคู่ event ระหว่าง Pixel กับ Backend บนกระดาษก่อน (ยังไม่แก้บัญชีจริงจนกว่าจะอนุมัติ)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "heading": "แหล่งที่มา",
+   "summary": "ลิงก์ที่เปิดอ่านจริง",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices/"
+     ]
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "CAPI ใช้แทน Pixel เลยได้ไหม?",
+   "simpleThai": "Meta แนะนำให้ใช้คู่กัน (Redundant setup) ไม่ใช่แทนกันอย่างเดียว",
+   "example": "ตัวอย่าง: ส่ง Purchase ทั้งจาก Pixel และ CAPI"
+  },
+  {
+   "term": "ส่งทั้งคู่แล้วจะนับยอดซื้อซ้ำไหม?",
+   "simpleThai": "ไม่ซ้ำถ้าทำ Deduplication ด้วย event_name + event_id เดียวกัน",
+   "example": "ตัวอย่าง: ใบเสร็จ #1001 ส่ง id เดียวกันทั้ง 2 ทาง"
+  },
+  {
+   "term": "3 ค่าที่บังคับส่งสำหรับเว็บคืออะไร?",
+   "simpleThai": "action_source, event_source_url และ client_user_agent",
+   "example": "ตัวอย่าง: ขาดค่าใดค่าหนึ่งอาจไม่ผ่าน"
+  },
+  {
+   "term": "Event Match Quality (EMQ) คืออะไร?",
+   "simpleThai": "คะแนนว่า Meta จับคู่ event ของเรากับผู้ใช้บนแพลตฟอร์มได้ดีแค่ไหน",
+   "example": "ตัวอย่าง: ใส่อีเมล+เบอร์โทรช่วยให้จับคู่แม่นขึ้น"
+  },
+  {
+   "term": "ถ้า event จับคู่ไม่ได้เกิดอะไร?",
+   "simpleThai": "ใช้วัดผลพื้นฐานได้ แต่เอาไปใช้จูนการส่งแอดและ attribution ไม่ได้",
+   "example": "ตัวอย่าง: แอดจะหาคนซื้อเก่งน้อยลง"
+  },
+  {
+   "term": "CAPI ส่งยอดที่เกิดทีหลังได้ไหม?",
+   "simpleThai": "ได้ — ส่งเหตุการณ์ออฟไลน์หรือหลังบ้านที่ Pixel จับไม่ได้",
+   "example": "ตัวอย่าง: แอดมินกดยืนยันสลิปแล้วค่อยส่ง"
+  },
+  {
+   "term": "เช็กยังไงว่าส่งถูก?",
+   "simpleThai": "ใช้ Test Events Tool ใน Meta Events Manager",
+   "example": "ตัวอย่าง: ดูสถานะ Deduplicated ในหน้าทดสอบ"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "ทำไม Meta แนะนำให้ส่ง event_id เดียวกันทั้งฝั่ง Pixel และ CAPI?",
+   "choices": [
+    "เพื่อให้ Meta ตัดข้อมูลซ้ำ (Deduplication) ไม่นับยอดเบิ้ล",
+    "เพื่อลดค่าโฆษณาครึ่งหนึ่ง",
+    "เพื่อปิดการทำงานของ Pixel",
+    "ไม่ต้องส่งก็ได้"
+   ],
+   "answer": 0,
+   "explain": "Best Practices ระบุชัดเรื่อง Deduplication ด้วย event_name + event_id"
+  },
+  {
+   "q": "พารามิเตอร์ใดต่อไปนี้จำเป็นสำหรับทุก website event ใน CAPI?",
+   "choices": [
+    "action_source, event_source_url, client_user_agent",
+    "promo_code",
+    "video_length",
+    "page_color"
+   ],
+   "answer": 0,
+   "explain": "ตาราง Required parameters ในหน้า Docs ระบุทั้ง 3 ตัวนี้"
+  },
+  {
+   "q": "event ที่ Meta จับคู่กับผู้ใช้ไม่ได้ (unmatched) ใช้ทำอะไรไม่ได้?",
+   "choices": [
+    "ads attribution และ ad delivery optimization",
+    "วัดผลพื้นฐาน",
+    "บันทึก log ในเซิร์ฟเวอร์เรา",
+    "ทดสอบใน Test Events"
+   ],
+   "answer": 0,
+   "explain": "Docs ระบุว่า unmatched events ใช้ attribution และ optimization ไม่ได้"
+  }
+ ]
+}

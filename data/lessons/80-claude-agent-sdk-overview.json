@@ -1,0 +1,240 @@
+{
+ "schemaVersion": 1,
+ "id": "80-claude-agent-sdk-overview",
+ "slug": "claude-agent-sdk-overview",
+ "day": 6,
+ "date": "2026-12-18",
+ "category": "AI & Automation",
+ "accentColor": "#a78bfa",
+ "icon": "🤖",
+ "title": "Claude Agent SDK มือใหม่: เอาสมองและเครื่องมือของ Claude Code มาฝังในแอป Python/TypeScript ของเราเอง",
+ "subtitle": "สรุปสั้นๆ: Claude Agent SDK ให้เราเรียกใช้ agent loop, เครื่องมืออ่าน/แก้ไฟล์, Hooks, Subagents และ MCP แบบเดียวกับ Claude Code ในโค้ด Python หรือ TypeScript ของเรา (ต้องใช้ API key)",
+ "readTime": 4,
+ "level": "มือใหม่",
+ "tags": [
+  "Claude",
+  "Agent SDK",
+  "AI Agent",
+  "Python",
+  "TypeScript"
+ ],
+ "tldr": [
+  "Agent SDK = เอา Claude Code มาเป็นไลบรารีในแอปเรา ไม่ต้องเขียน tool loop เอง",
+  "แยกให้ถูก: CLI (ใช้ในเทอร์มินัล), Agent SDK (ฝังในแอปเรา), Client SDK (ยิง API ตรง), Managed Agents (ให้ Anthropic โฮสต์ให้)",
+  "กฎสำคัญ: ห้ามเอา claude.ai login ของผู้ใช้ไปใส่ในแอปให้คนอื่นใช้ ต้องยืนยันตัวตนด้วย API key"
+ ],
+ "sections": [
+  {
+   "id": "short-summary",
+   "heading": "สรุปสั้นๆ: มันคืออะไร",
+   "summary": "เข้าใจใน 1 นาที",
+   "blocks": [
+    {
+     "type": "paragraphs",
+     "items": [
+      "<b>สรุปสั้นๆ:</b> ถ้าเคยใช้ Claude Code ในเทอร์มินัลแล้วชอบที่มันอ่านไฟล์ รันคำสั่ง แก้โค้ด และต่อ MCP เองได้ <b>Claude Agent SDK</b> คือการเอาความสามารถชุดนั้นมาเป็นไลบรารีให้แอป Python หรือ TypeScript ของเราเรียกใช้ได้อัตโนมัติ",
+      "นอกจาก Agent SDK แล้ว Anthropic ยังมี <b>Managed Agents</b> (ให้ Anthropic โฮสต์ตัวรัน agent ให้บน cloud sandbox หรือ self-hosted sandbox) และถ้าใช้ภาษาอื่นที่ไม่ใช่ Python/TS ก็สั่งรัน CLI ด้วย <code>-p --output-format json</code> ได้"
+     ]
+    },
+    {
+     "type": "analogy",
+     "title": "เปรียบง่ายๆ",
+     "text": "Claude Code CLI เหมือนช่างซ่อมรถที่เรายืนคุยด้วยในอู่ ส่วน Claude Agent SDK เหมือนเอาเครื่องยนต์ของช่างคนนั้นมาติดในรถของเราเอง ให้ทำงานอัตโนมัติเวลาเราสร้างแอป"
+    }
+   ]
+  },
+  {
+   "id": "how-it-works",
+   "heading": "ทำงานยังไง ทีละขั้น",
+   "summary": "ขั้นตอนแบบง่าย",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "title": "ขั้นที่ 1",
+       "text": "เลือกเครื่องมือให้เหมาะ: งานโต้ตอบในคอม = CLI, ฝังในแอปเราเอง = Agent SDK, เขียนลูปเองทั้งหมด = Client SDK, ไม่อยากดูแลเซิร์ฟเวอร์รันเอง = Managed Agents"
+      },
+      {
+       "title": "ขั้นที่ 2",
+       "text": "ติดตั้ง SDK (Python หรือ TypeScript) แล้วตั้งค่า API key ตาม Quickstart (เก็บ key เป็นความลับ ห้ามขึ้น GitHub)"
+      },
+      {
+       "title": "ขั้นที่ 3",
+       "text": "กำหนด Permissions ให้ชัดว่า tool ไหนรันอัตโนมัติได้ (เช่น อ่านไฟล์) และ tool ไหนต้องขออนุมัติก่อน (เช่น รันคำสั่งหรือแก้ไฟล์)"
+      },
+      {
+       "title": "ขั้นที่ 4",
+       "text": "ต่อความสามารถเสริมที่คุ้นเคยได้ทันที: Built-in tools, Hooks, Subagents, MCP, Sessions (พักแล้วกลับมาทำต่อได้), Skills จาก .claude/ และ Plugins"
+      },
+      {
+       "title": "ขั้นที่ 5",
+       "text": "เริ่มทดสอบกับงานเล็กๆ แบบ read-only ก่อน (เช่น อ่านโค้ดแล้วสรุปจุดเสี่ยง) แล้วค่อยขยายไปงานที่แก้ไฟล์"
+      }
+     ]
+    },
+    {
+     "type": "warning",
+     "title": "ระวังก่อนใช้จริง",
+     "text": "Anthropic ระบุชัดว่าห้ามนักพัฒนาภายนอกเอา claude.ai login หรือ rate limit ของเว็บไปเปิดให้ผู้ใช้ผลิตภัณฑ์ของตัวเอง (ต้องใช้ API key เว้นแต่ได้รับอนุมัติล่วงหน้า) และต้องคุมสิทธิ์ Permissions + งบ API ไม่ให้ agent วนลูปเปลืองเงิน"
+    }
+   ]
+  },
+  {
+   "id": "use-2027",
+   "heading": "ใช้ยังไงในปี 2027",
+   "summary": "งาน รายได้เสริม ร้านเติมเกม",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "2027: ฝั่งสร้าง AI Agent แข่งกันดุมาก — มีทั้ง OpenAI Agents SDK (บท 68), Cursor Agent SDK (บท 63) และ Claude Agent SDK การรู้จุดเด่นของแต่ละตัวช่วยให้เลือกใช้ถูกงาน ไม่ยึดติดเจ้าเดียว",
+      "งาน: ใช้ Agent SDK ทำบอทอ่าน PR / สรุป log / เช็กเอกสารในโปรเจกต์อัตโนมัติ โดยแชร์ไฟล์ Skills และ MCP ชุดเดียวกับที่เราใช้ใน Claude Code ได้เลย",
+      "รายได้เสริม: รับสร้างเครื่องมือ AI เฉพาะทางให้บริษัท (เช่น ตัวช่วยตรวจเอกสาร/โค้ดอัตโนมัติ) ที่รันในระบบของลูกค้าเองด้วย API key ของลูกค้า",
+      "ร้านเติมเกม: ทำสคริปต์ช่วยทีม dev ตรวจไฟล์หน้าเว็บหรือสรุปรายงานข้อมูลภายในแบบอัตโนมัติ (ตั้ง Permissions เป็นอ่านอย่างเดียวเพื่อความปลอดภัย)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qa-easy",
+   "heading": "Q&A ง่ายๆ",
+   "summary": "คำถามที่คนถามบ่อย",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Claude Agent SDK ต่างจาก Client SDK ยังไง?",
+       "text": "Client SDK ยิง API ตรงแล้วเราเขียน tool loop เอง ส่วน Agent SDK มีลูปและเครื่องมือของ Claude Code ให้พร้อม — ตัวอย่าง: อ่าน/แก้ไฟล์ รันคำสั่งได้ทันที"
+      },
+      {
+       "title": "รองรับภาษาอะไรบ้าง?",
+       "text": "Python และ TypeScript (ภาษาอื่นเรียก CLI ด้วย -p --output-format json ได้) — ตัวอย่าง: ใช้ในโปรเจกต์ Next.js หรือ FastAPI"
+      },
+      {
+       "title": "ใช้ Skills ใน .claude/ เดิมได้ไหม?",
+       "text": "ได้ — โหลดจาก .claude/ ของโปรเจกต์และ ~/.claude/ เหมือน Claude Code — ตัวอย่าง: ไม่ต้องเขียน SKILL.md ซ้ำ"
+      },
+      {
+       "title": "Managed Agents คืออะไร?",
+       "text": "บริการที่ Anthropic โฮสต์ agent harness ให้ (cloud sandbox หรือ self-hosted sandbox) — ตัวอย่าง: เรียกผ่าน SDK, ant CLI หรือ REST API"
+      },
+      {
+       "title": "ใช้ล็อกอิน claude.ai แทน API key ในแอปที่ขายได้ไหม?",
+       "text": "ไม่ได้ — Anthropic ไม่อนุญาตเว้นแต่ได้รับอนุมัติล่วงหน้า ต้องใช้ API key — ตัวอย่าง: แอป SaaS ต้องยิงผ่าน API key"
+      },
+      {
+       "title": "คุมไม่ให้ agent ทำพังยังไง?",
+       "text": "ใช้ Permissions เลือกว่าอะไรรันเองได้ อะไรต้องขออนุมัติ และใช้ Hooks คุม — ตัวอย่าง: อนุญาตแค่อ่านไฟล์ก่อน"
+      },
+      {
+       "title": "ต่อเครื่องมือภายนอกได้ไหม?",
+       "text": "ได้ — รองรับ MCP และ Plugins เหมือน Claude Code — ตัวอย่าง: ต่อฐานข้อมูลหรือ Notion ผ่าน MCP"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "start-today",
+   "heading": "เริ่มได้วันนี้",
+   "summary": "3 อย่างทำได้เลย",
+   "blocks": [
+    {
+     "type": "checklist",
+     "items": [
+      "อ่านหน้า Agent SDK overview ของ Anthropic ให้เข้าใจความต่างทั้ง 4 เครื่องมือ (5 นาที)",
+      "เทียบกับ OpenAI Agents SDK (บท 68) และ Cursor Agent SDK (บท 63) ว่างานของเราเหมาะกับตัวไหน",
+      "ออกแบบ 1 งาน read-only (เช่น สรุปไฟล์โปรเจกต์) พร้อมกำหนด Permissions ก่อนเขียนโค้ด"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "heading": "แหล่งที่มา",
+   "summary": "ลิงก์ที่เปิดอ่านจริง",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "https://platform.claude.com/docs/en/agent-sdk/overview"
+     ]
+    }
+   ]
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Claude Agent SDK ต่างจาก Client SDK ยังไง?",
+   "simpleThai": "Client SDK ยิง API ตรงแล้วเราเขียน tool loop เอง ส่วน Agent SDK มีลูปและเครื่องมือของ Claude Code ให้พร้อม",
+   "example": "ตัวอย่าง: อ่าน/แก้ไฟล์ รันคำสั่งได้ทันที"
+  },
+  {
+   "term": "รองรับภาษาอะไรบ้าง?",
+   "simpleThai": "Python และ TypeScript (ภาษาอื่นเรียก CLI ด้วย -p --output-format json ได้)",
+   "example": "ตัวอย่าง: ใช้ในโปรเจกต์ Next.js หรือ FastAPI"
+  },
+  {
+   "term": "ใช้ Skills ใน .claude/ เดิมได้ไหม?",
+   "simpleThai": "ได้ — โหลดจาก .claude/ ของโปรเจกต์และ ~/.claude/ เหมือน Claude Code",
+   "example": "ตัวอย่าง: ไม่ต้องเขียน SKILL.md ซ้ำ"
+  },
+  {
+   "term": "Managed Agents คืออะไร?",
+   "simpleThai": "บริการที่ Anthropic โฮสต์ agent harness ให้ (cloud sandbox หรือ self-hosted sandbox)",
+   "example": "ตัวอย่าง: เรียกผ่าน SDK, ant CLI หรือ REST API"
+  },
+  {
+   "term": "ใช้ล็อกอิน claude.ai แทน API key ในแอปที่ขายได้ไหม?",
+   "simpleThai": "ไม่ได้ — Anthropic ไม่อนุญาตเว้นแต่ได้รับอนุมัติล่วงหน้า ต้องใช้ API key",
+   "example": "ตัวอย่าง: แอป SaaS ต้องยิงผ่าน API key"
+  },
+  {
+   "term": "คุมไม่ให้ agent ทำพังยังไง?",
+   "simpleThai": "ใช้ Permissions เลือกว่าอะไรรันเองได้ อะไรต้องขออนุมัติ และใช้ Hooks คุม",
+   "example": "ตัวอย่าง: อนุญาตแค่อ่านไฟล์ก่อน"
+  },
+  {
+   "term": "ต่อเครื่องมือภายนอกได้ไหม?",
+   "simpleThai": "ได้ — รองรับ MCP และ Plugins เหมือน Claude Code",
+   "example": "ตัวอย่าง: ต่อฐานข้อมูลหรือ Notion ผ่าน MCP"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "ถ้าอยากฝัง agent loop และเครื่องมือของ Claude Code ในแอป TypeScript ที่เรารันเอง ควรเลือกอะไร?",
+   "choices": [
+    "Claude Agent SDK",
+    "Claude Code CLI อย่างเดียว",
+    "ล็อกอิน claude.ai",
+    "ไม่ต้องใช้ SDK"
+   ],
+   "answer": 0,
+   "explain": "ตารางเปรียบเทียบใน Docs ระบุ Agent SDK สำหรับฝังในแอป Python/TS"
+  },
+  {
+   "q": "ข้อใดถูกต้องเกี่ยวกับการยืนยันตัวตนในผลิตภัณฑ์ที่สร้างด้วย Claude Agent SDK?",
+   "choices": [
+    "ใช้ API key และห้ามเอา claude.ai login ไปเปิดให้ผู้ใช้โดยไม่ได้รับอนุมัติ",
+    "บังคับใช้ claude.ai login เท่านั้น",
+    "ไม่ต้องยืนยันตัวตน",
+    "แชร์รหัสผ่านในโค้ดได้เลย"
+   ],
+   "answer": 0,
+   "explain": "Docs ระบุห้าม third-party เสนอ claude.ai login เว้นแต่ได้รับอนุมัติ"
+  },
+  {
+   "q": "ถ้าใช้ภาษาอื่นที่ไม่ใช่ Python หรือ TypeScript จะขับ agent loop เดียวกันยังไง?",
+   "choices": [
+    "รัน CLI เป็น subprocess ด้วย -p และ --output-format json",
+    "ทำไม่ได้เลย",
+    "ต้องแปลงเป็น HTML",
+    "ใช้ได้เฉพาะบนมือถือ"
+   ],
+   "answer": 0,
+   "explain": "Docs ระบุวิธีรัน CLI ด้วย -p และ --output-format json"
+  }
+ ]
+}
