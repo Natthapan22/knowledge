@@ -1922,7 +1922,70 @@
         "Short Video"
       ],
       "file": "data/lessons/88-heygen-avatar-iv-video-ads.json"
+    },
+    {
+      "id": "89-tiktok-shop-gmv-max-ads",
+      "slug": "tiktok-shop-gmv-max-ads",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "Marketing & Ads",
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "title": "TikTok Shop GMV Max มือใหม่: ยิงแอดอัตโนมัติที่ดันทั้งยอดออร์แกนิกและคลิป Affiliate ในแคมเปญเดียว",
+      "subtitle": "สรุปสั้นๆ: Product GMV Max คือระบบยิงแอดอัตโนมัติของ TikTok Shop ที่ช่วยบริหารชิ้นงานและงบให้เอง เพื่อดันยอดขายรวม (GMV) ทั้งจากแอด คลิปออร์แกนิก และคลิปครีเอเตอร์ Affiliate ไปพร้อมกัน",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "TikTok Shop",
+        "GMV Max",
+        "Affiliate",
+        "E-commerce",
+        "Paid Ads"
+      ],
+      "file": "data/lessons/89-tiktok-shop-gmv-max-ads.json"
+    },
+    {
+      "id": "90-claude-prompt-caching-batch-api",
+      "slug": "claude-prompt-caching-batch-api",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "AI & Automation",
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "title": "Claude Prompt Caching + Message Batches API มือใหม่: ลดค่า API 50–95% สำหรับงาน AI Agent",
+      "subtitle": "สรุปสั้นๆ: Prompt Caching ช่วยจำคำสั่งและข้อมูลส่วนเดิมไว้ไม่ต้องจ่ายเต็มทุกรอบ (ลดค่าอ่านได้ 90–95%) ส่วน Message Batches API ส่งงานรวดเดียวแบบไม่รีบ ช่วยลดค่า API ทันที 50%",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "Claude API",
+        "Prompt Caching",
+        "Batch API",
+        "Save Tokens",
+        "AI Agent"
+      ],
+      "file": "data/lessons/90-claude-prompt-caching-batch-api.json"
+    },
+    {
+      "id": "91-line-liff-web-app-basics",
+      "slug": "line-liff-web-app-basics",
+      "day": 6,
+      "date": "2026-12-18",
+      "category": "API & Integrations",
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "title": "LINE LIFF มือใหม่: ทำเว็บแอปเปิดในแชต LINE ไม่ต้องล็อกอินใหม่ สำหรับร้านค้าและร้านเติมเกม",
+      "subtitle": "สรุปสั้นๆ: LINE LIFF (LINE Front-end Framework) คือแพลตฟอร์มให้เว็บแอปของเราเปิดขึ้นมาในแอป LINE ได้เลย รู้จักผู้ใช้ผ่าน LINE โดยไม่ต้องพิมพ์รหัสผ่านใหม่ และส่งข้อความกลับเข้าแชตได้",
+      "readTime": 4,
+      "level": "มือใหม่",
+      "tags": [
+        "LINE LIFF",
+        "LINE Developers",
+        "Web App",
+        "API",
+        "Game Topup"
+      ],
+      "file": "data/lessons/91-line-liff-web-app-basics.json"
     }
   ],
-  "updatedAt": "2026-12-18"
+  "updatedAt": "2026-12-18T00:04:54.736Z"
 }
