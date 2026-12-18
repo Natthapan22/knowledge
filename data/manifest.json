@@ -2604,6 +2604,72 @@
       "accentColor": "#f472b6",
       "icon": "📣",
       "day": 7
+    },
+    {
+      "id": "121-minimax-hailuo-3-h3-max-video-ads",
+      "slug": "minimax-hailuo-3-h3-max-video-ads",
+      "title": "MiniMax Hailuo 3 & H3 Max มือใหม่: เจนคลิป AI ความละเอียด 2K พร้อมเสียง และใส่รูป/คลิป/เสียงอ้างอิงรวมกันได้",
+      "subtitle": "สรุปสั้นๆ: Hailuo 3 (H3) และ H3 Max คือโมเดลเจนวิดีโอ AI รุ่นล่าสุดจาก MiniMax ประเทศจีน ที่รองรับทั้งข้อความ รูป วิดีโอ และเสียงเป็นไฟล์อ้างอิงพร้อมกัน สร้างคลิป 4–15 วินาทีพร้อมเสียงซิงก์ในตัว เหมาะกับทำคลิปโฆษณาสั้นและรับงานสายวิดีโอปี 2027",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "MiniMax",
+        "Hailuo 3",
+        "H3 Max",
+        "China AI",
+        "AI Video",
+        "Ad Creatives"
+      ],
+      "file": "data/lessons/121-minimax-hailuo-3-h3-max-video-ads.json"
+    },
+    {
+      "id": "122-kimi-k3-moonshot-ai-agent-api",
+      "slug": "kimi-k3-moonshot-ai-agent-api",
+      "title": "Kimi K3.1 Pro API (Moonshot AI) มือใหม่: โมเดลเรือธงจากจีน Context 1M + เสียบใช้กับโค้ด OpenAI และ Claude Code ได้ทันที",
+      "subtitle": "สรุปสั้นๆ: Kimi K3.1 Pro และรุ่น Highspeed จาก Moonshot AI (จีน) รองรับหน้าต่างบริบทใหญ่ถึง 1 ล้าน token, อ่านภาพได้ในตัว และรองรับทั้ง OpenAI API กับ Anthropic Messages API ทำให้สลับมาใช้ในระบบ Agent, Codex หรือ Claude Code ได้โดยแทบไม่ต้องแก้โค้ด",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Kimi",
+        "Moonshot AI",
+        "China AI",
+        "AI Agent",
+        "1M Context",
+        "Anthropic API"
+      ],
+      "file": "data/lessons/122-kimi-k3-moonshot-ai-agent-api.json"
+    },
+    {
+      "id": "123-whatsapp-cloud-api-pricing-messaging",
+      "slug": "whatsapp-cloud-api-pricing-messaging",
+      "title": "WhatsApp Cloud API ปี 2027 มือใหม่: กฎคิดเงินรายข้อความใหม่ + หน้าต่างตอบฟรี 24 ชม. และ Meta Business Agent",
+      "subtitle": "สรุปสั้นๆ: Meta ปรับวิธีคิดเงิน WhatsApp Cloud API เป็นแบบรายข้อความ (per-message) พร้อมเพิ่มหมวด Meta Business Agent ($2/1M token) และยังคงสิทธิ์ตอบลูกค้าฟรีในหน้าต่าง 24 ชม. กับหน้าต่างฟรีจากแอด Click-to-WhatsApp นักพัฒนาที่เข้าใจกติกานี้จะสร้างบอทปิดการขายให้ลูกค้าทั้งในไทยและต่างชาติได้แบบคุมต้นทุนอยู่หมัด",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "WhatsApp Cloud API",
+        "Meta API",
+        "Chatbot",
+        "Business Messaging",
+        "Per-Message Pricing",
+        "Freelance"
+      ],
+      "file": "data/lessons/123-whatsapp-cloud-api-pricing-messaging.json"
     }
   ],
   "updatedAt": "2026-12-19"
