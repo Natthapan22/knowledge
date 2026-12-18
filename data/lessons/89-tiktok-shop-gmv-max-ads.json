@@ -214,5 +214,8 @@
       "answer": 0,
       "explain": "GMV Max รองรับการดึงคลิป Affiliate ที่อนุญาตแล้วมาช่วยยิงอัตโนมัติผ่าน Affiliate post source และติด Commercial content label ตามนโยบาย"
     }
-  ]
+  ],
+  "day": 6,
+  "accentColor": "#f472b6",
+  "icon": "📣"
 }

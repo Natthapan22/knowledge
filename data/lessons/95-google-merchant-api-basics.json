@@ -215,5 +215,8 @@
       "answer": 0,
       "explain": "Merchant API ไม่รองรับ customBatch แล้ว และแนะนำให้ส่งคำขอแบบ parallel async แทน"
     }
-  ]
+  ],
+  "day": 6,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌"
 }

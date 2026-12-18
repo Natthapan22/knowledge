@@ -1,0 +1,213 @@
+{
+  "id": "100-instagram-api-unified-login-basics",
+  "slug": "instagram-api-unified-login-basics",
+  "title": "Instagram API with Unified Login มือใหม่: เชื่อมบัญชี IG ธุรกิจเพื่อโพสต์คอนเทนต์ ตอบแชต และยิงแอดในระบบเดียว",
+  "subtitle": "สรุปสั้นๆ: Meta เปิดตัว Instagram API with Unified Login ให้ลูกค้าล็อกอินด้วย IG หรือ Facebook ได้เลยโดยไม่ต้องมี Facebook Page แถมรวมโพสต์ ตอบแชต และยิงแอดไว้ใน Token เดียว — ฟีเจอร์ใหม่ทั้งหมดจะลงที่ตัวนี้เท่านั้น",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "day": 6,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Instagram API",
+    "Unified Login",
+    "Meta Developers",
+    "DM Automation",
+    "Webhooks"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "รู้จัก Instagram API with Unified Login รุ่นใหม่ของ Meta ที่รวมทุกงานธุรกิจบน IG ไว้ในระบบเชื่อมต่อเดียว",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Instagram API with Unified Login คือวิธีเชื่อมต่อทางการรุ่นใหม่จาก Meta Developers สำหรับให้แอปหรือระบบหลังบ้านจัดการบัญชี Instagram Professional (บัญชีธุรกิจหรือครีเอเตอร์) ทั้งเรื่องโพสต์คอนเทนต์, รับ-ส่งแชต DM และงานโฆษณา",
+            "จุดเปลี่ยนสำคัญที่เอกสาร Meta ระบุชัดคือ แอปที่สร้างใหม่ไม่สามารถตั้งค่าแบบเดิม (Instagram API with Instagram Login) ได้อีกแล้ว และฟีเจอร์ใหม่ทั้งหมดจะออกเฉพาะบน Unified Login เท่านั้น (ส่วนแอปเก่าที่เชื่อมไว้แล้วตอนนี้ยังใช้ต่อได้ ยังไม่มีวันปิดประกาศ)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เมื่อก่อนถ้าจะทำระบบช่วยร้านค้าบน IG ต้องเลือกว่าจะใช้ประตูเก่าที่บังคับผูก Facebook Page หรือประตูแยกที่ทำโฆษณาไม่ได้ แต่ Unified Login เหมือนบัตรผ่านใบเดียวที่ลูกค้าล็อกอินด้วย IG หรือ Facebook ก็ได้ ไม่ต้องมีเพจ Facebook แล้วแอปเราก็ได้ Token เดียวดูแลทั้งโพสต์ แชต และแอดครบจบ"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "4 ขั้นตอนเตรียมระบบและเข้าใจการทำงานของ Instagram API with Unified Login",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: เตรียม Meta App ภายใต้ Business Portfolio",
+              "text": "สร้าง Meta App ที่อยู่ใน Business Portfolio (แท็บ Unified Login จะขึ้นเฉพาะแอปที่อยู่ใน Business Portfolio และใช้ Facebook Login for Business) แล้วเพิ่ม Use Case ชื่อ Manage messaging & content on Instagram"
+            },
+            {
+              "title": "ขั้นที่ 2: เตรียม URL และบัญชีทดสอบให้ครบ",
+              "text": "ต้องมี HTTPS Redirect URL (รับลูกค้ากลับหลังล็อกอิน), HTTPS Webhook Endpoint (รับแจ้งเตือนเมื่อมีคนทักแชตหรือคอมเมนต์) และบัญชี Instagram Professional จริงสำหรับทดสอบ (ระบบไม่รองรับ Test Users)"
+            },
+            {
+              "title": "ขั้นที่ 3: สร้าง Configuration (config_id) และรับ Token เดียว",
+              "text": "ในหน้า App Dashboard สร้าง Configuration เพื่อกำหนดสิทธิ์และสินทรัพย์ที่จะขอ เมื่อลูกค้าล็อกอินด้วย IG หรือ Facebook แอปจะได้ Business Integration System User Access Token ใบเดียวสำหรับบัญชีที่ลูกค้าแชร์"
+            },
+            {
+              "title": "ขั้นที่ 4: รับ-ส่งแชตผ่าน Webhook และ API ตามกฎ Meta",
+              "text": "บทสนทนาจะเริ่มได้ก็ต่อเมื่อผู้ใช้ IG เป็นฝ่ายทักเข้ามาก่อน (ผ่าน Feed, โพสต์, Story mention ฯลฯ) แล้ว Meta จะยิง Webhook มาที่เซิร์ฟเวอร์เรา ข้อความที่ส่งผ่าน Webhook จะยังไม่ขึ้นว่า 'อ่านแล้ว' ในแอป IG จนกว่าจะมีการส่งคำตอบกลับไป"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวังเรื่องสิทธิ์ Standard vs Advanced Access และห้ามทักหาลูกค้าก่อน",
+          "text": "Standard Access ใช้ได้เฉพาะบัญชีที่เราเป็นเจ้าของหรือเพิ่มใน App Dashboard แต่ถ้าจะเปิดให้ลูกค้ารายอื่นมาเชื่อมต่อแอปของเรา ต้องผ่าน App Review เพื่อขอ Advanced Access และห้ามใช้ API ทัก DM หาคนที่ยังไม่เคยทักร้านมาก่อนเด็ดขาด"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "ต่อยอดทำระบบการตลาดและรายได้เสริมด้วย Instagram API อย่างถูกกฎ 100%",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งานประจำ (Full-stack / Integration): เชื่อมระบบหลังบ้านหรือ CRM ของบริษัทเข้ากับ IG ด้วย Unified Login เพื่อให้ทีมแอดมินตอบแชต ดูอินไซต์ และตั้งเวลาโพสต์จากที่เดียว",
+            "รายได้เสริม (รับทำระบบตอบแชต/ตั้งเวลาโพสต์): ร้านค้าออนไลน์และครีเอเตอร์บน IG ต้องการระบบช่วยตอบคำถามพื้นฐาน (เช่น ราคา วิธีสั่งซื้อ) หรือเก็บลีดจากคนที่ทัก DM/คอมเมนต์ การทำระบบผ่าน Official API ปลอดภัยกว่าสคริปต์เถื่อนที่เสี่ยงโดนแบนบัญชี",
+            "การตลาดร้านเติมเกม: เชื่อม IG ร้านเข้ากับระบบแจ้งเตือนแชต (Webhook) เพื่อไม่ให้พลาดลูกค้าที่ทักถามราคาแพ็กเติมเกมจาก Reels หรือ Story และดึงสถิติโพสต์มาวิเคราะห์ว่าเกมไหนคนสนใจเยอะสุด"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่พบบ่อยเกี่ยวกับ Instagram API with Unified Login",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ลูกค้าต้องมี Facebook Page ก่อนไหมถึงจะเชื่อม Unified Login ได้?",
+              "text": "ไม่ต้อง เอกสาร Meta ระบุชัดว่าลูกค้าสามารถล็อกอินด้วยบัญชี Instagram หรือ Facebook แล้วเลือกบัญชี IG Professional ได้เลยโดยไม่ต้องผูก Facebook Page"
+            },
+            {
+              "title": "แอปเก่าที่ใช้ Instagram API with Instagram Login ต้องรีบย้ายวันนี้เลยไหม?",
+              "text": "ยังไม่ต้องรีบวันนี้ ระบบเดิมยังทำงานได้และยังไม่มีประกาศวันปิด แต่ฟีเจอร์ใหม่ทั้งหมดจะลงเฉพาะ Unified Login และแอปที่สร้างใหม่ต้องใช้ Unified Login เท่านั้น"
+            },
+            {
+              "title": "ใช้ API ทัก DM ไปหาลูกค้าที่ไม่เคยทักร้านมาก่อนได้ไหม?",
+              "text": "ไม่ได้ เอกสาร Messaging API ระบุว่าบทสนทนาจะเริ่มได้เฉพาะเมื่อผู้ใช้ Instagram เป็นฝ่ายส่งข้อความเข้ามาก่อนเท่านั้น"
+            },
+            {
+              "title": "ทำไมเข้าไปหาแท็บ API setup with Unified login ใน App Dashboard แล้วไม่เจอ?",
+              "text": "มักเกิดจาก 2 สาเหตุ: แอปยังไม่ได้อยู่ใน Business Portfolio หรือแอปยังไม่ได้ใช้ Facebook Login for Business"
+            },
+            {
+              "title": "ทำไมข้อความที่เข้า Webhook แล้ว ยังไม่ขึ้นว่า Read (อ่านแล้ว) ในแอป IG?",
+              "text": "เป็นพฤติกรรมปกติของระบบ Meta ข้อความที่ส่งผ่าน Webhook/API จะยังไม่ถูกนับว่าอ่านแล้วในกล่องข้อความแอป IG จนกว่าจะมีการส่งข้อความตอบกลับ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "เช็กลิสต์ 3 ขั้นเริ่มต้นทดลอง Instagram API อย่างถูกวิธี",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "ตรวจว่าบัญชี IG ที่จะใช้ทดสอบเป็นบัญชี Professional (Business หรือ Creator) และเตรียม Meta Business Portfolio ให้พร้อม",
+            "สร้าง Meta App ใหม่ เลือก Use Case 'Manage messaging & content on Instagram' แล้วเปิดดูหน้า API setup with Unified login",
+            "ลองสร้าง HTTPS Webhook Endpoint ง่ายๆ เพื่อรับแจ้งเตือนเมื่อมีคนทักแชตเข้าบัญชีทดสอบก่อนค่อยพัฒนาฟีเจอร์ตอบกลับ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการจาก Meta for Developers ที่ตรวจสอบแล้วในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started",
+            "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/migration-guide/",
+            "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Instagram API with Unified Login คืออะไร?",
+      "simpleThai": "ระบบเชื่อมต่อทางการรุ่นใหม่ของ Meta ให้ลูกค้าล็อกอินด้วย IG หรือ Facebook โดยไม่ต้องมี Facebook Page และได้ Token เดียวคุมทั้งโพสต์ แชต และโฆษณา",
+      "example": "ตัวอย่าง: ร้านค้าล็อกอินเชื่อม IG ครั้งเดียวใช้ได้ทั้งตั้งเวลาโพสต์และรับแชต DM"
+    },
+    {
+      "term": "Business Portfolio จำเป็นยังไง?",
+      "simpleThai": "กล่องรวมสินทรัพย์ธุรกิจของ Meta ซึ่งแอปที่จะใช้แท็บ Unified Login ต้องอยู่ภายใต้ Business Portfolio เท่านั้น",
+      "example": "ตัวอย่าง: สร้าง Business Portfolio ของร้านแล้วค่อยสร้าง Meta App ข้างใน"
+    },
+    {
+      "term": "config_id คืออะไร?",
+      "simpleThai": "รหัสชุดการตั้งค่าของ Facebook Login for Business ที่ระบุว่าแอปจะขอสิทธิ์ (permissions) และสินทรัพย์อะไรจากลูกค้าบ้าง",
+      "example": "ตัวอย่าง: สร้าง Configuration ที่ขอสิทธิ์บัญชี IG และสิทธิ์รับ-ส่งข้อความ"
+    },
+    {
+      "term": "Standard Access ต่างจาก Advanced Access ยังไง?",
+      "simpleThai": "Standard Access ใช้ได้กับบัญชีของตัวเองหรือบัญชีที่เพิ่มไว้ใน App Dashboard ส่วน Advanced Access ต้องผ่าน App Review เพื่อให้บริการลูกค้าทั่วไป",
+      "example": "ตัวอย่าง: ใช้ Standard Access ทำบอตให้ร้านตัวเองก่อน ถ้าจะขายเป็น SaaS ค่อยยื่นขอ Advanced Access"
+    },
+    {
+      "term": "Webhook ใน IG Messaging API ทำหน้าที่อะไร?",
+      "simpleThai": "ระบบแจ้งเตือนแบบเรียลไทม์ที่ Meta ยิงเข้า HTTPS Endpoint ของเราทุกครั้งที่มีลูกค้าส่งข้อความมาหาบัญชี IG",
+      "example": "ตัวอย่าง: ลูกค้าทักถามราคาใน IG DM → Meta ยิง Webhook แจ้งหลังบ้านร้านทันที"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ข้อดีสำคัญของ Instagram API with Unified Login ตามเอกสาร Meta คือข้อใด?",
+      "choices": [
+        "ลูกค้าล็อกอินด้วย IG หรือ Facebook ได้โดยไม่ต้องมี Facebook Page และแอปได้ Token เดียวคุมทั้งแชต คอนเทนต์ และแอด",
+        "ใช้ทัก DM หาคนแปลกหน้าได้ไม่จำกัดโดยไม่ต้องรอเขาทักก่อน",
+        "ไม่ต้องใช้ HTTPS สำหรับ Redirect URL และ Webhook",
+        "รองรับเฉพาะแอปเก่าที่สร้างก่อนปี 2024 เท่านั้น"
+      ],
+      "answer": 0,
+      "explain": "Unified Login ให้ลูกค้าเชื่อมบัญชี IG Professional ได้โดยไม่ต้องมี Facebook Page และรวม Messaging, Content และ Ads ไว้ใน integration เดียว"
+    },
+    {
+      "q": "หากต้องการสร้างแอปใหม่เพื่อเชื่อมต่อ Instagram API ในตอนนี้ Meta กำหนดอย่างไร?",
+      "choices": [
+        "ต้องตั้งค่าด้วย Instagram API with Instagram Login แบบเดิมเท่านั้น",
+        "แอปที่สร้างใหม่ไม่สามารถตั้งค่าแบบ Instagram Login เดิมได้แล้ว ต้องใช้ Unified Login และฟีเจอร์ใหม่จะลงที่นี่เท่านั้น",
+        "ต้องใช้การดึงข้อมูลจากหน้าเว็บแทน API",
+        "ใช้ Test Users ของ Meta แทนบัญชี IG จริงได้เลย"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร Migration Guide ระบุชัดว่า Newly created apps can't set up the Instagram API with Instagram Login และฟีเจอร์ใหม่ทั้งหมดจะออกเฉพาะบน Unified Login"
+    },
+    {
+      "q": "บทสนทนาผ่าน Instagram Messaging API จะเริ่มต้นขึ้นได้เมื่อใด?",
+      "choices": [
+        "เมื่อร้านค้ายิง API ทักหาใครก็ได้ที่มากดไลก์",
+        "เมื่อผู้ใช้ Instagram เป็นฝ่ายส่งข้อความเข้ามาหาบัญชีธุรกิจก่อน",
+        "ทันทีที่ลูกค้ากดเข้ามาดูหน้าโปรไฟล์โดยไม่ส่งข้อความ",
+        "เมื่อแอดมินเพิ่มชื่อผู้ใช้เข้าตาราง Excel"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร Send Messages ระบุว่า Conversations only begin when an Instagram user sends a message to your app user"
+    }
+  ]
+}

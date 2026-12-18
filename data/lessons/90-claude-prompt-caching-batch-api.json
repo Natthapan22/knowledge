@@ -214,5 +214,8 @@
       "answer": 0,
       "explain": "Automatic Caching ใส่ `cache_control` ระดับบนสุดเพียงจุดเดียว เหมาะกับแชตหลายรอบ (และบน Amazon Bedrock ยังต้องใช้ Explicit Breakpoints แทน)"
     }
-  ]
+  ],
+  "day": 6,
+  "accentColor": "#a78bfa",
+  "icon": "🤖"
 }

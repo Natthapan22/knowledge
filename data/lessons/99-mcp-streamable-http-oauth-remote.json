@@ -1,0 +1,212 @@
+{
+  "id": "99-mcp-streamable-http-oauth-remote",
+  "slug": "mcp-streamable-http-oauth-remote",
+  "title": "Remote MCP (Streamable HTTP + OAuth 2.1) มือใหม่: เชื่อม AI Agent กับเครื่องมือออนไลน์บน Cloud แบบมาตรฐานปี 2027",
+  "subtitle": "สรุปสั้นๆ: อยากให้ AI Agent ต่อกับเครื่องมือออนไลน์แบบไม่ต้องรันโปรแกรมในเครื่อง ให้ใช้ Remote MCP ผ่าน Streamable HTTP (ฉบับปรับปรุง ก.ค. 2026) คู่กับระบบล็อกอิน OAuth 2.1",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "day": 6,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "MCP",
+    "Streamable HTTP",
+    "OAuth 2.1",
+    "Remote MCP",
+    "AI Agents"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "เข้าใจว่าทำไมโลก AI Agent ปี 2026–2027 ย้ายจาก Local MCP (STDIO) และ HTTP+SSE เดิม มาใช้ Streamable HTTP + OAuth 2.1",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "เมื่อก่อนถ้าอยากเชื่อม MCP Server ให้ AI Agent ใช้งาน เรามักต้องรันโปรแกรมในเครื่องตัวเอง (แบบ STDIO) แล้วใส่ API Key ไว้ในไฟล์ตั้งค่า หรือใช้แบบ HTTP+SSE รุ่นเก่า (ปี 2024) ที่ดูแลยากเวลาขึ้นระบบ Cloud",
+            "ปัจจุบันมาตรฐานทางการของ Model Context Protocol ใช้ Streamable HTTP เป็นตัวรับส่งหลักบนเว็บ โดยฉบับปรับปรุง 2026-07-28 ตัดจุดที่ยุ่งยากออกอีก (เอา GET stream endpoint และ protocol-level sessions ออก) เหลือเพียง URL เดียวที่รับ POST (เช่น https://example.com/mcp) และใช้มาตรฐาน OAuth 2.1 สำหรับการขอสิทธิ์เข้าถึงแทนการแปะคีย์ดิบ"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "Local MCP (STDIO) เหมือนเสียบแฟลชไดรฟ์เข้าคอมทีละเครื่อง ใช้ได้คนเดียว ส่วน Remote MCP แบบ Streamable HTTP + OAuth 2.1 เหมือนแอปคลาวด์ที่มีประตูเข้าทางเดียว (URL เดียว) ใครจะใช้ก็ล็อกอินยืนยันสิทธิ์ตามบทบาทของตัวเอง ไม่ต้องแจกกุญแจมาสเตอร์ให้ทุกคน"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "4 ขั้นตอนการทำงานของ Remote MCP ตามสเปกทางการปี 2026",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: เปิดจุดรับคำสั่ง HTTP เดียว (Single MCP Endpoint)",
+              "text": "เซิร์ฟเวอร์เปิด URL เดียวที่รับ HTTP POST เช่น https://example.com/mcp โดยฝั่ง AI Client จะส่งทุกคำสั่ง JSON-RPC มาเป็น POST ทีละคำขอ ไม่ต้องเปิดท่อ GET ค้างไว้แบบรุ่นเก่าแล้ว"
+            },
+            {
+              "title": "ขั้นที่ 2: ตอบกลับแบบ JSON ก้อนเดียว หรือ SSE เฉพาะคำขอนั้น",
+              "text": "ถ้างานเสร็จไว เซิร์ฟเวอร์ตอบกลับเป็น JSON ก้อนเดียวจบ แต่ถ้างานต้องส่งความคืบหน้าต่อเนื่อง เซิร์ฟเวอร์ตอบเป็น Server-Sent Events (SSE) เฉพาะคำขอนั้นจนกว่าจะได้ผลลัพธ์สุดท้าย ส่วนการแจ้งเตือนระยะยาว (เช่น รายชื่อเครื่องมือเปลี่ยน) ใช้คำขอ subscriptions/listen"
+            },
+            {
+              "title": "ขั้นที่ 3: ยืนยันตัวตนด้วย OAuth 2.1 (สำหรับ HTTP)",
+              "text": "ตามสเปก Authorization ของ MCP เซิร์ฟเวอร์บน HTTP ที่มีการจำกัดสิทธิ์จะทำหน้าที่เป็น OAuth 2.1 Resource Server ใช้ Bearer Token และประกาศข้อมูลผ่าน Protected Resource Metadata (RFC 9728) กับ Resource Indicators (RFC 8707) ส่วนแบบ STDIO ในเครื่องไม่ใช้ OAuth แต่ดึงคีย์จาก environment variable แทน"
+            },
+            {
+              "title": "ขั้นที่ 4: ตรวจความปลอดภัย Origin Header",
+              "text": "สเปกบังคับ (MUST) ว่าเซิร์ฟเวอร์ Streamable HTTP ต้องตรวจสอบ Origin header ของทุกการเชื่อมต่อที่เข้ามา เพื่อป้องกันการแอบยิงคำขอข้ามเว็บโดยไม่ได้รับอนุญาต"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวังความเข้ากันได้กับ Client รุ่นเก่า",
+          "text": "เพราะฉบับปรับปรุง 2026-07-28 ตัด GET stream endpoint และ protocol-level sessions ออกแล้ว หากระบบของคุณยังมี Client เก่าที่เขียนตามสเปกปี 2024 (HTTP+SSE) หรือ 2025-03-26 ต้องตรวจเวอร์ชัน SDK และวางแผนรองรับหรืออัปเกรดให้ตรงกัน"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "ทักษะสร้างและเชื่อม Remote MCP ที่องค์กรและลูกค้าพร้อมจ่ายเงินจริง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งานประจำ (Full-stack / Backend): สร้าง Remote MCP Server กลางของบริษัท 1 ตัว แล้วให้ทั้งทีมเชื่อมจาก Cursor, Claude, Codex หรือ Grok Bot ได้ทันทีด้วยล็อกอิน OAuth ของแต่ละคน ไม่ต้องแจกไฟล์ .env",
+            "รายได้เสริม (รับทำ AI Integration): หลายธุรกิจอยากให้ AI อ่านข้อมูลหลังบ้าน สต็อก หรือรายงานได้ปลอดภัย การสร้าง Remote MCP Server ที่มี OAuth 2.1 คุมสิทธิ์รายผู้ใช้ คือบริการที่ลูกค้าองค์กรยอมจ่ายในปี 2027",
+            "งานการตลาดและร้านเติมเกม: ทำ Remote MCP กลางสำหรับอ่านรายงานยอดขาย ออเดอร์ หรือคอนเทนต์แบบ Read-only เพื่อให้ AI ช่วยสรุปรายงานประจำวันได้จากทุกอุปกรณ์ โดยยังแยกสิทธิ์อ่าน/เขียนชัดเจน"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "ตอบข้อสงสัยยอดฮิตเรื่อง Streamable HTTP และ OAuth 2.1 ใน MCP",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Streamable HTTP ต่างจาก HTTP+SSE รุ่นเก่า (ปี 2024) ยังไง?",
+              "text": "รุ่นเก่าต้องเปิดท่อ GET ค้างไว้แยกจาก POST ทำให้สเกลบน Serverless/Cloud ยาก ส่วน Streamable HTTP ฉบับ 2026-07-28 ใช้ POST ไปที่ URL เดียวและไม่มี protocol-level sessions ทำให้ขึ้น Cloud ง่ายและเสถียรกว่ามาก"
+            },
+            {
+              "title": "ถ้ารัน MCP ในเครื่องตัวเอง (STDIO) ต้องทำ OAuth 2.1 ไหม?",
+              "text": "ไม่ต้อง สเปกทางการระบุชัดว่า STDIO ไม่ควรใช้ OAuth flow นี้ แต่ให้ดึงรหัสผ่านหรือ API key จาก environment variable แทน"
+            },
+            {
+              "title": "OAuth 2.1 ใน MCP มีประโยชน์อะไรกับทีมทำงาน?",
+              "text": "ผู้ใช้แต่ละคนล็อกอินด้วยบัญชีตัวเอง ได้สิทธิ์เท่าที่ตัวเองมี (เช่น ดูรายงานได้แต่ลบข้อมูลไม่ได้) และเพิกถอนสิทธิ์รายคนได้ทันทีโดยไม่ต้องเปลี่ยน API Key ทั้งบริษัท"
+            },
+            {
+              "title": "ถ้าเซิร์ฟเวอร์อยากแจ้งเตือนเมื่อข้อมูลเปลี่ยน ต้องทำยังไงหลังตัด GET stream ออก?",
+              "text": "ในสเปกใหม่ การแจ้งเตือนระยะยาว (เช่น list changes หรือ resource updates) จะส่งผ่าน response stream ของคำขอ subscriptions/listen แทน"
+            },
+            {
+              "title": "ข้อบังคับความปลอดภัยที่ห้ามลืมเวลาทำ Streamable HTTP คืออะไร?",
+              "text": "ต้องตรวจสอบ Origin header ของทุกคำขอที่เข้ามา และหากเป็นเซิร์ฟเวอร์ที่ต้องยืนยันตัวตน ให้ใช้มาตรฐาน OAuth 2.1 + Bearer Token ตามสเปก"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ก้าวแรกสู่การเข้าใจและใช้งาน Remote MCP",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เช็ก MCP Server ที่ใช้อยู่ใน Cursor หรือเครื่องมือ AI ของเรา ว่าตัวไหนยังเป็น HTTP+SSE แบบเก่า และตัวไหนรองรับ Streamable HTTP แล้ว",
+            "เปิดอ่านหน้าสเปก Streamable HTTP และ Authorization ของ modelcontextprotocol.io เพื่อจำโครงสร้างหลัก: 1 POST endpoint + ตรวจ Origin + OAuth 2.1",
+            "ลองออกแบบ Remote MCP แบบ Read-only เล็กๆ 1 ตัว (เช่น อ่านสรุปยอดขายหรือสถานะระบบ) โดยแยกสิทธิ์ชัดเจนก่อนค่อยเพิ่มเครื่องมือแบบเขียนข้อมูล"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "สเปกทางการจาก Model Context Protocol ที่ตรวจสอบแล้วในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://modelcontextprotocol.io/specification/draft/basic/transports/streamable-http",
+            "https://modelcontextprotocol.io/specification/draft/basic/authorization"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Streamable HTTP คืออะไร?",
+      "simpleThai": "ช่องทางรับส่งข้อมูลบนเว็บของ MCP ที่ใช้จุดเชื่อมต่อ HTTP POST เดียว ตอบได้ทั้ง JSON ก้อนเดียวหรือ SSE เฉพาะคำขอ แทนแบบ HTTP+SSE รุ่นเก่า",
+      "example": "ตัวอย่าง: AI Client ยิง POST ไปที่ https://example.com/mcp เพื่อเรียกเครื่องมือบนเซิร์ฟเวอร์"
+    },
+    {
+      "term": "Revision 2026-07-28 ตัดอะไรออก?",
+      "simpleThai": "ตัด GET stream endpoint และ protocol-level sessions ออก เพื่อให้เซิร์ฟเวอร์ไร้สถานะ (stateless) ดูแลและสเกลบน Cloud ได้ง่ายขึ้น",
+      "example": "ตัวอย่าง: ไม่ต้องคอยเก็บ session ID ระดับโปรโตคอลค้างไว้ในหน่วยความจำเซิร์ฟเวอร์"
+    },
+    {
+      "term": "OAuth 2.1 ใน MCP ใช้ทำอะไร?",
+      "simpleThai": "มาตรฐานการล็อกอินและขอสิทธิ์สำหรับ Remote MCP บน HTTP ให้ผู้ใช้ยืนยันตัวตนด้วยบัญชีของตัวเองและได้ Bearer Token ตามสิทธิ์จริง",
+      "example": "ตัวอย่าง: กด Connect MCP แล้วเด้งหน้าล็อกอินขอสิทธิ์อ่านข้อมูล แทนการก๊อปปี้ API Key มาวาง"
+    },
+    {
+      "term": "STDIO กับ Remote MCP ต่างกันตรงไหน?",
+      "simpleThai": "STDIO รันในเครื่องตัวเองและใช้คีย์จาก environment variable ส่วน Remote MCP (Streamable HTTP) รันบนเซิร์ฟเวอร์ออนไลน์ แชร์ให้หลายคนใช้ผ่านเว็บและ OAuth ได้",
+      "example": "ตัวอย่าง: ทีม 5 คนเชื่อม Remote MCP ตัวเดียวกันจากคอมคนละเครื่องได้ทันที"
+    },
+    {
+      "term": "ทำไมต้องตรวจ Origin Header?",
+      "simpleThai": "เพื่อป้องกันเว็บไซต์แปลกปลอมแอบสั่งเบราว์เซอร์ยิงคำขอเข้าหา MCP Server โดยไม่ได้รับอนุญาต เป็นข้อบังคับ (MUST) ในสเปก",
+      "example": "ตัวอย่าง: เซิร์ฟเวอร์ปฏิเสธคำขอที่ส่ง Origin ไม่ตรงกับโดเมนที่อนุญาต"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ในสเปก Streamable HTTP ฉบับปรับปรุง 2026-07-28 มีการตัดส่วนใดออกเพื่อให้ระบบง่ายและสเกลได้ดีขึ้น?",
+      "choices": [
+        "ตัด HTTP POST ออกทั้งหมด",
+        "ตัด GET stream endpoint และ protocol-level sessions ออก",
+        "ตัดการส่งข้อมูลแบบ JSON ออก",
+        "ตัดการรองรับ HTTPS ออก"
+      ],
+      "answer": 1,
+      "explain": "สเปกทางการของ Model Context Protocol ระบุชัดว่า Revision 2026-07-28 ตัด GET stream endpoint และ protocol-level sessions ออก"
+    },
+    {
+      "q": "สำหรับ MCP Server ที่รันแบบ STDIO ในเครื่องตัวเอง สเปก Authorization แนะนำให้จัดการรหัสผ่าน/คีย์อย่างไร?",
+      "choices": [
+        "บังคับต้องทำ OAuth 2.1 เต็มรูปแบบเสมอ",
+        "ไม่ควรใช้ OAuth flow ของ HTTP แต่ให้ดึงคีย์จาก environment variable แทน",
+        "เขียนรหัสผ่านฝังไว้ในโค้ดสาธารณะ",
+        "ไม่ต้องยืนยันตัวตนกับบริการปลายทางเลย"
+      ],
+      "answer": 1,
+      "explain": "สเปก Authorization ระบุว่า STDIO transport SHOULD NOT follow this specification และให้ดึง credentials จาก environment แทน"
+    },
+    {
+      "q": "ข้อบังคับด้านความปลอดภัย (MUST) สำหรับเซิร์ฟเวอร์ที่ทำ Streamable HTTP คือข้อใด?",
+      "choices": [
+        "ต้องเปิดให้ทุกโดเมนเรียกใช้โดยไม่ต้องตรวจอะไร",
+        "ต้องตรวจสอบ Origin header บนทุกการเชื่อมต่อที่เข้ามา",
+        "ต้องใช้พอร์ต 80 แบบไม่เข้ารหัสเท่านั้น",
+        "ต้องส่ง API Key ผ่าน URL query string เสมอ"
+      ],
+      "answer": 1,
+      "explain": "สเปก Streamable HTTP ระบุข้อ 1 ในหัวข้อ Security & Endpoint ว่า Servers MUST validate the Origin header on all incoming connections"
+    }
+  ]
+}

@@ -210,5 +210,8 @@
       "answer": 0,
       "explain": "Meta ระบุว่าถ้าไม่ได้ใช้ Messaging partner สามารถส่ง Purchase events ได้โดยการสร้าง purchase orders ใน Meta Business Suite"
     }
-  ]
+  ],
+  "day": 6,
+  "accentColor": "#f472b6",
+  "icon": "📣"
 }

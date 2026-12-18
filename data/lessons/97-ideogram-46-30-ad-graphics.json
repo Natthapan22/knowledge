@@ -209,5 +209,8 @@
       "answer": 0,
       "explain": "หน้า ideogram.ai/pricing ระบุว่า Pay as you go เริ่มต้น $10 ไม่ต้องผูกสมาชิก และเครดิตที่ยังไม่ใช้ทบไปใช้ได้เต็ม 1 ปี"
     }
-  ]
+  ],
+  "day": 6,
+  "accentColor": "#fb923c",
+  "icon": "🎨"
 }

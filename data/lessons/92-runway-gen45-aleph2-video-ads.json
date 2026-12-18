@@ -215,5 +215,8 @@
       "answer": 0,
       "explain": "เอกสาร Changelog ของ Runway Dev ระบุชัดเจนว่า gen3a_turbo และ gen4_aleph ถูก sunset แล้ว ต้องย้ายไปใช้ gen4.5 / gen4_turbo และ aleph2"
     }
-  ]
+  ],
+  "day": 6,
+  "accentColor": "#fb923c",
+  "icon": "🎨"
 }
