@@ -1,0 +1,246 @@
+{
+  "id": "118-coze-studio-open-source-ai-agent",
+  "slug": "coze-studio-open-source-ai-agent",
+  "title": "Coze Studio Open Source มือใหม่: สร้าง AI Agent & Workflow แบบลากวางจาก ByteDance รันฟรีบนเครื่องเอง (Apache 2.0)",
+  "subtitle": "สรุปสั้นๆ: ByteDance เปิดซอร์สโค้ด Coze Studio แบบ Apache 2.0 ให้ทุกคนรันแพลตฟอร์มสร้าง AI Agent, Workflow และ RAG แบบลากวางบนเซิร์ฟเวอร์ตัวเองได้ฟรี เหมาะมากสำหรับนักพัฒนาและร้านค้าออนไลน์ที่ไม่อยากติดล็อกค่าเช่ารายเดือนในปี 2027",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-19",
+  "day": 7,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Coze Studio",
+    "ByteDance",
+    "Open Source",
+    "AI Agent",
+    "Workflow",
+    "Apache 2.0"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: Coze Studio Open Source คืออะไร ทำไมน่าจับตาปี 2027",
+      "summary": "รู้จักแพลตฟอร์มสร้าง AI Agent โอเพนซอร์สจาก ByteDance ที่รันเองได้ด้วย Docker",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Coze Studio (coze-dev/coze-studio) คือแพลตฟอร์มสร้าง AI Agent แบบครบวงจรที่ ByteDance เปิดเป็นโอเพนซอร์สภายใต้สัญญาอนุญาต Apache 2.0 คุณสามารถต่อโมเดล AI (เช่น OpenAI หรือ Volcengine), ใส่ฐานความรู้ (RAG), ต่อปลั๊กอิน API และลากวาง Workflow ได้ในหน้าเว็บเดียว",
+            "จุดแข็งด้านเทคนิคคือ Backend เขียนด้วย Golang และ Frontend เขียนด้วย React + TypeScript แบบ Microservices และ DDD ทำให้รันเร็ว ขยายระบบง่าย และนำ Chat SDK หรือ OpenAPI ไปฝังในเว็บหรือแอปของตัวเองได้ทันที"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือน ByteDance ยกโรงงานประกอบหุ่นยนต์แชตบอทที่เคยใช้กันในองค์กร มาแจกพิมพ์เขียวฟรีให้คุณตั้งโรงงานเองในบ้าน จะเปลี่ยนสมอง (โมเดล AI) หรือเชื่อมกับฐานข้อมูลร้านตัวเองก็ทำได้หมดโดยไม่ต้องจ่ายค่าเช่าพื้นที่รายเดือน"
+        }
+      ]
+    },
+    {
+      "id": "core-modules",
+      "heading": "6 โมดูลหลักที่มีให้ใช้ใน Coze Studio",
+      "summary": "ครบตั้งแต่เลือกโมเดล สร้าง Agent ผูกฐานความรู้ ไปจนถึงยิง API",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "1. Model Service",
+              "text": "จัดการรายการโมเดล AI และเชื่อมต่อผู้ให้บริการอย่าง OpenAI หรือ Volcengine ได้จากหน้าแอดมิน"
+            },
+            {
+              "title": "2. Build Agent & Apps",
+              "text": "สร้าง แก้ไข และเผยแพร่ AI Agent หรือแอปที่มีตรรกะธุรกิจเฉพาะทางผ่านหน้าจอ Visual"
+            },
+            {
+              "title": "3. Build a Workflow",
+              "text": "ลากวางขั้นตอนการทำงานเป็นโหนด (เช่น รับข้อความ -> ค้นหาฐานข้อมูล -> ให้ AI สรุป -> ส่งคำตอบ)"
+            },
+            {
+              "title": "4. Develop Resources",
+              "text": "สร้างและจัดการ Plugins, Knowledge Bases (RAG), Databases และชุด Prompts ไว้ใช้ซ้ำข้ามโปรเจกต์"
+            },
+            {
+              "title": "5. API & Chat SDK",
+              "text": "มี OpenAPI สำหรับสร้างห้องแชตและคุยกับบอท พร้อม Chat SDK สำหรับฝังกล่องแชตลงหน้าเว็บจริง"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quickstart-steps",
+      "heading": "4 ขั้นตอนลองรันบนเครื่องตัวเองด้วย Docker",
+      "summary": "สเปกขั้นต่ำแค่ 2 Core / RAM 4 GB ก็รันทดสอบได้แล้ว",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "เตรียมเครื่องและ Docker",
+              "text": "เช็กว่าเครื่องมีอย่างน้อย 2 Core, RAM 4 GB และเปิด Docker + Docker Compose เรียบร้อย"
+            },
+            {
+              "title": "ดึงโค้ดและสั่งรัน",
+              "text": "โคลนจาก github.com/coze-dev/coze-studio แล้วรันคำสั่ง make web (บน macOS/Linux) หรือ docker compose up บน Windows รอจนเห็น Container coze-server Started"
+            },
+            {
+              "title": "สมัครบัญชีแอดมินและผูกโมเดล",
+              "text": "เปิด http://localhost:8888/sign เพื่อลงทะเบียน จากนั้นไปที่ http://localhost:8888/admin/#model-management เพื่อเพิ่ม API Key ของโมเดลที่ต้องการ"
+            },
+            {
+              "title": "สร้าง Agent และทดสอบ Workflow",
+              "text": "เข้า http://localhost:8888/ เพื่อเริ่มสร้าง Agent ใส่เอกสาร FAQ ใน Knowledge Base แล้วลองแชตทดสอบก่อนนำไปฝังเว็บ"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อควรระวังก่อนเปิดออกอินเทอร์เน็ตสาธารณะ",
+          "text": "เอกสารทางการของ Coze Studio เตือนชัดว่าถ้าจะ Deploy ขึ้นเซิร์ฟเวอร์สาธารณะ ต้องปิดหรือจำกัดระบบสมัครสมาชิก, คุมสิทธิ์การรันโค้ด Python ใน Workflow, ตั้งค่าพอร์ต Coze Server ให้ปลอดภัย และป้องกันช่องโหว่ SSRF ก่อนใช้งานจริงเสมอ"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027 (ทำเงิน + รับงาน Dev + ร้านเติมเกม)",
+      "summary": "แนวทางประยุกต์ใช้จริงสำหรับนักพัฒนา Full-stack และธุรกิจออนไลน์",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รับงานติดตั้ง AI Chatbot แบบ Self-hosted ให้ SME ไทย: หลายบริษัทไม่อยากส่งข้อมูลลูกค้าขึ้นคลาวด์รายเดือน Coze Studio (Apache 2.0) ช่วยให้คุณตั้งระบบให้ลูกค้าบน VPS ของเขาเองและคิดค่าติดตั้ง + ดูแลรายเดือนได้",
+            "ทำผู้ช่วยตอบคำถามหลังบ้านร้านเติมเกม: อัปโหลดตารางราคาแพ็กเกม ขั้นตอนเติมเงิน และเงื่อนไขการตรวจสลิปเข้า Knowledge Base แล้วฝังผ่าน Chat SDK ช่วยทีมแอดมินตอบคำถามซ้ำๆ ได้ไวขึ้น (โดยยังให้คนตรวจและอนุมัติก่อนตอบจริง)",
+            "ต่อยอดด้วยสกิล Full-stack (Go + React/TS): เพราะโค้ดเปิดทั้งหมด คุณสามารถเขียนปลั๊กอินเชื่อมกับระบบหลังบ้านหรือฐานข้อมูลเดิมของร้านได้เองแบบไม่ต้องรอแพลตฟอร์มอัปเดต"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่มือใหม่มักสงสัยเกี่ยวกับ Coze Studio Open Source",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Coze Studio ฟรีจริงไหม เอาไปทำขายลูกค้าได้หรือเปล่า?",
+              "text": "ตัวซอฟต์แวร์เปิดภายใต้ไลเซนส์ Apache 2.0 ใช้ฟรีและนำไปต่อยอดเชิงพาณิชย์ได้ แต่คุณต้องจ่ายค่า API ของโมเดล AI (เช่น OpenAI) และค่าเซิร์ฟเวอร์ VPS เอง"
+            },
+            {
+              "title": "เครื่องสเปกไม่แรง รันไหวไหม?",
+              "text": "เอกสารทางการระบุขั้นต่ำแค่ 2 Core และ RAM 4 GB ซึ่ง VPS ราคาประหยัดหรือโน้ตบุ๊กทั่วไปก็รันทดสอบได้สบาย"
+            },
+            {
+              "title": "ต่างจาก n8n หรือ Dify ยังไง?",
+              "text": "Coze Studio โดดเด่นด้านการประกอบ AI Agent + แอป + Chat SDK แบบครบวงจรในตัวเดียวด้วยแกน Golang ที่เบาและเร็ว เหมาะกับคนอยากทำผลิตภัณฑ์แชตบอทจริงจัง"
+            },
+            {
+              "title": "ต้องเขียน Go เป็นไหมถึงจะใช้ได้?",
+              "text": "ไม่ต้องเขียนโค้ดเลยก็สร้าง Agent และ Workflow ผ่านหน้าเว็บได้ แต่ถ้าเขียน Go หรือ TypeScript เป็น จะปรับแต่งระบบลึกๆ ได้มากขึ้น"
+            },
+            {
+              "title": "อัปเดตเวอร์ชันไหนดี?",
+              "text": "ในหน้า Quickstart ระบุให้ใช้ Image เวอร์ชันตั้งแต่ 0.5.0 ขึ้นไปเพื่อให้ตั้งค่า Model Management ผ่านหน้าแอดมินได้ครบ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนสั้นๆ ลองจับของจริงภายใน 15 นาที",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดดูโครงสร้างและคู่มือเริ่มต้นที่ https://github.com/coze-dev/coze-studio และเลือกเครื่องที่มี Docker พร้อมใช้งาน",
+            "ลองรัน Coze Studio บนเครื่องโลคอล (localhost:8888) แล้วต่อ API Key ของโมเดล AI 1 ตัว",
+            "สร้าง Workflow ง่ายๆ 1 ตัว เช่น รับคำถามลูกค้า -> ค้นหาจากไฟล์ FAQ -> ตอบกลับเป็นภาษาไทยสุภาพ แล้วลองฝังด้วย Chat SDK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "ลิงก์ทางการที่ตรวจสอบจริงในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Coze Studio Official GitHub Repository (README, Feature list, Quickstart & Security Warning): https://github.com/coze-dev/coze-studio",
+            "Coze Studio Wiki — What is Coze Studio: https://github.com/coze-dev/coze-studio/wiki/1.-What-is-Coze-Studio",
+            "Coze Studio Release v0.5.1: https://github.com/coze-dev/coze-studio/releases/tag/v0.5.1"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Coze Studio คืออะไร?",
+      "simpleThai": "แพลตฟอร์มสร้าง AI Agent และ Workflow แบบลากวางที่ ByteDance เปิดโอเพนซอร์ส (Apache 2.0) ให้รันบนเซิร์ฟเวอร์ตัวเองได้ฟรี",
+      "example": "เช่น รัน Coze Studio บน VPS ของร้านเพื่อทำบอทช่วยแอดมินตอบคำถามลูกค้าโดยไม่ต้องจ่ายค่าเช่ารายเดือน"
+    },
+    {
+      "term": "Apache 2.0 หมายความว่ายังไง?",
+      "simpleThai": "สัญญาอนุญาตโอเพนซอร์สที่อนุญาตให้นำไปใช้ แก้ไข และทำผลิตภัณฑ์เชิงพาณิชย์ได้ฟรี โดยยังคงประกาศลิขสิทธิ์ต้นทางไว้",
+      "example": "เช่น รับจ้างติดตั้งและปรับแต่ง Coze Studio ให้ SME ไทยใช้งานจริงได้อย่างถูกกฎหมาย"
+    },
+    {
+      "term": "RAG (Knowledge Base) ใน Coze Studio ทำอะไร?",
+      "simpleThai": "ช่วยให้ AI ค้นหาข้อมูลจากเอกสารหรือคู่มือของร้านเราเองก่อนตอบ ทำให้คำตอบแม่นยำและไม่มั่วข้อมูล",
+      "example": "เช่น อัปโหลดไฟล์ FAQ และตารางแพ็กสินค้าเพื่อให้บอทตอบตรงตามข้อมูลล่าสุดของร้าน"
+    },
+    {
+      "term": "Chat SDK ใช้ทำอะไร?",
+      "simpleThai": "ชุดโค้ดสำเร็จรูปสำหรับฝังหน้าต่างแชตของ Agent ที่สร้างใน Coze Studio ลงไปในเว็บไซต์หรือแอปของเราได้ทันที",
+      "example": "เช่น วางปุ่มแชตผู้ช่วย AI ที่มุมขวาล่างของหน้าเว็บหลังบ้านร้านค้า"
+    },
+    {
+      "term": "SSRF ที่เอกสารเตือนคืออะไร?",
+      "simpleThai": "ช่องโหว่ที่ผู้โจมตีหลอกให้เซิร์ฟเวอร์ยิงคำขอไปยังระบบภายในเครือข่ายของเราเอง จึงต้องตั้งค่าความปลอดภัยก่อนเปิดเว็บสาธารณะ",
+      "example": "เช่น ตั้ง Firewall และจำกัดสิทธิ์โหนดที่เรียก URL ภายนอกก่อนเปิดพอร์ต 8888 ออกอินเทอร์เน็ต"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Coze Studio ใช้สัญญาอนุญาตโอเพนซอร์สแบบใด และเขียน Backend ด้วยภาษาอะไร?",
+      "choices": [
+        "GPL-3.0 / Python",
+        "Apache 2.0 / Golang",
+        "MIT / PHP",
+        "Proprietary / Java"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร README ทางการของ coze-dev/coze-studio ระบุว่าใช้ไลเซนส์ Apache 2.0 และพัฒนา Backend ด้วย Golang (Frontend ด้วย React + TypeScript)"
+    },
+    {
+      "q": "สเปกเครื่องขั้นต่ำที่เอกสาร Quickstart ของ Coze Studio แนะนำสำหรับการรันคือเท่าไร?",
+      "choices": [
+        "1 Core / 1 GB RAM",
+        "2 Core / 4 GB RAM",
+        "8 Core / 32 GB RAM",
+        "ต้องมี GPU 24 GB เท่านั้น"
+      ],
+      "answer": 1,
+      "explain": "ใน README ส่วน Quickstart ระบุชัดเจนว่าสเปกขั้นต่ำคือ 2 Core และ RAM 4 GB พร้อมติดตั้ง Docker และ Docker Compose"
+    },
+    {
+      "q": "ข้อใดคือความเสี่ยงด้านความปลอดภัยที่เอกสาร Coze Studio เตือนก่อน Deploy บนอินเทอร์เน็ตสาธารณะ?",
+      "choices": [
+        "สีปุ่มไม่สวย",
+        "ความเร็วเน็ตช้าลง",
+        "ระบบสมัครสมาชิก, การรันโค้ด Python ใน Workflow และช่องโหว่ SSRF",
+        "เบราว์เซอร์ Safari เปิดไม่ได้"
+      ],
+      "answer": 2,
+      "explain": "Coze Studio เตือนให้ประเมินความเสี่ยงเรื่องฟังก์ชันสมัครสมาชิก, สภาพแวดล้อมรันโค้ด Python ในโหนด Workflow, การตั้งค่าที่อยู่รับฟังของเซิร์ฟเวอร์ และ SSRF ก่อนเปิดใช้งานสาธารณะ"
+    }
+  ]
+}
