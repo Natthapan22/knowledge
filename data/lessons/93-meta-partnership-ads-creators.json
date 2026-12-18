@@ -1,0 +1,219 @@
+{
+  "id": "93-meta-partnership-ads-creators",
+  "slug": "meta-partnership-ads-creators",
+  "title": "Meta Partnership Ads มือใหม่: ยิงแอดร่วมกับครีเอเตอร์และสตรีมเมอร์บน Facebook, IG และ WhatsApp Status",
+  "subtitle": "สรุปสั้นๆ: Partnership Ads (ชื่อใหม่ของ Branded Content Ads) คือการยิงแอดโดยโชว์ชื่อเพจร้านคู่กับชื่อครีเอเตอร์ หรือยิงจากโพสต์ของครีเอเตอร์โดยตรง ให้ระบบดึงสัญญาณจากทั้งสองบัญชีช่วยหาคนซื้อ",
+  "category": "Marketing & Ads",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "tags": [
+    "Meta Ads",
+    "Partnership Ads",
+    "Creator Marketing",
+    "Facebook Ads",
+    "Instagram Ads"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ทำไมแอดที่ยิงร่วมกับครีเอเตอร์ถึงดูเนียนและน่าเชื่อถือกว่าแอดเพจร้านอย่างเดียว",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Meta Partnership Ads (เดิมเรียก Branded Content Ads) คือรูปแบบโฆษณาบน Facebook, Instagram และตั้งแต่ ก.ย. 2026 รองรับตำแหน่ง WhatsApp Status ด้วย โดยหัวโพสต์โฆษณาจะแสดงชื่อบัญชีของครีเอเตอร์ (หรือคู่กันทั้งร้านและครีเอเตอร์)",
+            "จุดเด่นไม่ใช่แค่ดูเหมือนคนจริงรีวิว แต่ระบบโฆษณาของ Meta จะดึงสัญญาณผู้ชม (signals) จากทั้งบัญชีร้านและบัญชีครีเอเตอร์มาช่วยจัดอันดับและหาคนที่น่าจะซื้อได้แม่นขึ้น"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "ยิงแอดจากเพจร้านอย่างเดียวเหมือน 'เจ้าของร้านยืนตะโกนขายหน้าร้านเอง' ส่วน Partnership Ads เหมือน 'สตรีมเมอร์ที่ลูกค้าชอบอยู่แล้วเดินมาแนะนำร้านให้' แล้วเราจ่ายค่าบูสต์ให้เสียงแนะนำนั้นดังไปถึงคนดูกลุ่มใหม่ๆ ด้วย"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "4 ขั้นยิง Partnership Ads ด้วย Ad Code แบบไม่ยุ่งยาก",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: เลือกสิทธิ์การขออนุญาตให้ถูกแบบ",
+              "text": "มี 2 แบบคือ Content-level permission (ขอสิทธิ์เฉพาะโพสต์/Reels/Story ชิ้นนั้นด้วย Ad Code — ง่ายและปลอดภัยสำหรับครีเอเตอร์) และ Account-level permission (ขอสิทธิ์ระดับบัญชีเพื่อให้ร้านบูสต์หรืออัปโหลดครีเอทีฟใหม่ใน Ads Manager ได้)"
+            },
+            {
+              "title": "ขั้นที่ 2: ให้ครีเอเตอร์เปิดสิทธิ์และส่ง Ad Code",
+              "text": "ครีเอเตอร์โพสต์คลิปหรือรีวิวบน Instagram/Facebook แล้วเปิดสิทธิ์ Allow brand partner to boost หรือคัดลอก Ad Code ส่งให้ร้าน (หรือร้านกดขอสิทธิ์ผ่าน Creator Marketing Hub)"
+            },
+            {
+              "title": "ขั้นที่ 3: ตั้งแคมเปญใน Meta Ads Manager",
+              "text": "กดสร้างแคมเปญ เลือกวัตถุประสงค์ (เช่น Sales, Traffic, Engagement) ตั้งงบและกลุ่มเป้าหมายตามปกติ ซึ่งปัจจุบัน Meta ทยอยนำหน้าตั้งค่าแบบ Advantage+ มาใช้กับหลายวัตถุประสงค์แล้ว (แต่ยังเลือกปรับแบบ Manual ได้)"
+            },
+            {
+              "title": "ขั้นที่ 4: เปิดปุ่ม Partnership Ad ในระดับ Ad แล้ววาง Ad Code",
+              "text": "ในหน้าสร้างโฆษณา (Ad level) เปิดสวิตช์ Partnership ad แล้วกด Enter ad code or post info วางโค้ดที่ครีเอเตอร์ส่งมา ตรวจสอบหัวโพสต์และลิงก์ปลายทาง แล้วกดเผยแพร่"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "อย่าสับสนกับ Organic Branded Content",
+          "text": "การติดป้าย Paid partnership บนโพสต์ออร์แกนิกเป็นคนละสิทธิ์กับการยิง Partnership Ads ถ้าอยากยิงแอดจากโพสต์นั้นต้องได้สิทธิ์ Partnership Ads (เช่น Ad Code หรือเปิด Allow brand partner to boost) แยกต่างหาก และควรเชื่อมบัญชี Facebook กับ Instagram ให้เรียบร้อยก่อนเริ่ม"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "ใช้จริงกับงานการตลาด รายได้เสริมสายครีเอเตอร์ และร้านเติมเกม",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "การตลาดร้านเติมเกม: จับมือสตรีมเมอร์เกมสาย ROV / Free Fire / eFootball ให้ทำคลิปสั้นรีวิวประสบการณ์เติมเกมจริง แล้วขอ Ad Code มายิง Partnership Ads คุมงบและวัดผลยอดซื้อจาก Ads Manager ของร้านเองได้เลย ไม่ต้องเดายอดจากโพสต์ออร์แกนิกอย่างเดียว",
+            "รายได้เสริมในฐานะครีเอเตอร์: นอกจากรับค่าจ้างทำคลิปหรือค่าคอม Affiliate ยังเสนอขายแพ็กเกจ 'อนุญาตให้แบรนด์ยิง Partnership Ads (Whitelisting / Ad Code)' เป็นรายได้เพิ่มได้ด้วย (ตกลงระยะเวลาใช้งานให้ชัด)",
+            "งานการตลาด/เอเจนซีปี 2027: ใช้ Partnership Ads คู่กับตำแหน่งใหม่อย่าง WhatsApp Status (เปิดใช้ตั้งแต่ ก.ย. 2026) สำหรับลูกค้าที่ใช้แชตปิดการขาย และใช้ดูผลลัพธ์แยกใน Ads Manager เพื่อเทียบว่าครีเอเตอร์คนไหนทำยอดขายคุ้มสุด"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "6 คำถามยอดฮิตเรื่อง Meta Partnership Ads",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Partnership Ads ต่างจาก Branded Content Ads ยังไง?",
+              "text": "คือสิ่งเดียวกัน Meta เปลี่ยนชื่อจาก Branded Content Ads มาเป็น Partnership Ads และเพิ่มฟีเจอร์กับตำแหน่งแสดงผลใหม่ๆ อย่างต่อเนื่อง"
+            },
+            {
+              "title": "Ad Code คืออะไร และปลอดภัยกับครีเอเตอร์ไหม?",
+              "text": "คือรหัสอนุญาตเฉพาะโพสต์/Reels/Story ชิ้นเดียว เพื่อให้ร้านนำไปยิงแอดได้โดยไม่ต้องให้รหัสผ่านหรือสิทธิ์คุมบัญชีทั้งหมดของครีเอเตอร์"
+            },
+            {
+              "title": "ถ้าครีเอเตอร์มีแค่ Instagram ไม่มี Facebook Page ยิงขึ้น Facebook ได้ไหม?",
+              "text": "ได้ เอกสาร Meta ระบุว่า Partnership Ad กับพาร์ตเนอร์ที่ไม่มี Facebook Page ยังสามารถแสดงบน Facebook ได้โดยใช้ชื่อและรูปโปรไฟล์จาก Instagram ของพาร์ตเนอร์"
+            },
+            {
+              "title": "ใครเป็นคนจ่ายค่าโฆษณาและคุมงบ?",
+              "text": "ฝั่งร้านค้า (Advertiser) เป็นคนตั้งงบ คุมกลุ่มเป้าหมาย และจ่ายค่าโฆษณาใน Ads Manager ของตัวเองทั้งหมด"
+            },
+            {
+              "title": "ตำแหน่ง WhatsApp Status ใช้ได้ตั้งแต่เมื่อไร?",
+              "text": "เอกสาร Meta Business Help Center ระบุว่าเริ่มสร้าง Partnership Ads ในตำแหน่ง WhatsApp Status ได้ตั้งแต่เดือนกันยายน 2026"
+            },
+            {
+              "title": "ถ้าทำงานผ่านเอเจนซีต้องตั้งค่าอะไรเพิ่มไหม?",
+              "text": "ต้องมอบสิทธิ์ (agency permissions) ให้ครบทั้งบัญชี Instagram, Facebook Page และบัญชีโฆษณา (Ad Account) ก่อนเอเจนซีจะยิง Partnership Ads แทนได้"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนเตรียมพร้อมก่อนยิง Partnership Ad แรก",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เช็กใน Meta Business Suite ว่าบัญชี Facebook Page กับ Instagram ของร้านเชื่อมกันเรียบร้อยและผ่านเกณฑ์ Branded Content / Partnership Ads แล้ว",
+            "ลิสต์รายชื่อสตรีมเมอร์หรือไมโครครีเอเตอร์ในสายสินค้าเรา 3–5 คนที่มีคนดูตรงกลุ่ม เพื่อชวนทำคลิปสั้นรีวิวพร้อมขอ Ad Code",
+            "เตรียมข้อตกลงสั้นๆ ก่อนเริ่มทุกครั้ง: ระบุชัดเจนว่าขอใช้ Ad Code ยิงแอดกี่วัน (เช่น 30 วัน) ใช้ในช่องทางไหนบ้าง และวัดผลยังไง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการของ Meta Business Help Center และ Instagram Help Center ที่เปิดอ่านจริงในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://www.facebook.com/business/help/342728904797642",
+            "https://www.facebook.com/help/instagram/1168446653551639",
+            "https://www.facebook.com/business/help/1176637123293001"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Meta Partnership Ads คืออะไร?",
+      "simpleThai": "โฆษณาที่ร้านค้ายิงร่วมกับครีเอเตอร์หรือพาร์ตเนอร์ โดยโชว์ชื่อบัญชีพาร์ตเนอร์ที่หัวโฆษณาและใช้สัญญาณจากทั้งสองบัญชีช่วยหาผู้ซื้อ",
+      "example": "ตัวอย่าง: ร้านเติมเกมยิงแอดจากคลิปรีวิวของสตรีมเมอร์ โดยขึ้นชื่อสตรีมเมอร์ร่วมกับเพจร้าน"
+    },
+    {
+      "term": "Content-level Permission (Ad Code) คืออะไร?",
+      "simpleThai": "สิทธิ์ที่ครีเอเตอร์อนุญาตให้ร้านนำโพสต์ Reels หรือ Story เฉพาะชิ้นนั้นไปยิงแอดด้วยรหัส Ad Code",
+      "example": "ตัวอย่าง: สตรีมเมอร์ส่ง Ad Code ของคลิป Reels 1 คลิปให้ร้านเอาไปวางใน Ads Manager"
+    },
+    {
+      "term": "Account-level Permission คืออะไร?",
+      "simpleThai": "สิทธิ์ระดับบัญชีที่ให้ร้านสามารถบูสต์โพสต์เดิมหรืออัปโหลดครีเอทีฟใหม่ในนามพาร์ตเนอร์ผ่าน Ads Manager ได้",
+      "example": "ตัวอย่าง: แบรนด์ที่ทำสัญญาระยะยาวกับพรีเซนเตอร์แล้วต้องเทสต์แอดหลายเวอร์ชัน"
+    },
+    {
+      "term": "Creator Marketing Hub คืออะไร?",
+      "simpleThai": "ศูนย์จัดการในระบบ Meta ที่ร้านค้าใช้กดส่งคำขออนุญาตนำโพสต์ Story หรือ Reels ของครีเอเตอร์มาทำ Partnership Ad",
+      "example": "ตัวอย่าง: ร้านเห็นครีเอเตอร์แท็กมาแล้วกดขอสิทธิ์จาก Creator Marketing Hub"
+    },
+    {
+      "term": "WhatsApp Status Placement ของ Partnership Ads คืออะไร?",
+      "simpleThai": "ตำแหน่งแสดงโฆษณา Partnership Ads บน WhatsApp Status ที่ Meta เปิดให้ใช้งานตั้งแต่เดือนกันยายน 2026",
+      "example": "ตัวอย่าง: ยิง Partnership Ad บน WhatsApp Status เพื่อพาคนคลิกเข้าแชต WhatsApp ของร้าน"
+    },
+    {
+      "term": "ทำไมต้องแยกสิทธิ์ Organic Branded Content กับ Partnership Ads?",
+      "simpleThai": "การติดป้าย Paid partnership บนโพสต์ทั่วไปไม่ได้แปลว่าร้านจะยิงแอดจากโพสต์นั้นได้ทันที ต้องได้รับสิทธิ์ Partnership Ads ด้วย",
+      "example": "ตัวอย่าง: ครีเอเตอร์แท็กชื่อร้านแล้ว แต่ถ้ายังไม่เปิด Allow brand partner to boost ร้านจะบูสต์ไม่ได้"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "จุดเด่นสำคัญของ Meta Partnership Ads ที่มากไปกว่าแค่การมีครีเอเตอร์อยู่ในคลิปคืออะไร?",
+      "choices": [
+        "ระบบโฆษณาใช้สัญญาณจากทั้งบัญชีร้านค้าและบัญชีพาร์ตเนอร์ร่วมกันเพื่อช่วยจัดอันดับและหาผู้ซื้อได้ดีขึ้น",
+        "ไม่ต้องจ่ายค่าโฆษณาให้ Meta เลย",
+        "ยิงได้เฉพาะบัญชีที่มีผู้ติดตามเกิน 1 ล้านคนเท่านั้น",
+        "ครีเอเตอร์ต้องให้รหัสผ่าน Instagram กับร้านค้า"
+      ],
+      "answer": 0,
+      "explain": "Meta ระบุว่า Partnership Ads ใช้ signals จากทั้งสองบัญชีร่วมกัน และแสดงชื่อพาร์ตเนอร์ที่หัวโฆษณาโดยไม่ต้องขอรหัสผ่าน"
+    },
+    {
+      "q": "ถ้าครีเอเตอร์อยากอนุญาตให้ร้านยิงแอดเฉพาะคลิป Reels แค่ 1 คลิป แบบปลอดภัยที่สุด ควรใช้วิธีไหน?",
+      "choices": [
+        "ให้ Content-level permission โดยส่ง Ad Code ของโพสต์นั้นให้ร้าน",
+        "ให้รหัสผ่านบัญชี Instagram กับร้าน",
+        "โอนบัญชี Instagram ให้ร้านเป็นเจ้าของ",
+        "ตั้งบัญชีเป็นส่วนตัว (Private)"
+      ],
+      "answer": 0,
+      "explain": "Content-level permission ด้วย Ad Code อนุญาตให้ร้านบูสต์เฉพาะโพสต์ชิ้นนั้นโดยไม่กระทบสิทธิ์ระดับบัญชี"
+    },
+    {
+      "q": "ตามเอกสาร Meta Business Help Center ตำแหน่งแสดงผลใหม่ที่รองรับ Partnership Ads ตั้งแต่เดือนกันยายน 2026 คืออะไร?",
+      "choices": [
+        "WhatsApp Status",
+        "YouTube Shorts",
+        "Google Search",
+        "TikTok Shop"
+      ],
+      "answer": 0,
+      "explain": "Meta ระบุในหน้า About partnership ads ว่าเริ่มสร้าง Partnership Ads ในตำแหน่ง WhatsApp Status ได้ตั้งแต่ ก.ย. 2026"
+    }
+  ]
+}
