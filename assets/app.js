@@ -60,6 +60,10 @@ function indexText(l) {
   return stripTags(parts.join(' \n ')).toLowerCase();
 }
 const catColor = name => (manifest.categories.find(c => c.name === name) || {}).color || '#818cf8';
+// defensive fallbacks: a lesson missing icon/accentColor (e.g. 89–97 before the 2026-12-18 fix) must never render the text "undefined"
+const catIcon = name => (manifest.categories.find(c => c.name === name) || {}).icon || '📚';
+const lIcon = m => m.icon || catIcon(m.category);
+const lColor = m => m.accentColor || catColor(m.category);
 
 /* ---------- router ---------- */
 function route() {
@@ -162,9 +166,9 @@ function drawGrid() {
 }
 function cardHtml(m, i, q = '') {
   const read = readMap(); const qz = quizMap()[m.id]; const l = lessons.get(m.slug); const hits = q && l ? snippets(l, q) : [];
-  return '<a class="lcard reveal" href="#/lesson/' + encodeURIComponent(m.slug) + '" style="--c:' + m.accentColor + ';transition-delay:' + (i * 60) + 'ms">' +
+  return '<a class="lcard reveal" href="#/lesson/' + encodeURIComponent(m.slug) + '" style="--c:' + lColor(m) + ';transition-delay:' + (i * 60) + 'ms">' +
     (read[m.id] ? '<span class="done-tag">✓ อ่านแล้ว</span>' : '') +
-    '<span class="icon">' + m.icon + '</span><span class="badge">' + esc(m.category) + '</span>' +
+    '<span class="icon">' + lIcon(m) + '</span><span class="badge">' + esc(m.category) + '</span>' +
     '<h3>' + highlight(m.title, q) + '</h3><p>' + highlight(m.subtitle, q) + '</p>' +
     (hits.length ? '<div class="hits">' + hits.map(h => '<div class="hit">' + highlight(h, q) + '</div>').join('') + '</div>' : '') +
     '<div class="row"><span>⏱ ' + m.readTime + ' นาที</span><span>📅 ' + thaiDate(m.date) + '</span>' + (m.day ? '<span>Day ' + m.day + '</span>' : '<span>คู่มือหลัก</span>') + (qz ? '<span>🏆 ' + qz.best + '/' + qz.total + '</span>' : '') + '</div></a>';
@@ -210,8 +214,8 @@ function renderLesson(l, anchor) {
   markActivity();
   const read = readMap(); const isRead = !!read[l.id];
   const secs = l.sections || [];
-  const html = '<div class="view"><article class="lesson" style="--c:' + l.accentColor + '">' +
-    '<header class="lhead"><a class="back" href="#/">← กลับหน้าคลังความรู้</a><span class="icon">' + l.icon + '</span>' +
+  const html = '<div class="view"><article class="lesson" style="--c:' + lColor(l) + '">' +
+    '<header class="lhead"><a class="back" href="#/">← กลับหน้าคลังความรู้</a><span class="icon">' + lIcon(l) + '</span>' +
     '<span class="badge">' + esc(l.category) + '</span><h1>' + esc(l.title) + '</h1><p class="sub">' + esc(l.subtitle) + '</p>' +
     '<div class="meta"><span>⏱ อ่าน ~' + l.readTime + ' นาที</span><span>🎯 ระดับ ' + esc(l.level || 'มือใหม่') + '</span><span>📅 ' + thaiDate(l.date) + '</span><span>📚 ' + secs.length + ' หัวข้อ · ' + (l.glossary || []).length + ' คำศัพท์ · ' + (l.quiz || []).length + ' ควิซ</span></div>' +
     '<div class="actions"><button class="btn primary" id="readBtn">' + (isRead ? '✓ อ่านจบแล้ว' : '☐ Mark as Read') + '</button><a class="btn" href="#/lesson/' + l.slug + '/glossary" data-jump="glossary">🃏 แฟลชการ์ด</a><a class="btn" href="#/lesson/' + l.slug + '/quiz" data-jump="quiz">🧩 ควิซ</a></div></header>' +
@@ -269,7 +273,7 @@ function quiz(l) {
 }
 function nextUp(l) {
   const others = manifest.lessons.filter(m => m.slug !== l.slug).slice(0, 3); if (!others.length) return '';
-  return '<section class="sec"><h2>📚 อ่านต่อ</h2><div class="next-wrap">' + others.map(m => '<a class="lcard" href="#/lesson/' + m.slug + '" style="--c:' + m.accentColor + '"><span class="icon">' + m.icon + '</span><span class="badge">' + esc(m.category) + '</span><h3>' + esc(m.title) + '</h3><div class="row"><span>⏱ ' + m.readTime + ' นาที</span></div></a>').join('') + '</div></section>';
+  return '<section class="sec"><h2>📚 อ่านต่อ</h2><div class="next-wrap">' + others.map(m => '<a class="lcard" href="#/lesson/' + m.slug + '" style="--c:' + lColor(m) + '"><span class="icon">' + lIcon(m) + '</span><span class="badge">' + esc(m.category) + '</span><h3>' + esc(m.title) + '</h3><div class="row"><span>⏱ ' + m.readTime + ' นาที</span></div></a>').join('') + '</div></section>';
 }
 function jump(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function setProgress(p) { $('#progress span').style.width = (p * 100).toFixed(2) + '%'; }
