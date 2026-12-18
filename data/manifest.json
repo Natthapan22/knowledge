@@ -2343,7 +2343,71 @@
       "accentColor": "#fbbf24",
       "icon": "🚀",
       "day": 6
+    },
+    {
+      "id": "109-qwen-code-agent-skills",
+      "slug": "qwen-code-agent-skills",
+      "file": "data/lessons/109-qwen-code-agent-skills.json",
+      "title": "Qwen Code มือใหม่: AI เขียนโค้ดใน Terminal จาก Alibaba ที่รองรับ Agent Skills และเรียกใช้ด้วย /คำสั่ง",
+      "subtitle": "สรุปสั้นๆ: รู้จัก Qwen Code เอเจนต์เขียนโค้ดแบบโอเพนซอร์สที่ทำงานใน Terminal จากทีม Qwen ของ Alibaba (จีน) และวิธีใช้ Skills แบบ SKILL.md ที่เก็บใน ~/.qwen/skills หรือ .qwen/skills",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Qwen Code",
+        "Alibaba",
+        "Agent Skills",
+        "AI Coding",
+        "จีน"
+      ],
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "day": 6
+    },
+    {
+      "id": "110-trae-skills-solo-mode",
+      "slug": "trae-skills-solo-mode",
+      "file": "data/lessons/110-trae-skills-solo-mode.json",
+      "title": "TRAE Skills + SOLO Mode มือใหม่: AI IDE จาก ByteDance ที่โหลด Skill เมื่อจำเป็น และให้ AI วางแผนทำงานทั้งโปรเจกต์",
+      "subtitle": "สรุปสั้นๆ: รู้จัก Skills ใน TRAE (AI IDE จาก ByteDance เจ้าของ TikTok) ที่ใช้ไฟล์ SKILL.md และโหลดเฉพาะตอนเกี่ยวข้อง ช่วยประหยัด token ต่างจาก Rules ที่โหลดทั้งหมด พร้อมภาพรวม SOLO Mode ที่ให้ AI วางแผนและลงมือพัฒนาทั้งงาน",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "TRAE",
+        "ByteDance",
+        "Agent Skills",
+        "SOLO Mode",
+        "จีน"
+      ],
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "day": 6
+    },
+    {
+      "id": "111-agent-skills-open-standard-cn-us",
+      "slug": "agent-skills-open-standard-cn-us",
+      "file": "data/lessons/111-agent-skills-open-standard-cn-us.json",
+      "title": "Agent Skills มาตรฐานกลาง + ชุด Skill ดังจากจีนและอเมริกา: เลือกใช้ยังไงให้ได้งานโดยไม่เปลือง Token",
+      "subtitle": "สรุปสั้นๆ: Agent Skills เป็นรูปแบบเปิดที่ Anthropic เริ่มและเปิดเป็นมาตรฐาน ตอนนี้เครื่องมือ AI ทั้งฝั่งอเมริกาและจีนรองรับ บทนี้สอนวิธีเลือกชุด Skill จาก repo ดังอย่าง anthropics/skills, vercel-labs/agent-skills, MiniMax-AI/skills และ bytedance/deer-flow โดยไม่โหลดทุกอย่างจนเปลือง token",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 5,
+      "date": "2026-12-18",
+      "tags": [
+        "Agent Skills",
+        "SKILL.md",
+        "MiniMax",
+        "DeerFlow",
+        "Vercel",
+        "Anthropic"
+      ],
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "day": 6
     }
   ],
-  "updatedAt": "2026-12-18T03:50:06.470Z"
+  "updatedAt": "2026-12-18T08:36:17.740Z"
 }
