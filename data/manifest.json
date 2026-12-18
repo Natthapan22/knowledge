@@ -2472,6 +2472,72 @@
       "accentColor": "#f472b6",
       "icon": "📣",
       "day": 6
+    },
+    {
+      "id": "115-ragflow-v1-agentic-context-engine",
+      "slug": "ragflow-v1-agentic-context-engine",
+      "file": "data/lessons/115-ragflow-v1-agentic-context-engine.json",
+      "title": "RAGFlow 1.0 มือใหม่: ระบบ RAG + Agentic Context โอเพนซอร์สจากจีน แปลงเอกสารบริษัทเป็นสมอง AI",
+      "subtitle": "สรุปสั้นๆ: RAGFlow คือระบบโอเพนซอร์สจากทีม InfiniFlow (จีน, Apache 2.0, 96k+ ดาวบน GitHub) ที่ออกเวอร์ชัน 1.0.0 ปลายปี 2026 อ่านไฟล์เอกสารซับซ้อน (PDF, ตาราง, สแกน, Sitemap เว็บ) แล้วแปลงเป็นฐานความรู้พร้อมให้ AI Agent ค้นหลายขั้นตอนและตอบแบบมีหลักฐานอ้างอิงจริง",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "RAGFlow",
+        "China AI",
+        "RAG",
+        "AI Agent",
+        "Open Source",
+        "Knowledge Base"
+      ],
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "day": 6
+    },
+    {
+      "id": "116-bytedance-seedream-55-ai-image-ads",
+      "slug": "bytedance-seedream-55-ai-image-ads",
+      "file": "data/lessons/116-bytedance-seedream-55-ai-image-ads.json",
+      "title": "ByteDance Seedream 5.5 มือใหม่: แก้รูป AI ต่อเนื่อง 100 รอบไม่เพี้ยน + เจนพื้นใส RGBA ไม่ต้องไดคัท",
+      "subtitle": "สรุปสั้นๆ: Seedream 5.5 คือโมเดลสร้างและแก้รูป AI รุ่นใหม่จากทีม ByteDance Seed (เปิดตัว พ.ย. 2026) ที่แก้ 3 จุดเจ็บใหญ่ของคนทำกราฟิก: แก้รูปซ้ำได้ถึง 100 รอบโดยส่วนอื่นไม่เพี้ยน, เจนภาพพื้นหลังโปร่งใส (Native RGBA) ตรงๆ ไม่ต้องไดคัท และเรนเดอร์ตัวอักษรเล็กๆ กับแสงเงาได้สมจริงขึ้นมาก",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Seedream 5.5",
+        "ByteDance",
+        "China AI",
+        "AI Image",
+        "Graphic Design",
+        "RGBA"
+      ],
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "day": 6
+    },
+    {
+      "id": "117-meta-capi-business-messaging-api",
+      "slug": "meta-capi-business-messaging-api",
+      "file": "data/lessons/117-meta-capi-business-messaging-api.json",
+      "title": "Meta Conversions API for Business Messaging มือใหม่: ส่งยอดปิดการขายจากแชต Messenger/WhatsApp กลับเข้าแอด",
+      "subtitle": "สรุปสั้นๆ: ร้านค้าไทยส่วนใหญ่ปิดการขายในแชต แต่ถ้าไม่ส่งสัญญาณยอดซื้อกลับไปให้ Meta ระบบยิงแอดจะรู้แค่ว่าใคร 'ทักแชต' ไม่รู้ว่าใคร 'โอนจริง' — Meta Conversions API for Business Messaging (Graph API v27.0) คือ API ทางการที่ให้เซิร์ฟเวอร์ร้านส่งอีเวนต์ Purchase จากแชต Messenger/WhatsApp/IG กลับเข้า Events Manager อัตโนมัติ",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Meta CAPI",
+        "Business Messaging",
+        "Messenger API",
+        "WhatsApp Cloud API",
+        "Graph API",
+        "Ads Tracking"
+      ],
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "day": 6
     }
   ],
   "updatedAt": "2026-12-18"
