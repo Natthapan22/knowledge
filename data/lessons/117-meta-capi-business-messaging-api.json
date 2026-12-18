@@ -1,0 +1,255 @@
+{
+  "id": "117-meta-capi-business-messaging-api",
+  "slug": "meta-capi-business-messaging-api",
+  "title": "Meta Conversions API for Business Messaging มือใหม่: ส่งยอดปิดการขายจากแชต Messenger/WhatsApp กลับเข้าแอด",
+  "subtitle": "สรุปสั้นๆ: ร้านค้าไทยส่วนใหญ่ปิดการขายในแชต แต่ถ้าไม่ส่งสัญญาณยอดซื้อกลับไปให้ Meta ระบบยิงแอดจะรู้แค่ว่าใคร 'ทักแชต' ไม่รู้ว่าใคร 'โอนจริง' — Meta Conversions API for Business Messaging (Graph API v27.0) คือ API ทางการที่ให้เซิร์ฟเวอร์ร้านส่งอีเวนต์ Purchase จากแชต Messenger/WhatsApp/IG กลับเข้า Events Manager อัตโนมัติ",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "day": 6,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Meta CAPI",
+    "Business Messaging",
+    "Messenger API",
+    "WhatsApp Cloud API",
+    "Graph API",
+    "Ads Tracking"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: ทำไมร้านที่ขายในแชตต้องเชื่อม Business Messaging CAPI",
+      "summary": "เข้าใจปัญหาแอดทักเยอะแต่ไม่ซื้อ และบทบาทของ Conversions API สำหรับแชตธุรกิจ",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "ร้านค้าออนไลน์และร้านเติมเกมในไทยจำนวนมากยิงแอดแบบทักแชต (Click to Messenger / Instagram / WhatsApp) แต่พอแอดมินปิดการขายและลูกค้าโอนเงินในแชต ระบบ Meta Ads กลับมองไม่เห็นว่าลูกค้าคนไหนซื้อจริงและยอดกี่บาท",
+            "ผลคืออัลกอริทึมของ Meta จะไปหาแต่ 'คนชอบทักถามเฉยๆ' แทนที่จะไปหา 'คนพร้อมโอน' — Meta Conversions API for Business Messaging จึงถูกออกแบบมาให้เซิร์ฟเวอร์ของร้าน (หรือระบบแชตหลังบ้าน) ส่งอีเวนต์อย่าง Purchase พร้อมมูลค่าและสกุลเงินกลับเข้า Meta ได้โดยตรง",
+            "ในเอกสารทางการล่าสุดของ Meta (Graph API v27.0) ยังอัปเดตเกณฑ์ Marketing API Access Tier ใหม่ด้วย: เปลี่ยนชื่อ Standard Access เป็น Limited Access และ Advanced Access เป็น Full Access พร้อมลดเกณฑ์การยื่นขอ Full Access ลงจาก 1,500 เหลือ 500 Marketing API calls ใน 15 วัน (ซึ่งช่วยให้ทีมพัฒนาขนาดเล็กผ่านเกณฑ์ได้ง่ายขึ้นในปี 2027)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "การยิงแอดทักแชตโดยไม่ส่ง CAPI เหมือนจ้างเซลส์ไปยืนแจกใบปลิวหน้าห้างแล้วให้โบนัสตาม 'จำนวนคนเดินเข้าร้าน' เซลส์ก็จะเรียกทุกคนเข้ามาถามเล่นๆ แต่การเชื่อม Business Messaging CAPI คือการรายงานกลับไปให้เซลส์รู้ว่า 'คนไหนจ่ายเงินที่แคชเชียร์จริงๆ' เซลส์จะได้ไปตามหาคนแบบนั้นมาเพิ่ม"
+        }
+      ]
+    },
+    {
+      "id": "integration-steps",
+      "heading": "4 ขั้นตอนเชื่อม API ส่งยอดซื้อจากแชต Messenger (Graph API v27.0)",
+      "summary": "สรุปลำดับการทำงานจากคู่มือ Onboarding ทางการของ Meta Developers",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เตรียมสิทธิ์และ Access Token",
+              "detail": "สร้าง Facebook Developer App และขอสิทธิ์ page_events (สำหรับ Messenger) หรือ whatsapp_business_manage_events (สำหรับ WhatsApp Cloud API) พร้อมผ่านสิทธิ์ Marketing API Access Tier แล้วเก็บ Access Token จาก Facebook Login for Business"
+            },
+            {
+              "title": "2. สร้างหรือดึง dataset_id ของเพจ",
+              "detail": "ยิง POST ไปที่ https://graph.facebook.com/v27.0/{PAGE_ID}/dataset?access_token={TOKEN} ระบบจะคืนค่า dataset_id กลับมา (ถ้าเพจมีอยู่แล้วจะได้ ID เดิม) ซึ่ง Dataset นี้จะเป็นกล่องรวมอีเวนต์ทั้งหมดของธุรกิจใน Events Manager"
+            },
+            {
+              "title": "3. เก็บรหัสลูกค้าจาก Messages Webhook",
+              "detail": "เมื่อลูกค้าทักแชตเข้ามาจากแอด ให้ระบบหลังบ้านเก็บรหัสประจำตัวลูกค้าไว้: สำหรับ Messenger คือ Page-Scoped ID (PSID) ส่วน WhatsApp Cloud API คือ ctwa_clid ที่มากับ Webhook"
+            },
+            {
+              "title": "4. ยิงอีเวนต์ Purchase กลับแบบ Real-time เมื่อลูกค้าโอนจริง",
+              "detail": "พอลูกค้าชำระเงินเสร็จ ให้เซิร์ฟเวอร์ยิง POST ไปที่ https://graph.facebook.com/v27.0/{DATASET_ID}/events โดยระบุ action_source เป็น 'business_messaging', messaging_channel เป็น 'messenger' (หรือ 'whatsapp'), user_data ที่มี page_id + page_scoped_user_id และ custom_data (currency, value) จากนั้นตรวจดูผลใน Events Manager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "messenger-vs-whatsapp",
+      "heading": "เทียบจุดต่าง: Messenger vs WhatsApp Cloud API",
+      "summary": "รู้ก่อนเขียนโค้ดว่าแต่ละช่องทางใช้สิทธิ์และตัวแปรไหน",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "รายการ",
+            "Click to Messenger",
+            "Click to WhatsApp"
+          ],
+          "rows": [
+            [
+              "สิทธิ์หลักที่ต้องขอ",
+              "page_events (ถ้ามี pages_messaging ขั้นสูงอยู่แล้วมักอนุมัติอัตโนมัติ)",
+              "whatsapp_business_management + whatsapp_business_manage_events"
+            ],
+            [
+              "รหัสอ้างอิงลูกค้าจาก Webhook",
+              "page_id + page_scoped_user_id (PSID)",
+              "ctwa_clid (จาก WhatsApp Cloud API Webhook)"
+            ],
+            [
+              "action_source ใน Payload",
+              "business_messaging",
+              "business_messaging"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง Dataset ซ่อนไม่โชว์ใน Events Manager",
+          "text": "Meta เตือนไว้ในคู่มือว่าหากเพจผูกอยู่กับ Business Account ต้องมีสิทธิ์ business_management ด้วย Dataset ถึงจะแสดงขึ้นมาใน Business Account ของผู้ลงโฆษณา และฝั่ง WhatsApp ระบบ On-Premises API หมดอายุไปแล้วตั้งแต่ ต.ค. 2025 จึงต้องใช้ Cloud API เท่านั้น"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027 (ทำเงิน + รับงาน Dev + ร้านเติมเกม)",
+      "summary": "โอกาสทำเงินสำหรับนักพัฒนา Full-stack และเจ้าของร้านที่ขายผ่านแชต",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "เชื่อมหลังบ้านร้านเติมเกมให้ยิง Purchase อัตโนมัติ: ทันทีที่ออเดอร์จากแชต Messenger ถูกตรวจสลิปผ่านหรือเติมเกมสำเร็จ ให้ Backend ยิงเข้า CAPI พร้อมมูลค่าเงินบาท (THB) เพื่อให้แอด Facebook วิ่งหาคนเติมเกมจริง",
+            "รับงานวางระบบ CAPI ให้ร้านค้าไทย (Freelance / Agency): ร้านค้าจำนวนมากใช้ระบบแชตหรือหลังบ้านของตัวเองแต่ยังวัดยอดซื้อจากแชตไม่ได้ การรับเชื่อม Business Messaging CAPI + Events Manager เป็นงานเทคนิคที่ลูกค้าเห็นผลตอบแทนค่าแอดชัดเจน",
+            "สร้างฟีเจอร์เสริมใน SaaS / ระบบแชตบอท: หากทำระบบจัดการออเดอร์หรือบอทช่วยขาย การเพิ่มปุ่ม 'ส่งยอดปิดการขายเข้า Meta Ads อัตโนมัติ' ช่วยอัปราคาแพ็กเกจรายเดือนได้ทันที"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่มือใหม่มักสงสัยเกี่ยวกับ Meta Business Messaging CAPI",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ต่างจาก Meta Conversions API สำหรับเว็บไซต์ยังไง?",
+              "text": "หลักการส่งจากเซิร์ฟเวอร์เหมือนกัน แต่สำหรับแชตธุรกิจจะใช้ action_source เป็น 'business_messaging' และจับคู่ลูกค้าด้วย PSID (Messenger) หรือ ctwa_clid (WhatsApp) แทนคุกกี้เบราว์เซอร์"
+            },
+            {
+              "title": "PSID (Page-Scoped ID) เอามาจากไหน?",
+              "text": "ได้มาจาก Messages Webhook ตอนที่ลูกค้าทักแชตเข้ามาหาเพจ และเป็น ID เดียวกับที่ใช้รับ-ส่งข้อความผ่าน Messenger API"
+            },
+            {
+              "title": "ต้องส่งอีเวนต์ตอนไหนถึงจะดีที่สุด?",
+              "text": "คู่มือ Meta แนะนำให้ส่งแบบ Real-time ทันทีที่เกิดเหตุการณ์จริงระหว่างรันแคมเปญ เช่น ทันทีที่ลูกค้าโอนเงินสำเร็จหรือปิดออเดอร์"
+            },
+            {
+              "title": "ต้องมีสิทธิ์ Marketing API Access Tier ด้วยไหม?",
+              "text": "ต้องมี โดย Meta อัปเดตชื่อระดับเป็น Limited Access และ Full Access และลดเกณฑ์ยื่นขอ Full Access ลงเหลือ 500 API calls ใน 15 วัน"
+            },
+            {
+              "title": "จะรู้ได้ยังไงว่าเซิร์ฟเวอร์ยิงข้อมูลเข้า Meta สำเร็จแล้ว?",
+              "text": "เข้าไปตรวจที่ Meta Events Manager แล้วเลือก Dataset ID ของเพจนั้น จะเห็นอีเวนต์ Purchase และยอดที่ส่งเข้าไปแสดงขึ้นมา"
+            },
+            {
+              "title": "ใช้กับสกุลเงินบาท (THB) ได้ไหม?",
+              "text": "ได้ ในฟิลด์ custom_data สามารถส่ง currency เป็น 'THB' พร้อม value เป็นยอดซื้อจริงได้เลย"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนเริ่มต้นวางระบบส่งยอดปิดการขายจากแชต",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดอ่านคู่มือ Onboarding ทางการที่ https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging และเช็กสิทธิ์ page_events ใน Facebook Developer App ของคุณ",
+            "ตรวจสอบว่าระบบหลังบ้านหรือ Webhook ของร้านเก็บค่า PSID (Messenger) ผูกไว้กับออเดอร์ของลูกค้าแล้วหรือยัง",
+            "ทดสอบสร้าง dataset_id ผ่าน Graph API v27.0 แล้วลองยิงอีเวนต์ทดสอบ 1 รายการเพื่อเช็กว่าข้อมูลขึ้นใน Meta Events Manager ถูกต้อง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการจาก Meta for Developers",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging",
+            "https://developers.facebook.com/documentation/ads-commerce/conversions-api"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Business Messaging CAPI คืออะไร?",
+      "simpleThai": "API ของ Meta ที่ให้เซิร์ฟเวอร์ร้านค้าส่งข้อมูลการปิดการขายจากแชต Messenger, Instagram หรือ WhatsApp กลับเข้า Meta Ads โดยตรง",
+      "example": "ตัวอย่าง: ลูกค้าโอนซื้อแพ็กเกมในแชตเพจ แล้วระบบหลังบ้านยิงยอด Purchase กลับไปบอก Meta ทันที"
+    },
+    {
+      "term": "PSID (Page-Scoped ID) คืออะไร?",
+      "simpleThai": "รหัสประจำตัวผู้ใช้ Facebook ที่ผูกเฉพาะกับเพจนั้นๆ ได้จาก Messages Webhook ใช้จับคู่ว่าแชตไหนคือคนที่คลิกแอดเข้ามา",
+      "example": "ตัวอย่าง: เก็บ PSID ลงฐานข้อมูลตอนลูกค้าทัก เพื่อแนบส่งตอนลูกค้าโอนเงินสำเร็จ"
+    },
+    {
+      "term": "dataset_id คืออะไร?",
+      "simpleThai": "รหัสกล่องรวมข้อมูลอีเวนต์ของธุรกิจบน Meta Events Manager ที่ใช้รับสัญญาณจากเว็บ แอป หน้าร้าน หรือแชตในที่เดียว",
+      "example": "ตัวอย่าง: ยิง POST ขอ dataset_id ของเพจแล้วเอาไปใส่ใน URL สำหรับส่งอีเวนต์ /events"
+    },
+    {
+      "term": "action_source: business_messaging คืออะไร?",
+      "simpleThai": "ค่าใน JSON Payload ที่บอก Meta ว่าอีเวนต์การซื้อนี้เกิดขึ้นภายในห้องแชตธุรกิจ ไม่ใช่บนหน้าเว็บไซต์",
+      "example": "ตัวอย่าง: ใส่ \"action_source\": \"business_messaging\" คู่กับ \"messaging_channel\": \"messenger\""
+    },
+    {
+      "term": "ctwa_clid คืออะไร?",
+      "simpleThai": "รหัสคลิกจากแอด Click to WhatsApp ที่ส่งมากับ WhatsApp Cloud API Webhook เพื่อใช้อ้างอิงตอนส่งยอดซื้อกลับเข้า Meta",
+      "example": "ตัวอย่าง: บันทึก ctwa_clid ของลูกค้าที่ทักมาจากแอด WhatsApp เพื่อส่งคู่กับอีเวนต์ Purchase"
+    },
+    {
+      "term": "Marketing API Access Tier คืออะไร?",
+      "simpleThai": "ระดับสิทธิ์ใช้งาน Marketing API ของแอป Meta (อัปเดตชื่อเป็น Limited Access และ Full Access โดยลดเกณฑ์ Full Access เหลือ 500 calls/15 วัน)",
+      "example": "ตัวอย่าง: ทีมพัฒนายิง API ทดสอบและใช้งานจริงครบ 500 ครั้งใน 15 วัน (error ต่ำกว่า 10%) เพื่อขอปลดล็อก Full Access"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ใน Payload ของ Meta Conversions API for Business Messaging สำหรับ Messenger ต้องระบุค่า action_source เป็นอะไร?",
+      "choices": [
+        "website",
+        "business_messaging",
+        "physical_store",
+        "app"
+      ],
+      "answer": 1,
+      "explain": "เอกสารทางการของ Meta ระบุให้ใช้ action_source เป็น 'business_messaging' คู่กับ messaging_channel เช่น 'messenger'"
+    },
+    {
+      "q": "ข้อมูลสำคัญจาก Messages Webhook ที่ใช้ระบุตัวตนลูกค้า Messenger เพื่อส่งอีเวนต์กลับเข้า Meta คืออะไร?",
+      "choices": [
+        "อีเมลส่วนตัวของแอดมินเพจ",
+        "Page-Scoped ID (PSID) คู่กับ page_id",
+        "รหัสผ่าน Facebook ของลูกค้า",
+        "ชื่อ Wi-Fi ของลูกค้า"
+      ],
+      "answer": 1,
+      "explain": "ระบบใช้ page_id และ page_scoped_user_id (PSID) ที่ได้จาก Messages Webhook เพื่อจับคู่ยอดซื้อกับบทสนทนาของลูกค้า"
+    },
+    {
+      "q": "ทำไมร้านที่ปิดการขายในแชตควรส่งอีเวนต์ Purchase กลับเข้า Meta ผ่าน Business Messaging CAPI?",
+      "choices": [
+        "เพื่อปิดไม่ให้ลูกค้าทักแชตอีก",
+        "เพื่อให้ระบบโฆษณาเรียนรู้ว่าลูกค้าคนไหน 'ซื้อจริง' และปรับการนำส่งแอดไปหาคนที่มีโอกาสซื้อสูงขึ้น",
+        "เพื่อลบข้อมูลแชตเก่าทั้งหมด",
+        "เพื่อเปลี่ยนชื่อเพจอัตโนมัติ"
+      ],
+      "answer": 1,
+      "explain": "การส่งสัญญาณยอดซื้อจริงช่วยให้ Meta Ads วัดผลได้แม่นยำและ Optimize หาคนที่มีแนวโน้มจ่ายเงินจริง ไม่ใช่แค่คนทักถาม"
+    }
+  ]
+}
