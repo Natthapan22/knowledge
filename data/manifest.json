@@ -2039,6 +2039,60 @@
         "MCP",
         "Interoperability"
       ]
+    },
+    {
+      "id": "95-google-merchant-api-basics",
+      "slug": "google-merchant-api-basics",
+      "file": "data/lessons/95-google-merchant-api-basics.json",
+      "title": "Google Merchant API มือใหม่: API ตัวใหม่แทน Content API อัปเดตสินค้าและดึงยอดขาย Google Shopping อัตโนมัติ",
+      "subtitle": "สรุปสั้นๆ: Google ปิดตัว Content API for Shopping ไปแล้วเมื่อ ส.ค. 2026 และย้ายทั้งหมดมาที่ Google Merchant API ที่แยกเป็นโมดูลย่อย ส่งข้อมูลสินค้า เช็กสถานะอนุมัติ ดึงรายงาน และเชื่อม AI Agent ผ่าน MCP ได้ในตัว",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Google Merchant API",
+        "Google Shopping",
+        "E-commerce API",
+        "MCP",
+        "Merchant Center"
+      ]
+    },
+    {
+      "id": "96-meta-click-to-message-purchase-ads",
+      "slug": "meta-click-to-message-purchase-ads",
+      "file": "data/lessons/96-meta-click-to-message-purchase-ads.json",
+      "title": "Meta Click-to-Message Ads มือใหม่: ยิงแอดทักแชต Messenger/IG/WhatsApp พร้อมจูนให้ได้ \"ยอดซื้อจริง\"",
+      "subtitle": "สรุปสั้นๆ: Click-to-Message Ads คือแอดที่กดแล้วเด้งเข้าแชตคุยกับร้านทันที จุดสำคัญคืออย่าจูนแค่ 'คนทักแชต' แต่ให้ส่งข้อมูลออเดอร์ครบ 5 ครั้งใน 30 วัน เพื่อปลดล็อกโหมดจูนหา 'คนที่จะซื้อจริงในแชต'",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Meta Ads",
+        "Click-to-Message",
+        "Messenger Ads",
+        "Facebook Ads",
+        "Chat Commerce"
+      ]
+    },
+    {
+      "id": "97-ideogram-46-30-ad-graphics",
+      "slug": "ideogram-46-30-ad-graphics",
+      "file": "data/lessons/97-ideogram-46-30-ad-graphics.json",
+      "title": "Ideogram 4.6 และ 3.0 มือใหม่: เจนรูปโฆษณา แบนเนอร์ และไฟล์พื้นหลังใสให้คุมสไตล์แบรนด์ได้",
+      "subtitle": "สรุปสั้นๆ: Ideogram ไม่ได้มีแค่รุ่นเดียว — ณ ปลายปี 2026 รุ่น 4.6 เก่งเรื่องรูป 4K แก้ภาพจากรูปอ้างอิงและทำพื้นหลังใส, รุ่น 4.0 เก่งแบนเนอร์แนวกว้าง 3:1, ส่วนรุ่น 3.0 คือรุ่นเดียวที่ล็อก Style Reference และชุดสีแบรนด์ได้",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Ideogram",
+        "AI Graphic Design",
+        "Ad Creative",
+        "Transparent PNG",
+        "Branding"
+      ]
     }
   ],
   "updatedAt": "2026-12-18"
