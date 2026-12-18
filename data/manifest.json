@@ -2407,7 +2407,72 @@
       "accentColor": "#a78bfa",
       "icon": "🤖",
       "day": 6
+    },
+    {
+      "id": "112-dify-v121-a2a-mcp-workflows",
+      "slug": "dify-v121-a2a-mcp-workflows",
+      "file": "data/lessons/112-dify-v121-a2a-mcp-workflows.json",
+      "title": "Dify 1.21 มือใหม่: สร้าง AI Agent & Workflow แบบลากวางจากทีมจีน เชื่อม MCP และ A2A ทำงานกับทีมในปี 2027",
+      "subtitle": "สรุปสั้นๆ: Dify คือแพลตฟอร์มสร้าง AI Agent และ Workflow แบบโอเพนซอร์สจากทีม LangGenius (จีน) ที่อัปเดต v1.21.0 ปลายปี 2026 ให้เชื่อม External Agent ผ่านมาตรฐาน A2A 1.0, เปิด Dify MCP Server และแก้ผังงานพร้อมกันทั้งทีมแบบเรียลไทม์ได้",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Dify",
+        "AI Workflow",
+        "A2A",
+        "MCP",
+        "Open Source",
+        "จีน"
+      ],
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "day": 6
+    },
+    {
+      "id": "113-kling-45-preview-ai-video-ads",
+      "slug": "kling-45-preview-ai-video-ads",
+      "file": "data/lessons/113-kling-45-preview-ai-video-ads.json",
+      "title": "Kling 4.5 Preview มือใหม่: สร้างคลิป AI ยาวสูงสุด 45 วินาที รองรับเสียงภาษาไทยและ Draft 480p จาก Kuaishou",
+      "subtitle": "สรุปสั้นๆ: Kuaishou (จีน) เปิดตัว Kling 4.5 Preview เมื่อกลางเดือน ธ.ค. 2026 จุดเด่นคือเจนคลิปยาวได้ถึง 45 วินาทีในครั้งเดียว มีเสียงและปากขยับตรงคำพูดรองรับ 18 ภาษารวมภาษาไทย แถมมีโหมด Draft 480p ให้เทสต์ไอเดียก่อนเรนเดอร์ 1080p",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Kling AI",
+        "Kuaishou",
+        "AI Video",
+        "Short Video",
+        "จีน"
+      ],
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "day": 6
+    },
+    {
+      "id": "114-google-ai-search-geo-seo-2027",
+      "slug": "google-ai-search-geo-seo-2027",
+      "file": "data/lessons/114-google-ai-search-geo-seo-2027.json",
+      "title": "ทำเว็บติด AI Search ปี 2027 (AI Overviews & AI Mode): คู่มือทางการจาก Google สำหรับ SEO / GEO",
+      "subtitle": "สรุปสั้นๆ: คนค้นหาผ่าน AI Overviews และ AI Mode บน Google มากขึ้นเรื่อยๆ คู่มือทางการของ Google ยืนยันว่าพื้นฐาน SEO ยังสำคัญเหมือนเดิม เพราะ AI ดึงข้อมูลจากระบบจัดอันดับหลักผ่าน RAG และ Query Fan-out — เว็บที่ชนะปี 2027 คือเว็บที่มีข้อมูลจริงจากประสบการณ์ตรง ไม่ใช่บทความโหลๆ",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "SEO",
+        "GEO",
+        "AI Overviews",
+        "AI Mode",
+        "Google Search",
+        "Content Marketing"
+      ],
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "day": 6
     }
   ],
-  "updatedAt": "2026-12-18T08:36:17.740Z"
+  "updatedAt": "2026-12-18"
 }
