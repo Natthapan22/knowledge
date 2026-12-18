@@ -2538,7 +2538,73 @@
       "accentColor": "#2dd4bf",
       "icon": "🔌",
       "day": 6
+    },
+    {
+      "id": "118-coze-studio-open-source-ai-agent",
+      "slug": "coze-studio-open-source-ai-agent",
+      "file": "data/lessons/118-coze-studio-open-source-ai-agent.json",
+      "title": "Coze Studio Open Source มือใหม่: สร้าง AI Agent & Workflow แบบลากวางจาก ByteDance รันฟรีบนเครื่องเอง (Apache 2.0)",
+      "subtitle": "สรุปสั้นๆ: ByteDance เปิดซอร์สโค้ด Coze Studio แบบ Apache 2.0 ให้ทุกคนรันแพลตฟอร์มสร้าง AI Agent, Workflow และ RAG แบบลากวางบนเซิร์ฟเวอร์ตัวเองได้ฟรี เหมาะมากสำหรับนักพัฒนาและร้านค้าออนไลน์ที่ไม่อยากติดล็อกค่าเช่ารายเดือนในปี 2027",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "tags": [
+        "Coze Studio",
+        "ByteDance",
+        "Open Source",
+        "AI Agent",
+        "Workflow",
+        "Apache 2.0"
+      ],
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "day": 7
+    },
+    {
+      "id": "119-bytedance-seedance-26-ai-video-ads",
+      "slug": "bytedance-seedance-26-ai-video-ads",
+      "file": "data/lessons/119-bytedance-seedance-26-ai-video-ads.json",
+      "title": "ByteDance Seedance 2.6 มือใหม่: เจนคลิป AI 30 วิพร้อมเสียง 4K + ใส่รูป/คลิปอ้างอิงสูงสุด 50 ไฟล์ และต่อคลิปได้",
+      "subtitle": "สรุปสั้นๆ: ByteDance เปิดตัว Seedance 2.6 (ธ.ค. 2026) โมเดลสร้างวิดีโอ AI รุ่นใหม่ที่ทำคลิปยาว 4–30 วินาทีพร้อมเสียงในตัวความละเอียดสูงสุด 4K คุมหน้าตาตัวละครและมุมกล้องแม่นขึ้น ใส่ไฟล์อ้างอิงได้สูงสุด 50 ไฟล์ และเรียกผ่าน API ได้ทั้ง BytePlus ModelArk และ Vercel AI Gateway",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "tags": [
+        "Seedance 2.6",
+        "ByteDance",
+        "AI Video",
+        "Short-form Ads",
+        "Vercel AI Gateway",
+        "BytePlus"
+      ],
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "day": 7
+    },
+    {
+      "id": "120-youtube-shopping-affiliate-thailand-2027",
+      "slug": "youtube-shopping-affiliate-thailand-2027",
+      "file": "data/lessons/120-youtube-shopping-affiliate-thailand-2027.json",
+      "title": "YouTube Shopping Affiliate ไทย ปี 2027: ปักตะกร้า Shopee ในคลิป/Shorts/Live + เปิด Affiliate Boost ให้แบรนด์ยิงแอดดันยอด",
+      "subtitle": "สรุปสั้นๆ: ครีเอเตอร์ไทยสามารถปักตะกร้าสินค้า Shopee ลงในคลิปยาว YouTube, Shorts และ Live เพื่อรับค่าคอมมิชชันได้โดยตรงใน YouTube Studio และยังเปิดฟีเจอร์ Affiliate Partnerships Boost อนุญาตให้แบรนด์นำคลิปรีวิวของเราไปยิงแอดช่วยขาย โดยเรายังได้ค่าคอมเท่าเดิม",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "tags": [
+        "YouTube Shopping",
+        "Shopee Affiliate",
+        "Affiliate Boost",
+        "Thailand",
+        "Video Commerce",
+        "Side Income"
+      ],
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "day": 7
     }
   ],
-  "updatedAt": "2026-12-18"
+  "updatedAt": "2026-12-19"
 }
