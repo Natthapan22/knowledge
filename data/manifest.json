@@ -1985,7 +1985,61 @@
         "Game Topup"
       ],
       "file": "data/lessons/91-line-liff-web-app-basics.json"
+    },
+    {
+      "id": "92-runway-gen45-aleph2-video-ads",
+      "slug": "runway-gen45-aleph2-video-ads",
+      "file": "data/lessons/92-runway-gen45-aleph2-video-ads.json",
+      "title": "Runway Gen-4.5 และ Aleph 2.0 มือใหม่: สร้างคลิปโฆษณาจากรูป/ข้อความ และแก้คลิปเดิมด้วย AI",
+      "subtitle": "สรุปสั้นๆ: Runway Gen-4.5 ใช้สร้างคลิปใหม่จากข้อความหรือรูปนิ่งให้ภาพสวยสมจริง ส่วน Aleph 2.0 ใช้แก้คลิปที่ถ่ายไว้แล้วด้วยคำสั่งข้อความ เหมาะทำคลิปโฆษณาสั้นไวๆ โดยไม่ต้องถ่ายใหม่ทั้งฉาก",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Runway",
+        "Gen-4.5",
+        "Aleph 2.0",
+        "AI Video",
+        "Ad Creatives"
+      ]
+    },
+    {
+      "id": "93-meta-partnership-ads-creators",
+      "slug": "meta-partnership-ads-creators",
+      "file": "data/lessons/93-meta-partnership-ads-creators.json",
+      "title": "Meta Partnership Ads มือใหม่: ยิงแอดร่วมกับครีเอเตอร์และสตรีมเมอร์บน Facebook, IG และ WhatsApp Status",
+      "subtitle": "สรุปสั้นๆ: Partnership Ads (ชื่อใหม่ของ Branded Content Ads) คือการยิงแอดโดยโชว์ชื่อเพจร้านคู่กับชื่อครีเอเตอร์ หรือยิงจากโพสต์ของครีเอเตอร์โดยตรง ให้ระบบดึงสัญญาณจากทั้งสองบัญชีช่วยหาคนซื้อ",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Meta Ads",
+        "Partnership Ads",
+        "Creator Marketing",
+        "Facebook Ads",
+        "Instagram Ads"
+      ]
+    },
+    {
+      "id": "94-a2a-agent2agent-protocol-basics",
+      "slug": "a2a-agent2agent-protocol-basics",
+      "file": "data/lessons/94-a2a-agent2agent-protocol-basics.json",
+      "title": "A2A (Agent2Agent) Protocol มือใหม่: มาตรฐานกลางให้ AI Agent คุยและส่งงานข้ามค่ายกันได้",
+      "subtitle": "สรุปสั้นๆ: ถ้า MCP คือสายเสียบให้ AI คุยกับเครื่องมือ (Tools) แล้ว A2A ก็คือภาษากลางที่ให้ AI Agent คนละตัว คนละค่าย ค้นหากันเจอ ส่งงานให้กัน และรอรับผลลัพธ์ได้โดยไม่ต้องเปิดเผยโค้ดข้างใน",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "A2A",
+        "AI Agents",
+        "Multi-Agent",
+        "MCP",
+        "Interoperability"
+      ]
     }
   ],
-  "updatedAt": "2026-12-18T00:04:54.736Z"
+  "updatedAt": "2026-12-18"
 }
