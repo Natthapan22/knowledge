@@ -1,0 +1,219 @@
+{
+  "id": "95-google-merchant-api-basics",
+  "slug": "google-merchant-api-basics",
+  "title": "Google Merchant API มือใหม่: API ตัวใหม่แทน Content API อัปเดตสินค้าและดึงยอดขาย Google Shopping อัตโนมัติ",
+  "subtitle": "สรุปสั้นๆ: Google ปิดตัว Content API for Shopping ไปแล้วเมื่อ ส.ค. 2026 และย้ายทั้งหมดมาที่ Google Merchant API ที่แยกเป็นโมดูลย่อย ส่งข้อมูลสินค้า เช็กสถานะอนุมัติ ดึงรายงาน และเชื่อม AI Agent ผ่าน MCP ได้ในตัว",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "tags": [
+    "Google Merchant API",
+    "Google Shopping",
+    "E-commerce API",
+    "MCP",
+    "Merchant Center"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ทำไมร้านค้าออนไลน์และนักพัฒนาในปี 2027 ต้องรู้จัก Google Merchant API แทนตัวเดิม",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Google Merchant API คือ API ทางการตัวใหม่สำหรับควบคุมบัญชี Google Merchant Center ด้วยโค้ด ไม่ว่าจะเป็นการอัปโหลดแค็ตตาล็อกสินค้า อัปเดตราคาและสต็อกแบบเรียลไทม์ เช็กว่าสินค้าชิ้นไหนโดนปฏิเสธ หรือดึงรายงานยอดขายจาก Google Search, Shopping, Maps, YouTube, Gemini และ AI Mode",
+            "Google ปิดตัว Content API for Shopping ตัวเดิมไปแล้วเมื่อวันที่ 18 ส.ค. 2026 (เริ่มทยอยเกิด error ตั้งแต่ 1 ก.ย. 2026 และปิดรับคำขอขยายเวลา 11 ธ.ค. 2026) ดังนั้นใครที่ทำระบบเชื่อมสินค้าขึ้น Google ในปี 2027 ต้องใช้ Merchant API ตัวใหม่นี้เท่านั้น"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "Content API ตัวเดิมเหมือน 'แฟ้มเอกสารเล่มใหญ่เล่มเดียว' ที่รวมทุกอย่างไว้ด้วยกันจนเทอะทะ ส่วน Merchant API ตัวใหม่เหมือน 'ลิ้นชักแยกหมวด' (sub-API) อยากจัดการแค่สินค้า ก็เปิดเฉพาะลิ้นชัก products อยากดึงรายงานก็เปิดเฉพาะลิ้นชัก reports และมีกริ่งแจ้งเตือน (webhook) เด้งบอกทันทีเมื่อสินค้ามีปัญหา"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "โครงสร้างใหม่ที่ต้องรู้และ 4 ขั้นตอนเริ่มต้นยิง API แรก",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: เตรียมบัญชี Merchant Center และ Google Cloud",
+              "text": "สร้างบัญชี Google Merchant Center แล้วไปสร้างโปรเจกต์ใน Google Cloud จากนั้นเปิดใช้งาน Merchant API และตั้งค่าสิทธิ์ล็อกอินด้วย OAuth 2.0 หรือ Service Account"
+            },
+            {
+              "title": "ขั้นที่ 2: ลงทะเบียนเป็นนักพัฒนา (Register as a developer)",
+              "text": "ผูก Google Cloud Project เข้ากับบัญชี Merchant Center เพื่อให้ระบบอนุญาตให้โปรเจกต์ของเราส่งคำสั่งเข้าบัญชีร้านค้าได้"
+            },
+            {
+              "title": "ขั้นที่ 3: เลือกติดตั้งเฉพาะ sub-API ที่ต้องใช้",
+              "text": "Merchant API แยกแพ็กเกจย่อย เช่น accounts (ตั้งค่าร้าน), datasources (แหล่งข้อมูลสินค้า), products (จัดการสินค้า), inventories (สต็อกหน้าร้าน/รายพื้นที่), reports (ดึงรายงานด้วยภาษา MCQL) และ notifications (รับ webhook แจ้งเตือน)"
+            },
+            {
+              "title": "ขั้นที่ 4: สร้าง Data Source แล้วส่งข้อมูลเข้า ProductInput",
+              "text": "จุดต่างสำคัญจากของเดิมคือ Merchant API บังคับให้ระบุ Data Source (แบบ primary หรือ supplemental) และแยกสินค้าเป็น 2 ฝั่ง: ProductInput สำหรับข้อมูลดิบที่เราส่งขึ้นไป กับ Product สำหรับดูผลลัพธ์ที่ Google ประมวลผลแล้วพร้อมสถานะอนุมัติ"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "สิ่งที่เปลี่ยนจาก Content API เดิม (ระวังโค้ดเก่าพัง)",
+          "text": "Merchant API เปลี่ยนรหัสสินค้าจาก id มาใช้ resource name รูปแบบ accounts/{account}/products/{product} (คั่นด้วย ~ แทน :), เปลี่ยนรูปแบบราคาเป็น amountMicros + currencyCode และยกเลิก customBatch แล้ว (ถ้าต้องอัปเดตสินค้าจำนวนมาก ให้ส่งคำขอแบบ parallel async แทน)"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เอาไปต่อยอดทำงานจริง หารายได้เสริม และช่วยการตลาดร้านค้าได้ยังไงบ้าง",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "งานร้านค้าออนไลน์และร้านเติมเกมที่มีหน้าเว็บ: ใช้ Products sub-API อัปเดตราคาแพ็กเกจหรือสต็อกสินค้าบนเว็บให้ตรงกับ Google Free Listings และ Shopping Ads แบบอัตโนมัติ ไม่ต้องมานั่งแก้ไฟล์สเปรดชีตทีละแถว (ตัวอย่าง: ร้านที่มี 50 แพ็กเกจ เปลี่ยนราคาโปรในเว็บปุ๊บ โค้ดยิง patch ขึ้น Google ทันที)",
+            "ใช้ร่วมกับ AI Agent และ Cursor: เอกสาร Google ระบุว่ามี Merchant API Developer Documentation MCP server + Agent Skills ให้เสียบใน IDE ช่วยเขียนโค้ดและแก้ error และมี Merchant API MCP Access Service (Alpha) ให้ AI Agent ดึงข้อมูลรายงานหรือเช็กปัญหาบัญชีได้ตรงๆ",
+            "หารายได้เสริมสาย Dev / ฟรีแลนซ์: รับงานย้ายระบบร้านค้าที่ยังค้างอยู่บน Content API เก่ามาเป็น Merchant API ตัวใหม่ หรือรับทำ Dashboard ดึงรายงานสินค้าขายดีและ YouTube Affiliate (ผ่าน Reports sub-API / v1alpha) ให้เจ้าของแบรนด์"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่มือใหม่มักสงสัยเกี่ยวกับ Google Merchant API",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ยังใช้ Content API for Shopping ตัวเก่าในปี 2027 ได้ไหม?",
+              "text": "ไม่ได้แล้ว Google ปิดตัว Content API for Shopping ไปเมื่อ 18 ส.ค. 2026 และปิดรับคำขอขยายเวลาไปเมื่อ 11 ธ.ค. 2026 งานใหม่ทั้งหมดต้องใช้ Merchant API"
+            },
+            {
+              "title": "ProductInput กับ Product ต่างกันยังไง?",
+              "text": "ProductInput คือข้อมูลสินค้าดิบที่เราส่งเข้าไป ส่วน Product คือข้อมูลที่ Google ประมวลผลเรียบร้อยแล้ว พร้อมบอกว่าสินค้าผ่านอนุมัติหรือติดปัญหาอะไร"
+            },
+            {
+              "title": "ต้องลงทุก sub-API เลยไหม?",
+              "text": "ไม่ต้อง สามารถเลือกติดตั้งเฉพาะแพ็กเกจที่ใช้จริง เช่น ลงแค่ products กับ datasources ก่อน แล้วค่อยเพิ่ม reports ทีหลัง"
+            },
+            {
+              "title": "MCQL คืออะไร?",
+              "text": "ย่อมาจาก Merchant Center Query Language เป็นภาษาคิวรีคล้าย SQL ที่ใช้ใน Reports sub-API สำหรับดึงสถิติสินค้า ยอดเข้าเว็บ ความสามารถแข่งราคา และข้อมูล YouTube Affiliate"
+            },
+            {
+              "title": "ถ้าสินค้าโดน Google ปฏิเสธ ต้องคอยกดเช็กเองไหม?",
+              "text": "ไม่ต้องนั่งรีเฟรชเอง สามารถสมัคร Notifications sub-API เพื่อรับ HTTPS webhook แจ้งเตือนแบบเรียลไทม์เมื่อสถานะสินค้าหรือบัญชีเปลี่ยน"
+            },
+            {
+              "title": "ส่งอัปเดตสินค้าทีละเยอะๆ ยังใช้ customBatch ได้ไหม?",
+              "text": "ไม่ได้ Merchant API ยกเลิก customBatch แล้ว Google แนะนำให้ส่งคำขอแบบ parallel asynchronous requests ผ่าน official client library แทน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนลองใช้ Google Merchant API แบบไม่หลงทาง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดหน้า Overview ของ Google Merchant API แล้วเช็กว่าบัญชี Merchant Center ของร้านพร้อมผูกกับ Google Cloud Project หรือยัง",
+            "เลือกแค่ 1 งานแรกที่อยากทำอัตโนมัติ (เช่น อัปเดตราคาสินค้าด้วย Products sub-API หรือดึงรายงานด้วย Reports sub-API) แล้วติดตั้ง client library เฉพาะ sub-API นั้น",
+            "ลองต่อ Merchant API Developer Documentation MCP server เข้ากับ IDE (เช่น Cursor) เพื่อให้ช่วยเขียนคำสั่งเรียก API และตรวจรูปแบบ resource name ให้ถูกต้อง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการของ Google for Developers ที่เปิดอ่านจริงในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://developers.google.com/merchant/api/overview",
+            "https://developers.google.com/merchant/api/guides/compatibility/overview",
+            "https://developers.google.com/merchant/api/guides/compatibility/products"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Google Merchant API คืออะไร?",
+      "simpleThai": "API ทางการตัวใหม่ของ Google สำหรับจัดการบัญชีสินค้า สต็อก รายงาน และการแจ้งเตือนใน Google Merchant Center แทน Content API for Shopping ที่ปิดตัวแล้ว",
+      "example": "ตัวอย่าง: เขียนสคริปต์อัปเดตราคาสินค้าบนเว็บให้ซิงก์ขึ้น Google Shopping อัตโนมัติ"
+    },
+    {
+      "term": "ProductInput กับ Product ต่างกันยังไง?",
+      "simpleThai": "ProductInput คือข้อมูลดิบที่ร้านส่งเข้าไป ส่วน Product คือข้อมูลหลัง Google ประมวลผลแล้วพร้อมสถานะอนุมัติหรือข้อผิดพลาด",
+      "example": "ตัวอย่าง: ส่งราคาใหม่ผ่าน ProductInput แล้วค่อยอ่านสถานะ Approved จาก Product"
+    },
+    {
+      "term": "Sub-API ใน Merchant API คืออะไร?",
+      "simpleThai": "การแยก API ออกเป็นโมดูลย่อยตามหน้าที่ เช่น products, datasources, inventories, reports และ notifications เพื่อให้ติดตั้งเท่าที่ใช้",
+      "example": "ตัวอย่าง: ร้านที่อยากดึงแค่ยอดคลิกสินค้า ติดตั้งเฉพาะ reports sub-API"
+    },
+    {
+      "term": "MCQL คืออะไร?",
+      "simpleThai": "Merchant Center Query Language ภาษาสำหรับดึงรายงานสถิติสินค้า ทราฟฟิกเว็บ และข้อมูล YouTube Affiliate ผ่าน Reports sub-API",
+      "example": "ตัวอย่าง: เขียนคิวรี MCQL ดึง 10 สินค้าที่ได้คลิกสูงสุดในรอบ 30 วัน"
+    },
+    {
+      "term": "Data Source ใน Merchant API คืออะไร?",
+      "simpleThai": "แหล่งที่มาของข้อมูลสินค้า (primary หรือ supplemental) ที่ Merchant API บังคับให้ระบุทุกครั้งเวลาอัปโหลดสินค้า",
+      "example": "ตัวอย่าง: ใช้ API data source เป็น primary สำหรับสินค้าหลัก และไฟล์เสริมเป็น supplemental สำหรับโปรโมชัน"
+    },
+    {
+      "term": "Merchant API MCP Access Service คืออะไร?",
+      "simpleThai": "บริการ MCP (สถานะ Alpha) ที่ให้ AI Agent หรือ LLM เชื่อมต่อกับข้อมูล Merchant Center ที่ได้รับอนุญาตเพื่อช่วยวิเคราะห์ปัญหาและทำรายงาน",
+      "example": "ตัวอย่าง: สั่ง AI Agent เช็กว่าสัปดาห์นี้มีสินค้ากี่ชิ้นที่โดนระงับเพราะราคาไม่ตรงหน้าเว็บ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ทำไมนักพัฒนาในปี 2027 ต้องใช้ Google Merchant API แทน Content API for Shopping?",
+      "choices": [
+        "เพราะ Content API for Shopping ถูกปิดตัว (sunset) ไปเมื่อ 18 ส.ค. 2026 และปิดรับคำขอขยายเวลา 11 ธ.ค. 2026 แล้ว",
+        "เพราะ Content API ใช้ได้เฉพาะมือถือ Android เท่านั้น",
+        "เพราะ Merchant API ไม่ต้องมีบัญชี Google Merchant Center",
+        "เพราะ Content API รองรับเฉพาะภาษาไทย"
+      ],
+      "answer": 0,
+      "explain": "เอกสาร Google ระบุชัดว่า Content API for Shopping ถูก sunset เมื่อ 18 ส.ค. 2026 และปิดรับการขอขยายเวลาเมื่อ 11 ธ.ค. 2026"
+    },
+    {
+      "q": "ใน Google Merchant API ข้อมูลสินค้าดิบที่เราส่งขึ้นไป กับข้อมูลที่ Google ประมวลผลพร้อมสถานะอนุมัติ ถูกแยกเป็น 2 resource ชื่ออะไร?",
+      "choices": [
+        "ProductInput และ Product",
+        "DraftItem และ LiveItem",
+        "RawFeed และ AdFeed",
+        "UploadSKU และ FinalSKU"
+      ],
+      "answer": 0,
+      "explain": "Merchant API แยก ProductInput สำหรับส่งข้อมูลดิบ และ Product สำหรับอ่านข้อมูลที่ผ่านการประมวลผลรวมถึงสถานะอนุมัติและปัญหา"
+    },
+    {
+      "q": "หากต้องการอัปเดตสินค้าจำนวนมากใน Merchant API แทน customBatch ที่ถูกยกเลิก Google แนะนำวิธีไหน?",
+      "choices": [
+        "ส่งคำขอแบบ parallel asynchronous requests ผ่าน client library",
+        "ส่งอีเมลแนบไฟล์ Excel ให้ทีมงาน Google",
+        "อัปโหลดซ้ำทีละชิ้นโดยรอ 1 ชั่วโมงต่อชิ้น",
+        "ใช้ customBatch ต่อไปได้โดยเปลี่ยนแค่พอร์ต"
+      ],
+      "answer": 0,
+      "explain": "Merchant API ไม่รองรับ customBatch แล้ว และแนะนำให้ส่งคำขอแบบ parallel async แทน"
+    }
+  ]
+}

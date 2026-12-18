@@ -1,0 +1,214 @@
+{
+  "id": "96-meta-click-to-message-purchase-ads",
+  "slug": "meta-click-to-message-purchase-ads",
+  "title": "Meta Click-to-Message Ads มือใหม่: ยิงแอดทักแชต Messenger/IG/WhatsApp พร้อมจูนให้ได้ \"ยอดซื้อจริง\"",
+  "subtitle": "สรุปสั้นๆ: Click-to-Message Ads คือแอดที่กดแล้วเด้งเข้าแชตคุยกับร้านทันที จุดสำคัญคืออย่าจูนแค่ 'คนทักแชต' แต่ให้ส่งข้อมูลออเดอร์ครบ 5 ครั้งใน 30 วัน เพื่อปลดล็อกโหมดจูนหา 'คนที่จะซื้อจริงในแชต'",
+  "category": "Marketing & Ads",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "tags": [
+    "Meta Ads",
+    "Click-to-Message",
+    "Messenger Ads",
+    "Facebook Ads",
+    "Chat Commerce"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ทำไมแอดทักแชตถึงยังทำเงินได้ดีมากในตลาดไทย และต่างจากแอดส่งเข้าเว็บยังไง",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Meta Click-to-Message Ads คือโฆษณาบน Facebook และ Instagram ที่พอลูกค้ากดปุ่มแล้วจะเปิดห้องแชตคุยกับร้านทันที ไม่ว่าจะเป็น Messenger, Instagram Direct หรือ WhatsApp และถ้าเปิดใช้หลายช่องทาง เราสามารถเลือก Multiple message destinations ให้ระบบส่งลูกค้าไปยังแอปแชตที่เขาน่าจะคุยกับเรามากที่สุดโดยอัตโนมัติ",
+            "จุดเปลี่ยนที่มือใหม่มักไม่รู้คือ Meta มีโหมดจูนแอดแบบ 'Maximise number of purchases through messaging' (เน้นยอดซื้อผ่านแชต ไม่ใช่แค่จำนวนแชต) โดยข้อมูลบนหน้า Meta Business ระบุว่าแอด Click-to-Messenger ที่จูนด้วยยอดซื้อทำยอดขายเพิ่มเฉลี่ย 11% และต้นทุนต่อการซื้อต่ำกว่าการจูนแค่จำนวนการสนทนา"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "จูนแอดแบบ 'เน้นคนทักแชต' เหมือนจ้างคนมายืนแจกใบปลิวหน้าห้างให้คนเดินเข้ามาถามราคาเฉยๆ แชตเด้งรัวแต่ปิดการขายยาก ส่วนการจูนแบบ 'เน้นยอดซื้อในแชต' เหมือนส่งสัญญาณบอกพนักงานหน้าประตูว่า 'พาคนที่หน้าตาคล้ายลูกค้าที่เคยควักเงินจ่ายแล้วเข้ามาคุยนะ'"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "วิธีตั้งแคมเปญ Click-to-Message และปลดล็อกโหมดจูนยอดซื้อจริง",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: เลือกวัตถุประสงค์ให้ตรงเป้าหมาย",
+              "text": "ถ้าต้องการเก็บรายชื่อลูกค้าและคัดกรองเบื้องต้น เลือก Leads (สามารถตั้งคำถามอัตโนมัติในแชตเพื่อคัดคนตรงกลุ่มได้) แต่ถ้าต้องการปิดการขายในแชต เลือก Sales"
+            },
+            {
+              "title": "ขั้นที่ 2: ส่งข้อมูลยอดซื้อ (Purchase Events) ให้ครบเงื่อนไข",
+              "text": "เอกสาร Meta ระบุว่าต้องส่ง Purchase events ให้ครบอย่างน้อย 5 ครั้งภายใน 30 วัน จึงจะปลดล็อกโหมดจูนยอดซื้อได้ โดยส่งได้ 2 ทางคือ (1) กดสร้าง Purchase order เองใน Meta Business Suite หรือ (2) ส่งอัตโนมัติผ่านระบบแชต/พาร์ตเนอร์ที่ใช้ Messaging Events API"
+            },
+            {
+              "title": "ขั้นที่ 3: ตั้งค่า Conversion เป็น Messaging apps แล้วเลือกจูนยอดซื้อ",
+              "text": "เมื่อผ่านเกณฑ์แล้ว ในแคมเปญ Sales ให้เลือกตำแหน่ง Conversion เป็น Messaging apps เลือกแอป Messenger แล้วตั้ง Performance goal เป็น Maximise number of purchases through messaging (ปัจจุบันโหมดจูนยอดซื้อนี้รองรับกับ Ads that click to Messenger)"
+            },
+            {
+              "title": "ขั้นที่ 4: ทำภาพ/คลิปและข้อความต้อนรับให้ชัดว่ากดแล้วได้คุยเลย",
+              "text": "Meta แนะนำให้ใส่สัญญาณภาพหรือข้อความที่ชัดเจนว่ากดแล้วจะเปิดแชตคุยกับร้าน และเตรียมคำถามอัตโนมัติ (Automated Q&A) หรือปุ่มเลือกสินค้าไว้รับลูกค้าทันทีที่ทักเข้ามา จะได้ไม่หลุดระหว่างรอแอดมินตอบ"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อควรระวังสำหรับมือใหม่",
+          "text": "ถ้าไม่เคยกดบันทึกออเดอร์ใน Meta Business Suite หรือไม่ได้ต่อ API ส่งยอดซื้อเลย ระบบจะไม่มีข้อมูลว่าใครซื้อจริง ทำให้ AI ของ Meta เรียนรู้แค่จาก 'คนชอบทัก' ซึ่งอาจได้แชตราคาถูกแต่ปิดยอดไม่ได้"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "ปรับใช้กับร้านค้าออนไลน์ ร้านเติมเกม และงานรับยิงแอดในปี 2027",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ร้านเติมเกมและสินค้าดิจิทัล: ลูกค้าไทยจำนวนมากชอบทักถามแพ็กเกจหรือวิธีเติมก่อนจ่าย การยิง Click-to-Messenger ควบคู่กับการส่ง Purchase events กลับเข้า Meta จะช่วยคัดคนที่พร้อมโอนจริง ลดงานแอดมินตอบแชตทักเล่น และยังเอาคนที่เคยซื้อในแชตไปทำ Custom Audience / Lookalike Audience ต่อได้",
+            "คัดกรองลูกค้าอัตโนมัติก่อนถึงคนตอบ: ใช้ฟีเจอร์ Automated chat template (คำถาม-คำตอบอัตโนมัติใน Messenger) ถามเกมที่ต้องการหรือแพ็กเกจที่สนใจตั้งแต่แรก (เช่น ตัวอย่างข้อความต้อนรับ: 'สวัสดีครับ สนใจดูแพ็กเกจเกมไหน เลือกจากปุ่มด้านล่างได้เลยครับ') เพื่อช่วยลดเวลาปิดการขาย",
+            "งานรับยิงแอดและหารายได้เสริม: ธุรกิจ SME ไทยจำนวนมากยังยิงแอดทักแชตแบบจูนแค่จำนวนแชตอย่างเดียว การช่วยลูกค้าเซ็ต Purchase events (ทั้งแบบกดใน Meta Business Suite หรือต่อผ่านพาร์ตเนอร์แชต) แล้วสลับมาจูนยอดซื้อจริง เป็นจุดขายที่วัดผลเป็นตัวเงินได้ชัดมาก"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามพบบ่อยเรื่อง Meta Click-to-Message Ads",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ต้องมีเว็บไซต์ไหมถึงจะยิง Click-to-Message Ads ได้?",
+              "text": "ไม่จำเป็น แอดจะพาลูกค้าเข้าแชตบน Messenger, Instagram Direct หรือ WhatsApp โดยตรง เหมาะกับร้านที่ปิดการขายในแชตเป็นหลัก"
+            },
+            {
+              "title": "ต้องมียอดซื้อกี่ออเดอร์ถึงจะปลดล็อกโหมดจูนยอดซื้อใน Messenger ได้?",
+              "text": "ตามเอกสาร Meta Business ต้องส่ง Purchase events ให้ Meta อย่างน้อย 5 ครั้ง (หรือมากกว่า 5 ครั้งกรณีทำเองใน Meta Business Suite) ภายใน 30 วัน"
+            },
+            {
+              "title": "ถ้าไม่ได้ใช้ระบบแชตของพาร์ตเนอร์ ส่งยอดซื้อให้ Meta ยังไง?",
+              "text": "สามารถสร้างคำสั่งซื้อ (Purchase orders) บันทึกยอดขายโดยตรงใน Meta Business Suite เพื่อให้ระบบนับเป็น Purchase events ได้เลย"
+            },
+            {
+              "title": "ถ้าเปิดทั้ง Messenger และ Instagram Direct ระบบส่งคนไปแอปไหน?",
+              "text": "ถ้าเลือก Multiple message destinations ระบบจะช่วยส่งแต่ละคนไปยังแอปแชตที่เขามีแนวโน้มจะคุยกับร้านมากที่สุดโดยอัตโนมัติ"
+            },
+            {
+              "title": "โหมดจูนยอดซื้อ (Purchases through messaging) ใช้กับแอปไหนได้บ้าง?",
+              "text": "ตามหน้าเอกสารของ Meta ณ ปัจจุบัน โหมด Maximise number of purchases through messaging รองรับเฉพาะแอดแบบ Click to Messenger"
+            },
+            {
+              "title": "แอดทักแชตโชว์สินค้าจากแค็ตตาล็อกได้ไหม?",
+              "text": "ได้ เอกสารนักพัฒนาของ Meta ระบุว่ามีรูปแบบ Ads That Click to Messenger and Show Products ที่ดึงสินค้าจาก Catalog มาแสดงคู่กับครีเอทีฟหลักได้"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 อย่างที่ทำได้ทันทีวันนี้เพื่อยกระดับแอดทักแชต",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิด Meta Business Suite แล้วเช็กว่าร้านมีการกดบันทึก Purchase order หรือเชื่อมต่อ Messaging partner เพื่อส่ง Purchase events กลับเข้า Meta แล้วหรือยัง",
+            "ตั้งค่าข้อความต้อนรับและคำถามคัดกรองอัตโนมัติ (Automated Q&A) ในแชต ให้ลูกค้ากดเลือกสินค้าหรือคำถามยอดฮิตได้ในคลิกเดียว",
+            "เมื่อส่ง Purchase events ครบเกณฑ์ 5 ออเดอร์ใน 30 วัน ลองสร้างแคมเปญ Sales แบบ Click-to-Messenger ที่จูน Maximise number of purchases เทียบต้นทุนต่อออเดอร์กับแคมเปญจูนแชตเดิม"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการของ Meta for Business และ Meta for Developers ที่เปิดอ่านจริงในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://en-gb.facebook.com/business/ads/click-to-message-ads",
+            "https://en-gb.facebook.com/business/ads/click-to-message-ads/purchases-through-messaging",
+            "https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/messaging-ads"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Click-to-Message Ads คืออะไร?",
+      "simpleThai": "โฆษณาของ Meta ที่พอลูกค้ากดแล้วจะเปิดห้องแชตคุยกับร้านใน Messenger, Instagram Direct หรือ WhatsApp ทันที",
+      "example": "ตัวอย่าง: กดปุ่ม 'ส่งข้อความ' ใต้โพสต์โปรโมชัน แล้วเด้งเข้าแชตเพจร้านเลย"
+    },
+    {
+      "term": "Maximise number of purchases through messaging คืออะไร?",
+      "simpleThai": "เป้าหมายการจูนแอดในแคมเปญ Sales ของ Meta ที่ให้ระบบส่งแอดไปหาคนที่น่าจะ 'ซื้อจริงในแชต' แทนที่จะหาแค่คนทักเฉยๆ",
+      "example": "ตัวอย่าง: ร้านบันทึกยอดโอนในแชตครบเกณฑ์ แล้วเปิดโหมดนี้เพื่อให้ AI หาลูกค้าที่คล้ายคนเคยซื้อ"
+    },
+    {
+      "term": "Multiple message destinations คืออะไร?",
+      "simpleThai": "การเลือกปลายทางแชตมากกว่า 1 แอป (เช่น Messenger + IG Direct) ให้ Meta ส่งลูกค้าไปยังแอปที่เขาน่าจะคุยด้วยมากที่สุดอัตโนมัติ",
+      "example": "ตัวอย่าง: คนที่เล่น IG ประจำกดแอดแล้วเด้งเข้า IG Direct ส่วนคนใช้ Facebook เด้งเข้า Messenger"
+    },
+    {
+      "term": "Messaging Events API คืออะไร?",
+      "simpleThai": "ช่องทางที่ระบบแชตพาร์ตเนอร์ใช้ส่งสัญญาณเหตุการณ์ (เช่น ยอดซื้อจริงในแชต) กลับไปให้ Meta Ads ใช้เรียนรู้และวัดผล",
+      "example": "ตัวอย่าง: แอดมินกดปิดบิลในระบบรวมแชต แล้วระบบส่งสัญญาณ Purchase กลับไปที่ Meta อัตโนมัติ"
+    },
+    {
+      "term": "Automated chat template คืออะไร?",
+      "simpleThai": "ชุดคำถาม-คำตอบอัตโนมัติใน Messenger ที่ช่วยคัดกรองลูกค้าและเก็บความต้องการเบื้องต้นก่อนส่งต่อให้แอดมิน",
+      "example": "ตัวอย่าง: บอทถามก่อนว่าสนใจสินค้าหมวดไหนและงบประมาณเท่าไร"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ตามเอกสาร Meta Business ต้องส่ง Purchase events ให้ Meta อย่างน้อยกี่ครั้งภายใน 30 วัน จึงจะปลดล็อกโหมดจูนยอดซื้อผ่านแชตได้?",
+      "choices": [
+        "อย่างน้อย 5 ครั้งภายใน 30 วัน",
+        "อย่างน้อย 500 ครั้งภายใน 7 วัน",
+        "ไม่ต้องส่งเลย เปิดใช้ได้ทันทีตั้งแต่แชตแรก",
+        "อย่างน้อย 100 ครั้งภายใน 1 วัน"
+      ],
+      "answer": 0,
+      "explain": "Meta ระบุว่าเมื่อส่ง Purchase events ครบอย่างน้อย 5 ครั้งภายใน 30 วัน (ผ่านพาร์ตเนอร์หรือสร้าง Purchase order ใน Meta Business Suite) จึงจะเริ่มจูนด้วยยอดซื้อได้"
+    },
+    {
+      "q": "โหมดจูนยอดซื้อ Maximise number of purchases through messaging รองรับกับแอดทักแชตช่องทางไหนตามเอกสาร Meta?",
+      "choices": [
+        "Ads that click to Messenger",
+        "LINE Official Account เท่านั้น",
+        "SMS ข้อความมือถือ",
+        "YouTube Comments"
+      ],
+      "answer": 0,
+      "explain": "หน้าเอกสาร Purchases through messaging ของ Meta ระบุว่าการจูนแบบ Purchases นี้รองรับเฉพาะ Ads that click to Messenger"
+    },
+    {
+      "q": "ถ้าไม่ได้ใช้ระบบแชตของ Messaging partner แต่อยากส่ง Purchase events ให้ Meta เพื่อปลดล็อกการจูนยอดซื้อ ทำวิธีไหนได้?",
+      "choices": [
+        "สร้าง Purchase orders บันทึกคำสั่งซื้อใน Meta Business Suite",
+        "แคปหน้าจอสลิปโพสต์ลงหน้าเพจสาธารณะ",
+        "ส่งข้อความหาเพจตัวเองซ้ำๆ 5 ครั้ง",
+        "เพิ่มงบโฆษณาอย่างเดียวโดยไม่ต้องบันทึกยอดขาย"
+      ],
+      "answer": 0,
+      "explain": "Meta ระบุว่าถ้าไม่ได้ใช้ Messaging partner สามารถส่ง Purchase events ได้โดยการสร้าง purchase orders ใน Meta Business Suite"
+    }
+  ]
+}
