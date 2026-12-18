@@ -2002,7 +2002,10 @@
         "Aleph 2.0",
         "AI Video",
         "Ad Creatives"
-      ]
+      ],
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "day": 6
     },
     {
       "id": "93-meta-partnership-ads-creators",
@@ -2020,7 +2023,10 @@
         "Creator Marketing",
         "Facebook Ads",
         "Instagram Ads"
-      ]
+      ],
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "day": 6
     },
     {
       "id": "94-a2a-agent2agent-protocol-basics",
@@ -2038,7 +2044,10 @@
         "Multi-Agent",
         "MCP",
         "Interoperability"
-      ]
+      ],
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "day": 6
     },
     {
       "id": "95-google-merchant-api-basics",
@@ -2056,7 +2065,10 @@
         "E-commerce API",
         "MCP",
         "Merchant Center"
-      ]
+      ],
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "day": 6
     },
     {
       "id": "96-meta-click-to-message-purchase-ads",
@@ -2074,7 +2086,10 @@
         "Messenger Ads",
         "Facebook Ads",
         "Chat Commerce"
-      ]
+      ],
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "day": 6
     },
     {
       "id": "97-ideogram-46-30-ad-graphics",
@@ -2092,7 +2107,94 @@
         "Ad Creative",
         "Transparent PNG",
         "Branding"
-      ]
+      ],
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "day": 6
+    },
+    {
+      "id": "98-google-ads-enhanced-conversions-data-manager",
+      "slug": "google-ads-enhanced-conversions-data-manager",
+      "file": "data/lessons/98-google-ads-enhanced-conversions-data-manager.json",
+      "title": "Google Ads Enhanced Conversions + Data Manager มือใหม่: รวมส่งข้อมูลยอดซื้อจากเว็บและแชตให้แอดยิงแม่นขึ้น (อัปเดต 2026)",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ เม.ย.–มิ.ย. 2026 Google Ads รวม Enhanced Conversions ของเว็บและลีดเป็นสวิตช์เดียวระดับบัญชี และเปิดรับข้อมูลลูกค้าจากแท็กเว็บ + Data Manager + API พร้อมกันได้เลย",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Google Ads",
+        "Enhanced Conversions",
+        "Data Manager",
+        "First-Party Data",
+        "Conversion Tracking"
+      ],
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "day": 6
+    },
+    {
+      "id": "99-mcp-streamable-http-oauth-remote",
+      "slug": "mcp-streamable-http-oauth-remote",
+      "file": "data/lessons/99-mcp-streamable-http-oauth-remote.json",
+      "title": "Remote MCP (Streamable HTTP + OAuth 2.1) มือใหม่: เชื่อม AI Agent กับเครื่องมือออนไลน์บน Cloud แบบมาตรฐานปี 2027",
+      "subtitle": "สรุปสั้นๆ: อยากให้ AI Agent ต่อกับเครื่องมือออนไลน์แบบไม่ต้องรันโปรแกรมในเครื่อง ให้ใช้ Remote MCP ผ่าน Streamable HTTP (ฉบับปรับปรุง ก.ค. 2026) คู่กับระบบล็อกอิน OAuth 2.1",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "MCP",
+        "Streamable HTTP",
+        "OAuth 2.1",
+        "Remote MCP",
+        "AI Agents"
+      ],
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "day": 6
+    },
+    {
+      "id": "100-instagram-api-unified-login-basics",
+      "slug": "instagram-api-unified-login-basics",
+      "file": "data/lessons/100-instagram-api-unified-login-basics.json",
+      "title": "Instagram API with Unified Login มือใหม่: เชื่อมบัญชี IG ธุรกิจเพื่อโพสต์คอนเทนต์ ตอบแชต และยิงแอดในระบบเดียว",
+      "subtitle": "สรุปสั้นๆ: Meta เปิดตัว Instagram API with Unified Login ให้ลูกค้าล็อกอินด้วย IG หรือ Facebook ได้เลยโดยไม่ต้องมี Facebook Page แถมรวมโพสต์ ตอบแชต และยิงแอดไว้ใน Token เดียว — ฟีเจอร์ใหม่ทั้งหมดจะลงที่ตัวนี้เท่านั้น",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Instagram API",
+        "Unified Login",
+        "Meta Developers",
+        "DM Automation",
+        "Webhooks"
+      ],
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "day": 6
+    },
+    {
+      "id": "101-recraft-studio-brand-video-models",
+      "slug": "recraft-studio-brand-video-models",
+      "file": "data/lessons/101-recraft-studio-brand-video-models.json",
+      "title": "Recraft Studio มือใหม่: สตูดิโอเดียวจบทั้งรูปโฆษณา คุมสไตล์แบรนด์ และสร้างคลิปจากโมเดลตัวท็อปปลายปี 2026",
+      "subtitle": "สรุปสั้นๆ: Recraft Studio ไม่ได้มีแค่เจนรูปเวกเตอร์อีกต่อไป — ธันวาคม 2026 รวมโมเดลภาพและวิดีโอตัวท็อปไว้ในที่เดียว ทั้ง FLUX 3.1 Image/Video, Nano Banana 3, Kling 4.5 Preview, Pixverse V7 และ HappyWan",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Recraft Studio",
+        "FLUX 3.1",
+        "Kling 4.5",
+        "Nano Banana 3",
+        "AI Video & Design"
+      ],
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "day": 6
     }
   ],
   "updatedAt": "2026-12-18"
