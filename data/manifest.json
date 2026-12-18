@@ -2237,6 +2237,112 @@
       "accentColor": "#2dd4bf",
       "icon": "🔌",
       "day": 6
+    },
+    {
+      "id": "104-line-ads-conversion-objective-capi",
+      "slug": "line-ads-conversion-objective-capi",
+      "file": "data/lessons/104-line-ads-conversion-objective-capi.json",
+      "title": "LINE Ads Website Conversions + LINE Tag & CAPI มือใหม่: ยิงแอด LINE ให้ได้ยอดซื้อจริง ไม่ใช่แค่คลิก",
+      "subtitle": "สรุปสั้นๆ: เปลี่ยนจากการยิงแอด LINE Ads แบบเน้นยอดคลิก มาใช้เป้าหมาย Website Conversions คู่กับ LINE Tag และ Conversion API (CAPI) เพื่อให้ระบบหาคนที่มีแนวโน้มซื้อหรือสมัครจริง",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "LINE Ads",
+        "LINE Tag",
+        "Conversion API",
+        "Website Conversions",
+        "Thailand Marketing"
+      ],
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "day": 6
+    },
+    {
+      "id": "105-vercel-ai-sdk-tool-loop-agent",
+      "slug": "vercel-ai-sdk-tool-loop-agent",
+      "file": "data/lessons/105-vercel-ai-sdk-tool-loop-agent.json",
+      "title": "Vercel AI SDK + ToolLoopAgent มือใหม่: สร้าง AI Agent บน TypeScript/Next.js และสลับโมเดลได้ในบรรทัดเดียว",
+      "subtitle": "สรุปสั้นๆ: รู้จัก AI SDK by Vercel เครื่องมือมาตรฐานฝั่ง TypeScript ที่ช่วยให้เขียน AI Agent เรียก Tool วนลูปเองด้วย ToolLoopAgent และสลับค่ายโมเดลได้โดยไม่ต้องรื้อโค้ด",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Vercel AI SDK",
+        "TypeScript",
+        "Next.js",
+        "ToolLoopAgent",
+        "AI Agent"
+      ],
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "day": 6
+    },
+    {
+      "id": "106-descript-underlord-ai-video-editing",
+      "slug": "descript-underlord-ai-video-editing",
+      "file": "data/lessons/106-descript-underlord-ai-video-editing.json",
+      "title": "Descript + Underlord AI มือใหม่: ตัดต่อคลิปด้วยการแก้ข้อความ ตัดคำฟุ่มเฟือย และทำคลิปสั้นรับงานปี 2027",
+      "subtitle": "สรุปสั้นๆ: รู้จัก Descript โปรแกรมตัดต่อวิดีโอและพอดแคสต์ที่แก้คลิปได้เหมือนแก้เอกสาร Word พร้อมผู้ช่วย AI ชื่อ Underlord ช่วยตัดคำฟุ่มเฟือย ปรับเสียงใส และซอยคลิปสั้นอัตโนมัติ",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Descript",
+        "Underlord AI",
+        "Video Editing",
+        "Short-form Video",
+        "Freelance"
+      ],
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "day": 6
+    },
+    {
+      "id": "107-tiktok-shop-partner-api-oauth-affiliate",
+      "slug": "tiktok-shop-partner-api-oauth-affiliate",
+      "file": "data/lessons/107-tiktok-shop-partner-api-oauth-affiliate.json",
+      "title": "TikTok Shop Partner API มือใหม่: ระบบ OAuth auth_code, Affiliate API และวิธีเชื่อมร้านค้า/ครีเอเตอร์",
+      "subtitle": "สรุปสั้นๆ: เข้าใจโครงสร้าง TikTok Shop Partner API ทางการ วิธีขอสิทธิ์ OAuth (แลก auth_code เป็น access_token) และฟีเจอร์ Affiliate API ใหม่ปลายปี 2026 สำหรับสร้างระบบหลังบ้านและเครื่องมือ Affiliate",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "TikTok Shop API",
+        "OAuth",
+        "Affiliate API",
+        "E-commerce",
+        "Backend"
+      ],
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "day": 6
+    },
+    {
+      "id": "108-merchant-of-record-2027-paddle-polar-gumroad",
+      "slug": "merchant-of-record-2027-paddle-polar-gumroad",
+      "file": "data/lessons/108-merchant-of-record-2027-paddle-polar-gumroad.json",
+      "title": "ขายสินค้าดิจิทัล & SaaS ทั่วโลกปี 2027 (Merchant of Record): Lemon Squeezy ปิด 31 มี.ค. 2027 เลือก Paddle, Polar หรือ Gumroad ดี?",
+      "subtitle": "สรุปสั้นๆ: รู้จัก Merchant of Record (MoR) ตัวช่วยเก็บเงินและจัดการภาษีขายทั่วโลกแทนเรา พร้อมอัปเดตสำคัญปี 2027 ว่า Lemon Squeezy ปิดรับสมัครแล้วและจะปิดตัว 31 มี.ค. 2027 รวมถึงเทียบค่าธรรมเนียม Paddle, Polar และ Gumroad",
+      "category": "Career & Business",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Merchant of Record",
+        "SaaS",
+        "Digital Products",
+        "Paddle",
+        "Polar",
+        "Gumroad"
+      ],
+      "accentColor": "#fbbf24",
+      "icon": "🚀",
+      "day": 6
     }
   ],
   "updatedAt": "2026-12-18T03:50:06.470Z"
