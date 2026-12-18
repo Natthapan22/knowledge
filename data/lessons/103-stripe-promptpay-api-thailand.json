@@ -1,0 +1,229 @@
+{
+  "id": "103-stripe-promptpay-api-thailand",
+  "slug": "stripe-promptpay-api-thailand",
+  "title": "Stripe PromptPay API มือใหม่: รับเงิน QR พร้อมเพย์อัตโนมัติในเว็บไทย ไม่ต้องตรวจสลิปเอง",
+  "subtitle": "สรุปสั้นๆ: เชื่อม Stripe Checkout API รับชำระเงินผ่าน QR พร้อมเพย์ (THB) ยืนยันยอดอัตโนมัติทันทีผ่าน Webhook ค่าธรรมเนียม 1.65% เหมาะกับเว็บขายของ ร้านเติมเกม และ SaaS ในไทย",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "day": 6,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Stripe API",
+    "PromptPay",
+    "Payment Gateway",
+    "Webhook",
+    "Thailand"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "รู้จักการรับเงิน PromptPay ผ่าน Stripe API สำหรับธุรกิจในไทย ค่าธรรมเนียม วงเงิน และข้อดีที่ช่วยลดงานตรวจสลิป",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Stripe PromptPay API คือระบบรับชำระเงินผ่าน QR พร้อมเพย์แบบเรียลไทม์สำหรับบัญชี Stripe ในประเทศไทย (รองรับทั้ง B2B และ B2C สกุลเงิน THB) ลูกค้าแค่สแกน QR จ่ายผ่านแอปธนาคารไหนก็ได้ในไทย แล้ว Stripe จะยืนยันยอดให้เว็บเราทันที ไม่ต้องให้ลูกค้าส่งสลิปและไม่ต้องนั่งตรวจสลิปปลอมเอง",
+            "ตามหน้า Stripe Thailand Pricing ค่าธรรมเนียม PromptPay อยู่ที่ 1.65% ต่อรายการ (ไม่มีค่ารายเดือนเพิ่ม และใช้งานหน้าจ่ายเงิน Stripe Checkout ได้เลย) รองรับยอดตั้งแต่ 10.00 บาท ถึง 999,999.99 บาทต่อรายการ แต่รองรับเฉพาะการจ่ายครั้งเดียว (One-time payment) ยังไม่รองรับตัดเงินอัตโนมัติรายเดือน"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนมีแคชเชียร์อัตโนมัติยืนเฝ้าหน้าเว็บ 24 ชม. ลูกค้าสแกนจ่ายปุ๊บ แคชเชียร์กดกริ่ง (Webhook) บอกหลังบ้านเราทันทีว่า 'เงินเข้าจริงแล้ว ปล่อยของได้เลย' แอดมินไม่ต้องตื่นมาเช็กสลิปตอนตี 3"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "วิธีเปิดใช้งาน PromptPay ยิง API สร้างหน้าจ่ายเงิน และรอรับ Webhook ส่งของอัตโนมัติ",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: เปิด PromptPay ใน Stripe Dashboard",
+              "text": "สมัครและยืนยันบัญชี Stripe ประเทศไทย แล้วไปที่ Settings > Payment methods เพื่อเปิดใช้งาน PromptPay (ใช้ Dynamic payment methods ระบบจะโชว์ปุ่ม PromptPay ให้ลูกค้าอัตโนมัติเมื่อสกุลเงินเป็น THB)"
+            },
+            {
+              "title": "ขั้นที่ 2: ยิง API สร้าง Checkout Session จากฝั่ง Server",
+              "text": "ใช้ Secret Key ยิง POST ไปที่ /v1/checkout/sessions โดยกำหนด currency=thb, mode=payment (ห้ามใช้ mode=subscription) และระบุ unit_amount เป็นหน่วยสตางค์ (เช่น 1000 = 10.00 บาท หรือ 15000 = 150.00 บาท) แล้วส่งลูกค้าไปที่ URL ที่ได้กลับมา"
+            },
+            {
+              "title": "ขั้นที่ 3: ลูกค้าสแกน QR และทดสอบในโหมด Test",
+              "text": "หน้า Checkout จะสร้าง QR พร้อมเพย์ให้ลูกค้าสแกนจ่ายผ่านแอปธนาคาร (ตอนพัฒนาใช้ Test mode สแกน QR ด้วยกล้องมือถือได้เลย จะเปิดหน้าจำลองของ Stripe ให้กดทดลองจ่ายสำเร็จหรือล้มเหลว)"
+            },
+            {
+              "title": "ขั้นที่ 4: รับ Webhook เพื่อส่งของ/เติมเครดิตอัตโนมัติ",
+              "text": "ตั้ง Endpoint รับ Webhook event ชื่อ checkout.session.completed (พร้อมตรวจลายเซ็น Webhook signature) เมื่อได้รับยืนยันว่าชำระเงินสำเร็จแล้ว ค่อยอัปเดตสถานะออเดอร์หรือส่งสินค้าในระบบเรา"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "ตัวอย่างยิง API สร้างหน้าจ่ายเงิน PromptPay (cURL — 1000 สตางค์ = 10.00 บาท)",
+          "lang": "bash",
+          "code": "curl https://api.stripe.com/v1/checkout/sessions \\\n  -u \"sk_test_YOUR_KEY:\" \\\n  -d \"line_items[0][price_data][currency]=thb\" \\\n  -d \"line_items[0][price_data][product_data][name]=แพ็กเกจตัวอย่าง\" \\\n  -d \"line_items[0][price_data][unit_amount]=1000\" \\\n  -d \"line_items[0][quantity]=1\" \\\n  -d mode=payment \\\n  --data-urlencode \"success_url=https://example.com/success\""
+        },
+        {
+          "type": "warning",
+          "title": "4 เรื่องที่ต้องระวังเมื่อใช้จริง",
+          "text": "1) ห้ามส่งของทันทีที่ลูกค้าถูกพากลับหน้า success_url ให้ยึด Webhook เป็นหลักเสมอ 2) ในแอปธนาคารลูกค้าจะเห็นชื่อผู้รับเป็น 'STRIPE PAYMENTS (THAILAND) LTD' (แก้ชื่อร้านเองไม่ได้) 3) ห้ามให้ลูกค้าสแกน QR เดิมซ้ำหลังจ่ายสำเร็จแล้ว เพราะอาจโดนตัดเงินซ้ำ 4) ถ้าต้องคืนเงิน (Refund) ทำได้ทั้งเต็มจำนวนและบางส่วน แต่บางกรณีเป็นแบบ asynchronous ให้รอจับ event refund.updated / refund.failed"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "วิธีเปลี่ยนความรู้นี้เป็นรายได้จริงทั้งโปรเจกต์ตัวเองและงานรับทำเว็บให้ลูกค้าไทย",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ขาย Digital Product / Micro-SaaS / คอร์สออนไลน์ในไทย: เชื่อม Stripe Checkout + PromptPay ใช้โค้ดไม่ถึง 30 บรรทัด เปิดขายอัตโนมัติ 24 ชม. เช่น ขายแพ็กเทมเพลตหรือเครดิตใช้งาน AI แบบเติมทีละครั้ง (ตัวอย่าง: ขายแพ็ก 299 บาท เสียค่าธรรมเนียม 1.65% ประมาณ 4.93 บาท ได้ระบบตัดยอดอัตโนมัติไม่ต้องจ้างคนเฝ้า)",
+            "เว็บร้านค้าและร้านเติมเกม: ใช้รับยอด PromptPay อัตโนมัติคู่กับ Webhook ช่วยลดปัญหาสลิปปลอมและลดเวลารอลูกค้าตอนดึก แถมไม่ต้องส่งข้อมูลบัตรเครดิตให้ยุ่งยาก (เพราะคนไทยคุ้นกับการสแกน QR ที่สุด)",
+            "รับงานฟรีแลนซ์ Full-stack ปี 2027: ร้านค้า SME ไทยที่กำลังย้ายจากรับโอนส่งสลิปในแชตมาขายบนเว็บต้องการระบบ QR อัตโนมัติมาก สามารถทำเป็นเทมเพลต Next.js + Stripe Checkout + Webhook เพื่อรับงานวางระบบรับเงินให้ลูกค้าได้ไวและคิดราคาเป็นแพ็กเกจได้"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่คนเขียนเว็บไทยสงสัยบ่อยเกี่ยวกับ Stripe PromptPay",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ค่าธรรมเนียม PromptPay บน Stripe ไทยเท่าไร?",
+              "text": "1.65% ต่อรายการ ตามหน้า Stripe Thailand Pricing และใช้งาน Stripe Checkout ได้เลยโดยไม่เสียค่ารายเดือนเพิ่ม"
+            },
+            {
+              "title": "รับยอดขั้นต่ำและสูงสุดได้กี่บาทต่อรายการ?",
+              "text": "สำหรับธุรกิจในไทย ขั้นต่ำ 10.00 บาท และสูงสุด 999,999.99 บาทต่อรายการ (ขึ้นอยู่กับวงเงินแอปธนาคารของลูกค้าด้วย)"
+            },
+            {
+              "title": "ใช้ PromptPay ตัดเงินสมาชิกรายเดือนอัตโนมัติได้ไหม?",
+              "text": "ไม่ได้ PromptPay เป็นการจ่ายครั้งเดียว (single-use) ถ้าจะใช้กับระบบ Subscription ต้องตั้งเป็นแบบ send_invoice ให้ลูกค้ากดสแกนจ่ายเองทีละรอบบิล"
+            },
+            {
+              "title": "ตอนลูกค้าสแกน QR จะเห็นชื่อร้านเราในแอปธนาคารไหม?",
+              "text": "ไม่เห็น สำหรับบัญชี Stripe ไทยจะแสดงชื่อผู้รับเป็น STRIPE PAYMENTS (THAILAND) LTD พร้อมยอดเงินและรหัสอ้างอิง แก้ statement descriptor เองไม่ได้"
+            },
+            {
+              "title": "ทำไมส่ง unit_amount=1000 แล้วราคาเป็น 10 บาทไม่ใช่ 1,000 บาท?",
+              "text": "เพราะ Stripe รับจำนวนเงินของ THB เป็นหน่วยย่อยที่สุดคือ 'สตางค์' ดังนั้น 10.00 บาทต้องส่ง 1000 และ 250.00 บาทต้องส่ง 25000"
+            },
+            {
+              "title": "คืนเงิน (Refund) ลูกค้าที่จ่ายผ่าน PromptPay ได้ไหม?",
+              "text": "ได้ทั้งคืนเต็มจำนวนและคืนบางส่วนผ่าน Dashboard หรือ Refunds API โดยบาง flow จะคืนแบบ asynchronous (Stripe ส่งอีเมลขอเลขบัญชีลูกค้า) และแจ้งผลผ่าน webhook refund.updated หรือ refund.failed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนทดลองเชื่อมให้เห็น QR จริงใน 15 นาที",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดบัญชี Stripe (Test mode) แล้วไปที่ Settings > Payment methods ตรวจว่าเปิด PromptPay ไว้แล้ว",
+            "ลองรันคำสั่ง cURL สร้าง Checkout Session สกุลเงิน thb (เช่น unit_amount=10000 สำหรับ 100 บาท) แล้วเปิดลิงก์ที่ระบบตอบกลับมาเพื่อดูหน้า QR จริง",
+            "ลองใช้กล้องมือถือสแกน Test QR code เพื่อจำลองการจ่ายสำเร็จ และตั้ง Stripe CLI (`stripe listen`) เพื่อดู event `checkout.session.completed` ที่วิ่งเข้าเครื่องเรา"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสาร API และตารางราคาทางการจาก Stripe ที่ตรวจสอบแล้วในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://docs.stripe.com/payments/promptpay",
+            "https://docs.stripe.com/payments/promptpay/accept-a-payment",
+            "https://docs.stripe.com/checkout/fulfillment",
+            "https://stripe.com/en-th/pricing"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Stripe PromptPay ในไทยคิดค่าธรรมเนียมเท่าไร?",
+      "simpleThai": "1.65% ต่อรายการตามหน้า Stripe Thailand Pricing โดยรวมหน้าจ่ายเงิน Stripe Checkout ไว้ให้แล้ว",
+      "example": "ตัวอย่าง: ขายสินค้า 1,000 บาท เสียค่าธรรมเนียม 16.50 บาท รับเงินสุทธิ 983.50 บาท"
+    },
+    {
+      "term": "ยอดขั้นต่ำและสูงสุดของ Stripe PromptPay คือเท่าไร?",
+      "simpleThai": "ธุรกิจในไทยรับยอดขั้นต่ำ 10.00 บาท และสูงสุด 999,999.99 บาทต่อรายการ ในสกุลเงิน THB เท่านั้น",
+      "example": "ขายไอเท็มเกมหรือสินค้า 15 บาทขึ้นไปใช้ได้ทันที แต่ถ้าตั้งราคา 5 บาทจะต่ำกว่าขั้นต่ำเริ่มต้น"
+    },
+    {
+      "term": "ทำไม unit_amount ของ THB ต้องคูณ 100?",
+      "simpleThai": "Stripe API นับเงิน THB เป็นหน่วยสตางค์ (2 ตำแหน่งทศนิยม) เพื่อเลี่ยงปัญหาเลขทศนิยมคลาดเคลื่อน",
+      "example": "ถ้าขายของราคา 199 บาท ต้องส่ง unit_amount=19900"
+    },
+    {
+      "term": "ใช้ PromptPay ตัดเงินรายเดือน (Recurring) อัตโนมัติได้ไหม?",
+      "simpleThai": "ไม่ได้ PromptPay เป็น Single-use payment ต้องให้ลูกค้าสแกนจ่ายทีละครั้ง (ถ้าทำระบบบิลรายเดือน ต้องใช้ send_invoice ให้ลูกค้าสแกนจ่ายเองทุกรอบ)",
+      "example": "เหมาะกับขายแพ็กเกจเติมเครดิต คอร์สออนไลน์ หรือสินค้าเป็นชิ้นๆ"
+    },
+    {
+      "term": "ทำไมต้องใช้ Webhook แทนการเช็กแค่หน้า success_url?",
+      "simpleThai": "เพราะลูกค้าอาจปิดเบราว์เซอร์หรือเน็ตหลุดก่อนเว็บ redirect กลับมาที่ success_url แต่ Webhook จะยิงตรงจากเซิร์ฟเวอร์ Stripe มาบอกเซิร์ฟเวอร์เราแน่นอนกว่า",
+      "example": "ฟัง event checkout.session.completed เพื่ออัปเดตออเดอร์เป็น 'ชำระแล้ว' และปลดล็อกสินค้าอัตโนมัติ"
+    },
+    {
+      "term": "ในแอปธนาคารลูกค้าจะเห็นชื่อผู้รับเงินเป็นอะไร?",
+      "simpleThai": "เห็นเป็น STRIPE PAYMENTS (THAILAND) LTD พร้อมยอดเงินและรหัสอ้างอิง โดยบัญชี Stripe ไทยไม่สามารถแก้ statement descriptor เองได้",
+      "example": "ควรเขียนบอกลูกค้าสั้นๆ ในหน้า Checkout ว่าชื่อบัญชีปลายทางจะขึ้นเป็น Stripe Payments (Thailand) เพื่อไม่ให้ลูกค้าตกใจ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ถ้าต้องการสร้าง Stripe Checkout Session เพื่อขายสินค้าในไทยราคา 250.00 บาท ต้องส่งค่า `unit_amount` และ `currency` เป็นเท่าไร?",
+      "choices": [
+        "unit_amount=250, currency=thb",
+        "unit_amount=25000, currency=thb",
+        "unit_amount=250.00, currency=THB_PROMPTPAY",
+        "unit_amount=2500, currency=usd"
+      ],
+      "answer": 1,
+      "explain": "Stripe API รับยอดเงิน THB เป็นหน่วยสตางค์ (คูณ 100) ดังนั้น 250.00 บาทจึงเท่ากับ unit_amount=25000 และ currency=thb"
+    },
+    {
+      "q": "ข้อใดถูกต้องเกี่ยวกับข้อจำกัดของ Stripe PromptPay สำหรับธุรกิจในประเทศไทย?",
+      "choices": [
+        "รองรับการตัดเงินรายเดือนอัตโนมัติ (Recurring) โดยลูกค้าไม่ต้องสแกนใหม่",
+        "รองรับการจ่ายครั้งเดียว (One-time / mode=payment) ขั้นต่ำ 10.00 บาท สูงสุด 999,999.99 บาท",
+        "รองรับการรับเงินข้ามประเทศทุกสกุลเงินผ่าน QR เดียวกัน",
+        "สามารถเปลี่ยนชื่อผู้รับในแอปธนาคารลูกค้าเป็นชื่อร้านเราเองได้ผ่าน statement_descriptor"
+      ],
+      "answer": 1,
+      "explain": "ตามเอกสาร Stripe Docs: PromptPay รองรับเฉพาะชำระครั้งเดียว (single-use) ในสกุล THB ขั้นต่ำ 10.00 บาท สูงสุด 999,999.99 บาท ไม่รองรับ recurring, cross-border หรือ custom statement descriptor"
+    },
+    {
+      "q": "หลังจากลูกค้าสแกน QR จ่ายเงินผ่าน Stripe Checkout แล้ว วิธีใดที่ปลอดภัยและเชื่อถือได้ที่สุดในการปลดล็อกสินค้า/เติมเครดิตให้ลูกค้า?",
+      "choices": [
+        "ปลดล็อกทันทีเมื่อลูกค้าเปิดหน้า success_url",
+        "ให้ลูกค้าแคปหน้าจอสลิปส่งเข้าแชตให้แอดมินดู",
+        "รอรับและตรวจลายเซ็น Webhook จาก Stripe (เช่น checkout.session.completed) ที่ฝั่ง Server ก่อนส่งของ",
+        "ตั้งเวลาหน่วง 5 วินาทีหลังสร้าง QR แล้วส่งของเลย"
+      ],
+      "answer": 2,
+      "explain": "เอกสาร Fulfill orders ของ Stripe แนะนำให้ใช้ Webhook ที่ยืนยันลายเซ็นแล้วเป็นตัวหลักในการส่งมอบสินค้า เพื่อให้มั่นใจว่าทุกการชำระเงินถูกจัดการครบแม้ลูกค้าปิดหน้าเว็บไปก่อน"
+    }
+  ]
+}
