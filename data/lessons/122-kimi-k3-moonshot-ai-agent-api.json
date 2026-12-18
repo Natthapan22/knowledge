@@ -1,0 +1,248 @@
+{
+  "id": "122-kimi-k3-moonshot-ai-agent-api",
+  "slug": "kimi-k3-moonshot-ai-agent-api",
+  "title": "Kimi K3.1 Pro API (Moonshot AI) มือใหม่: โมเดลเรือธงจากจีน Context 1M + เสียบใช้กับโค้ด OpenAI และ Claude Code ได้ทันที",
+  "subtitle": "สรุปสั้นๆ: Kimi K3.1 Pro และรุ่น Highspeed จาก Moonshot AI (จีน) รองรับหน้าต่างบริบทใหญ่ถึง 1 ล้าน token, อ่านภาพได้ในตัว และรองรับทั้ง OpenAI API กับ Anthropic Messages API ทำให้สลับมาใช้ในระบบ Agent, Codex หรือ Claude Code ได้โดยแทบไม่ต้องแก้โค้ด",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-19",
+  "day": 7,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Kimi",
+    "Moonshot AI",
+    "China AI",
+    "AI Agent",
+    "1M Context",
+    "Anthropic API"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: ทำไมนักพัฒนาสาย AI Agent ถึงจับตา Kimi K3.1 Pro",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Moonshot AI (บริษัท AI ชั้นนำจากจีนเจ้าของ Kimi) เปิดให้เรียกใช้โมเดลเรือธง Kimi K3.1 Pro (`kimi-k3.1-pro`) และรุ่นความเร็วสูง `kimi-k3.1-pro-highspeed` ผ่าน Kimi API Platform อย่างเป็นทางการแล้ว",
+            "จุดแข็งสำคัญตามเอกสารทางการของ Kimi API Platform คือหน้าต่างบริบทขนาด 1M token (อ่านโค้ดทั้งโปรเจกต์หรือเอกสารยาวๆ ได้ในรอบเดียว), เข้าใจภาพได้ในตัว (native vision) และออกแบบมาให้เก่งด้าน Coding Agent, งานวิเคราะห์การเงิน/ข้อมูล และการใช้เครื่องมือ (Tool Calling)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนปลั๊กไฟที่เสียบได้ทั้งเต้ารับฝั่ง OpenAI และฝั่ง Anthropic คุณไม่ต้องเดินสายไฟใหม่ทั้งบ้าน แค่เปลี่ยน base_url กับชื่อโมเดล ก็เอาสมอง Kimi K3.1 Pro มาเสียบแทนในแอปหรือเครื่องมือ Coding Agent เดิมได้เลย"
+        }
+      ]
+    },
+    {
+      "id": "models-and-apis",
+      "heading": "รุ่นโมเดลและรูปแบบ API ที่รองรับ (จากเอกสารทางการ)",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "หัวข้อ",
+            "รายละเอียดทางการจาก Kimi API Platform"
+          ],
+          "rows": [
+            [
+              "kimi-k3.1-pro",
+              "โมเดลเรือธงรุ่น 3T-class, Context 1M token, รองรับภาพในตัว เด่นด้าน coding, 3D creation, วิเคราะห์ข้อมูล/การเงิน และ deep reasoning"
+            ],
+            [
+              "kimi-k3.1-pro-highspeed",
+              "รุ่นความเร็วสูงของ K3.1 Pro ความสามารถเท่ากันแต่ตอบไวขึ้นราว 2–3 เท่า เหมาะกับงานที่ผู้ใช้รอหน้าจอหรือแชตบอท"
+            ],
+            [
+              "OpenAI Format",
+              "รองรับ Chat Completions API และ Responses API (base_url: https://api.moonshot.ai/v1) ใช้ร่วมกับ OpenAI Python/Node.js SDK ได้เลย"
+            ],
+            [
+              "Anthropic Format",
+              "รองรับ Anthropic Messages API ทำให้เชื่อมกับ Anthropic SDK และเครื่องมืออย่าง Claude Code ได้ตรงๆ"
+            ],
+            [
+              "Tool Calling & Thinking",
+              "รองรับ function calling / tool_choice และควบคุมโหมด thinking ได้ (เปิด/ปิดตามความซับซ้อนของงาน)"
+            ]
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "เลือกใช้รุ่นไหนให้คุ้มเวลาและเงิน",
+          "text": "งานเบื้องหลังที่ซับซ้อน (เช่น ไล่บั๊กโค้ดยาวๆ หรือสรุปรีพอร์ตหลายสิบหน้า) ใช้ `kimi-k3.1-pro` แต่ถ้าเป็นงานแชตตอบลูกค้าหรืองานที่ต้องการผลไวๆ ให้ใช้ `kimi-k3.1-pro-highspeed`"
+        }
+      ]
+    },
+    {
+      "id": "setup-steps",
+      "heading": "4 ขั้นตอนเริ่มต้นเชื่อม Kimi K3.1 Pro เข้าโปรเจกต์",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "สร้าง API Key และเก็บในตัวแปรสภาพแวดล้อม",
+              "text": "สมัครที่ https://platform.kimi.ai/ สร้าง API Key แล้วเก็บไว้ใน `MOONSHOT_API_KEY` (ห้ามเขียนคีย์ลงในโค้ดตรงๆ เด็ดขาด)"
+            },
+            {
+              "title": "ใช้ OpenAI SDK เดิมที่มีอยู่แล้ว",
+              "text": "ติดตั้ง `openai>=1.0` (Python) หรือ `openai` (Node.js) แล้วตั้ง `base_url` เป็น `https://api.moonshot.ai/v1` พร้อมส่ง `api_key` จาก `MOONSHOT_API_KEY`"
+            },
+            {
+              "title": "ระบุชื่อโมเดลและส่ง Tool Definitions",
+              "text": "ตั้ง `model: \"kimi-k3.1-pro\"` (หรือ `kimi-k3.1-pro-highspeed`) หากเป็นระบบ Agent ให้แนบ `tools` สำหรับเช็กออเดอร์ ค้นข้อมูล หรือดึงไฟล์"
+            },
+            {
+              "title": "ปิด Thinking ในงานง่ายเพื่อลดความหน่วง",
+              "text": "สำหรับงานเรียกฟังก์ชันตรงๆ เช่น ดึงสถานะออเดอร์หรือจัดรูปแบบ JSON สามารถส่ง `thinking: { type: \"disabled\" }` เพื่อลดเวลาคิดและประหยัด token ได้"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "ตัวอย่างเรียก Kimi K3.1 Pro ด้วย Node.js + OpenAI SDK",
+          "code": "import OpenAI from 'openai';\n\nconst client = new OpenAI({\n  apiKey: process.env.MOONSHOT_API_KEY,\n  baseURL: 'https://api.moonshot.ai/v1',\n});\n\nconst res = await client.chat.completions.create({\n  model: 'kimi-k3.1-pro-highspeed',\n  messages: [\n    { role: 'user', content: 'สรุปจุดขายหลัก 3 ข้อจากรายละเอียดสินค้านี้เป็นภาษาไทยสั้นๆ' }\n  ],\n});\nconsole.log(res.choices[0].message.content);"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027 (งาน Dev + รับทำ AI Agent + ลดการพึ่งพาเจ้าเดียว)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ทำระบบ Multi-Model Fallback ให้ลูกค้า: ปี 2027 ระบบ AI ที่ขายให้ธุรกิจไม่ควรพึ่งพาผู้ให้บริการรายเดียว เพราะ Kimi รองรับทั้ง OpenAI และ Anthropic format จึงทำตัวเป็นโมเดลหลักหรือโมเดลสำรองได้ทันที",
+            "วิเคราะห์เอกสารยาวๆ หรือโค้ดทั้ง Repo ด้วย 1M Context: เหมาะกับรับงานสร้างบอทสรุปรายงานการเงิน ตรวจสเปก หรือวิเคราะห์รีวิวลูกค้าหลักพันรายการในรอบเดียวโดยไม่ต้องตัดแบ่งยุ่งยาก",
+            "เชื่อมกับ Coding Agent (Kimi Code / Codex / Claude Code): ช่วยลดต้นทุนหรือใช้สลับช่วยรีวิวโค้ดอีกมุมหนึ่งเวลาทำโปรเจกต์ Full-Stack และงานฟรีแลนซ์"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ต้องเรียน SDK ใหม่ไหมถ้าจะใช้ Kimi API?",
+              "text": "ไม่ต้องครับ ใช้ OpenAI SDK หรือ Anthropic SDK ที่มีอยู่แล้วได้เลย แค่เปลี่ยน `base_url` และคีย์ `MOONSHOT_API_KEY`"
+            },
+            {
+              "title": "1M token ใหญ่แค่ไหน?",
+              "text": "ใหญ่พอที่จะใส่ไฟล์โค้ดจำนวนมาก เอกสารคู่มือยาวๆ หรือบทสนทนาที่เก็บสะสมไว้ได้ในครั้งเดียว ลดปัญหา AI ลืมบริบทต้นเรื่อง"
+            },
+            {
+              "title": "Kimi K3.1 Pro อ่านรูปได้ไหม?",
+              "text": "ได้ครับ เอกสารทางการระบุว่ารองรับ native visual understanding จึงส่งภาพสกรีนช็อต UI หรือภาพตารางรีพอร์ตให้วิเคราะห์ได้"
+            },
+            {
+              "title": "ใช้กับ Claude Code ได้จริงไหม?",
+              "text": "ได้ครับ เพราะ Kimi API รองรับ Anthropic Messages API format จึงตั้งค่าให้เครื่องมือฝั่ง Anthropic เรียกใช้งานได้"
+            },
+            {
+              "title": "ต่างจากรุ่น highspeed ยังไง?",
+              "text": "`kimi-k3.1-pro-highspeed` ให้ความสามารถเท่ากับตัว Pro แต่ตอบเร็วกว่าประมาณ 2–3 เท่า เหมาะกับงานโต้ตอบแบบเรียลไทม์"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดอ่านหน้า Quickstart ที่ https://platform.kimi.ai/docs/overview เพื่อดูรายการ endpoint และตัวอย่างโค้ดทางการ",
+            "ลองตั้ง `MOONSHOT_API_KEY` ในไฟล์ `.env` (อย่า commit ลง Git) แล้วทดสอบเรียก `kimi-k3.1-pro-highspeed` ผ่าน OpenAI SDK",
+            "ทดลองส่งคำสั่งแบบมี `tools` (เช่น ฟังก์ชันค้นหาออเดอร์) เพื่อดูความแม่นยำในการคืนค่า JSON ก่อนนำไปใช้ในบอทจริง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Kimi API Platform — Official Quickstart & K3.1 Pro Overview: https://platform.kimi.ai/docs/overview",
+            "OfoxAI Docs — Kimi API (model IDs, thinking toggle, Claude Code format): https://ofox.ai/docs/develop/models/kimi",
+            "LiteLLM — Moonshot AI Models Directory (Dec 2026): https://models.litellm.ai/providers/moonshot"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Kimi K3.1 Pro คืออะไร?",
+      "simpleThai": "โมเดล AI เรือธงรุ่นล่าสุดจาก Moonshot AI (จีน) ที่มีหน้าต่างบริบท 1 ล้าน token เข้าใจภาพได้ และเก่งงานเขียนโค้ดกับ AI Agent",
+      "example": "ใช้ให้ช่วยอ่านไฟล์โค้ดหลายสิบไฟล์พร้อมกันเพื่อหาจุดบั๊กในโปรเจกต์ Next.js"
+    },
+    {
+      "term": "OpenAI / Anthropic Compatible API คืออะไร?",
+      "simpleThai": "การที่ผู้ให้บริการออกแบบรูปแบบการรับ-ส่งข้อมูล API ให้เหมือนกับของ OpenAI หรือ Anthropic ทำให้ใช้ไลบรารีเดิมได้โดยเปลี่ยนแค่ URL และชื่อโมเดล",
+      "example": "ใช้ `new OpenAI({ baseURL: 'https://api.moonshot.ai/v1' })` แทนที่จะต้องเขียนโค้ดเชื่อมต่อใหม่ทั้งหมด"
+    },
+    {
+      "term": "1M Context Window คืออะไร?",
+      "simpleThai": "ความจุความจำระยะสั้นที่โมเดลอ่านได้ในหนึ่งคำขอ (1 ล้าน token) ทำให้ส่งข้อมูลยาวๆ เข้าไปวิเคราะห์พร้อมกันได้",
+      "example": "ส่งเอกสารสเปกสินค้า 50 หน้าพร้อมคำถามให้สรุปจุดสำคัญในครั้งเดียว"
+    },
+    {
+      "term": "Thinking Toggle คืออะไร?",
+      "simpleThai": "สวิตช์เปิดหรือปิดขั้นตอนการคิดวิเคราะห์หลายชั้นของโมเดล ปิดไว้เมื่อต้องการความเร็วและคำตอบตรงๆ เปิดไว้เมื่องานซับซ้อน",
+      "example": "ปิด thinking ตอนให้ดึงเลขออเดอร์เป็น JSON แต่เปิดไว้ตอนให้วางสถาปัตยกรรมระบบ"
+    },
+    {
+      "term": "Tool Calling (Function Calling) คืออะไร?",
+      "simpleThai": "ความสามารถที่ AI ส่งคำขอเรียกฟังก์ชันในระบบของเรา (เช่น เช็กสต็อก ค้นราคา) แทนการเดาคำตอบเอง",
+      "example": "ลูกค้าถามสถานะออเดอร์ โมเดลเรียกฟังก์ชัน `lookup_order({ order_id: 'OF-204' })` เพื่อดึงข้อมูลจริง"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "จุดเด่นด้านการเชื่อมต่อของ Kimi API Platform คือข้อใด?",
+      "choices": [
+        "ใช้ได้เฉพาะภาษา Python เท่านั้น",
+        "รองรับทั้งรูปแบบ OpenAI API (Chat Completions/Responses) และ Anthropic Messages API",
+        "ต้องติดตั้งเซิร์ฟเวอร์ GPU เองถึงจะเรียกใช้ได้",
+        "ไม่รองรับการส่งเครื่องมือ (Tools)"
+      ],
+      "answer": 1,
+      "explain": "Kimi API รองรับทั้ง OpenAI format และ Anthropic Messages API format จึงต่อกับ SDK เดิมหรือ Claude Code ได้สะดวก"
+    },
+    {
+      "q": "โมเดล `kimi-k3.1-pro-highspeed` เหมาะกับงานแบบใดมากที่สุด?",
+      "choices": [
+        "งานที่ต้องการความเร็วในการตอบ (ไวกว่าตัว Pro ราว 2–3 เท่า) เช่น แชตโต้ตอบหรือแอปที่ผู้ใช้รอหน้าจอ",
+        "งานที่ห้ามใช้กับ Node.js",
+        "งานที่ต้องการตัดภาพความละเอียด 4K เท่านั้น",
+        "งานที่ไม่มี API Key"
+      ],
+      "answer": 0,
+      "explain": "เอกสารทางการระบุว่า `kimi-k3.1-pro-highspeed` มีความสามารถเท่า K3.1 Pro แต่ตอบไวขึ้นประมาณ 2–3 เท่า"
+    },
+    {
+      "q": "หน้าต่างบริบท (Context Window) ของ Kimi K3.1 Pro มีขนาดเท่าไร?",
+      "choices": [
+        "32K tokens",
+        "128K tokens",
+        "1M tokens",
+        "10M tokens"
+      ],
+      "answer": 2,
+      "explain": "Kimi K3.1 Pro รองรับหน้าต่างบริบทขนาด 1M token พร้อมความสามารถอ่านภาพได้ในตัว"
+    }
+  ]
+}
