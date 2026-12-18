@@ -2195,7 +2195,49 @@
       "accentColor": "#fb923c",
       "icon": "🎨",
       "day": 6
+    },
+    {
+      "id": "102-meta-threads-ads-basics",
+      "slug": "meta-threads-ads-basics",
+      "file": "data/lessons/102-meta-threads-ads-basics.json",
+      "title": "Meta Threads Ads มือใหม่: ยิงแอดบนฟีด Threads ฐานผู้ใช้ 500M+ ขยายยอดจากแคมเปญเดิมได้เลย",
+      "subtitle": "สรุปสั้นๆ: Meta เปิดโฆษณาบน Threads ทั่วโลกแล้ว (ผู้ใช้กว่า 500 ล้านคน) ใช้ Ads Manager ตัวเดิมและขยายจากแคมเปญ Facebook/IG ได้เลย พร้อมอัปเดต ก.ย. 2026 ที่ไม่บังคับชื่อ IG ตรงกันแล้ว",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Threads Ads",
+        "Meta Ads",
+        "Ads Manager",
+        "Advantage+",
+        "2027"
+      ],
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "day": 6
+    },
+    {
+      "id": "103-stripe-promptpay-api-thailand",
+      "slug": "stripe-promptpay-api-thailand",
+      "file": "data/lessons/103-stripe-promptpay-api-thailand.json",
+      "title": "Stripe PromptPay API มือใหม่: รับเงิน QR พร้อมเพย์อัตโนมัติในเว็บไทย ไม่ต้องตรวจสลิปเอง",
+      "subtitle": "สรุปสั้นๆ: เชื่อม Stripe Checkout API รับชำระเงินผ่าน QR พร้อมเพย์ (THB) ยืนยันยอดอัตโนมัติทันทีผ่าน Webhook ค่าธรรมเนียม 1.65% เหมาะกับเว็บขายของ ร้านเติมเกม และ SaaS ในไทย",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-18",
+      "tags": [
+        "Stripe API",
+        "PromptPay",
+        "Payment Gateway",
+        "Webhook",
+        "Thailand"
+      ],
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "day": 6
     }
   ],
-  "updatedAt": "2026-12-18"
+  "updatedAt": "2026-12-18T03:50:06.470Z"
 }
