@@ -1,0 +1,110 @@
+# Diamante Knowledge Hub — validate every push to main and auto-rollback a bad deploy.
+# GitHub Pages publishes main automatically ("pages build and deployment"), so a bad push goes live.
+# If validation fails, this workflow reverts that commit on main; the revert push makes Pages
+# redeploy the previous good version.
+name: Validate and auto-rollback
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: validate-and-rollback
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main (full history)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate site
+        id: validate
+        continue-on-error: true
+        run: |
+          set +e
+          node scripts/validate-site.mjs 2>&1 | tee validate.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 0 ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Summary — validation passed
+        if: steps.validate.outputs.ok == 'true'
+        run: |
+          {
+            echo "## ✅ Validation passed"
+            echo "Commit \`${GITHUB_SHA}\` is valid. No rollback needed."
+            echo '```'
+            tail -n 5 validate.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Auto-rollback bad commit
+        id: rollback
+        if: steps.validate.outputs.ok == 'false' && github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          HEAD_SHA=$(git rev-parse HEAD)
+          REMOTE_SHA=$(git rev-parse origin/main)
+          MSG=$(git log -1 --pretty=%s "$HEAD_SHA")
+
+          # Loop guard: never roll back a rollback (or a manual revert) — avoids endless revert ping-pong.
+          if [[ "$MSG" == Auto-rollback:* || "$MSG" == Revert\ * ]]; then
+            echo "skip=loop-guard" >> "$GITHUB_OUTPUT"
+            {
+              echo "## ❌ Validation failed on a rollback/revert commit — NOT rolling back (loop guard)"
+              echo "Commit \`$HEAD_SHA\` — \`$MSG\`"
+              echo '```'; cat validate.log; echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # Only roll back if this bad commit is still the tip of main (a newer push may already have fixed it).
+          if [ "$HEAD_SHA" != "$REMOTE_SHA" ]; then
+            echo "skip=not-tip" >> "$GITHUB_OUTPUT"
+            {
+              echo "## ⚠️ Validation failed, but main moved on"
+              echo "Checked \`$HEAD_SHA\`, origin/main is now \`$REMOTE_SHA\`. Leaving rollback to the newer run."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if git rev-parse -q --verify "${HEAD_SHA}^2" >/dev/null; then
+            git revert --no-edit -m 1 "$HEAD_SHA"   # merge commit: revert to first parent
+          else
+            git revert --no-edit "$HEAD_SHA"
+          fi
+          SHORT=$(git rev-parse --short "$HEAD_SHA")
+          git commit --amend -m "Auto-rollback: revert ${SHORT} (site validation failed)" -m "Reverts: ${MSG}"
+          git push origin HEAD:main
+          echo "skip=no" >> "$GITHUB_OUTPUT"
+          echo "reverted=$SHORT" >> "$GITHUB_OUTPUT"
+          {
+            echo "## 🔁 Auto-rollback done"
+            echo "Bad commit \`$HEAD_SHA\` (\`$MSG\`) failed validation and was reverted on \`main\`."
+            echo "Revert commit: \`$(git rev-parse HEAD)\`. GitHub Pages will redeploy the previous good version."
+            echo '```'; cat validate.log; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail the run when validation failed
+        if: steps.validate.outputs.ok == 'false'
+        run: |
+          echo "Site validation failed (exit ${{ steps.validate.outputs.exit_code }}). Rollback status: ${{ steps.rollback.outputs.skip || 'n/a (manual run)' }}"
+          cat validate.log
+          exit 1
