@@ -1,0 +1,219 @@
+{
+  "id": "107-tiktok-shop-partner-api-oauth-affiliate",
+  "slug": "tiktok-shop-partner-api-oauth-affiliate",
+  "title": "TikTok Shop Partner API มือใหม่: ระบบ OAuth auth_code, Affiliate API และวิธีเชื่อมร้านค้า/ครีเอเตอร์",
+  "subtitle": "สรุปสั้นๆ: เข้าใจโครงสร้าง TikTok Shop Partner API ทางการ วิธีขอสิทธิ์ OAuth (แลก auth_code เป็น access_token) และฟีเจอร์ Affiliate API ใหม่ปลายปี 2026 สำหรับสร้างระบบหลังบ้านและเครื่องมือ Affiliate",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "day": 6,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "TikTok Shop API",
+    "OAuth",
+    "Affiliate API",
+    "E-commerce",
+    "Backend"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "TikTok Shop Partner API ทำอะไรได้บ้าง ใครใช้งานได้ และมีอะไรอัปเดตใหม่สำหรับสาย Affiliate ช่วงปลายปี 2026",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "TikTok Shop Partner API คือ API ทางการของ TikTok Shop สำหรับเชื่อมต่อระบบของเรากับข้อมูลร้านค้าและครีเอเตอร์แบบอัตโนมัติ ทั้งจัดการสินค้า (Products) ออเดอร์ (Orders) การจัดส่ง (Fulfillment) การเงิน (Finance) และระบบนายหน้า (Affiliate)",
+            "ปลายปี 2026 (อัปเดตพฤศจิกายน 2026 ในเอกสารทางการ) TikTok Shop เพิ่มความสามารถฝั่ง Affiliate API อีกหลายตัว เช่น API และ Webhook สำหรับ Affiliate (beta), Affiliate Messaging APIs, Creator Open ID และการจัดการคำขอสินค้าตัวอย่าง (Sample Applications) ทำให้พัฒนาเครื่องมือช่วยร้านค้าและครีเอเตอร์ได้ลึกขึ้นในปี 2027"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนใบมอบอำนาจเข้าหลังร้าน TikTok Shop — ร้านค้าหรือครีเอเตอร์กดยืนยันผ่านลิงก์ OAuth ครั้งเดียว ระบบเราก็จะได้กุญแจ (access_token) ไปดึงออเดอร์ อัปเดตสต็อก หรือจัดการงาน Affiliate แทนการกดมือทีละหน้า"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "4 ขั้นตอนขอสิทธิ์ OAuth และแลก Token จากเอกสารทางการของ TikTok Shop Partner Center",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: เลือกประเภทนักพัฒนาให้ถูกตั้งแต่แรก",
+              "text": "ใน Partner Center ต้องเลือกประเภทแอปให้ตรงงาน: Seller (in-house) ทำ Custom app ใช้กับร้านตัวเอง (`user_type=0`), App developer / ISV ทำ Public app ให้หลายร้านใช้, หรือ Creator / Affiliate integrator สำหรับงานครีเอเตอร์"
+            },
+            {
+              "title": "ขั้นที่ 2: ส่งลิงก์ขอสิทธิ์ (Authorization Link) ให้ผู้ใช้กดอนุมัติ",
+              "text": "สำหรับตลาดนอกสหรัฐฯ (Rest of World รวมถึงไทย) ร้านค้าใช้ลิงก์ `https://services.tiktokshop.com/open/authorize?service_id={service_id}` ส่วนครีเอเตอร์ใช้ `https://shop.tiktok.com/alliance/creator/auth?app_key={app_key}&state={state}`"
+            },
+            {
+              "title": "ขั้นที่ 3: รับ auth_code ที่ Redirect URL แล้วรีบแลกทันที",
+              "text": "เมื่อผู้ใช้กดอนุมัติ ระบบจะส่งกลับมาที่ `{redirect_url}?code=...&state=...` ตัว `auth_code` นี้มีอายุแค่ 30 นาทีและใช้ได้ครั้งเดียว ต้องรีบแลกเป็น Token ทันที"
+            },
+            {
+              "title": "ขั้นที่ 4: ยิง GET ไปแลก access_token และ refresh_token",
+              "text": "ยิง GET ไปที่ `https://auth.tiktok-shops.com/api/v2/token/get` พร้อมส่ง `app_key`, `app_secret`, `auth_code` และ `grant_type=authorized_code` เพื่อรับ `access_token` และ `refresh_token` (ต่ออายุด้วย `/api/v2/token/refresh`)"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "ตัวอย่างยิง API แลก Access Token (Endpoint ทางการ)",
+          "lang": "bash",
+          "code": "curl \"https://auth.tiktok-shops.com/api/v2/token/get?app_key=YOUR_APP_KEY&app_secret=YOUR_APP_SECRET&auth_code=TTP_YOUR_AUTH_CODE&grant_type=authorized_code\""
+        },
+        {
+          "type": "warning",
+          "title": "จุดพลาดยอดฮิตที่เอกสารเตือนไว้ตัวใหญ่ๆ",
+          "text": "พารามิเตอร์ต้องส่ง `grant_type=authorized_code` (มีตัว d) ห้ามเผลอแก้เป็น `authorization_code` แบบ OAuth ทั่วไป เพราะ TikTok Shop API จะตีกลับว่า Error ทันที และต้องแยกโดเมนลิงก์ขอสิทธิ์ระหว่างตลาด US กับ Rest of World (ไทยใช้ฝั่ง ROW)"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "ไอเดียสร้างรายได้ด้วย TikTok Shop Partner API ในปี 2027",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รับทำระบบซิงก์สต็อกและออเดอร์ให้ร้านค้า TikTok Shop ไทย: ร้านที่ขายทั้งหน้าเว็บ Shopee และ TikTok Shop ไม่อยากตัดสต็อกมือ นักพัฒนาที่ใช้ Custom App / Public App เชื่อม Order & Product API สามารถรับงานเชื่อม ERP/เว็บหลังบ้านให้ร้านค้าได้",
+            "สร้างเครื่องมือจัดการ Affiliate / ครีเอเตอร์ (SaaS): ใช้ชุด Affiliate API และ Webhook ใหม่ที่เพิ่มมาปลายปี 2026 ช่วยร้านค้าจัดการคำขอสินค้าตัวอย่าง (Sample Applications) และแชตประสานงานครีเอเตอร์ได้เร็วขึ้น",
+            "ทำแดชบอร์ดสรุปยอดขายอัตโนมัติ: ดึงข้อมูล Order และ Finance ผ่าน API มาสรุปกำไร-ค่าคอมมิชชันส่งเข้า LINE หรือเว็บแดชบอร์ดทุกวันให้เจ้าของแบรนด์"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่นักพัฒนามือใหม่พบบ่อยตอนเริ่มเชื่อม TikTok Shop API",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "auth_code ที่ได้หลังผู้ใช้กดอนุมัติมีอายุกี่นาที?",
+              "text": "30 นาที และใช้ได้เพียงครั้งเดียว ต้องรีบนำไปแลกเป็น access_token ทันทีที่ได้รับ"
+            },
+            {
+              "title": "ทำไมส่ง grant_type=authorization_code แล้ว API แจ้ง Error?",
+              "text": "เพราะ TikTok Shop Token API กำหนดให้ใช้ค่า `grant_type=authorized_code` เท่านั้น ไม่ใช่คำว่า authorization_code แบบ OAuth มาตรฐานทั่วไป"
+            },
+            {
+              "title": "ร้านค้าในไทยต้องใช้ลิงก์ Authorization โดเมนไหน?",
+              "text": "ใช้ฝั่ง Rest of World (ROW) คือ `services.tiktokshop.com` สำหรับร้านค้า และ `partner.tiktokshop.com` สำหรับพาร์ตเนอร์ (ส่วน `.us.tiktokshop.com` ใช้เฉพาะตลาดสหรัฐฯ)"
+            },
+            {
+              "title": "ดู service_id กับ app_key ได้จากที่ไหน?",
+              "text": "ดูได้จากหน้ารายละเอียดแอปของเราใน TikTok Shop Partner Center เมนู App & Service"
+            },
+            {
+              "title": "มี API สำหรับงาน Affiliate ด้วยไหม?",
+              "text": "มี และเอกสารปลายปี 2026 เพิ่ม Affiliate APIs, Webhooks (beta), Affiliate Messaging APIs และ Creator Open ID เข้ามาให้ใช้งานเพิ่มด้วย"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนเริ่มต้นกับ TikTok Shop Partner Center",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดอ่านคู่มือ Developer Guide ที่ https://partner.tiktokshop.com/docv2/page/tts-developer-guide เพื่อเลือกว่าจะสร้าง Custom App (ร้านตัวเอง) หรือ Public App",
+            "สมัครบัญชี TikTok Shop Partner Center แล้วสร้างแอปทดสอบเพื่อรับค่า `app_key`, `app_secret` และ `service_id`",
+            "ลองทำ OAuth flow บนเครื่องตัวเอง รับ `auth_code` ที่ Redirect URL แล้วยิง `GET /api/v2/token/get` ด้วย `grant_type=authorized_code` เพื่อดู `access_token` ที่ได้กลับมา"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการจาก TikTok Shop Partner Center",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://partner.tiktokshop.com/docv2/page/tts-developer-guide",
+            "https://partner.tiktokshop.com/docv2/page/authorization-overview-202407",
+            "https://partner.tiktokshop.com/docv2/page/r6gcvyhh"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "TikTok Shop Partner API คืออะไร?",
+      "simpleThai": "API ทางการสำหรับเชื่อมต่อระบบภายนอกกับ TikTok Shop เพื่อจัดการสินค้า ออเดอร์ การจัดส่ง การเงิน และงาน Affiliate แบบอัตโนมัติ",
+      "example": "ตัวอย่าง: ดึงออเดอร์ใหม่จาก TikTok Shop เข้าเว็บหลังบ้านร้านค้าอัตโนมัติ"
+    },
+    {
+      "term": "auth_code คืออะไร?",
+      "simpleThai": "รหัสชั่วคราวที่ TikTok ส่งมาทาง Redirect URL หลังร้านค้าหรือครีเอเตอร์กดอนุญาต มีอายุ 30 นาทีและใช้แลก Token ได้ครั้งเดียว",
+      "example": "ตัวอย่าง: `{redirect_url}?code=TTP_xxx&state=abc`"
+    },
+    {
+      "term": "grant_type=authorized_code คืออะไร?",
+      "simpleThai": "ค่าพารามิเตอร์บังคับตอนยิงแลก Access Token ของ TikTok Shop (ต้องสะกดว่า authorized_code ห้ามใช้ authorization_code)",
+      "example": "ตัวอย่าง: ส่งคู่กับ app_key, app_secret และ auth_code ไปที่ `/api/v2/token/get`"
+    },
+    {
+      "term": "Custom App vs Public App ต่างกันยังไง?",
+      "simpleThai": "Custom App ใช้เชื่อมต่อข้อมูลเฉพาะร้านของตัวเอง ส่วน Public App ใช้ให้บริการร้านค้าหรือครีเอเตอร์หลายรายพร้อมกัน",
+      "example": "ตัวอย่าง: ทำระบบหลังร้านให้บริษัทตัวเองเลือก Custom App แต่ถ้าทำ SaaS ขายหลายร้านเลือก Public App"
+    },
+    {
+      "term": "Creator Open ID ใน Affiliate API คืออะไร?",
+      "simpleThai": "รหัสระบุตัวตนครีเอเตอร์แบบใหม่ที่ TikTok Shop เพิ่มเข้ามาในชุด Affiliate APIs เพื่อเชื่อมต่อและจัดการงานร่วมกับครีเอเตอร์ได้ปลอดภัยขึ้น",
+      "example": "ตัวอย่าง: ใช้เชื่อมระบบจัดการคำขอสินค้าตัวอย่างและแชต Affiliate"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "รหัส `auth_code` ที่ได้รับจากการขอสิทธิ์ OAuth บน TikTok Shop มีอายุกี่นาที?",
+      "choices": [
+        "5 นาที",
+        "30 นาที และใช้ได้ครั้งเดียว",
+        "24 ชั่วโมง",
+        "ไม่มีวันหมดอายุ"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร Authorization overview ระบุว่า auth_code หมดอายุใน 30 นาทีและใช้ได้เพียงครั้งเดียว"
+    },
+    {
+      "q": "เมื่อยิง GET ไปที่ `https://auth.tiktok-shops.com/api/v2/token/get` ต้องส่งค่า `grant_type` เป็นอะไร?",
+      "choices": [
+        "authorization_code",
+        "authorized_code",
+        "client_credentials",
+        "tiktok_token"
+      ],
+      "answer": 1,
+      "explain": "เอกสารทางการย้ำว่าต้องส่ง `grant_type=authorized_code` เท่านั้น หากแก้เป็น authorization_code จะเกิด Error"
+    },
+    {
+      "q": "ถ้าร้านค้าในไทย (Rest of World) จะกดอนุญาตเชื่อมต่อแอป ควรใช้โดเมนลิงก์ Authorization ใด?",
+      "choices": [
+        "services.us.tiktokshop.com",
+        "services.tiktokshop.com",
+        "tiktok.com/login",
+        "auth.us.tiktok.com"
+      ],
+      "answer": 1,
+      "explain": "ตลาดนอกสหรัฐฯ (Rest of World) ใช้ `https://services.tiktokshop.com/open/authorize?service_id={service_id}`"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "105-vercel-ai-sdk-tool-loop-agent",
+  "slug": "vercel-ai-sdk-tool-loop-agent",
+  "title": "Vercel AI SDK + ToolLoopAgent มือใหม่: สร้าง AI Agent บน TypeScript/Next.js และสลับโมเดลได้ในบรรทัดเดียว",
+  "subtitle": "สรุปสั้นๆ: รู้จัก AI SDK by Vercel เครื่องมือมาตรฐานฝั่ง TypeScript ที่ช่วยให้เขียน AI Agent เรียก Tool วนลูปเองด้วย ToolLoopAgent และสลับค่ายโมเดลได้โดยไม่ต้องรื้อโค้ด",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "day": 6,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Vercel AI SDK",
+    "TypeScript",
+    "Next.js",
+    "ToolLoopAgent",
+    "AI Agent"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ทำไมสายเว็บ TypeScript/Next.js นิยมใช้ Vercel AI SDK สร้างแอป AI และ Agent มากกว่าเขียนเรียก API แยกทีละค่าย",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "AI SDK by Vercel คือชุดเครื่องมือ TypeScript สำหรับสร้างเว็บแอปและ AI Agent บน Next.js, React, Vue, Svelte และ Node.js จุดเด่นคือมันทำ API กลางให้เรียกโมเดลได้หลายค่าย (เช่น Anthropic, OpenAI, Google) ด้วยโค้ดรูปแบบเดียวกัน เปลี่ยนชื่อโมเดลบรรทัดเดียวก็สลับค่ายได้ทันที",
+            "ในรุ่นล่าสุดปี 2026 มีคลาส ToolLoopAgent ที่ช่วยจัดการ 'ลูปการทำงานของ Agent' ให้เสร็จสรรพ (เรียก Tool → เอาผลมาคิดต่อ → หยุดเมื่อเสร็จ) รวมถึงรองรับ runtimeContext/toolsContext สำหรับส่งคีย์หรือสิทธิ์แบบปลอดภัยฝั่ง Server และมี HarnessAgent สำหรับเชื่อมเข้ากับ Agent Harness อย่าง Claude Code หรือ Codex ด้วย"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนปลั๊กไฟ Universal ที่เสียบได้ทุกประเทศ แทนที่เราจะต้องเขียนโค้ดต่อตรงกับปลั๊กของ Anthropic แบบหนึ่ง OpenAI แบบหนึ่ง แค่เขียนผ่าน AI SDK ครั้งเดียว อยากเปลี่ยนเครื่องยนต์ AI ตัวใหม่ในปี 2027 ก็แค่แก้ชื่อสตริงโมเดลบรรทัดเดียว"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "วิธีสร้าง AI Agent ที่เรียกใช้เครื่องมือ (Tools) วนลูปเองด้วย ToolLoopAgent",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: ติดตั้งแพ็กเกจ ai และ zod",
+              "text": "รันคำสั่งติดตั้งแพ็กเกจ `ai` (และ `zod` สำหรับกำหนดโครงสร้างอินพุตของ Tool) ในโปรเจกต์ Next.js หรือ Node.js ที่ใช้ TypeScript"
+            },
+            {
+              "title": "ขั้นที่ 2: สร้าง Tools ที่ให้ AI เรียกใช้ได้",
+              "text": "ใช้ฟังก์ชัน `tool({ description, inputSchema, execute })` นิยามความสามารถ เช่น ค้นหาราคาแพ็กเกม เช็กสถานะออเดอร์ หรือคำนวณค่าใช้จ่าย"
+            },
+            {
+              "title": "ขั้นที่ 3: ประกอบร่างด้วย ToolLoopAgent",
+              "text": "ส่ง `model` และ `tools` เข้าไปใน `new ToolLoopAgent({ ... })` คลาสนี้จะจัดการประวัติแชต การวนลูปเรียก Tool หลายขั้น และเงื่อนไขหยุดเองโดยเราไม่ต้องเขียน while-loop เอง"
+            },
+            {
+              "title": "ขั้นที่ 4: แยกข้อมูลลับไว้ใน runtimeContext / toolsContext",
+              "text": "ห้ามยัด API Key หรือข้อมูลสิทธิ์ของลูกค้าลงใน Prompt ให้ส่งผ่าน `runtimeContext` หรือ `toolsContext` ฝั่ง Server เพื่อให้แต่ละ Tool ได้รับเฉพาะสิทธิ์ของตัวเอง"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "ตัวอย่างสร้าง Agent ด้วย ToolLoopAgent (TypeScript จากเอกสารทางการ)",
+          "lang": "typescript",
+          "code": "import { ToolLoopAgent, tool } from 'ai';\nimport { z } from 'zod';\n\nconst shopAgent = new ToolLoopAgent({\n  model: 'anthropic/claude-sonnet-5.5',\n  tools: {\n    checkPackPrice: tool({\n      description: 'เช็กราคาแพ็กเกจสินค้าตามชื่อ',\n      inputSchema: z.object({ packName: z.string() }),\n      execute: async ({ packName }) => ({\n        packName,\n        priceTHB: 150, // ตัวอย่างราคาสมมติ\n      }),\n    }),\n  },\n});\n\nconst result = await shopAgent.generate({\n  prompt: 'แพ็ก A ราคาเท่าไร?',\n});\nconsole.log(result.text);"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "เปลี่ยนสกิล AI SDK เป็นรายได้ทั้งงานประจำ ฟรีแลนซ์ และ Micro-SaaS",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รับงานสร้าง AI Chatbot/Agent ให้ร้านค้าและบริษัทไทย: ใช้ Next.js + Vercel AI SDK ทำระบบผู้ช่วยตอบแชต เช็กออเดอร์ หรือค้นข้อมูลเอกสารบริษัท โดยสลับไปใช้โมเดลราคาถูกกับงานง่าย และโมเดลฉลาดกับงานยากได้ทันที ช่วยประหยัดค่า Token ให้ลูกค้า",
+            "สร้าง Micro-SaaS หรือเว็บเครื่องมือ AI ขายเอง: ใช้ `ToolLoopAgent` คู่กับหน้าแชต Streaming ของ AI SDK UI เพื่อทำแอปเฉพาะทาง เช่น เว็บช่วยเขียนแคปชันขายของ หรือเว็บวิเคราะห์ข้อมูลโฆษณา",
+            "รองรับอนาคตปี 2027 แบบไม่ติดล็อกค่าย (No Vendor Lock-in): โมเดล AI ออกใหม่ทุกไม่กี่เดือน การใช้ AI SDK + `HarnessAgent` ทำให้เว็บที่เขียนวันนี้พร้อมเสียบโมเดลหรือ Agent Harness ใหม่ในปี 2027 ได้โดยไม่ต้องเขียนหลังบ้านใหม่"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่นักพัฒนาเว็บมือใหม่สงสัยบ่อยเกี่ยวกับ Vercel AI SDK",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ต้องโฮสต์เว็บที่ Vercel เท่านั้นไหมถึงจะใช้ AI SDK ได้?",
+              "text": "ไม่ต้อง เป็นไลบรารี TypeScript/Node.js เปิดใช้ได้ทั้งบน Next.js, React, Vue, Svelte หรือรันบนเซิร์ฟเวอร์ Node.js ทั่วไป"
+            },
+            {
+              "title": "ToolLoopAgent ต่างจาก generateText ยังไง?",
+              "text": "generateText เหมาะกับงานเรียกครั้งเดียวหรือคุมทุกขั้นเอง ส่วน ToolLoopAgent เป็นตัวช่วยสำเร็จรูปที่จัดการลูปเรียก Tool หลายขั้น ประวัติข้อความ และจุดหยุดให้ครบ"
+            },
+            {
+              "title": "ทำไมไม่ควรใส่ API Key หรือสิทธิ์ลูกค้าลงใน Prompt?",
+              "text": "เพราะเสี่ยงหลุดหรือโดน Prompt Injection ให้ใช้ runtimeContext และ toolsContext ส่งค่าฝั่ง Server แทน เพื่อให้แต่ละ Tool เห็นเฉพาะค่าที่จำเป็น"
+            },
+            {
+              "title": "HarnessAgent ใน AI SDK คืออะไร?",
+              "text": "คือตัวกลาง (abstraction) ที่ให้แอป AI SDK เรียกใช้งาน Agent Harness ที่เก่งอยู่แล้วอย่าง Claude Code, Codex หรือ Pi ผ่านอินเทอร์เฟซแบบเดียวกันได้"
+            },
+            {
+              "title": "ต้องจ่ายค่าไลบรารี AI SDK ไหม?",
+              "text": "ตัว SDK เป็นโอเพนซอร์สใช้ฟรี เราจ่ายเฉพาะค่า API Token ของค่ายโมเดล AI ที่เราเลือกเรียกใช้งาน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนลองรัน ToolLoopAgent ตัวแรกในเครื่อง",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดโปรเจกต์ TypeScript/Node.js เปล่าแล้วติดตั้ง `npm install ai zod`",
+            "ลองเขียน `ToolLoopAgent` ที่มี Tool ง่ายๆ 1 ตัว (เช่น ฟังก์ชันคำนวณส่วนลดหรือดึงข้อมูล JSON ในเครื่อง) แล้วสั่ง `agent.generate()`",
+            "ลองเปลี่ยนชื่อโมเดลในช่อง `model` เป็นอีกค่ายหนึ่งเพื่อดูว่าโค้ดเดิมรันได้ทันทีโดยไม่ต้องแก้โครงสร้าง Tool"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการของ AI SDK by Vercel",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://ai-sdk.dev/docs/introduction",
+            "https://ai-sdk.dev/docs/agents/overview"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "AI SDK by Vercel คืออะไร?",
+      "simpleThai": "ชุดเครื่องมือ TypeScript สำหรับสร้างเว็บแอปและ AI Agent ที่รวมการเรียกใช้โมเดล AI หลายค่ายไว้ในรูปแบบโค้ดเดียวกัน",
+      "example": "ตัวอย่าง: เรียก `generateText` แล้วสลับชื่อโมเดลได้ในบรรทัดเดียว"
+    },
+    {
+      "term": "ToolLoopAgent คืออะไร?",
+      "simpleThai": "คลาสสำเร็จรูปใน AI SDK ที่ให้ AI วนลูปเรียกใช้เครื่องมือ (Tools) จัดการประวัติแชต และหยุดเองเมื่อทำงานครบเป้าหมาย",
+      "example": "ตัวอย่าง: Agent เรียก Tool เช็กสต็อกก่อน แล้วเรียก Tool คำนวณราคา แล้วค่อยตอบลูกค้า"
+    },
+    {
+      "term": "runtimeContext คืออะไร?",
+      "simpleThai": "ตัวแปรสถานะฝั่งเซิร์ฟเวอร์ที่แชร์ตลอดลูปการทำงานของ Agent เช่น tenant settings หรือ request ID โดยไม่ต้องเขียนปนใน Prompt",
+      "example": "ตัวอย่าง: เก็บ userId และสถานะความคืบหน้าของงานไว้ใน runtimeContext"
+    },
+    {
+      "term": "toolsContext คืออะไร?",
+      "simpleThai": "การส่งค่าความลับหรือสิทธิ์เฉพาะตัว (เช่น API key) ให้แต่ละ Tool แยกกันตาม schema เพื่อความปลอดภัย",
+      "example": "ตัวอย่าง: ให้ Tool ส่งอีเมลได้รับเฉพาะคีย์เมล โดย Tool อื่นมองไม่เห็น"
+    },
+    {
+      "term": "HarnessAgent คืออะไร?",
+      "simpleThai": "ตัวเชื่อมมาตรฐานใน AI SDK ที่ช่วยให้แอปเรียกใช้ Agent Harness อย่าง Claude Code, Codex หรือ Pi ได้ด้วยสตรีมและอินเทอร์เฟซแบบเดียวกัน",
+      "example": "ตัวอย่าง: เอาหน้า UI ของ AI SDK ไปคุยกับ Codex หรือ Claude Code เบื้องหลัง"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "คลาสใดใน Vercel AI SDK ที่เอกสารแนะนำให้ใช้เริ่มต้นสร้าง Agent ที่เรียก Tool วนลูปอัตโนมัติ?",
+      "choices": [
+        "ToolLoopAgent",
+        "SimplePromptLoop",
+        "AutoChatRouter",
+        "FetchAgent"
+      ],
+      "answer": 0,
+      "explain": "เอกสาร AI SDK Agents ระบุว่า ToolLoopAgent เป็นแนวทางที่แนะนำเพราะจัดการลูป ประวัติข้อความ และเงื่อนไขหยุดให้ครบ"
+    },
+    {
+      "q": "ข้อมูลฝั่งเซิร์ฟเวอร์อย่าง API Key หรือสิทธิ์เฉพาะของแต่ละ Tool ควรส่งเข้า Agent ผ่านช่องทางใด?",
+      "choices": [
+        "พิมพ์ต่อท้ายใน system prompt ตรงๆ",
+        "ส่งผ่าน toolsContext / runtimeContext ฝั่งเซิร์ฟเวอร์",
+        "ส่งไปกับคำถามของลูกค้าฝั่งหน้าเว็บ",
+        "เขียนไว้ในชื่อฟังก์ชัน"
+      ],
+      "answer": 1,
+      "explain": "AI SDK แนะนำให้ใช้ runtimeContext สำหรับสถานะร่วม และ toolsContext สำหรับคีย์หรือสิทธิ์แยกตามแต่ละ Tool เพื่อความปลอดภัย"
+    },
+    {
+      "q": "ข้อดีหลักของการใช้ Vercel AI SDK เมื่อมีโมเดล AI ใหม่เปิดตัวในปี 2027 คืออะไร?",
+      "choices": [
+        "ได้ใช้ API โมเดลทุกค่ายฟรีตลอดชีพ",
+        "สลับเปลี่ยนค่ายโมเดลได้ง่ายด้วยโค้ดรูปแบบเดียวกัน ไม่ติดล็อกค่ายเดียว",
+        "ไม่ต้องเขียน TypeScript หรือโค้ดเลย",
+        "บังคับให้ใช้ได้เฉพาะโมเดลจากค่ายเดียว"
+      ],
+      "answer": 1,
+      "explain": "AI SDK ทำมาตรฐานการเชื่อมต่อ LLM ข้ามค่าย ทำให้สลับโมเดลได้ไวโดยไม่ต้องรื้อโค้ดทั้งแอป"
+    }
+  ]
+}
