@@ -1,0 +1,229 @@
+{
+  "id": "109-qwen-code-agent-skills",
+  "slug": "qwen-code-agent-skills",
+  "title": "Qwen Code มือใหม่: AI เขียนโค้ดใน Terminal จาก Alibaba ที่รองรับ Agent Skills และเรียกใช้ด้วย /คำสั่ง",
+  "subtitle": "สรุปสั้นๆ: รู้จัก Qwen Code เอเจนต์เขียนโค้ดแบบโอเพนซอร์สที่ทำงานใน Terminal จากทีม Qwen ของ Alibaba (จีน) และวิธีใช้ Skills แบบ SKILL.md ที่เก็บใน ~/.qwen/skills หรือ .qwen/skills",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-18",
+  "day": 6,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Qwen Code",
+    "Alibaba",
+    "Agent Skills",
+    "AI Coding",
+    "จีน"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "Qwen Code คืออะไร และทำไมสาย AI ฝั่งจีนถึงน่าลองในปี 2027",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Qwen Code คือเอเจนต์ช่วยเขียนโค้ดแบบโอเพนซอร์สที่ทำงานใน Terminal พัฒนาโดยทีม Qwen ของ Alibaba เราเข้าไปในโฟลเดอร์โปรเจกต์ พิมพ์คำถามหรือสิ่งที่อยากแก้ แล้วตรวจดูการกระทำที่ AI เสนอ ผลต่างของโค้ด (diff) และผลการตรวจสอบก่อนตัดสินใจ",
+            "ในตัวมีคำสั่งโปรเจกต์, เลือกโมเดล, เครื่องมืออ่านไฟล์และรันคำสั่ง, ระบบสิทธิ์, บันทึกเซสชัน, subagents, MCP, hooks และ Skills จุดที่น่าสนใจคือ Skills ของ Qwen Code ใช้ไฟล์ SKILL.md รูปแบบเดียวกับ Agent Skills ที่เครื่องมืออย่าง Claude Code, Codex และ Cursor ใช้กัน"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนมีผู้ช่วยโปรแกรมเมอร์นั่งอยู่ใน Terminal คอยอ่านโค้ดและเสนอการแก้ไขให้เราดู ก่อนจะลงมือจริงทุกครั้งเราเป็นคนกดอนุญาต ส่วน Skill ก็เหมือนคู่มือเฉพาะงานที่ผู้ช่วยหยิบมาอ่านเฉพาะตอนเจองานนั้น"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ใช้ Skills ใน Qwen Code ยังไง",
+      "summary": "ตำแหน่งเก็บ Skill, วิธีเรียกใช้ และตัวเลือกใน frontmatter ที่ช่วยคุมการทำงาน",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: เปิด Qwen Code ในโปรเจกต์",
+              "text": "เข้าโฟลเดอร์โปรเจกต์แล้วรัน `qwen` ใช้ `/auth` เพื่อเชื่อมบัญชีหรือผู้ให้บริการ และ `/model` เพื่อเลือกโมเดล เริ่มจากสั่งให้ AI อธิบายโปรเจกต์โดยยังไม่แก้ไฟล์"
+            },
+            {
+              "title": "ขั้นที่ 2: สร้าง Skill",
+              "text": "สร้างไฟล์ `.qwen/skills/review-tests/SKILL.md` ในโปรเจกต์ (ใช้ได้เฉพาะโปรเจกต์นั้น) หรือ `~/.qwen/skills/<ชื่อ>/SKILL.md` (ใช้ได้ทุกโปรเจกต์) ส่วนหัวต้องมี `name` และ `description` ที่บอกชัดว่าใช้เมื่อไร"
+            },
+            {
+              "title": "ขั้นที่ 3: เรียกใช้",
+              "text": "พิมพ์ `/review-tests src/` เพื่อเรียกเอง หรือปล่อยให้ AI เลือกเองจาก description ก็ได้ ใช้ `/skills` เพื่อดูรายการ Skill และสถานะเปิด/ปิด"
+            },
+            {
+              "title": "ขั้นที่ 4: คุมการทำงาน",
+              "text": "ใส่ `disable-model-invocation: true` ถ้าอยากให้เรียกได้เฉพาะตอนเราสั่ง, `context: fork` ให้ Skill รันในบริบทแยก, และวางไฟล์เสริมไว้ข้างๆ เช่น `references/` หรือ `scripts/` แล้วบอกใน Skill ว่าให้อ่านหรือรันเมื่อไร"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "ตัวอย่าง SKILL.md จากเอกสาร Qwen Code",
+          "lang": "markdown",
+          "code": "---\nname: review-tests\ndescription: Review a change for missing tests and explain the most important gaps.\nargument-hint: \"[file or directory]\"\ndisable-model-invocation: true\n---\nReview the tests relevant to $ARGUMENTS.\nRead the implementation and existing tests before making recommendations.\nReport concrete missing cases with file paths. Do not edit files."
+        },
+        {
+          "type": "tip",
+          "title": "ใช้ Skill เดิมซ้ำได้",
+          "text": "เอกสารระบุว่ามีโฟลเดอร์ `.agents/skills` แบบรองรับความเข้ากันได้ ซึ่งเปิดหรือปิดได้จากการตั้งค่า จึงเอางาน Skill ที่ทำไว้ให้เอเจนต์ตัวอื่นมาลองใช้ต่อได้ แต่ควรทดสอบก่อนใช้จริง"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "ทางเลือกเครื่องมือเขียนโค้ดเพิ่มอีกตัว และโอกาสรับงาน",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "มีตัวเลือก AI เขียนโค้ดเพิ่มจากฝั่งจีน ใช้เทียบกับ Cursor, Codex, Claude Code ในงานเดียวกัน แล้วเลือกตัวที่ทำงานได้ดีและคุ้มที่สุด",
+            "เขียน Skill ครั้งเดียวในรูปแบบ SKILL.md มาตรฐาน แล้วนำไปใช้ได้หลายเครื่องมือ ลดเวลาเขียนคำสั่งซ้ำ",
+            "รับงานตั้งค่า AI coding workflow ให้ทีมหรือร้านค้า: จัด Skill, สิทธิ์การรันคำสั่ง และขั้นตอนตรวจ diff ให้ปลอดภัย",
+            "ใช้โหมดสคริปต์ (print / headless mode) ทำงานซ้ำๆ เช่น สรุปการเปลี่ยนแปลงในโปรเจกต์ หรือช่วยตรวจ test ที่ขาด"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่มือใหม่มักสงสัยเกี่ยวกับ Qwen Code และ Skills",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Qwen Code คืออะไร?",
+              "text": "เอเจนต์ช่วยเขียนโค้ดแบบโอเพนซอร์สที่ทำงานใน Terminal จากทีม Qwen ของ Alibaba"
+            },
+            {
+              "title": "Skill ใน Qwen Code เก็บไว้ที่ไหน?",
+              "text": "ส่วนตัวทุกโปรเจกต์อยู่ที่ `~/.qwen/skills/` ส่วนของโปรเจกต์อยู่ที่ `.qwen/skills/` และมี Skill ที่มากับ plugin ได้"
+            },
+            {
+              "title": "ติดตั้ง Skill แล้วมันรันเองทันทีไหม?",
+              "text": "ไม่รัน เอกสารบอกว่าการติดตั้งทำให้ Skill ถูกค้นพบเท่านั้น สคริปต์ใน Skill จะไม่ถูกรันทันที"
+            },
+            {
+              "title": "ทำยังไงไม่ให้ AI หยิบ Skill มาใช้เอง?",
+              "text": "ใส่ `disable-model-invocation: true` ใน frontmatter เหมาะกับขั้นตอนที่อยากให้เริ่มเมื่อเราสั่งเท่านั้น"
+            },
+            {
+              "title": "ชื่อโฟลเดอร์ Skill สำคัญไหม?",
+              "text": "สำคัญ ชื่อโฟลเดอร์คือชื่อคำสั่ง เช่น `.qwen/skills/review-tests/` จะเรียกด้วย `/review-tests`"
+            },
+            {
+              "title": "Skill คือ sandbox ที่ปลอดภัยไหม?",
+              "text": "ไม่ใช่ เอกสารเตือนว่า Skill คือคำสั่ง ไม่ใช่ sandbox และสคริปต์ต้องมีตัวรันและ dependencies ของตัวเอง"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนลองใช้ Qwen Code กับ Skill แรก",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "อ่านหน้า Skills ในเอกสาร Qwen Code แล้วลองเปิด Qwen Code ในโปรเจกต์ทดลอง (ไม่ใช่โปรเจกต์งานจริง)",
+            "สร้าง `.qwen/skills/review-tests/SKILL.md` ตามตัวอย่าง แล้วเรียก `/review-tests` กับโฟลเดอร์เล็กๆ",
+            "ใช้ `/skills` ดูว่า Skill ถูกพบ และลองเปิด diff ด้วย `/diff` เพื่อดูว่า AI เสนอแก้อะไรบ้าง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการของ Qwen Code",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://qwenlm.github.io/qwen-code-docs/1.x/en/users/skills/",
+            "https://qwenlm.github.io/qwen-code-docs/1.x/en/users/overview/",
+            "https://github.com/QwenLM/qwen-code"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Qwen Code คืออะไร?",
+      "simpleThai": "เอเจนต์ช่วยเขียนโค้ดแบบโอเพนซอร์สที่ทำงานใน Terminal จากทีม Qwen ของ Alibaba",
+      "example": "ตัวอย่าง: รัน `qwen` ในโฟลเดอร์โปรเจกต์แล้วสั่งให้อธิบายโค้ด"
+    },
+    {
+      "term": "Skill คืออะไร?",
+      "simpleThai": "โฟลเดอร์ที่มีไฟล์ SKILL.md เก็บคำสั่งและความรู้เฉพาะงาน ให้ AI โหลดเมื่อจำเป็น",
+      "example": "ตัวอย่าง: Skill ตรวจว่าโค้ดที่แก้มี test ครบไหม"
+    },
+    {
+      "term": "frontmatter คืออะไร?",
+      "simpleThai": "ส่วนหัวของ SKILL.md ที่อยู่ระหว่างเส้น `---` ใช้บอกชื่อ คำอธิบาย และตัวเลือกของ Skill",
+      "example": "ตัวอย่าง: `disable-model-invocation: true`"
+    },
+    {
+      "term": "disable-model-invocation คืออะไร?",
+      "simpleThai": "ตัวเลือกที่กันไม่ให้ AI เลือกใช้ Skill เอง ต้องเรียกด้วยคำสั่งเท่านั้น",
+      "example": "ตัวอย่าง: Skill deploy ที่อยากให้เริ่มเมื่อเราสั่ง"
+    },
+    {
+      "term": "context: fork คืออะไร?",
+      "simpleThai": "ให้ Skill ทำงานในบริบทของเอเจนต์แยก ไม่ปนกับบทสนทนาหลัก",
+      "example": "ตัวอย่าง: งานค้นข้อมูลยาวๆ ที่ไม่ต้องเก็บรายละเอียดไว้ในแชตหลัก"
+    },
+    {
+      "term": "/diff คืออะไร?",
+      "simpleThai": "คำสั่งดูส่วนที่โค้ดถูกแก้ไข เพื่อตรวจก่อนรับงาน",
+      "example": "ตัวอย่าง: ดูก่อนว่า AI แก้ไฟล์ไหนและบรรทัดไหน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Skill ส่วนตัวที่ใช้ได้ทุกโปรเจกต์ของ Qwen Code เก็บไว้ที่ไหน?",
+      "choices": [
+        "~/.qwen/skills/",
+        ".qwen/skills/ ในโปรเจกต์",
+        "~/Desktop/",
+        "ในไฟล์ package.json"
+      ],
+      "answer": 0,
+      "explain": "เอกสาร Qwen Code ระบุว่า ~/.qwen/skills/<name>/SKILL.md คือ Skill ส่วนตัวที่ใช้ข้ามโปรเจกต์ ส่วน .qwen/skills/ เป็นของโปรเจกต์"
+    },
+    {
+      "q": "ถ้าอยากให้ Skill ถูกเรียกเฉพาะตอนเราสั่งเอง ควรตั้งค่าอะไร?",
+      "choices": [
+        "user-invocable: false",
+        "disable-model-invocation: true",
+        "ลบ description ออก",
+        "เปลี่ยนชื่อไฟล์เป็น README.md"
+      ],
+      "answer": 1,
+      "explain": "disable-model-invocation: true กันไม่ให้โมเดลเลือกใช้ Skill เอง เหมาะกับขั้นตอนที่ต้องสั่งเอง"
+    },
+    {
+      "q": "ข้อใดถูกต้องเกี่ยวกับการติดตั้ง Skill ใน Qwen Code?",
+      "choices": [
+        "สคริปต์ใน Skill จะรันทันทีที่ติดตั้ง",
+        "ติดตั้งแล้ว Skill จะถูกค้นพบ แต่สคริปต์ไม่รันทันที",
+        "Skill ใช้ได้เฉพาะไฟล์ .txt",
+        "ต้องอัปโหลดขึ้นเซิร์ฟเวอร์ก่อน"
+      ],
+      "answer": 1,
+      "explain": "เอกสารระบุว่าการติดตั้งทำให้ Skill ถูกค้นพบ ไม่ได้รันสคริปต์ทันที และ Skill คือคำสั่ง ไม่ใช่ sandbox"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "id": "111-agent-skills-open-standard-cn-us",
+  "slug": "agent-skills-open-standard-cn-us",
+  "title": "Agent Skills มาตรฐานกลาง + ชุด Skill ดังจากจีนและอเมริกา: เลือกใช้ยังไงให้ได้งานโดยไม่เปลือง Token",
+  "subtitle": "สรุปสั้นๆ: Agent Skills เป็นรูปแบบเปิดที่ Anthropic เริ่มและเปิดเป็นมาตรฐาน ตอนนี้เครื่องมือ AI ทั้งฝั่งอเมริกาและจีนรองรับ บทนี้สอนวิธีเลือกชุด Skill จาก repo ดังอย่าง anthropics/skills, vercel-labs/agent-skills, MiniMax-AI/skills และ bytedance/deer-flow โดยไม่โหลดทุกอย่างจนเปลือง token",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 5,
+  "date": "2026-12-18",
+  "day": 6,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Agent Skills",
+    "SKILL.md",
+    "MiniMax",
+    "DeerFlow",
+    "Vercel",
+    "Anthropic"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มาตรฐานเดียว ใช้ได้หลายเจ้า",
+      "summary": "ทำไม Skill ที่เขียนครั้งเดียวถึงย้ายข้ามเครื่องมือได้",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Agent Skills คือรูปแบบเปิดสำหรับเพิ่มความสามารถให้ AI agent ตัว skill คือโฟลเดอร์ที่มีไฟล์ SKILL.md ซึ่งต้องมี name และ description เป็นอย่างน้อย และอาจมี scripts, references หรือ assets เพิ่มได้ เว็บมาตรฐานระบุว่าเดิม Anthropic เป็นผู้พัฒนา แล้วปล่อยเป็นมาตรฐานเปิด",
+            "AI โหลด Skill แบบทีละขั้น 3 ระยะ: ตอนเริ่มจะโหลดแค่ชื่อกับคำอธิบาย เมื่อเจองานที่ตรงจึงอ่าน SKILL.md เต็ม แล้วค่อยเปิดไฟล์เสริมหรือรันสคริปต์เมื่อจำเป็น จึงเก็บ Skill ไว้ได้หลายตัวโดยใช้ context ไม่มาก",
+            "หน้า Client Showcase ของ agentskills.io แสดงเครื่องมือที่รองรับทั้งฝั่งอเมริกา เช่น Claude Code, Cursor, ChatGPT & Codex, Gemini CLI, VS Code และฝั่งที่มาจากจีน เช่น TRAE"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนไฟล์ PDF ที่เปิดได้ทุกเครื่อง เพราะทุกเจ้าใช้มาตรฐานเดียวกัน Skill แบบ SKILL.md ก็เอาไปใช้ได้กับหลายเครื่องมือ แต่ควรลองใช้จริงก่อนเสมอ"
+        }
+      ]
+    },
+    {
+      "id": "skill-packs",
+      "heading": "ชุด Skill ดังจากจีนและอเมริกา",
+      "summary": "ตัวอย่าง repo ที่ตรวจสอบแล้ว และ Skill ที่น่าสนใจในแต่ละชุด",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ชุด Skill",
+            "ฝั่ง",
+            "ตัวอย่าง Skill ที่น่าสนใจ"
+          ],
+          "rows": [
+            [
+              "anthropics/skills",
+              "อเมริกา (Anthropic)",
+              "mcp-builder สร้าง MCP server, skill-creator สร้าง Skill, webapp-testing ทดสอบเว็บด้วย Playwright"
+            ],
+            [
+              "vercel-labs/agent-skills",
+              "อเมริกา (Vercel)",
+              "react-best-practices กฎ performance React/Next.js, web-design-guidelines ตรวจ UI"
+            ],
+            [
+              "MiniMax-AI/skills",
+              "จีน (MiniMax)",
+              "frontend-dev ทำหน้าเว็บสวยพร้อม copy ขายของ, fullstack-dev, pptx-generator"
+            ],
+            [
+              "bytedance/deer-flow",
+              "จีน (ByteDance)",
+              "github-deep-research วิจัย repo, deep-research, consulting-analysis ทำรายงานวิเคราะห์"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "อย่าติดตั้งทั้งชุดโดยไม่ดู",
+          "text": "แต่ละชุดมี Skill จำนวนมาก ถ้าเปิดใช้ทั้งหมด description ของทุกตัวจะถูกโหลดตอนเริ่ม และอาจมี Skill ที่ทำงานซ้ำกับของที่เรามีอยู่แล้ว เลือกเฉพาะตัวที่ตรงกับงานที่ใช้บ่อย"
+        }
+      ]
+    },
+    {
+      "id": "how-to-pick",
+      "heading": "เลือกและใช้ยังไงไม่ให้เปลือง Token",
+      "summary": "ขั้นตอนคัด Skill จากคนอื่นมาใช้",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: เริ่มจากงานที่ใช้บ่อย",
+              "text": "จดงานที่ทำซ้ำทุกสัปดาห์ 2–3 อย่าง เช่น ทำ landing page, ตรวจ performance, วิจัย library แล้วค่อยหา Skill ที่ตรงงาน"
+            },
+            {
+              "title": "ขั้นที่ 2: เช็กแหล่งที่มา",
+              "text": "เลือก repo ทางการหรือที่มีคนดูแลจริง ดูวันที่อัปเดตล่าสุด license และอ่าน SKILL.md ก่อนติดตั้ง"
+            },
+            {
+              "title": "ขั้นที่ 3: เช็กว่าซ้ำกับของเดิมไหม",
+              "text": "เทียบกับ Skill และ Rules ที่ใช้อยู่ ถ้ามีตัวที่ทำงานเหมือนกันแล้ว ไม่ต้องเพิ่ม"
+            },
+            {
+              "title": "ขั้นที่ 4: อ่านสคริปต์ก่อนรัน",
+              "text": "ถ้า Skill มีโฟลเดอร์ scripts ให้เปิดอ่านก่อน และอย่ารันคำสั่งหรือใส่ key ให้ Skill ที่ไม่รู้จักที่มา"
+            },
+            {
+              "title": "ขั้นที่ 5: ย่อให้สั้น",
+              "text": "ถ้าต้นฉบับยาวมาก ให้สรุปเป็นฉบับสั้นภาษาไทย แล้วเก็บรายละเอียดไว้ในไฟล์ references ให้ AI เปิดเมื่อจำเป็น"
+            },
+            {
+              "title": "ขั้นที่ 6: ใช้ทีละน้อย",
+              "text": "เปิดใช้เฉพาะ Skill ที่ตรงงาน ครั้งละไม่เกิน 1–2 ตัว แล้วดูว่าผลงานดีขึ้นจริงไหม"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "ต่อยอด Skill เป็นงานและรายได้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ใช้ Skill จากทั้งฝั่งจีนและอเมริกาเป็นจุดเริ่ม แล้วปรับให้เข้ากับวิธีทำงานของเรา แทนการเขียนใหม่ทั้งหมด",
+            "รับงานจัดชุด Skill ให้ทีมหรือร้านค้า: เลือก ย่อ และเขียน Skill เฉพาะธุรกิจ พร้อมคู่มือว่าใช้ตัวไหนเมื่อไร",
+            "ทำคลัง Skill ส่วนตัวใน GitHub เพื่อย้ายไปเครื่องใหม่หรือใช้กับหลายเครื่องมือได้",
+            "ขายบริการทำหน้าเว็บหรือระบบอัตโนมัติที่ทำงานเร็วขึ้น เพราะ AI มีขั้นตอนมาตรฐานให้ทำตาม"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่มือใหม่มักสงสัยเกี่ยวกับมาตรฐาน Agent Skills",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Agent Skills คืออะไร?",
+              "text": "รูปแบบเปิดของโฟลเดอร์ที่มี SKILL.md ใช้เพิ่มความรู้และขั้นตอนการทำงานให้ AI agent"
+            },
+            {
+              "title": "ใครเริ่มมาตรฐานนี้?",
+              "text": "เว็บ agentskills.io ระบุว่าเดิม Anthropic เป็นผู้พัฒนา แล้วปล่อยเป็นมาตรฐานเปิด"
+            },
+            {
+              "title": "SKILL.md ต้องมีอะไรบ้าง?",
+              "text": "ส่วนหัว YAML ต้องมี name และ description เป็นอย่างน้อย"
+            },
+            {
+              "title": "ทำไมมี Skill เยอะแล้วไม่เปลืองมาก?",
+              "text": "เพราะตอนเริ่ม AI โหลดแค่ชื่อกับคำอธิบาย จะอ่านเนื้อหาเต็มเมื่อเจองานที่ตรงกัน"
+            },
+            {
+              "title": "Skill จากจีนใช้กับเครื่องมืออเมริกาได้ไหม?",
+              "text": "ถ้าทำตามรูปแบบ SKILL.md เดียวกันก็ใช้ร่วมกันได้ แต่ควรทดสอบในเครื่องมือที่ใช้จริงก่อน"
+            },
+            {
+              "title": "ควรติดตั้ง Skill จากคนอื่นทันทีไหม?",
+              "text": "ไม่ควร อ่าน SKILL.md และสคริปต์ก่อน เช็กแหล่งที่มา และลองในงานเล็กๆ ก่อน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนเริ่มคัด Skill จากจีนและอเมริกา",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิด https://agentskills.io/specification ดูว่า SKILL.md มาตรฐานต้องมีอะไรบ้าง",
+            "เลือก repo ชุด Skill 1 ฝั่งจีนและ 1 ฝั่งอเมริกาจากตาราง แล้วอ่าน SKILL.md ที่ตรงกับงานที่ใช้บ่อยอย่างละ 1 ตัว",
+            "ลองใช้ Skill ที่เลือกกับงานเล็กๆ 1 งาน แล้วจดว่าผลดีขึ้นไหม ก่อนตัดสินใจเก็บไว้ใช้ประจำ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เว็บมาตรฐาน Agent Skills และ repo ชุด Skill",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://agentskills.io/home",
+            "https://agentskills.io/specification",
+            "https://agentskills.io/clients",
+            "https://github.com/anthropics/skills",
+            "https://github.com/vercel-labs/agent-skills",
+            "https://github.com/MiniMax-AI/skills",
+            "https://github.com/bytedance/deer-flow"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Agent Skills คืออะไร?",
+      "simpleThai": "รูปแบบเปิดของโฟลเดอร์ที่มี SKILL.md ใช้เพิ่มความสามารถให้ AI agent",
+      "example": "ตัวอย่าง: โฟลเดอร์ mcp-builder ที่มี SKILL.md สอนสร้าง MCP server"
+    },
+    {
+      "term": "SKILL.md คืออะไร?",
+      "simpleThai": "ไฟล์หลักของ Skill มีส่วนหัวบอกชื่อกับคำอธิบาย และเนื้อหาบอกขั้นตอนทำงาน",
+      "example": "ตัวอย่าง: description บอกว่าใช้ Skill นี้เมื่อไร"
+    },
+    {
+      "term": "Progressive disclosure คืออะไร?",
+      "simpleThai": "การโหลดข้อมูลทีละขั้น: เริ่มจากชื่อกับคำอธิบาย แล้วค่อยอ่านเนื้อหาเต็มเมื่อจำเป็น",
+      "example": "ตัวอย่าง: มี 20 Skill แต่ AI อ่านเต็มแค่ตัวที่ตรงงาน"
+    },
+    {
+      "term": "ชุด Skill (skill pack) คืออะไร?",
+      "simpleThai": "repo ที่รวม Skill หลายตัวไว้ด้วยกัน เช่น anthropics/skills หรือ MiniMax-AI/skills",
+      "example": "ตัวอย่าง: vercel-labs/agent-skills มี react-best-practices"
+    },
+    {
+      "term": "Client Showcase คืออะไร?",
+      "simpleThai": "หน้าเว็บของ agentskills.io ที่แสดงเครื่องมือ AI ที่รองรับ Agent Skills",
+      "example": "ตัวอย่าง: มีชื่อ Claude Code, Cursor, ChatGPT & Codex และ TRAE"
+    },
+    {
+      "term": "references/ คืออะไร?",
+      "simpleThai": "โฟลเดอร์เก็บเอกสารเสริมที่ AI เปิดอ่านเมื่อจำเป็น ช่วยให้ SKILL.md หลักสั้นลง",
+      "example": "ตัวอย่าง: ไฟล์กฎละเอียดของ react-best-practices"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ตอนเริ่มทำงาน AI โหลดอะไรของแต่ละ Skill ก่อน?",
+      "choices": [
+        "เนื้อหา SKILL.md ทั้งหมด",
+        "ชื่อและคำอธิบาย (name, description)",
+        "สคริปต์ทั้งหมด",
+        "รูปภาพใน assets"
+      ],
+      "answer": 1,
+      "explain": "มาตรฐานอธิบายว่าขั้น Discovery โหลดแค่ชื่อกับคำอธิบาย แล้วจึงอ่าน SKILL.md เต็มเมื่อเจองานที่ตรง"
+    },
+    {
+      "q": "ตามเว็บ agentskills.io ใครเป็นผู้พัฒนารูปแบบ Agent Skills ก่อนปล่อยเป็นมาตรฐานเปิด?",
+      "choices": [
+        "Anthropic",
+        "Vercel",
+        "MiniMax",
+        "ByteDance"
+      ],
+      "answer": 0,
+      "explain": "หน้า Overview ระบุว่าเดิม Anthropic พัฒนารูปแบบนี้ แล้วปล่อยเป็นมาตรฐานเปิด"
+    },
+    {
+      "q": "วิธีใช้ชุด Skill จากคนอื่นแบบประหยัด token ที่ดีที่สุดคือข้อใด?",
+      "choices": [
+        "ติดตั้งทุกชุดทั้งหมด",
+        "เลือกเฉพาะ Skill ที่ตรงกับงานที่ใช้บ่อย เช็กว่าไม่ซ้ำของเดิม และย่อให้สั้น",
+        "ลบ description ออกทั้งหมด",
+        "รันสคริปต์ทุกตัวก่อนอ่าน"
+      ],
+      "answer": 1,
+      "explain": "เลือกเฉพาะที่ต้องใช้ เช็กความซ้ำ และย่อเนื้อหา ช่วยลด description ที่โหลดตอนเริ่มและลดความเสี่ยงจากสคริปต์ที่ไม่รู้จัก"
+    }
+  ]
+}
