@@ -1,0 +1,255 @@
+{
+  "id": "129-telegram-bot-api-stars-mini-apps-2027",
+  "slug": "telegram-bot-api-stars-mini-apps-2027",
+  "title": "Telegram Bot API + Telegram Stars & Mini Apps ปี 2027: ขายสินค้าดิจิทัลและคอร์สในแชต ไม่ต้องทำแอปแยก",
+  "subtitle": "สรุปสั้นๆ: Telegram Bot API เปิดให้สร้างหน้าร้านเว็บในแชต (Mini Apps) และรับเงินขายสินค้าดิจิทัลด้วย Telegram Stars (สกุลเงิน XTR) ผ่านเมธอด sendInvoice โดยไม่ต้องใส่ provider_token ไม่ต้องขอข้อมูลบัตรลูกค้า ช่วยให้นักพัฒนาขายไฟล์ เทมเพลต ห้อง VIP หรือบอท AI ได้ทันทีในปี 2027",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-19",
+  "day": 7,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Telegram Bot API",
+    "Telegram Stars",
+    "Mini Apps",
+    "Digital Products",
+    "Payments API",
+    "Monetization 2027"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: ทำไม Telegram Stars + Mini Apps ถึงเป็นช่องทางทำเงินที่สาย Dev ชอบ",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "ถ้าคุณอยากขายสินค้าดิจิทัล (เช่น E-book, สกิล AI, คอร์สสั้น, ห้อง VIP หรือโควต้าใช้บอท) ปัญหาที่เจอบ่อยคือลูกค้าขี้เกียจกรอกบัตรเครดิตหรือโหลดแอปใหม่ Telegram แก้ปัญหานี้ด้วย 2 อย่างคู่กันคือ Mini Apps (เว็บ HTML/JS ที่เปิดเต็มจอในแชต Telegram) และ Telegram Stars (ระบบจ่ายเงินในแอปสำหรับสินค้าดิจิทัล)",
+            "ลูกค้ากดปุ่ม Pay ในแชตแล้วจ่ายด้วย Stars (ที่ซื้อผ่าน Apple/Google In-App Purchase หรือ @PremiumBot) ได้ทันทีโดยไม่ต้องกรอกชื่อ ที่อยู่ หรือเลขบัตร ส่วนนักพัฒนาเรียกแค่ Bot API ไม่กี่เมธอด และอัปเดต Bot API ปี 2026 (ถึงเวอร์ชัน 10.1 เมื่อ มิ.ย. 2026) ก็เพิ่มความสามารถให้ Mini Apps ทำงานเหมือนแอปจริงยิ่งขึ้น"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนเปิดตู้กดสินค้าอัตโนมัติ (Mini App) ตั้งไว้กลางแชตที่ลูกค้าคุยกันอยู่แล้ว ลูกค้าหยอดเหรียญในแอป (Telegram Stars) ปุ๊บ ตู้ก็ปล่อยไฟล์หรือเปิดสิทธิ์เข้าห้อง VIP ให้ทันทีโดยไม่ต้องเดินออกจากห้องแชต"
+        }
+      ]
+    },
+    {
+      "id": "payment-flow",
+      "heading": "6 ขั้นตอนรับเงินด้วย Telegram Stars ผ่าน Bot API",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. สร้างบอทผ่าน @BotFather",
+              "desc": "สร้างบอทเพื่อรับ Bot Token และตั้งค่า Mini App หรือ Inline Mode (ให้ลูกค้าแชร์ใบแจ้งหนี้ต่อในกลุ่มอื่นได้)"
+            },
+            {
+              "title": "2. ส่งใบแจ้งหนี้ด้วย sendInvoice",
+              "desc": "กำหนด currency: \"XTR\" (รหัสสกุลเงินของ Telegram Stars) และส่ง provider_token เป็นสตริงว่าง \"\" เพราะเป็นการขายสินค้าดิจิทัล"
+            },
+            {
+              "title": "3. รับ Webhook อัปเดต pre_checkout_query",
+              "desc": "เมื่อลูกค้ากดจ่าย Telegram จะส่ง pre_checkout_query มาให้เซิร์ฟเวอร์เราตรวจสต็อกหรือความถูกต้องก่อนตัดเงิน"
+            },
+            {
+              "title": "4. ตอบยืนยันด้วย answerPreCheckoutQuery",
+              "desc": "ส่ง ok: true เพื่ออนุมัติการจ่าย (หรือ ok: false พร้อมเหตุผลถ้ายกเลิกออเดอร์)"
+            },
+            {
+              "title": "5. รับอัปเดต successful_payment และเก็บ Charge ID",
+              "desc": "บันทึก telegram_payment_charge_id ลงฐานข้อมูลไว้เสมอ เผื่อต้องใช้ทำเรื่องคืนเงิน (refund) ในอนาคต"
+            },
+            {
+              "title": "6. ส่งมอบสินค้าดิจิทัลอัตโนมัติ",
+              "desc": "ปลดล็อกไฟล์ ลิงก์ดาวน์โหลด โควต้าใช้งาน หรือเชิญเข้ากลุ่ม VIP ทันทีในแชต"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mini-apps-2026",
+      "heading": "ฟีเจอร์ Mini Apps ที่อัปเดตต่อเนื่องจนถึงปี 2026–2027",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ฟีเจอร์ทางการ",
+            "อัปเดตเมื่อ",
+            "เอาไปใช้ทำอะไรได้"
+          ],
+          "rows": [
+            [
+              "DeviceStorage & SecureStorage",
+              "Bot API 9.0 (เม.ย. 2025)",
+              "เก็บค่าตั้งค่าและข้อมูลสำคัญฝั่งเครื่องผู้ใช้ได้ปลอดภัยขึ้นใน Mini App"
+            ],
+            [
+              "hideKeyboard / BottomButton Custom Emoji",
+              "Bot API 9.1 – 9.5 (ก.ค. 2025 – มี.ค. 2026)",
+              "ปรับหน้าตาปุ่มซื้อของและคีย์บอร์ดใน Mini App ให้เนียนเหมือนแอปเนทีฟ"
+            ],
+            [
+              "requestChat",
+              "Bot API 9.6 (เม.ย. 2026)",
+              "ให้ผู้ใช้เลือกแชต/กลุ่มที่จะเชื่อมต่อกับบอทหรือรับแจ้งเตือนได้ง่ายขึ้น"
+            ],
+            [
+              "chat_join_request_query_id ใน WebAppInitData",
+              "Bot API 10.1 (มิ.ย. 2026)",
+              "เชื่อม flow การกดขอเข้ากลุ่ม/ช่อง VIP กับหน้า Mini App ได้ตรงๆ"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "แยกให้ชัด: สินค้าดิจิทัล vs สินค้าจับต้องได้",
+          "text": "เอกสารทางการของ Telegram ระบุชัดเจนว่า การขาย 'สินค้าและบริการดิจิทัล' ในบอทต้องใช้ Telegram Stars (currency: \"XTR\", provider_token ว่าง) ส่วนสินค้าจับต้องได้ (Physical goods) ใช้ Payment Provider ภายนอกผ่าน provider_token แยกกัน อย่าสลับกันเด็ดขาด"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027 (รายได้เสริม + ขายเครื่องมือ AI + คอมมูนิตี้เกม)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ขายแพ็กเกจ AI Tool / Prompt / สกิลโค้ดดิ้ง: ทำ Mini App เล็กๆ บน Next.js หรือ HTML ธรรมดา เปิดใน Telegram ให้คนซื้อเครดิตเจนภาพ/วิดีโอ หรือซื้อไฟล์เทมเพลตด้วย Telegram Stars จ่ายจบใน 2 คลิก",
+            "ทำระบบสมาชิกห้อง VIP / แจ้งเตือนดีลเกม: ใช้ Bot API 10.1 ผูก Mini App กับการขอเข้ากลุ่ม (chat_join_request) พอจ่าย Stars ผ่าน บอทกดรับเข้าห้องอัตโนมัติ",
+            "รับจ้างสร้าง Telegram Mini App ให้ลูกค้าต่างชาติ/สายเทค: ธุรกิจ SaaS, คอร์สออนไลน์ และคอมมูนิตี้เกมทั่วโลกใช้ Telegram เยอะมาก การทำเป็นครบทั้ง Mini App + Stars Payment เป็นทักษะที่รับงานฟรีแลนซ์ราคาดีในปี 2027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รหัสสกุลเงินของ Telegram Stars ใน API คืออะไร?",
+              "text": "ใช้รหัส \"XTR\" ในพารามิเตอร์ currency ของเมธอด sendInvoice"
+            },
+            {
+              "title": "ต้องใส่ provider_token ไหมเวลาขายสินค้าดิจิทัล?",
+              "text": "ไม่ต้องครับ สำหรับสินค้าดิจิทัลที่จ่ายด้วย Telegram Stars ให้ส่ง provider_token เป็นสตริงว่าง \"\""
+            },
+            {
+              "title": "ทำไมต้องเก็บ telegram_payment_charge_id ไว้?",
+              "text": "เอกสาร Telegram แนะนำให้เก็บไว้ในฐานข้อมูลทุกครั้ง เพราะจำเป็นต้องใช้หากต้องทำการคืนเงิน (refund) ให้ลูกค้าภายหลัง"
+            },
+            {
+              "title": "ทดสอบระบบจ่ายเงินโดยไม่เสียเงินจริงได้ไหม?",
+              "text": "ได้ครับ Telegram มี Test Environment สำหรับทดสอบการจ่ายด้วย Telegram Stars ฟรี และลองดูตัวอย่างหน้าร้านได้ที่ @DurgerKingBot"
+            },
+            {
+              "title": "Mini Apps ต้องเขียนด้วยภาษาอะไร?",
+              "text": "เขียนด้วยเว็บมาตรฐาน HTML, CSS, JavaScript (หรือ React/Next.js) ได้เลย แล้วโหลดเปิดภายในแอป Telegram ทั้งมือถือและเดสก์ท็อป"
+            },
+            {
+              "title": "ส่งใบแจ้งหนี้ไปขายในกลุ่มหรือช่องได้ไหม?",
+              "text": "ได้ครับ sendInvoice ส่งได้ทั้งแชตส่วนตัว กลุ่ม และช่อง (Channel) และถ้าเปิด Inline Mode ลูกค้ายังส่งต่อใบแจ้งหนี้ให้เพื่อนได้ด้วย"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "ลองกดเล่นตัวอย่างร้านค้าในแชตที่ @DurgerKingBot เพื่อดูประสบการณ์จ่ายเงินและ Mini App จริง",
+            "อ่านคู่มือ Payments API สำหรับสินค้าดิจิทัลที่ https://core.telegram.org/bots/payments-stars และจดเมธอด sendInvoice + answerPreCheckoutQuery",
+            "ลองสร้างบอททดสอบกับ @BotFather แล้วส่งใบแจ้งหนี้ XTR 1 รายการในสภาพแวดล้อมทดสอบ (Test Environment)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Telegram Bot Payments API for Digital Goods and Services (Telegram Stars): https://core.telegram.org/bots/payments-stars",
+            "Telegram Mini Apps Documentation (อัปเดตถึง Bot API 10.1 มิ.ย. 2026): https://core.telegram.org/bots/webapps"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Telegram Stars (XTR) คืออะไร?",
+      "simpleThai": "หน่วยเงินเสมือนในแอป Telegram สำหรับซื้อขายสินค้าและบริการดิจิทัลในบอทและ Mini Apps ใช้รหัสสกุลเงิน XTR ใน API",
+      "example": "ลูกค้ากดซื้อไฟล์เทมเพลตในบอทด้วย Stars โดยไม่ต้องกรอกเลขบัตรเครดิต"
+    },
+    {
+      "term": "Telegram Mini Apps คืออะไร?",
+      "simpleThai": "เว็บแอป (HTML/JS) ที่เปิดใช้งานได้เต็มรูปแบบภายในแชต Telegram โดยไม่ต้องโหลดแอปแยกจากสโตร์",
+      "example": "เปิดหน้าเลือกแพ็กเกจสินค้าและกดจ่ายเงินจบในหน้าต่างเดียวภายใน Telegram"
+    },
+    {
+      "term": "sendInvoice คืออะไร?",
+      "simpleThai": "เมธอดของ Telegram Bot API ที่ใช้สร้างและส่งข้อความใบแจ้งหนี้พร้อมปุ่ม Pay ไปยังแชต กลุ่ม หรือช่อง",
+      "example": "เรียก sendInvoice พร้อม currency: 'XTR' และ provider_token: '' เพื่อขายสินค้าดิจิทัล"
+    },
+    {
+      "term": "pre_checkout_query และ answerPreCheckoutQuery คืออะไร?",
+      "simpleThai": "ขั้นตอนตรวจสอบก่อนตัดเงินจริง Telegram จะถามบอทก่อนว่าพร้อมส่งของไหม แล้วบอทตอบยืนยันกลับ",
+      "example": "เช็กว่าผู้ใช้ยังไม่ได้ซื้อแพ็กเกจซ้ำ แล้วตอบ ok: true เพื่อให้ระบบตัด Stars"
+    },
+    {
+      "term": "telegram_payment_charge_id คืออะไร?",
+      "simpleThai": "รหัสอ้างอิงรายการชำระเงินที่มากับอัปเดต successful_payment ต้องเก็บไว้ใช้กรณีคืนเงิน",
+      "example": "บันทึก telegram_payment_charge_id คู่กับ order_id ในฐานข้อมูลทันทีที่รับเงินสำเร็จ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "เมื่อสร้างใบแจ้งหนี้ขายสินค้าดิจิทัลด้วย Telegram Stars ผ่านเมธอด sendInvoice ต้องตั้งค่า currency และ provider_token อย่างไร?",
+      "choices": [
+        "currency: 'USD' และใส่คีย์ Stripe",
+        "currency: 'XTR' และส่ง provider_token เป็นสตริงว่าง ''",
+        "currency: 'THB' และใส่ PromptPay ID",
+        "ไม่ต้องส่งพารามิเตอร์ currency"
+      ],
+      "answer": 1,
+      "explain": "เอกสารทางการของ Telegram ระบุว่าสินค้าดิจิทัลต้องใช้ currency เป็น 'XTR' และปล่อย provider_token เป็นสตริงว่าง"
+    },
+    {
+      "q": "เหตุใดเอกสาร Telegram จึงย้ำให้บันทึกค่า telegram_payment_charge_id หลังได้รับ successful_payment?",
+      "choices": [
+        "เพื่อเอาไว้เปลี่ยนชื่อบอท",
+        "เพราะจำเป็นต้องใช้หากต้องทำการคืนเงิน (refund) ในอนาคต",
+        "เพื่อใช้ล็อกอินเข้า @BotFather",
+        "เพื่อเพิ่มความเร็วอินเทอร์เน็ต"
+      ],
+      "answer": 1,
+      "explain": "telegram_payment_charge_id คือรหัสอ้างอิงรายการจ่ายเงินที่ต้องส่งคืนให้ Telegram หากมีการ refund"
+    },
+    {
+      "q": "Telegram Mini Apps พัฒนาด้วยเทคโนโลยีใดเป็นหลัก?",
+      "choices": [
+        "ภาษาเว็บมาตรฐาน (HTML, CSS, JavaScript) ที่รันได้ใน Telegram ทั้งมือถือและเดสก์ท็อป",
+        "ต้องเขียนแยกเป็น Swift และ Kotlin เท่านั้น",
+        "ใช้ได้เฉพาะไฟล์ PDF",
+        "ต้องเขียนด้วยภาษา Assembly"
+      ],
+      "answer": 0,
+      "explain": "Telegram Mini Apps ใช้ JavaScript/เว็บมาตรฐาน ทำให้สร้าง UI ยืดหยุ่นและเปิดในแชตได้ทันทีโดยไม่ต้องติดตั้งแอปแยก"
+    }
+  ]
+}

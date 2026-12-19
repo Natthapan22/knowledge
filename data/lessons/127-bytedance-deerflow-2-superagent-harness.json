@@ -1,0 +1,254 @@
+{
+  "id": "127-bytedance-deerflow-2-superagent-harness",
+  "slug": "bytedance-deerflow-2-superagent-harness",
+  "title": "ByteDance DeerFlow 2.0 มือใหม่: SuperAgent โอเพนซอร์สจากจีน รัน Sub-agent + Sandbox + Skills ครบจบในเครื่อง",
+  "subtitle": "สรุปสั้นๆ: ByteDance เปิดโอเพนซอร์ส DeerFlow 2.0 (MIT License) ที่เขียนใหม่ทั้งระบบจากเครื่องมือวิจัย กลายเป็น 'SuperAgent Harness' เต็มตัว มีทั้ง Sandbox รันโค้ด, Sub-agent ช่วยแบ่งงาน, หน่วยความจำระยะยาว, Skills และเชื่อมแชต Telegram/Slack/Discord ได้ทันที เหมาะเอาไปสร้างบอทรับงานอัตโนมัติขายลูกค้าในปี 2027",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-19",
+  "day": 7,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "ByteDance",
+    "DeerFlow 2.0",
+    "SuperAgent",
+    "China AI",
+    "Open Source",
+    "AI Agent",
+    "LangGraph"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: DeerFlow 2.0 คืออะไร และทำไมคนสาย AI ถึงฮือฮา",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "DeerFlow (Deep Exploration and Efficient Research Flow) คือโปรเจกต์โอเพนซอร์สจาก ByteDance ที่เคยดังจากงาน Deep Research พอขึ้นเวอร์ชัน 2.0 ในปี 2026 ทีม ByteDance รื้อเขียนใหม่หมด (ไม่แชร์โค้ดกับ v1) และขึ้นอันดับ 1 GitHub Trending เมื่อ 28 ก.พ. 2026",
+            "จุดเปลี่ยนสำคัญคือมันไม่ได้แค่ 'ค้นเว็บแล้วสรุป' อีกต่อไป แต่กลายเป็น SuperAgent Harness (โครงสร้างพื้นฐานครบชุดสำหรับ AI Agent) สร้างบน LangGraph และ LangChain ที่พร้อมรันงานยาวๆ เป็นชั่วโมงได้เอง ทั้งวิจัยข้อมูล เขียนโค้ด สร้างสไลด์ ทำแดชบอร์ด และสั่งงานผ่านแชต"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "ถ้า LLM ปกติเหมือน 'พนักงานใหม่ที่มีแค่สมองแต่ไม่มีโต๊ะทำงาน' DeerFlow 2.0 ก็คือ 'ออฟฟิศพร้อมใช้' ที่มีห้องแล็ปแยก (Sandbox) ให้ลองรันโค้ดไม่พังเครื่องจริง มีแฟ้มจำงานเก่า (Memory) มีคู่มืองานเฉพาะทาง (Skills) และสั่งลูกน้องช่วยแยกทำพร้อมกันได้ (Sub-agents)"
+        }
+      ]
+    },
+    {
+      "id": "core-features",
+      "heading": "ฟีเจอร์เด่นที่ติดมาให้เลย (ไม่ต้องต่อเองจากศูนย์)",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ส่วนประกอบ",
+            "ทำอะไรได้",
+            "ประโยชน์เวลาทำเงิน / รับงาน"
+          ],
+          "rows": [
+            [
+              "Sandbox (Docker / boxd / BytePlus veFaaS)",
+              "รันคำสั่ง Shell เขียนไฟล์ และสร้างงานในสภาพแวดล้อมแยกปลอดภัย",
+              "ให้ AI สร้างไฟล์รายงาน CSV/กราฟ/สไลด์ ส่งลูกค้าได้จริงโดยไม่เสี่ยงพังเซิร์ฟเวอร์"
+            ],
+            [
+              "Sub-agents + SQLite Checkpoint",
+              "แตกงานใหญ่เป็นงานย่อยให้ Agent หลายตัวช่วยกันทำ และย้อนดูประวัติได้",
+              "ทำวิจัยตลาด + วิเคราะห์คู่แข่ง + ร่างคอนเทนต์เสร็จในคำสั่งเดียว"
+            ],
+            [
+              "Extensible Skills + MCP Server",
+              "โหลดไฟล์ SKILL.md เพิ่มความสามารถ และต่อ MCP Server ภายนอกได้",
+              "เอาสกิลจาก repo Agent-skill มาเสียบใช้ได้เลย ไม่ต้องเขียนโค้ดใหม่"
+            ],
+            [
+              "Long-Term Memory + RAGFlow",
+              "จำบริบทข้ามแชต และเชื่อมต่อคลังเอกสารส่วนตัว (RAGFlow) ได้",
+              "สร้างผู้ช่วย AI ประจำร้านหรือบริษัทลูกค้าที่จำข้อมูลสินค้าและโปรโมชันได้แม่น"
+            ],
+            [
+              "IM Channels + Scheduled Tasks",
+              "เชื่อม Slack, Telegram, Discord, Feishu, DingTalk และตั้งเวลารันอัตโนมัติ",
+              "ส่งสรุปยอดขายหรือข่าวคู่แข่งเข้าแชตลูกค้าอัตโนมัติทุกเช้า เก็บค่าดูแลรายเดือนได้"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-start",
+      "heading": "4 ขั้นตอนลองรัน DeerFlow 2.0 บนเครื่องตัวเอง",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เตรียมเครื่องและโคลนโปรเจกต์",
+              "desc": "ต้องมี Python 3.12+, Node.js 22+ และ Docker (แนะนำ) แล้วรัน git clone https://github.com/bytedance/deer-flow.git && cd deer-flow"
+            },
+            {
+              "title": "2. ตั้งค่าโมเดลใน 2 นาที",
+              "desc": "รัน make setup เพื่อเปิดตัวช่วยสร้าง config.yaml และ .env ใส่ API Key ของโมเดลที่อยากใช้ (รองรับหลายเจ้า เช่น DeepSeek, OpenAI, Claude, BytePlus)"
+            },
+            {
+              "title": "3. เช็กความพร้อมด้วย make doctor",
+              "desc": "หลังใส่ API Key จริงแล้ว รัน make doctor เพื่อตรวจว่าไม่มี Key หลอกหรือคอนฟิกขาดหาย"
+            },
+            {
+              "title": "4. สตาร์ตด้วย Docker แล้วเปิดเว็บ",
+              "desc": "รัน make docker-init (ครั้งแรก) ตามด้วย make docker-start แล้วเปิดหน้าเว็บที่ http://localhost:2026 (มีโปรเจกต์คู่หูชื่อ LLM Space สำหรับดีบักและรีเพลย์แต่ละขั้นด้วย)"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อควรระวังก่อนเอาขึ้นเซิร์ฟเวอร์จริง",
+          "text": "DeerFlow 2.0 รัน Sandbox และเครื่องมือได้ลึกมาก ทีมพัฒนาเตือนไว้ใน README ชัดเจนว่าถ้าจะเปิดใช้งานนอก localhost หรือรันบนเซิร์ฟเวอร์จริง ต้องอ่าน Security Notice ใน repo ก่อนเสมอ เพื่อตั้งสิทธิ์และปิดช่องโหว่"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027 (งานประจำ + รายได้เสริม + ร้านเติมเกม)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รับทำระบบ AI Agent แบบ Self-Host ให้ SME ไทย: หลายบริษัทไม่อยากผูกขาดค่าสมาชิกรายหัวแพงๆ เราสามารถติดตั้ง DeerFlow 2.0 (MIT License ฟรี ใช้เชิงพาณิชย์ได้) ต่อกับ RAGFlow + Telegram/Slack ของลูกค้า แล้วคิดค่าติดตั้ง + ค่าดูแลรายเดือน",
+            "อัตโนมัติงานวิจัยและคอนเทนต์ร้านเติมเกม: ตั้ง Scheduled Task ให้ DeerFlow ค้นอัปเดตแพตช์เกมใหม่ โปรโมชันคู่แข่ง และสรุปไอเดียคอนเทนต์ส่งเข้า Discord/Telegram ทุกเช้า",
+            "ใช้คู่กับสกิลที่สะสมไว้: DeerFlow 2.0 รองรับมาตรฐาน Skills และ MCP เต็มรูปแบบ สามารถหยิบสกิลวิเคราะห์ข้อมูลหรือสร้างกราฟมาใช้งานร่วมกับโมเดลราคาประหยัดจากจีนอย่าง DeepSeek หรือ Qwen ได้เลย"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "DeerFlow 2.0 ฟรีไหม ใช้รับงานลูกค้าได้หรือเปล่า?",
+              "text": "ตัวซอฟต์แวร์เปิดโอเพนซอร์สภายใต้สัญญาอนุญาต MIT License ฟรีและใช้เชิงพาณิชย์ได้ คุณจ่ายแค่ค่า API โมเดลและค่าเซิร์ฟเวอร์ที่รันเอง"
+            },
+            {
+              "title": "ต่างจาก DeerFlow v1 ยังไง?",
+              "text": "v2.0 เขียนใหม่ทั้งหมดจากศูนย์ เปลี่ยนจากเครื่องมือ Deep Research อย่างเดียว มาเป็น SuperAgent Harness เต็มรูปแบบที่มี Sandbox, Sub-agents, Skills, Memory และ IM Gateway"
+            },
+            {
+              "title": "ต้องใช้โมเดลของ ByteDance อย่างเดียวไหม?",
+              "text": "ไม่จำเป็นครับ ตั้งค่าได้หลายผู้ให้บริการผ่าน config.yaml ทั้งโมเดลฝั่งจีนและอเมริกา เช่น DeepSeek, Claude, OpenAI หรือ BytePlus"
+            },
+            {
+              "title": "รันบนเครื่องตัวเองโดยไม่ใช้ Docker ได้ไหม?",
+              "text": "ได้ครับ มีโหมด Local development (make check && make install && make dev) แต่ต้องมี Node.js 22+, pnpm, uv และ nginx โดยทีมแนะนำ Docker เพราะแยก Sandbox ปลอดภัยกว่า"
+            },
+            {
+              "title": "LLM Space คืออะไร?",
+              "text": "คือโปรเจกต์คู่หูของทีม DeerFlow เป็นแอปเดสก์ท็อปสำหรับทดลองสร้าง Agent ตรวจสอบการทำงานทีละขั้น รีเพลย์จุดที่พัง และวัดผล"
+            },
+            {
+              "title": "เชื่อมกับแอปแชตอะไรได้บ้าง?",
+              "text": "ในเอกสารหลักรองรับ IM Channels อย่าง Feishu, Slack, Telegram, Discord และ DingTalk รวมถึง GitHub Webhooks สำหรับงานเขียนโค้ด"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดดูเคสตัวอย่างแบบไม่ต้องล็อกอินที่ https://deerflow.tech เพื่อเห็นภาพว่า SuperAgent ทำงานจริงยังไง",
+            "ลองโคลน https://github.com/bytedance/deer-flow แล้วรัน make setup บนเครื่องทดสอบ 1 งาน (เช่น สรุปข้อมูลคู่แข่งเป็นตาราง)",
+            "จดไอเดีย 1 เวิร์กโฟลว์ที่ต้องทำซ้ำทุกสัปดาห์ (เช่น รายงานตลาดหรือสรุปข่าวเกม) เพื่อเปลี่ยนเป็น Scheduled Task บน DeerFlow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "GitHub ทางการ ByteDance DeerFlow 2.0: https://github.com/bytedance/deer-flow",
+            "เว็บไซต์ทางการและเดโม DeerFlow: https://deerflow.tech",
+            "โปรเจกต์คู่หู LLM Space: https://github.com/deer-flow/llm-space"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "SuperAgent Harness คืออะไร?",
+      "simpleThai": "โครงสร้างพื้นฐานครบชุดสำหรับรัน AI Agent งานยาวๆ ที่มีทั้ง Sandbox รันโค้ด หน่วยความจำ สกิล และการแตกงานให้ Sub-agent",
+      "example": "DeerFlow 2.0 ช่วยให้ AI ไม่ได้แค่ตอบแชต แต่เปิด Sandbox เขียนโค้ด สร้างไฟล์ และส่งรายงานเข้า Telegram ได้เอง"
+    },
+    {
+      "term": "Sandbox ใน DeerFlow 2.0 คืออะไร?",
+      "simpleThai": "พื้นที่แยกจำลอง (เช่น Docker, boxd หรือ BytePlus veFaaS) ให้ AI รันคำสั่งและจัดการไฟล์โดยไม่กระทบระบบหลัก",
+      "example": "ถ้า AI รันสคริปต์ผิดพลาดใน Sandbox เครื่องจริงของเราก็ยังปลอดภัย"
+    },
+    {
+      "term": "Sub-agents คืออะไร?",
+      "simpleThai": "ตัวแทน AI ลูกน้องที่ Agent หลักสั่งแตกงานย่อยไปทำพร้อมกัน แล้วรวบรวมผลกลับมาสรุป",
+      "example": "สั่งทำแผนการตลาด ตัวหลักแตกให้ตัวที่ 1 หาข้อมูลคู่แข่ง ตัวที่ 2 วิเคราะห์ราคา และตัวที่ 3 ร่างคอนเทนต์"
+    },
+    {
+      "term": "make doctor ใน DeerFlow คืออะไร?",
+      "simpleThai": "คำสั่งตรวจสุขภาพคอนฟิกหลังตั้งค่า ช่วยเช็กว่า API Key จริงครบและระบบพร้อมรันหรือไม่",
+      "example": "ถ้ารัน make doctor แล้วแจ้งเตือนว่ายังเป็น placeholder key แปลว่าต้องใส่คีย์จริงก่อนใช้งาน"
+    },
+    {
+      "term": "LLM Space คืออะไร?",
+      "simpleThai": "เครื่องมือเดสก์ท็อปคู่หูของทีม DeerFlow สำหรับทดสอบ ดูไส้ในทีละขั้น และรีเพลย์จุดที่ Agent พลาด",
+      "example": "เวลาบอททำงานพลาดกลางทาง สามารถเปิด LLM Space ย้อนดูและแก้เฉพาะจุดได้"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "จุดเปลี่ยนสำคัญของ ByteDance DeerFlow 2.0 เมื่อเทียบกับเวอร์ชัน 1.x คืออะไร?",
+      "choices": [
+        "เปลี่ยนเป็นซอฟต์แวร์ปิดโค้ดเสียเงินรายเดือน",
+        "เขียนใหม่จากศูนย์เป็น SuperAgent Harness ที่มี Sandbox, Sub-agents, Memory และ Skills ครบชุด",
+        "รองรับเฉพาะการแปลภาษาเท่านั้น",
+        "รันได้เฉพาะบนมือถือ iOS"
+      ],
+      "answer": 1,
+      "explain": "DeerFlow 2.0 เขียนใหม่ทั้งหมด (ไม่แชร์โค้ดกับ v1) จากกรอบงาน Deep Research สู่ SuperAgent Harness เต็มตัวภายใต้ MIT License"
+    },
+    {
+      "q": "หลังตั้งค่า API Key ใน DeerFlow 2.0 เสร็จ ควรรันคำสั่งใดเพื่อตรวจว่าคอนฟิกครบและไม่ใช่คีย์หลอก?",
+      "choices": [
+        "make reset",
+        "make doctor",
+        "make clean",
+        "make publish"
+      ],
+      "answer": 1,
+      "explain": "README ของ DeerFlow ระบุให้รัน make doctor หลังใส่ credentials เพื่อเช็กว่าไม่มี placeholder API key ค้างอยู่"
+    },
+    {
+      "q": "หากต้องการติดตั้ง DeerFlow 2.0 บนเซิร์ฟเวอร์จริงที่เปิดออกนอก localhost ทีมพัฒนาแนะนำให้ทำอะไรก่อน?",
+      "choices": [
+        "ปิดรหัสผ่านทั้งหมดเพื่อให้เข้าถึงง่าย",
+        "อ่าน Security Notice ของโปรเจกต์ก่อนเพื่อป้องกันความเสี่ยงจากการรัน Sandbox",
+        "ลบไฟล์ config.yaml ทิ้ง",
+        "เปลี่ยนไปใช้ Python 2.7"
+      ],
+      "answer": 1,
+      "explain": "เนื่องจาก DeerFlow มีความสามารถรันเครื่องมือและ Sandbox ได้กว้าง ทีมพัฒนาจึงย้ำให้อ่าน Security Notice ก่อนเปิดใช้งานนอก localhost"
+    }
+  ]
+}
