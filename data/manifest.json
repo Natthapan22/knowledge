@@ -2738,6 +2738,74 @@
         "Side Income"
       ],
       "file": "data/lessons/126-shopee-video-affiliate-2027-rules.json"
+    },
+    {
+      "id": "127-bytedance-deerflow-2-superagent-harness",
+      "slug": "bytedance-deerflow-2-superagent-harness",
+      "title": "ByteDance DeerFlow 2.0 มือใหม่: SuperAgent โอเพนซอร์สจากจีน รัน Sub-agent + Sandbox + Skills ครบจบในเครื่อง",
+      "subtitle": "สรุปสั้นๆ: ByteDance เปิดโอเพนซอร์ส DeerFlow 2.0 (MIT License) ที่เขียนใหม่ทั้งระบบจากเครื่องมือวิจัย กลายเป็น 'SuperAgent Harness' เต็มตัว มีทั้ง Sandbox รันโค้ด, Sub-agent ช่วยแบ่งงาน, หน่วยความจำระยะยาว, Skills และเชื่อมแชต Telegram/Slack/Discord ได้ทันที เหมาะเอาไปสร้างบอทรับงานอัตโนมัติขายลูกค้าในปี 2027",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "ByteDance",
+        "DeerFlow 2.0",
+        "SuperAgent",
+        "China AI",
+        "Open Source",
+        "AI Agent",
+        "LangGraph"
+      ],
+      "file": "data/lessons/127-bytedance-deerflow-2-superagent-harness.json"
+    },
+    {
+      "id": "128-alibaba-wan-26-video-api-ads",
+      "slug": "alibaba-wan-26-video-api-ads",
+      "title": "Alibaba Cloud Wan 2.6 Video API มือใหม่: เจนคลิป 15 วิหลายช็อตพร้อมเสียง + คุมหน้าคนและสินค้าเป๊ะด้วย R2V",
+      "subtitle": "สรุปสั้นๆ: Alibaba Cloud Model Studio เปิดให้บริการตระกูล Wan 2.6 ครบ 3 รุ่น (T2V, I2V, R2V) เจนวิดีโอเล่าเรื่องหลายช็อตได้ยาวถึง 15 วินาทีพร้อมเสียงในตัว และรุ่น R2V คุมหน้าคน-สินค้า-เสียงจากไฟล์อ้างอิงได้ ราคาโซนสิงคโปร์ชัดเจนแค่ $0.10/วิ (720P) เหมาะทำคลิปโฆษณาและรับจ้างตัดต่อในปี 2027",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Alibaba Cloud",
+        "Wan 2.6",
+        "AI Video",
+        "China AI",
+        "Model Studio",
+        "Ad Creatives",
+        "Video API"
+      ],
+      "file": "data/lessons/128-alibaba-wan-26-video-api-ads.json"
+    },
+    {
+      "id": "129-telegram-bot-api-stars-mini-apps-2027",
+      "slug": "telegram-bot-api-stars-mini-apps-2027",
+      "title": "Telegram Bot API + Telegram Stars & Mini Apps ปี 2027: ขายสินค้าดิจิทัลและคอร์สในแชต ไม่ต้องทำแอปแยก",
+      "subtitle": "สรุปสั้นๆ: Telegram Bot API เปิดให้สร้างหน้าร้านเว็บในแชต (Mini Apps) และรับเงินขายสินค้าดิจิทัลด้วย Telegram Stars (สกุลเงิน XTR) ผ่านเมธอด sendInvoice โดยไม่ต้องใส่ provider_token ไม่ต้องขอข้อมูลบัตรลูกค้า ช่วยให้นักพัฒนาขายไฟล์ เทมเพลต ห้อง VIP หรือบอท AI ได้ทันทีในปี 2027",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "Telegram Bot API",
+        "Telegram Stars",
+        "Mini Apps",
+        "Digital Products",
+        "Payments API",
+        "Monetization 2027"
+      ],
+      "file": "data/lessons/129-telegram-bot-api-stars-mini-apps-2027.json"
     }
   ],
   "updatedAt": "2026-12-19T10:55:00+07:00"
