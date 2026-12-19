@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -2670,7 +2670,75 @@
         "Freelance"
       ],
       "file": "data/lessons/123-whatsapp-cloud-api-pricing-messaging.json"
+    },
+    {
+      "id": "124-zhipu-glm-54-ai-agent-api",
+      "slug": "zhipu-glm-54-ai-agent-api",
+      "title": "Zhipu Z.ai GLM-5.4 และ GLM-5.3-Flash มือใหม่: โมเดลจีนสายโค้ด 1M Context + API ราคาประหยัดและรุ่นฟรี",
+      "subtitle": "สรุปสั้นๆ: Zhipu AI (Z.ai) เปิดตัว GLM-5.4 สถาปัตยกรรม Loop Transformer ที่อ่านบริบทได้ยาวถึง 1M token สำหรับงานเขียนโค้ดและ AI Agent พร้อมรุ่น GLM-5.3-Flash ที่ราคาถูกมาก ($0.15/1M input) และรุ่นฟรีอย่าง GLM-4.7-Flash ช่วยให้นักพัฒนาสร้างบอทและแอป AI ขายลูกค้าได้แบบคุมต้นทุนอยู่หมัดในปี 2027",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Zhipu AI",
+        "Z.ai",
+        "GLM-5.4",
+        "GLM-5.3-Flash",
+        "China AI",
+        "AI Agent",
+        "API"
+      ],
+      "file": "data/lessons/124-zhipu-glm-54-ai-agent-api.json"
+    },
+    {
+      "id": "125-flux-2-flux-3-ai-image-video-ads",
+      "slug": "flux-2-flux-3-ai-image-video-ads",
+      "title": "Black Forest Labs FLUX.2 และ FLUX 3.1 Video มือใหม่: เจนภาพสินค้าหน้าเป๊ะ 10 รูปอ้างอิง + คลิปโฆษณามีเสียงผ่าน MCP",
+      "subtitle": "สรุปสั้นๆ: Black Forest Labs ขยายตระกูล FLUX ครบทั้งภาพและวิดีโอแล้ว โดย FLUX.2 อ้างอิงรูปพร้อมกันได้ถึง 10 ภาพให้หน้าคนและสินค้าเป๊ะทุกมุม ส่วน FLUX 3 / 3.1 Video เจนคลิปพร้อมเสียงได้ถึงระดับ 4K (UHD) คิดเงินแบบเครดิต ($0.01/เครดิต) และเชื่อมต่อเข้า AI Agent ผ่าน FLUX MCP ได้ตรงๆ",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "FLUX.2",
+        "FLUX 3.1 Video",
+        "Black Forest Labs",
+        "AI Image",
+        "AI Video",
+        "FLUX MCP",
+        "Ad Creatives"
+      ],
+      "file": "data/lessons/125-flux-2-flux-3-ai-image-video-ads.json"
+    },
+    {
+      "id": "126-shopee-video-affiliate-2027-rules",
+      "slug": "shopee-video-affiliate-2027-rules",
+      "title": "Shopee Video Affiliate ปี 2027 มือใหม่: กฎใหม่ 11 ม.ค. 2570 ป้าย AI และวิธีปักตะกร้าทำเงินไม่ให้โดนแบน",
+      "subtitle": "สรุปสั้นๆ: Shopee ไทยประกาศกฎใหม่สำหรับ Shopee Video (อัปเดต 14 ธ.ค. 2026) มีผลวันที่ 11 มกราคม 2570 (2027) โดยบัญชีที่มีคะแนนความประพฤติสะสมถึง 15 คะแนนจะถูกระงับ Shopee Video ถาวร พร้อมกำหนดกติกาติดป้าย AI ชัดเจน รู้ไว้ก่อนช่วยให้ทำคลิปปักตะกร้าทำเงินยาวๆ ได้แบบไม่โดนตัดสิทธิ์",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Shopee Video",
+        "Shopee Affiliate",
+        "Affiliate Marketing",
+        "AI Policy",
+        "Thailand 2027",
+        "Side Income"
+      ],
+      "file": "data/lessons/126-shopee-video-affiliate-2027-rules.json"
     }
   ],
-  "updatedAt": "2026-12-19"
+  "updatedAt": "2026-12-19T10:55:00+07:00"
 }
