@@ -2806,6 +2806,74 @@
         "Monetization 2027"
       ],
       "file": "data/lessons/129-telegram-bot-api-stars-mini-apps-2027.json"
+    },
+    {
+      "id": "130-shopee-ads-gmv-max-thailand-2027",
+      "slug": "shopee-ads-gmv-max-thailand-2027",
+      "title": "Shopee Ads GMV Max (ROI 2.0) ปี 2027 มือใหม่: เลือก Auto Bidding หรือ Custom ROAS ให้ยอดพุ่งไม่เผางบ",
+      "subtitle": "สรุปสั้นๆ: Shopee ทยอยย้ายแคมเปญโฆษณาสินค้าแบบ Manual ของร้านค้าทั่วไปมาเป็น GMV Max (ROI 2.0) ตั้งแต่ ส.ค. 2025 เพื่อให้ AI หาทราฟฟิกกว้างขึ้น มีให้เลือก 2 โหมดคือ Auto Bidding (ให้ระบบคุมเอง) และ Custom ROAS (ตั้งเป้า ROAS เอง โดยไม่ควรตั้งสูงกว่าค่าแนะนำเกิน 25%) เป็นทักษะทำเงินสำคัญของสายยิงแอดและรับดูแลร้าน Shopee ในปี 2027",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Shopee Ads",
+        "GMV Max",
+        "ROI 2.0",
+        "ROAS",
+        "E-commerce",
+        "Thailand Marketing"
+      ],
+      "file": "data/lessons/130-shopee-ads-gmv-max-thailand-2027.json"
+    },
+    {
+      "id": "131-alibaba-qwen-image-3-edit-api-2027",
+      "slug": "alibaba-qwen-image-3-edit-api-2027",
+      "title": "Alibaba Qwen-Image 3.0 & 2.1 Edit API มือใหม่: เจนรูป+แก้ภาพสินค้าและข้อความในภาพผ่าน API โซนสิงคโปร์",
+      "subtitle": "สรุปสั้นๆ: Alibaba Cloud Model Studio อัปเดตตระกูล Qwen-Image ล่าสุด ธ.ค. 2026 ครบทั้ง qwen-image-3.0-pro / 3.0 และ 2.1-pro / 2.1-turbo ที่ทำได้ทั้งเจนภาพใหม่ (T2I) และแก้ภาพตามคำสั่ง (I2I) ในโมเดลเดียว รุ่น 2.1 รองรับรูปอ้างอิงสูงสุด 10 รูปพร้อมเอาต์พุตพื้นหลังใส (Alpha Channel) เรียกผ่าน OpenAI-compatible API หรือ DashScope SDK โซนสิงคโปร์ได้ทันที",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Alibaba Cloud",
+        "Qwen-Image",
+        "Qwen-Image-Edit",
+        "China AI",
+        "AI Image",
+        "Model Studio",
+        "Ad Creatives"
+      ],
+      "file": "data/lessons/131-alibaba-qwen-image-3-edit-api-2027.json"
+    },
+    {
+      "id": "132-cloudflare-agents-sdk-durable-mcp-2027",
+      "slug": "cloudflare-agents-sdk-durable-mcp-2027",
+      "title": "Cloudflare Agents SDK ปี 2027 มือใหม่: รัน AI Agent ที่มีหน่วยความจำ + SQL + MCP Server บน Edge 24 ชม.",
+      "subtitle": "สรุปสั้นๆ: Cloudflare Agents SDK ให้คุณสร้างและโฮสต์ AI Agent บน Durable Objects ที่พกฐานข้อมูล SQL, WebSockets, ตัวตั้งเวลา (Scheduler) และ MCP Client ติดตัวมาครบในตัวเดียว ไม่ต้องเช่าเซิร์ฟเวอร์จัดการเอง แถมมี createMcpHandler สำหรับเปิด Stateless MCP Server (SDK v2) บน Cloudflare Workers ได้ทันที เหมาะทำบอท SaaS ขายในปี 2027",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-19",
+      "day": 7,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Cloudflare",
+        "Agents SDK",
+        "Durable Objects",
+        "MCP Server",
+        "AI Agent",
+        "Edge Computing",
+        "US AI"
+      ],
+      "file": "data/lessons/132-cloudflare-agents-sdk-durable-mcp-2027.json"
     }
   ],
   "updatedAt": "2026-12-19T10:55:00+07:00"
