@@ -1,0 +1,244 @@
+{
+  "id": "132-cloudflare-agents-sdk-durable-mcp-2027",
+  "slug": "cloudflare-agents-sdk-durable-mcp-2027",
+  "title": "Cloudflare Agents SDK ปี 2027 มือใหม่: รัน AI Agent ที่มีหน่วยความจำ + SQL + MCP Server บน Edge 24 ชม.",
+  "subtitle": "สรุปสั้นๆ: Cloudflare Agents SDK ให้คุณสร้างและโฮสต์ AI Agent บน Durable Objects ที่พกฐานข้อมูล SQL, WebSockets, ตัวตั้งเวลา (Scheduler) และ MCP Client ติดตัวมาครบในตัวเดียว ไม่ต้องเช่าเซิร์ฟเวอร์จัดการเอง แถมมี createMcpHandler สำหรับเปิด Stateless MCP Server (SDK v2) บน Cloudflare Workers ได้ทันที เหมาะทำบอท SaaS ขายในปี 2027",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-19",
+  "day": 7,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Cloudflare",
+    "Agents SDK",
+    "Durable Objects",
+    "MCP Server",
+    "AI Agent",
+    "Edge Computing",
+    "US AI"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: ทำไมนักพัฒนา AI Agent ถึงหันมาโฮสต์บน Cloudflare ในปี 2027",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "เวลาสร้าง AI Agent จริงๆ ปัญหาใหญ่ไม่ได้อยู่ที่การเรียก LLM แต่อยู่ที่ 'จะเอาบอทไปรันไว้ไหนให้มันจำลูกค้าแต่ละคนได้ ตั้งเวลาทำงานเองได้ คุยแบบเรียลไทม์ผ่าน WebSocket ได้ และถ้าระบบหลุดกลางทางก็กลับมาทำต่อได้โดยไม่ต้องนั่งดูแลเซิร์ฟเวอร์เอง'",
+            "Cloudflare Agents SDK แก้ปัญหานี้ด้วยการให้ Agent แต่ละตัวรันอยู่บน Durable Object ของ Cloudflare ซึ่งมีฐานข้อมูล SQL ประจำตัว มี Lifecycle คอยรับอีเวนต์และตั้งเวลา (Alarms/Scheduler) และสเกลได้อัตโนมัติทั่วโลก แถมยังรองรับการเป็นทั้ง MCP Client และ Stateless MCP Server (ผ่าน createMcpHandler บน MCP SDK v2)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนเช่า 'ออฟฟิศจิ๋วพร้อมสมุดบัญชีส่วนตัว (SQL) และนาฬิกาปลุก (Scheduler)' แยกให้พนักงาน AI 1 คนต่อลูกค้า 1 ราย พอไม่มีงานพนักงานก็พักประหยัดไฟ พอมีแชตหรือ Webhook เข้ามาก็ตื่นมาทำงานต่อจากจุดเดิมทันทีโดยไม่ลืมบริบท"
+        }
+      ]
+    },
+    {
+      "id": "four-parts",
+      "heading": "4 ส่วนประกอบหลักของ Cloudflare Agents",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ส่วนประกอบ",
+            "หน้าที่หลัก",
+            "ตัวอย่างของที่มีให้ใช้"
+          ],
+          "rows": [
+            [
+              "1. Runtime (Durable Object)",
+              "ตัวรัน Agent ที่มีตัวตนถาวร เก็บ state และรับเหตุการณ์ต่างๆ",
+              "Lifecycle, Local SQL Storage, WebSockets, State, Scheduler, MCPClientManager"
+            ],
+            [
+              "2. Harnesses",
+              "ตัววิ่งลูป AI (เรียกโมเดล → เรียกเครื่องมือ → สตรีมคำตอบ → ตัดสินใจทำต่อ)",
+              "Pi harness (รันลูปแบบ durable ทำต่อได้แม้ object ถูก evict), OpenCode, Think"
+            ],
+            [
+              "3. Tools",
+              "มือและตาให้ Agent ลงมือทำงานจริงได้",
+              "Workspace (Cloudflare Computer), Sandbox, Browser, Web fetch/search, MCP servers, AI Search, Payments"
+            ],
+            [
+              "4. Channels",
+              "ช่องทางที่คนหรือระบบอื่นคุยกับ Agent",
+              "Chat, Email, Voice, Slack, Webhooks"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "อัปเดตสำคัญสำหรับสายสร้าง MCP Server (MCP SDK v2)",
+          "text": "เอกสาร Cloudflare Agents ระบุว่าหากจะสร้าง MCP Server บน Cloudflare Worker ตอนนี้ให้ใช้ createMcpHandler จาก agents/mcp/server คู่กับ @modelcontextprotocol/server@2.3.1 ซึ่งเป็นแบบ Stateless (สร้าง server ใหม่ต่อ request ไม่ต้องใช้ Durable Object หรือ WebSocket) แทนคลาส McpAgent รุ่นเก่าที่ถูกประกาศ deprecated แล้ว"
+        }
+      ]
+    },
+    {
+      "id": "how-to-start",
+      "heading": "4 ขั้นตอนเริ่มสร้าง Agent หรือ MCP Server บน Cloudflare",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เลือกรูปแบบงาน: Stateful Agent หรือ Stateless MCP Server",
+              "desc": "ถ้าต้องการบอทที่จำประวัติคุย ตั้งเวลาทำงาน หรือมี SQL ส่วนตัวต่อผู้ใช้ ให้ใช้ Agent (Durable Object) แต่ถ้าต้องการเปิด API/Tool ให้ Claude หรือ Cursor เรียกใช้เฉยๆ ให้ใช้ createMcpHandler (Stateless)"
+            },
+            {
+              "title": "2. ติดตั้งแพ็กเกจ agents",
+              "desc": "สำหรับ Agent ใช้ npm i agents (พร้อม Pi harness หากต้องการรันลูป durable) ส่วน MCP Server ใช้ npm i agents @modelcontextprotocol/server@2.3.1 zod"
+            },
+            {
+              "title": "3. เชื่อมโมเดลและเครื่องมือ",
+              "desc": "สามารถเรียก Workers AI ผ่าน AI binding โดยไม่ต้องใส่ API key ภายนอก หรือเชื่อม MCP Server ภายนอกผ่าน MCPClientManager (Agents SDK v0.20.0 รองรับ @modelcontextprotocol/client อัตโนมัติ)"
+            },
+            {
+              "title": "4. Deploy ครั้งเดียวขึ้น Global Edge",
+              "desc": "พอ deploy ขึ้น Cloudflare แล้ว ระบบจะจัดการ routing ไปยัง Durable Object ของแต่ละ agent พร้อมส่ง logs, metrics และ traces สำหรับตรวจดูการทำงานให้ครบ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027 (ทำ Micro-SaaS บอทขาย + รับทำ MCP Server ให้องค์กร)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "รับจ้างสร้าง Remote MCP Server ให้ธุรกิจ: ปี 2027 หลายบริษัทอยากให้ Claude/ChatGPT/Cursor ของทีมเชื่อมกับฐานข้อมูลหรือระบบสต็อกของตัวเอง การใช้ createMcpHandler บน Cloudflare Workers ทำให้สร้างและ deploy ส่งงานลูกค้าได้เร็วมากโดยแทบไม่มีภาระดูแลเซิร์ฟเวอร์",
+            "ทำบอทเฝ้าระวังและแจ้งเตือน 24 ชม. แบบ Micro-SaaS: ใช้ Durable Object + Scheduler ตั้งเวลาเช็กข้อมูล (เช่น เช็กเว็บ เช็กรีพอร์ต หรือแจ้งเตือนงานให้ลูกค้า) แล้วส่งเข้า Slack/Email/Webhook ขายแบบรายเดือนได้",
+            "ต่อยอดงานสาย Full-Stack ของตัวเอง: นักพัฒนาที่ใช้ TypeScript/JS อยู่แล้วไม่ต้องย้ายภาษา แถมมี Payments และ Browser/Sandbox tool ในชุดเดียวกัน ทำให้ปั้นโปรโตไทป์ AI Agent ออกขายได้ไวขึ้นมากในปี 2027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Durable Object ใน Cloudflare Agents ต่างจาก Worker ธรรมดายังไง?",
+              "text": "Worker ธรรมดาเป็นแบบ Stateless จบ request แล้วลืม แต่ Durable Object มีตัวตนถาวร มีฐานข้อมูล SQL ในตัว เก็บ WebSocket และตั้งเวลาทำงานต่อได้"
+            },
+            {
+              "title": "ถ้าสร้างแค่ MCP Server ต้องใช้ Durable Object ไหม?",
+              "text": "ไม่ต้องครับ ถ้าใช้ createMcpHandler จาก agents/mcp/server (MCP SDK v2) จะเป็นแบบ Stateless รันบน Worker ธรรมดาได้เลย ไม่ต้องใช้ Durable Object หรือ WebSocket"
+            },
+            {
+              "title": "Pi harness คืออะไร?",
+              "text": "คือตัววิ่งลูป Agent แบบ durable ใน Durable Object ใช้คิวงานของ Lifecycle ทำให้ถ้า object ถูก evict ระหว่างทำงาน ระบบก็กลับมาทำต่อจากจุดเดิมได้"
+            },
+            {
+              "title": "ถ้ายังไม่มี OpenAI/Anthropic API Key ลองเล่นได้ไหม?",
+              "text": "ได้ครับ ตัวอย่างเริ่มต้นในเอกสาร Cloudflare Agents ใช้ Workers AI ผ่าน AI binding โดยไม่ต้องใช้ API Key ภายนอก"
+            },
+            {
+              "title": "Agents SDK เชื่อมกับช่องทางไหนได้บ้าง?",
+              "text": "เอกสารทางการระบุ 5 ช่องทางหลักคือ Chat, Email, Voice, Slack และ Webhook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดอ่านภาพรวม 4 ส่วนประกอบของ Cloudflare Agents ที่ https://developers.cloudflare.com/agents/",
+            "ดูตัวอย่างโค้ดสร้าง Stateless MCP Server แบบสั้นด้วย createMcpHandler ที่ https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/",
+            "ลองคิดโปรเจกต์เล็ก 1 ชิ้น (เช่น MCP Server ดึงข้อมูลร้าน หรือบอทเช็กสถานะเว็บตั้งเวลาผ่าน Scheduler) เพื่อทดสอบ deploy บน Cloudflare Workers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Cloudflare Agents Documentation (Build Agents on Cloudflare): https://developers.cloudflare.com/agents/",
+            "Cloudflare Agents Docs — MCP Server (createMcpHandler / MCP SDK v2): https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Durable Object คืออะไร?",
+      "simpleThai": "หน่วยประมวลผลบน Cloudflare ที่มีตัวตนถาวรและมีฐานข้อมูล SQL ประจำตัว ทำให้ AI Agent แต่ละตัวจำข้อมูลและทำงานต่อเนื่องได้",
+      "example": "ตัวอย่าง: ลูกค้า 1 คนมี Agent Durable Object แยกของตัวเอง เก็บประวัติคุยและงานที่ตั้งเวลาไว้ใน SQL ท้องถิ่น"
+    },
+    {
+      "term": "createMcpHandler คืออะไร?",
+      "simpleThai": "ฟังก์ชันจาก agents/mcp/server สำหรับสร้าง Stateless MCP Server (MCP SDK v2) บน Cloudflare Worker แทนคลาส McpAgent รุ่นเก่าที่เลิกแนะนำแล้ว",
+      "example": "ตัวอย่าง: เรียก createMcpHandler(factory) ใน fetch() ของ Worker เพื่อให้ Claude หรือ Cursor เรียก Tool ผ่านเว็บได้"
+    },
+    {
+      "term": "Harness (เช่น Pi harness) คืออะไร?",
+      "simpleThai": "ตัวควบคุมลูปการทำงานของ Agent (เรียกโมเดล → เรียกเครื่องมือ → รับผล → ตัดสินใจต่อ) แบบ durable ที่ทำต่อได้แม้ระบบจะพัก object ชั่วคราว",
+      "example": "ตัวอย่าง: Agent กำลังรันงานหลายขั้นตอน พอโดน evict ก็ใช้ job queue ของ Lifecycle กลับมาทำต่อจนจบ"
+    },
+    {
+      "term": "MCPClientManager คืออะไร?",
+      "simpleThai": "ความสามารถ (Capability) ใน Cloudflare Agents SDK ที่ช่วยให้ Agent เชื่อมต่อกับ MCP Server ภายนอกเพื่อยืมเครื่องมือและข้อมูลมาใช้",
+      "example": "ตัวอย่าง: Agent บน Cloudflare เรียกใช้ MCP Server ของระบบร้านค้าหรือ Notion เพื่อดึงข้อมูลมาตอบลูกค้า"
+    },
+    {
+      "term": "Stateless vs Stateful Agent ต่างกันยังไง?",
+      "simpleThai": "Stateless คือรับคำขอแล้วตอบจบในครั้งเดียวไม่จำบริบท ส่วน Stateful คือจำสถานะ ประวัติ และตั้งเวลาทำงานต่อเนื่องได้",
+      "example": "ตัวอย่าง: MCP Server แจกข้อมูลใช้ Stateless ส่วนบอทผู้ช่วยส่วนตัวที่จำลูกค้าและตั้งเวลาแจ้งเตือนใช้ Stateful (Durable Object)"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ตามเอกสาร Cloudflare Agents Docs ฟังก์ชันใดที่ใช้สร้าง Stateless MCP Server (MCP SDK v2) บน Cloudflare Worker แทน McpAgent รุ่นเก่า?",
+      "choices": [
+        "createMcpHandler จาก agents/mcp/server",
+        "McpLegacySocket จาก agents/ws",
+        "createSqlAgent จาก agents/sql",
+        "startWorkerMcp จาก cloudflare/legacy"
+      ],
+      "answer": 0,
+      "explain": "เอกสารทางการระบุให้ใช้ createMcpHandler จาก agents/mcp/server ร่วมกับ @modelcontextprotocol/server@2.3.1 แทนคลาส McpAgent ที่ deprecated แล้ว"
+    },
+    {
+      "q": "เมื่อโฮสต์ Stateful Agent บน Cloudflare Agents SDK แต่ละ Agent จะรันอยู่บนโครงสร้างใด?",
+      "choices": [
+        "เครื่อง VPS Linux ที่ต้องลง Docker เอง",
+        "Durable Object ที่มี Local SQL Storage, WebSockets และ Scheduler ในตัว",
+        "ไฟล์ HTML แบบ Static ล้วน",
+        "เบราว์เซอร์ของผู้ใช้เท่านั้น"
+      ],
+      "answer": 1,
+      "explain": "Every agent built with the Agents SDK runs on a Durable Object ซึ่งมี local SQL storage, real-time connections, scheduled work และ recoverable execution"
+    },
+    {
+      "q": "ทำไมเอกสาร Cloudflare Agents จึงแนะนำให้ใช้ Pi harness กับ Durable Object?",
+      "choices": [
+        "เพราะช่วยบีบอัดรูปภาพ PNG ให้เล็กลง",
+        "เพราะรันลูป Agent แบบ durable ใช้ job queue ของ Lifecycle ทำให้ทำต่อได้แม้ object ถูก evict",
+        "เพราะใช้เขียนโค้ดภาษา PHP บน Workers",
+        "เพราะบังคับให้ต้องใช้เฉพาะฐานข้อมูล MySQL ภายนอก"
+      ],
+      "answer": 1,
+      "explain": "Pi harness รันลูปของ Pi agent แบบ durable ใน Durable Object และใช้ job queue ของ Lifecycle จึงสานงานต่อได้หลัง object ถูก evict"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "131-alibaba-qwen-image-3-edit-api-2027",
+  "slug": "alibaba-qwen-image-3-edit-api-2027",
+  "title": "Alibaba Qwen-Image 3.0 & 2.1 Edit API มือใหม่: เจนรูป+แก้ภาพสินค้าและข้อความในภาพผ่าน API โซนสิงคโปร์",
+  "subtitle": "สรุปสั้นๆ: Alibaba Cloud Model Studio อัปเดตตระกูล Qwen-Image ล่าสุด ธ.ค. 2026 ครบทั้ง qwen-image-3.0-pro / 3.0 และ 2.1-pro / 2.1-turbo ที่ทำได้ทั้งเจนภาพใหม่ (T2I) และแก้ภาพตามคำสั่ง (I2I) ในโมเดลเดียว รุ่น 2.1 รองรับรูปอ้างอิงสูงสุด 10 รูปพร้อมเอาต์พุตพื้นหลังใส (Alpha Channel) เรียกผ่าน OpenAI-compatible API หรือ DashScope SDK โซนสิงคโปร์ได้ทันที",
+  "category": "Graphic & Video",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-19",
+  "day": 7,
+  "accentColor": "#fb923c",
+  "icon": "🎨",
+  "tags": [
+    "Alibaba Cloud",
+    "Qwen-Image",
+    "Qwen-Image-Edit",
+    "China AI",
+    "AI Image",
+    "Model Studio",
+    "Ad Creatives"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: ทำไม Qwen-Image ของ Alibaba ถึงน่าใช้สำหรับงานกราฟิกปี 2027",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "เวลาทำรูปโฆษณาหรือแบนเนอร์ ปัญหาที่สายกราฟิกเจอบ่อยคือ 'ต้องใช้แอปหนึ่งเจนภาพ แล้วไปอีกแอปแก้ข้อความหรือไดคัทพื้นหลัง' แต่ตระกูล Qwen-Image บน Alibaba Cloud Model Studio (เอกสารอัปเดตล่าสุด 11 และ 18 ธ.ค. 2026) รวมทั้ง Text-to-Image (T2I) และ Image-to-Image / Image Editing (I2I) ไว้ในตระกูลโมเดลเดียวกัน",
+            "จุดเด่นคือแก้ภาพตามคำสั่งได้แม่นมาก ทั้งแก้ข้อความในภาพ เพิ่ม-ลบ-ย้ายวัตถุ เปลี่ยนท่าทาง เปลี่ยนสไตล์ ไปจนถึงรุ่น 2.1 ที่ส่งรูปอ้างอิงได้สูงสุด 10 รูปและเลือกส่งออกภาพพื้นหลังใส (Alpha Channel) ให้อัตโนมัติตามพรอมต์ แถมมีโซนสิงคโปร์ใกล้ไทยและเรียกผ่าน OpenAI-compatible API ได้ด้วย"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนมีผู้ช่วยกราฟิกที่รับทั้งบรีฟข้อความและรูปตัวอย่างสูงสุด 10 ใบในห้องแชตเดียว สั่งแก้ตัวหนังสือบนป้าย เปลี่ยนฉากหลังร้านคาเฟ่ หรือสั่งส่งไฟล์ PNG พื้นหลังใสให้พร้อมเอาไปแปะบนแบนเนอร์ได้ทันทีโดยไม่ต้องนั่งไดคัทเอง"
+        }
+      ]
+    },
+    {
+      "id": "model-comparison",
+      "heading": "เลือกโมเดล Qwen-Image ตัวไหนให้เหมาะกับงาน (อัปเดต ธ.ค. 2026)",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ชื่อโมเดล",
+            "จุดเด่นตามเอกสารทางการ",
+            "เหมาะกับงานแบบไหน"
+          ],
+          "rows": [
+            [
+              "qwen-image-3.0-pro",
+              "รุ่น Pro ล่าสุด รองรับทั้ง T2I และ I2I/แก้ภาพ ความละเอียดตั้งแต่ 512×512 ถึง 2048×2048 ไฟล์ PNG",
+              "งานภาพโฆษณาหลัก, แก้หน้าคน/เสื้อผ้า/ฉากให้เนียน, งานที่ต้องการรายละเอียดสูงสุด"
+            ],
+            [
+              "qwen-image-3.0",
+              "รุ่นมาตรฐานของตระกูล 3.0 รองรับทั้ง T2I และ I2I สมดุลระหว่างคุณภาพและความเร็ว",
+              "เจนภาพคอนเทนต์รายวัน โพสต์โซเชียล และทดลองหลายเลย์เอาต์ไวๆ"
+            ],
+            [
+              "qwen-image-2.1-pro",
+              "รองรับ I2I สูงสุด 10 รูปอ้างอิง และตัดสินใจออกภาพปกติหรือภาพพื้นหลังใส (Alpha Channel) อัตโนมัติตามพรอมต์",
+              "งานรวมหลายวัตถุเข้าฉากเดียว, ทำสติกเกอร์/ไอเทมเกม/สินค้าพื้นหลังใสพร้อมวางบนแบนเนอร์"
+            ],
+            [
+              "qwen-image-2.1-turbo",
+              "รุ่นคุ้มค่าที่สุดในตระกูล Qwen-Image (best overall performance & cost-effectiveness) รองรับ 10 รูปอ้างอิง + พื้นหลังใสเหมือนกัน",
+              "งานเจนจำนวนมาก (batch) เช่น แค็ตตาล็อกสินค้า หรือเปิดเว็บ/บอทเจนรูปขายลูกค้า"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "อัปเดตสำคัญของโดเมน API โซนสิงคโปร์",
+          "text": "Alibaba Cloud Model Studio เปิดใช้โดเมนใหม่แยกตาม Workspace เพื่อความเสถียรและเร็วขึ้น โดยโซนสิงคโปร์แนะนำให้ย้ายจาก dashscope-intl.aliyuncs.com ไปใช้ https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com และต้องเช็กว่า Model, Endpoint URL และ API Key อยู่ Region เดียวกันเสมอ มิฉะนั้นการเรียกข้ามโซนจะล้มเหลว"
+        }
+      ]
+    },
+    {
+      "id": "workflow-steps",
+      "heading": "4 ขั้นตอนเชื่อม Qwen-Image API ไปใช้งานจริง",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. สมัคร Alibaba Cloud Model Studio และเลือก Region สิงคโปร์",
+              "desc": "สร้าง API Key ในโซน ap-southeast-1 (สิงคโปร์) และจด WorkspaceId ของตัวเองไว้ เพราะ API Key แยกตามโซน ใช้ข้ามโซนไม่ได้"
+            },
+            {
+              "title": "2. เลือกช่องทางเรียก API (OpenAI-compatible หรือ DashScope SDK)",
+              "desc": "ถ้ามีโค้ด OpenAI SDK อยู่แล้วก็ต่อผ่าน OpenAI-compatible API ได้เลย หรือใช้ DashScope SDK 2.0 (Python/Java) โดยเรียก client.multimodal.chat.create"
+            },
+            {
+              "title": "3. ส่งรูปอ้างอิงเป็น URL สาธารณะ หรือ Base64",
+              "desc": "สำหรับงานแก้ภาพ (I2I) ส่งรูปต้นฉบับพร้อมคำสั่งข้อความใน messages และเปิด parameters: {\"prompt_extend\": True} ให้ระบบช่วยขยายพรอมต์ให้ละเอียดขึ้น"
+            },
+            {
+              "title": "4. ดึง URL ภาพ PNG ผลลัพธ์ไปประกอบแบนเนอร์ต่อ",
+              "desc": "อ่านผลลัพธ์จาก message.content_parts (รูปแบบ {\"image\": URL, \"type\": \"image\"}) แล้วดาวน์โหลดไปเก็บในเครื่องหรือส่งเข้าเวิร์กโฟลว์ Canva/Figma ต่อได้ทันที"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "ใช้ยังไงในปี 2027 (งานกราฟิกร้านเติมเกม + รับทำภาพสินค้า + ขายระบบเจนภาพ)",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ทำภาพโปรโมชันและแบนเนอร์ร้านเติมเกมไวขึ้นหลายเท่า: ใช้ qwen-image-2.1-turbo หรือ 2.1-pro เจนไอคอน/ตัวละคร/ป้ายพื้นหลังใส (Alpha Channel) แล้วเอาไปวางบนเทมเพลตหลักของร้าน ไม่ต้องเสียเวลาไดคัททีละภาพ",
+            "รับจ้างแต่งภาพสินค้าและเปลี่ยนฉากให้ร้านค้าออนไลน์: ใช้ความสามารถ Multi-image input (สูงสุด 10 รูป) และแก้ข้อความในภาพของ Qwen-Image-Edit รับทำเซ็ตภาพสินค้า Shopee/TikTok Shop หรือแก้ป้ายภาษาจีนจากโรงงานเป็นภาษาอังกฤษ/เลย์เอาต์ใหม่ได้ไวมาก",
+            "สร้างเครื่องมือเจนภาพอัตโนมัติ (Mini App / n8n / Telegram Bot): เรียก Qwen-Image ผ่าน API โซนสิงคโปร์ที่หน่วงต่ำ ทำให้รับงานทำระบบหลังบ้านให้เอเจนซี่หรือขายเครดิตเจนภาพเป็นรายได้เสริมได้ในปี 2027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-easy",
+      "heading": "Q&A ง่ายๆ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Qwen-Image 3.0 Pro กับ 2.1 Turbo ต่างกันตรงไหน?",
+              "text": "3.0 Pro เน้นคุณภาพสูงสุดทั้งเจนภาพและแก้ภาพ ส่วน 2.1 Turbo เน้นความคุ้มค่าต่อต้นทุน รองรับรูปอ้างอิงสูงสุด 10 รูป และออกภาพพื้นหลังใส (Alpha Channel) อัตโนมัติตามพรอมต์ได้"
+            },
+            {
+              "title": "ส่งรูปอ้างอิงเข้า API ได้กี่แบบ?",
+              "text": "ส่งได้ 2 แบบตามเอกสารทางการคือ Public Image URL หรือเข้ารหัสไฟล์เป็น Base64 data URI"
+            },
+            {
+              "title": "ต้องเขียนโค้ดใหม่ทั้งหมดไหมถ้าเคยใช้ OpenAI API?",
+              "text": "ไม่จำเป็นครับ เอกสารทางการระบุว่า Qwen-Image รองรับทั้ง OpenAI-compatible API และ DashScope protocol"
+            },
+            {
+              "title": "ความละเอียดภาพที่เจนได้สูงสุดเท่าไร?",
+              "text": "จำนวนพิกเซลรวมต้องอยู่ระหว่าง 512×512 ถึง 2048×2048 พิกเซล ส่งออกเป็นไฟล์ PNG และถ้าไม่ระบุ size โมเดลจะแนะนำขนาดที่เหมาะสมตามพรอมต์ให้อัตโนมัติ"
+            },
+            {
+              "title": "ทำไมยิง API แล้วขึ้น Error ทั้งที่ API Key ถูก?",
+              "text": "สาเหตุที่พบบ่อยคือ API Key, Endpoint URL และรุ่นโมเดลอยู่คนละ Region (เช่น ใช้ Key ปักกิ่งแต่ยิงไปโซนสิงคโปร์) ต้องตั้งให้อยู่โซนเดียวกันทั้งหมด"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดอ่านตารางรุ่นโมเดลและพารามิเตอร์ล่าสุดที่ https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "ลองเทียบงานแก้ภาพจริง 1 งานระหว่าง qwen-image-3.0-pro (เน้นความเนียน) กับ qwen-image-2.1-turbo (เน้นความคุ้มค่าและพื้นหลังใส)",
+            "ตั้งค่าตัวแปร DASHSCOPE_API_KEY และ Endpoint โซนสิงคโปร์ (ap-southeast-1) ไว้ในโปรเจกต์ทดสอบเพื่อเตรียมต่อกับเวิร์กโฟลว์ทำแบนเนอร์"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Alibaba Cloud Model Studio: Qwen-Image Generation and Editing API Reference (อัปเดต 11 ธ.ค. 2026): https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "Alibaba Cloud Model Studio: Qwen-Image-Edit Instruction-Based Image Editing Usage Guide (อัปเดต 18 ธ.ค. 2026): https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "T2I และ I2I คืออะไร?",
+      "simpleThai": "T2I (Text-to-Image) คือพิมพ์ข้อความแล้วเจนภาพใหม่ ส่วน I2I (Image-to-Image) คือส่งภาพเดิมเข้าไปพร้อมคำสั่งเพื่อแก้ไข เปลี่ยนฉาก หรือรวมหลายภาพเข้าด้วยกัน",
+      "example": "ตัวอย่าง: ส่งรูปสินค้าเดิม + คำสั่งให้วางบนโต๊ะไม้ในคาเฟ่ คือการใช้งานแบบ I2I"
+    },
+    {
+      "term": "Alpha Channel (พื้นหลังใส) คืออะไร?",
+      "simpleThai": "ช่องข้อมูลความโปร่งใสในไฟล์ PNG ที่ทำให้วัตถุไม่มีพื้นหลังสีขาวติดมาด้วย เอาไปวางซ้อนบนแบนเนอร์ได้ทันที",
+      "example": "ตัวอย่าง: สั่ง qwen-image-2.1-turbo เจนไอคอนเหรียญเกมพื้นหลังใสเพื่อแปะบนโปสเตอร์โปรโมชัน"
+    },
+    {
+      "term": "Multi-image Input คืออะไร?",
+      "simpleThai": "การส่งรูปอ้างอิงหลายรูปเข้าไปพร้อมกันในคำสั่งเดียว (รุ่น Qwen-Image 2.1 รองรับสูงสุด 10 รูป) เพื่อคุมหน้าคน สินค้า และสไตล์ให้ตรงกัน",
+      "example": "ตัวอย่าง: ส่งรูปนางแบบ + รูปเสื้อ + รูปฉากหลัง 3 ใบให้รวมเป็นภาพโฆษณาใบเดียว"
+    },
+    {
+      "term": "Workspace-specific Domain คืออะไร?",
+      "simpleThai": "URL ประจำ Workspace ของ Alibaba Cloud Model Studio เช่น https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com ที่เร็วและเสถียรกว่าโดเมนกลางรุ่นเดิม",
+      "example": "ตัวอย่าง: ย้ายโค้ดจาก dashscope-intl.aliyuncs.com มาใช้โดเมน maas.aliyuncs.com ของโซนสิงคโปร์"
+    },
+    {
+      "term": "prompt_extend คืออะไร?",
+      "simpleThai": "พารามิเตอร์ใน Qwen-Image API ที่เปิดให้โมเดลช่วยขยายพรอมต์สั้นๆ ของเราให้มีรายละเอียดแสง องค์ประกอบ และพื้นผิวครบขึ้นก่อนเจนภาพ",
+      "example": "ตัวอย่าง: ส่ง parameters={\"prompt_extend\": True} ตอนเรียก DashScope SDK"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "โมเดล Qwen-Image รุ่นใดที่เอกสารทางการระบุว่ารองรับ I2I สูงสุด 10 รูปอ้างอิงและออกภาพพื้นหลังใส (Alpha Channel) อัตโนมัติตามพรอมต์ได้?",
+      "choices": [
+        "qwen-image-2.1-pro และ qwen-image-2.1-turbo",
+        "รองรับเฉพาะการเจนวิดีโอเท่านั้น",
+        "ต้องใช้ปลั๊กอิน Photoshop เสริมทุกครั้ง",
+        "รองรับได้สูงสุดแค่ 1 รูปอ้างอิงทุกรุ่น"
+      ],
+      "answer": 0,
+      "explain": "เอกสาร Alibaba Cloud Model Studio ระบุว่า qwen-image-2.1-pro และ qwen-image-2.1-turbo รองรับรูปอ้างอิงสูงสุด 10 รูป และเลือกส่งออกภาพปกติหรือ Alpha Channel อัตโนมัติตามพรอมต์ได้"
+    },
+    {
+      "q": "ข้อใดคือสาเหตุที่ทำให้การเรียก Qwen-Image API ล้มเหลวตามหัวข้อ Scope ในเอกสารทางการ?",
+      "choices": [
+        "ใช้ไฟล์รูปภาพแบบ Base64",
+        "Model, Endpoint URL และ API Key อยู่คนละ Region กัน",
+        "เปิดใช้งาน prompt_extend: True",
+        "ไม่กำหนดค่า size ในคำขอ"
+      ],
+      "answer": 1,
+      "explain": "เอกสารทางการย้ำว่า Model, Endpoint URL และ API Key ต้องอยู่ใน Region เดียวกันเสมอ การเรียกข้าม Region จะล้มเหลว"
+    },
+    {
+      "q": "รุ่นใดในตระกูล Qwen-Image ที่เอกสารทางการระบุว่ามีความสมดุลระหว่างประสิทธิภาพและความคุ้มค่า (cost-effectiveness) ดีที่สุด?",
+      "choices": [
+        "qwen-image-2.1-turbo",
+        "qwen-image-3.0-pro",
+        "wan-2.6-r2v",
+        "dashscope-legacy"
+      ],
+      "answer": 0,
+      "explain": "ตาราง Model Overview ระบุว่า qwen-image-2.1-turbo เป็นรุ่นที่มีประสิทธิภาพโดยรวมและความคุ้มค่าดีที่สุดในตระกูล Qwen-Image"
+    }
+  ]
+}
