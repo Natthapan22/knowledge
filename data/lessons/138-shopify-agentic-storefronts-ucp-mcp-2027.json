@@ -1,0 +1,203 @@
+{
+  "id": "138-shopify-agentic-storefronts-ucp-mcp-2027",
+  "slug": "shopify-agentic-storefronts-ucp-mcp-2027",
+  "title": "Shopify Agentic Storefronts & Storefront Catalog MCP (UCP) ปี 2027: ให้ลูกค้าค้นหาและซื้อสินค้าในร้านผ่าน ChatGPT และ Gemini",
+  "subtitle": "สรุปสั้นๆ: ปี 2026–2027 การช้อปปิ้งไม่ได้เกิดแค่บนหน้าเว็บ แต่ลูกค้าจะให้ AI (ChatGPT, Google AI Mode/Gemini, Copilot, Meta) ค้นหาและซื้อของให้แทน Shopify จึงเปิด Agentic Storefronts และอัปเกรด Storefront Catalog MCP เป็นมาตรฐาน UCP (`https://{storedomain}/api/ucp/mcp`) เพื่อให้นักพัฒนาเชื่อมร้านค้ากับ AI Agent ได้โดยตรง",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-20",
+  "day": 8,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Shopify",
+    "Agentic Storefronts",
+    "Storefront Catalog MCP",
+    "UCP",
+    "MCP",
+    "E-commerce API",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "Agentic Commerce บน Shopify และมาตรฐาน UCP + MCP ที่เปลี่ยนวิธีค้นหาสินค้าในปี 2027",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Shopify Agentic Storefronts คือช่องทางขายที่ช่วยให้สินค้าในร้าน Shopify ไปโผล่ให้ลูกค้าค้นหาและซื้อได้โดยตรงในช่องทาง AI อย่าง ChatGPT, Google AI Mode และ Gemini, Microsoft Copilot และ Meta โดยร้านค้าที่เข้าเกณฑ์จะเปิดใช้งานให้อัตโนมัติและจัดการเลือกช่องทางได้ในเมนู Sales channels > Agentic",
+            "ฝั่งนักพัฒนา Shopify ได้อัปเกรด Storefront Catalog MCP ให้ใช้มาตรฐาน UCP (Universal Commerce Protocol) ตั้งแต่ 22 เม.ย. 2026 (Breaking Change แทนที่ tool ชุดเก่าที่หมดอายุ 15 มิ.ย. 2026) เพื่อให้ AI Agent ค้นหาสินค้า เช็กสต็อก/ตัวเลือก และดูสาขาหน้าร้านผ่าน MCP Endpoint เดียว"
+          ]
+        },
+        {
+          "type": "analogy",
+          "text": "เปรียบเทียบง่ายๆ: เมื่อก่อนร้านค้าต้องแต่งหน้าร้านให้ 'คน' เดินเข้ามาดูผ่าน Google หรือเว็บ แต่ Agentic Storefronts + UCP MCP เหมือนการติด 'ป้ายบาร์โค้ดมาตรฐานสากล' ให้ AI ผู้ช่วยส่วนตัวของลูกค้าเดินเข้ามาหยิบดูราคา เช็กไซส์/แพ็กเกจ แล้วพาลูกค้าจ่ายเงินได้เลย"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "โครงสร้าง Endpoint ใหม่ เครื่องมือ 3 ตัวหลัก และวิธีทดสอบด้วย Shopify AI Toolkit",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เตรียมร้านค้าให้ผ่านเกณฑ์ Agentic Storefronts",
+              "detail": "สินค้าต้องผ่านเกณฑ์ Shopify Catalog และร้านต้องกรอกนโยบายครบ 3 อย่างใน Settings > Policies ได้แก่ Terms of service, Privacy policy และ Return and refund policy จากนั้นเลือกเปิด/ปิดแต่ละช่องทาง AI ได้ที่ Sales channels > Agentic"
+            },
+            {
+              "title": "2. ยิง MCP Tool Calls ไปที่ UCP Endpoint ใหม่",
+              "detail": "แทนที่จะใช้ endpoint เดิม นักพัฒนาต้องเรียกไปที่ `https://{storedomain}/api/ucp/mcp` สำหรับงานที่ลูกค้าเจาะจงค้นหาสินค้าภายในร้านเดียว (ถ้าค้นข้ามหลายร้านให้ใช้ Global Catalog MCP)"
+            },
+            {
+              "title": "3. ใช้ 3 เครื่องมือหลักตามสเปก UCP Catalog",
+              "detail": "ประกอบด้วย `search_catalog` (ค้นหาสินค้าพร้อมฟิลเตอร์ แบ่งหน้า และบริบทผู้ซื้อ), `lookup_catalog` (ดึงข้อมูลสินค้าหรือ variant ทีละหลายรายการตาม ID) และ `get_product` (ดึงรายละเอียดเต็มพร้อมการเลือก variant และสถานะสต็อก) รวมถึงรองรับ UCP Location เพื่อหาหน้าร้าน"
+            },
+            {
+              "title": "4. ทดสอบไวใน Cursor / Claude Code ด้วย `ucp` CLI",
+              "detail": "ติดตั้ง Shopify AI Toolkit ซึ่งมี skill `ucp` มาให้ สามารถรันคำสั่งเช่น `ucp catalog search --business https://{shop}.example.com --set /query='cold brew' --view :compact --format md` และใช้ `--input-schema` เพื่อดึงสคีมาสดของร้านก่อนส่งข้อมูล"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "โอกาสทำเงินสำหรับสายเดฟ สายการตลาด และร้านค้าออนไลน์ในปี 2027",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รับจ้างอัปเกรดและตั้งค่า Agentic Storefronts ให้ร้านค้า Shopify",
+              "text": "ร้านค้าจำนวนมากยังไม่รู้ว่าต้องตั้งค่า Policies 3 อย่างให้ครบ หรือยังมีโค้ด Storefront MCP เก่าที่พังหลังเปลี่ยนเป็น UCP ในปี 2026 คุณรับงาน Audit + Migrate เป็นแพ็กเกจได้ทันที"
+            },
+            {
+              "title": "สร้าง AI Shopping Assistant ประจำร้านขายลูกค้า",
+              "text": "เชื่อมแชตบอตหรือ AI Agent ของร้านเข้ากับ `https://{storedomain}/api/ucp/mcp` เพื่อให้บอตตอบคำถามสินค้า เช็กตัวเลือกที่มีของจริง และแนะนำสินค้าได้แม่นยำโดยไม่ต้องเขียน scraper เอง"
+            },
+            {
+              "title": "ประยุกต์แนวคิด Catalog + MCP กับธุรกิจเติมเกมและสินค้าดิจิทัล",
+              "text": "แม้ร้านเติมเกมอาจไม่ได้รันบน Shopify แต่แนวคิดการออกแบบ Catalog API ที่มี `search_catalog` / `get_product` ผ่าน MCP คือพิมพ์เขียวมาตรฐานปี 2027 สำหรับทำบอตช่วยลูกค้าเลือกแพ็กเกจเกมในแชต"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-simple",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่พบบ่อยเกี่ยวกับ Shopify Agentic Storefronts และ UCP MCP",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Agentic Storefronts ต้องกดเปิดเองไหม? — สำหรับร้านค้าที่เข้าเกณฑ์ ระบบจะเปิดใช้งานให้อัตโนมัติ (ยกเว้นแผน Agentic ที่ agentic checkout ปิดไว้เป็นค่าเริ่มต้น) และคุณเลือกเปิด/ปิดแต่ละช่องทาง AI ได้ใน Sales channels > Agentic",
+            "ช่องทาง AI ไหนบ้างที่รองรับ? — ChatGPT, Google AI Mode และ Gemini, Microsoft Copilot และ Meta (แต่ละช่องทางมีเงื่อนไขเพิ่มเติม เช่น ประเทศที่จัดส่ง)",
+            "Storefront Catalog MCP ต่างจาก Global Catalog MCP ยังไง? — Storefront Catalog MCP ใช้เมื่อผู้ซื้อเจาะจงค้นหาสินค้าภายใน 'ร้านค้าเดียว' ส่วน Global Catalog MCP ใช้ค้นหาสินค้าข้ามหลายร้านค้า",
+            "Breaking Change เดือนเมษายน 2026 เปลี่ยนอะไรบ้าง? — เปลี่ยน endpoint เป็น `https://{storedomain}/api/ucp/mcp` และเปลี่ยนชื่อเครื่องมือเป็น `search_catalog`, `lookup_catalog`, `get_product` ตามมาตรฐาน UCP",
+            "ทำไมต้องใช้ flag `--input-schema` ใน `ucp` CLI? — เพื่อดึงโครงสร้างพารามิเตอร์สด (live input schema) ของร้านค้านั้นก่อนประกอบ payload ลดโอกาสยิง API ผิดสเปก"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนเริ่มต้นเรียนรู้ Agentic Commerce ของ Shopify",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "อ่านคู่มือ Shopify Agentic Storefronts (https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts) เพื่อเช็กเงื่อนไขร้านค้าและนโยบาย 3 ข้อ",
+            "ศึกษาสเปก Storefront Catalog MCP (https://shopify.dev/docs/agents/catalog/storefront-catalog) และดูตัวอย่างคำสั่ง `ucp catalog search`",
+            "เช็ก Changelog การเปลี่ยนเป็น UCP (https://shopify.dev/changelog/posts/storefront-catalog-mcp-now-implements-ucp) เพื่อเตรียมรับงาน migrate หรือสร้าง AI shopping agent ในปี 2027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการจาก Shopify Help Center และ Shopify Dev ที่ตรวจสอบแล้วในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts",
+            "https://shopify.dev/docs/agents/catalog/storefront-catalog",
+            "https://shopify.dev/changelog/posts/storefront-catalog-mcp-now-implements-ucp"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Shopify Agentic Storefronts คืออะไร?",
+      "simpleThai": "ฟีเจอร์ของ Shopify ที่ทำให้ลูกค้าค้นหาและซื้อสินค้าของร้านผ่านช่องทาง AI เช่น ChatGPT, Google AI Mode/Gemini, Copilot และ Meta ได้โดยตรง",
+      "example": "ตัวอย่าง: ลูกค้าพิมพ์ถาม ChatGPT หายี่ห้อกาแฟแล้วกดซื้อสินค้าจากร้าน Shopify ที่เชื่อมไว้ได้ทันที"
+    },
+    {
+      "term": "Storefront Catalog MCP คืออะไร?",
+      "simpleThai": "MCP Server ที่ให้ AI Agent ค้นหาและดึงข้อมูลสินค้า (รวมถึงที่ตั้งสาขาหน้าร้าน) ของร้าน Shopify ใดร้านหนึ่งโดยเฉพาะตามมาตรฐาน UCP",
+      "example": "ตัวอย่าง: เรียกไปที่ `https://{storedomain}/api/ucp/mcp` เพื่อสร้างบอตผู้ช่วยประจำหน้าร้าน"
+    },
+    {
+      "term": "3 เครื่องมือหลักใน UCP Catalog มีอะไรบ้าง?",
+      "simpleThai": "ได้แก่ `search_catalog` (ค้นหาพร้อมฟิลเตอร์), `lookup_catalog` (ดึงข้อมูลหลายชิ้นตาม ID) และ `get_product` (ดูรายละเอียดเต็มและสถานะสต็อกของแต่ละ variant)",
+      "example": "ตัวอย่าง: บอตเรียก `search_catalog` เพื่อหากางเกง แล้วเรียก `get_product` เพื่อเช็กว่าไซส์ M ยังมีของไหม"
+    },
+    {
+      "term": "นโยบาย 3 อย่างที่ร้านต้องมีก่อนเข้า Agentic Storefronts คืออะไร?",
+      "simpleThai": "Terms of service, Privacy policy และ Return and refund policy ในหน้า Settings > Policies ของ Shopify",
+      "example": "ตัวอย่าง: ถ้าร้านยังไม่ได้กรอกนโยบายคืนสินค้า ช่องทาง AI อาจไม่อนุมัติให้แสดงสินค้า"
+    },
+    {
+      "term": "Shopify AI Toolkit (`ucp` skill) ช่วยนักพัฒนายังไง?",
+      "simpleThai": "ช่วยให้ AI ใน Cursor หรือ Claude Code สั่งค้นหาและทดสอบ catalog ของร้านผ่านคำสั่ง `ucp catalog` ใน Terminal ได้ทันที",
+      "example": "ตัวอย่าง: พิมพ์สั่งใน IDE ให้ค้นหาสินค้าในร้านตัวอย่างแล้วดูผลลัพธ์เป็น Markdown"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "หลังการอัปเดตมาตรฐาน UCP ในเดือนเมษายน 2026 นักพัฒนาต้องยิง Storefront Catalog MCP ไปที่ Endpoint ใด?",
+      "choices": [
+        "https://{storedomain}/api/v1/products",
+        "https://{storedomain}/api/ucp/mcp",
+        "https://api.shopify.com/legacy/search",
+        "https://{storedomain}/graphql/agent"
+      ],
+      "answer": 1,
+      "explain": "Shopify Developer Changelog (22 เม.ย. 2026) ระบุให้เปลี่ยน endpoint ไปใช้ `https://{storedomain}/api/ucp/mcp` พร้อมชื่อ tool ใหม่ตามสเปก UCP"
+    },
+    {
+      "q": "ถ้าต้องการสร้าง AI Agent ที่ค้นหาสินค้า 'ข้ามหลายร้านค้า' (cross-merchant) ควรเลือกใช้ตัวไหน?",
+      "choices": [
+        "Storefront Catalog MCP",
+        "Global Catalog MCP",
+        "UCP Location เท่านั้น",
+        "Settings > Policies"
+      ],
+      "answer": 1,
+      "explain": "เอกสารทางการระบุว่า Storefront Catalog MCP ใช้สำหรับขอบเขตร้านค้าเดียว ส่วนการค้นหาสินค้าข้ามหลายร้านค้าให้ใช้ Global Catalog MCP"
+    },
+    {
+      "q": "เงื่อนไขพื้นฐานที่ร้านค้า Shopify ต้องตั้งค่าให้ครบใน Settings > Policies เพื่อให้เข้าเกณฑ์ทุกช่องทาง AI คือข้อใด?",
+      "choices": [
+        "ต้องเปิดโฆษณา Facebook Ads ก่อน",
+        "ต้องกรอก Terms of service, Privacy policy และ Return and refund policy",
+        "ต้องมีหน้าร้านอย่างน้อย 5 สาขา",
+        "ต้องย้ายไปใช้แผน Enterprise เท่านั้น"
+      ],
+      "answer": 1,
+      "explain": "Shopify Help Center ระบุว่าทุกช่องทาง AI ต้องการให้สินค้าเข้าเกณฑ์ Shopify Catalog และกรอกนโยบายทั้ง 3 ข้อใน Settings > Policies ให้ครบ"
+    }
+  ]
+}

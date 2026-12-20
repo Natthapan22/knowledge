@@ -1,0 +1,205 @@
+{
+  "id": "139-tencent-hunyuan-image-3-instruct-2027",
+  "slug": "tencent-hunyuan-image-3-instruct-2027",
+  "title": "Tencent HunyuanImage-3.0-Instruct & Distil ปี 2027: โมเดลเจนและแก้ภาพโอเพนซอร์ส 80B MoE จากจีน คิดขยายพรอมต์เองได้",
+  "subtitle": "สรุปสั้นๆ: HunyuanImage-3.0 จาก Tencent เป็นโมเดลเจนภาพโอเพนซอร์สแบบ Unified Multimodal MoE ขนาด 80B (เปิดใช้ 13B ต่อ token) และอัปเดตใหญ่ ม.ค. 2026 ออกรุ่น Instruct ที่คิดขยายพรอมต์สั้นๆ เองได้ + แก้ภาพแบบ Image-to-Image พร้อมรุ่น Distil ที่เร่งสปีดเหลือ 8 steps เหมาะกับสายทำกราฟิกและงานแอดปี 2027",
+  "category": "Graphic & Video",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-20",
+  "day": 8,
+  "accentColor": "#fb923c",
+  "icon": "🎨",
+  "tags": [
+    "Tencent",
+    "HunyuanImage-3.0",
+    "Instruct",
+    "Distil",
+    "China AI",
+    "Open Source",
+    "Image-to-Image",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ทำไม HunyuanImage-3.0 จากจีนถึงน่าจับตาในงานเจนภาพและแก้ภาพปี 2027",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "HunyuanImage-3.0 คือโมเดลเจนภาพโอเพนซอร์สจาก Tencent ที่เปลี่ยนจากสถาปัตยกรรม DiT แบบเดิมมาใช้ Unified Autoregressive Multimodal ทำให้โมเดลทั้ง 'เข้าใจภาพ/ข้อความ' และ 'เจนภาพ' อยู่ในสมองเดียวกัน โดยเป็นโมเดลเจนภาพแบบ MoE (Mixture of Experts) โอเพนซอร์สที่ใหญ่ที่สุด 80B พารามิเตอร์ (64 experts แต่เปิดใช้จริงแค่ 13B ต่อ token)",
+            "อัปเดตสำคัญเมื่อ 26 มกราคม 2026 Tencent ปล่อยรุ่น `HunyuanImage-3.0-Instruct` (มี Reasoning ช่วยคิดขยายพรอมต์สั้นๆ ให้ละเอียดขึ้นเอง + ทำ Image-to-Image แก้ภาพและรวมหลายภาพได้) และรุ่น `HunyuanImage-3.0-Instruct-Distil` ที่ย่อขั้นตอนการเจนให้เร็วขึ้นโดยแนะนำแค่ 8 steps"
+          ]
+        },
+        {
+          "type": "analogy",
+          "text": "เปรียบเทียบง่ายๆ: โมเดลเจนภาพรุ่นเก่าเหมือน 'ช่างวาดที่ต้องเขียนบรีฟยาวครึ่งหน้าถึงจะวาดถูก' แต่ HunyuanImage-3.0-Instruct เหมือน 'อาร์ตไดเรกเตอร์ที่เข้าใจความรู้รอบตัว' แค่โยนบรีฟสั้นๆ หรือส่งรูปสินค้าเดิมไปสั่งแก้ มันช่วยคิดรายละเอียดแสง สี และองค์ประกอบต่อให้เอง"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "เลือกใช้รุ่นให้ถูกกับงาน ทั้งลองฟรีบนเว็บและรันผ่าน HuggingFace / vLLM",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เลือกเวอร์ชันให้ตรงกับโจทย์ (Base vs Instruct vs Distil)",
+              "detail": "รุ่น Base เหมาะกับ Text-to-Image ทั่วไป ส่วนรุ่น `HunyuanImage-3.0-Instruct` เหมาะกับงานที่ต้องการให้ AI ช่วยคิดขยายพรอมต์และแก้ภาพ (Image-to-Image / Multi-image fusion) และถ้ารันโปรดักชันเน้นความเร็วให้เลือกรุ่น `HunyuanImage-3.0-Instruct-Distil` (แนะนำ 8 steps sampling)"
+            },
+            {
+              "title": "2. ทดลองเล่นฟรีก่อนบนหน้าเว็บทางการของ Tencent",
+              "detail": "ไม่ต้องมี GPU แรงๆ ก็ลองคุณภาพของ `Hunyuan-Image-3.0-Instruct` ได้ก่อนผ่านหน้าเว็บทางการที่ `hunyuan.tencent.com/image` เพื่อเทสต์สไตล์ภาพและพรอมต์"
+            },
+            {
+              "title": "3. ดาวน์โหลดน้ำหนักโมเดลจาก HuggingFace หรือรันผ่าน vLLM",
+              "detail": "สายเดฟสามารถดึง checkpoint จาก `tencent/HunyuanImage-3.0-Instruct` หรือ `tencent/HunyuanImage-3.0-Instruct-Distil` บน HuggingFace และใช้ vLLM Acceleration (รองรับตั้งแต่ ต.ค. 2025) เพื่อเร่งความเร็วการสร้างภาพบน GPU (แนะนำ Python 3.12+ และ CUDA 12.8)"
+            },
+            {
+              "title": "4. ใช้พลัง Reasoning ลดเวลาเขียนพรอมต์ยาวๆ",
+              "detail": "จุดเด่นของรุ่น Instruct คือไม่ต้องต่อ Tencent Cloud Prompt Enhancement แยกต่างหาก เพราะตัวโมเดลคิดและเติมรายละเอียดที่ขาดหายจากพรอมต์สั้นๆ ให้เองในตัว"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "วิธีเปลี่ยนความสามารถการเจนและแก้ภาพเป็นรายได้และงานคอนเทนต์",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รับทำภาพสินค้าและภาพแอดแบบคุมต้นทุนต่อภาพต่ำ",
+              "text": "ใช้รุ่น `Instruct-Distil` (8 steps) สำหรับงานที่ต้องเจนและแก้ภาพหลายสิบเวอร์ชันเพื่อทำ A/B Testing ภาพแอดให้ลูกค้าหรือร้านค้าออนไลน์ ทำให้ผลิตชิ้นงานได้เร็วขึ้นและคุมต้นทุนได้ดีกว่าจ่ายค่าเจนรายรูปแพงๆ"
+            },
+            {
+              "title": "รวมหลายภาพ (Multi-image Fusion) ทำภาพโปรโมตเกมและปกคลิป",
+              "text": "ใช้โหมด Image-to-Image ของ `HunyuanImage-3.0-Instruct` เพื่อผสมองค์ประกอบจากภาพอ้างอิงหลายภาพ เช่น ฉากหลังสไตล์เกม + ตัวละคร/ไอเทม มาทำภาพปกโพสต์เพจหรือ Thumbnail YouTube/TikTok"
+            },
+            {
+              "title": "ต่อยอดทำเว็บหรือเครื่องมือเจนภาพเฉพาะทาง (Niche AI Tool)",
+              "text": "เพราะเป็นโมเดลโอเพนซอร์สที่รองรับ vLLM Acceleration สาย Full-stack Developer สามารถเอาไปรันบน Cloud GPU เพื่อสร้างเว็บเครื่องมือแต่งภาพสินค้าเฉพาะกลุ่มขายเป็นระบบเครดิตในปี 2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-simple",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่พบบ่อยก่อนใช้งาน HunyuanImage-3.0",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ทำไม 80B พารามิเตอร์แต่ไม่ได้ช้าเหมือนโมเดล 80B ทั่วไป? — เพราะใช้สถาปัตยกรรม MoE (Mixture of Experts) แบ่งเป็น 64 experts และเปิดทำงานจริงแค่ 13B พารามิเตอร์ต่อ token",
+            "รุ่น `Instruct` กับ `Instruct-Distil` ต่างกันยังไง? — รุ่น Instruct เน้นคุณภาพเต็มที่พร้อม reasoning และการแก้ภาพ ส่วนรุ่น Instruct-Distil เป็นรุ่นกลั่น (distilled) เพื่อความเร็วในการรันจริง โดยแนะนำแค่ 8 steps",
+            "จำเป็นต้องใช้ `tencentcloud-sdk` เพื่อขยายพรอมต์ไหม? — เอกสารทางการระบุว่าใช้สำหรับรุ่น Base (`HunyuanImage-3.0`) เท่านั้น ส่วนรุ่น `HunyuanImage-3.0-Instruct` ไม่ต้องใช้เพราะมีความสามารถคิดขยายพรอมต์ในตัวอยู่แล้ว",
+            "ถ้าไม่มีการ์ดจอแรงๆ บนเครื่อง ลองใช้ยังไงได้บ้าง? — เข้าไปทดลองใช้งานได้บนเว็บทางการ `https://hunyuan.tencent.com/image` หรือเช่า Cloud GPU รันผ่าน vLLM เฉพาะตอนใช้งาน",
+            "รองรับงานแก้ภาพจากรูปเดิม (Image-to-Image) ไหม? — รองรับในรุ่น `HunyuanImage-3.0-Instruct` และ `Instruct-Distil` ทั้งการแก้ภาพและการรวมหลายภาพ (multi-image fusion)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนลองใช้ HunyuanImage-3.0 วันนี้",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เข้าไปลองเจนภาพและแก้ภาพบนเว็บทางการ https://hunyuan.tencent.com/image ด้วยพรอมต์สั้นๆ เพื่อดูการทำงานของโหมด Instruct",
+            "เปิดดู README และโค้ดตัวอย่างที่ https://github.com/Tencent-Hunyuan/HunyuanImage-3.0 รวมถึงส่วน vLLM Acceleration",
+            "เปรียบเทียบผลลัพธ์ระหว่าง `HunyuanImage-3.0-Instruct` กับเครื่องมือเจนภาพที่คุณใช้อยู่ประจำในโจทย์ภาพโฆษณาหรือปกคอนเทนต์ 1 ชิ้น"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "Repository และหน้าโมเดลทางการของ Tencent Hunyuan ที่ตรวจสอบแล้วในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://github.com/Tencent-Hunyuan/HunyuanImage-3.0",
+            "https://huggingface.co/tencent/HunyuanImage-3.0-Instruct",
+            "https://huggingface.co/tencent/HunyuanImage-3.0-Instruct-Distil",
+            "https://hunyuan.tencent.com/image"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Unified Autoregressive Multimodal คืออะไร?",
+      "simpleThai": "สถาปัตยกรรมที่รวมความสามารถในการเข้าใจข้อความ/รูปภาพ และการสร้างรูปภาพไว้ในโมเดลเดียว แทนที่จะแยกส่วนเหมือนโมเดล DiT รุ่นเก่า",
+      "example": "ตัวอย่าง: โมเดลอ่านภาพเดิมที่ส่งเข้าไป เข้าใจบริบท แล้วแก้ภาพตามคำสั่งได้แม่นยำขึ้น"
+    },
+    {
+      "term": "MoE 80B (Active 13B) ของ HunyuanImage-3.0 คืออะไร?",
+      "simpleThai": "โมเดลที่มีความรู้รวม 80 พันล้านพารามิเตอร์ แบ่งเป็นผู้เชี่ยวชาญ 64 ตัว (experts) แต่ตอนประมวลผลแต่ละ token จะเรียกใช้จริงเพียง 13 พันล้านพารามิเตอร์",
+      "example": "ตัวอย่าง: ได้ความฉลาดระดับโมเดลยักษ์ แต่ใช้พลังประมวลผลเบากว่าโมเดล 80B แบบเต็มตัว"
+    },
+    {
+      "term": "HunyuanImage-3.0-Instruct เด่นตรงไหน?",
+      "simpleThai": "รุ่นที่ปล่อยเมื่อ 26 ม.ค. 2026 เพิ่มความสามารถ Reasoning ช่วยขยายพรอมต์สั้นๆ เอง และรองรับ Image-to-Image (แก้ภาพและรวมหลายภาพ)",
+      "example": "ตัวอย่าง: พิมพ์พรอมต์สั้นๆ แล้วโมเดลช่วยเติมรายละเอียดแสงและองค์ประกอบให้เองโดยไม่ต้องพึ่ง Prompt Enhancer ภายนอก"
+    },
+    {
+      "term": "HunyuanImage-3.0-Instruct-Distil คืออะไร?",
+      "simpleThai": "รุ่นย่อ (Distilled checkpoint) ของรุ่น Instruct ที่ปรับให้สร้างภาพได้เร็วขึ้นมาก โดยแนะนำเพียง 8 steps sampling",
+      "example": "ตัวอย่าง: เหมาะกับการรันบนเซิร์ฟเวอร์จริงที่ต้องการเจนภาพแอดหลายสิบชิ้นอย่างรวดเร็ว"
+    },
+    {
+      "term": "vLLM Acceleration ใน HunyuanImage-3.0 ช่วยอะไร?",
+      "simpleThai": "การรันโมเดลผ่านเอนจิน vLLM เพื่อเร่งความเร็วการสร้างภาพให้เหมาะกับการให้บริการจริง (production inference)",
+      "example": "ตัวอย่าง: ใช้รันหลังบ้านเว็บเครื่องมือเจนภาพให้ตอบสนองผู้ใช้ได้ไวขึ้น"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "สถาปัตยกรรม MoE ของ HunyuanImage-3.0 มีขนาดพารามิเตอร์รวมเท่าไร และเปิดใช้งานจริง (activated) กี่พันล้านพารามิเตอร์ต่อ token?",
+      "choices": [
+        "รวม 8B / เปิดใช้ 2B",
+        "รวม 80B (64 experts) / เปิดใช้ 13B ต่อ token",
+        "รวม 400B / เปิดใช้ 100B ต่อ token",
+        "รวม 30B / เปิดใช้ 30B เต็มทุก token"
+      ],
+      "answer": 1,
+      "explain": "เอกสารทางการของ Tencent HunyuanImage-3.0 ระบุว่าเป็นโมเดล MoE ขนาด 80B พารามิเตอร์ (64 experts) โดยเปิดใช้ 13B พารามิเตอร์ต่อ token"
+    },
+    {
+      "q": "รุ่น `HunyuanImage-3.0-Instruct-Distil` ที่ปล่อยเมื่อ ม.ค. 2026 แนะนำให้ใช้จำนวน sampling steps กี่ขั้นเพื่อความเร็ว?",
+      "choices": [
+        "8 steps",
+        "50 steps",
+        "100 steps",
+        "1 step เท่านั้น"
+      ],
+      "answer": 0,
+      "explain": "หน้าข่าวอัปเดตของ repo ทางการระบุว่า HunyuanImage-3.0-Instruct-Distil แนะนำ 8 steps sampling เพื่อการดีพลอยที่มีประสิทธิภาพ"
+    },
+    {
+      "q": "ข้อใดคือความสามารถเด่นที่เพิ่มเข้ามาในรุ่น `HunyuanImage-3.0-Instruct` เมื่อเทียบกับรุ่น Text-to-Image พื้นฐาน?",
+      "choices": [
+        "สร้างได้เฉพาะไฟล์เสียง MP3",
+        "มี Reasoning ช่วยคิดขยายพรอมต์ในตัว และรองรับ Image-to-Image (แก้ภาพและรวมหลายภาพ)",
+        "ต้องใช้ `tencentcloud-sdk` เพื่อขยายพรอมต์ทุกครั้งเสมอ",
+        "รันได้เฉพาะบนเบราว์เซอร์มือถือ"
+      ],
+      "answer": 1,
+      "explain": "HunyuanImage-3.0-Instruct เพิ่มความสามารถ reasoning สำหรับขยายพรอมต์อัตโนมัติในตัว และรองรับ Image-to-Image รวมถึงการแก้ภาพและรวมหลายภาพ"
+    }
+  ]
+}
