@@ -2874,6 +2874,98 @@
         "US AI"
       ],
       "file": "data/lessons/132-cloudflare-agents-sdk-durable-mcp-2027.json"
+    },
+    {
+      "id": "133-figma-buzz-bulk-ad-creatives-2027",
+      "slug": "figma-buzz-bulk-ad-creatives-2027",
+      "title": "Figma Buzz มือใหม่ (ปี 2027): สร้างแบนเนอร์โฆษณาทีละหลายสิบชิ้นจาก CSV/Excel และเทมเพลตแบรนด์ในคลิกเดียว",
+      "subtitle": "สรุปสั้นๆ: Figma Buzz คือเครื่องมือทำภาพการตลาดและแบนเนอร์โฆษณาจากเทมเพลตแบรนด์ใน Figma ที่มีฟีเจอร์ Bulk create ดึงข้อความและรูปจากไฟล์ CSV หรือ XLSX มาปั่นภาพทีละหลายสิบชิ้นพร้อมกัน ช่วยลดเวลานั่งแก้ทีละภาพ เหมาะทั้งทำแอดร้านเติมเกมและรับจ้างทำชุดแบนเนอร์ปี 2027",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-20",
+      "day": 8,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Figma",
+        "Figma Buzz",
+        "Bulk Create",
+        "Ad Creatives",
+        "Graphic Design",
+        "CSV",
+        "2027"
+      ],
+      "file": "data/lessons/133-figma-buzz-bulk-ad-creatives-2027.json"
+    },
+    {
+      "id": "134-discord-app-monetization-subscriptions-api-2027",
+      "slug": "discord-app-monetization-subscriptions-api-2027",
+      "title": "Discord App Monetization & Subscriptions API ปี 2027: ขายสมาชิก/ไอเทมดิจิทัลและบอทในเซิร์ฟเวอร์เกมผ่าน SKU + Entitlements",
+      "subtitle": "สรุปสั้นๆ: Discord มีระบบ Monetization API ในตัวสำหรับ Bot และ Activities ให้คุณขายทั้งแบบซื้อครั้งเดียว (One-Time Purchase) และรายเดือน (User/Guild Subscriptions) ผ่านหน้าจ่ายเงินของ Discord เอง ไม่ต้องเขียนระบบตัดบัตรเอง เหมาะกับสายทำบอทเกมและคอมมูนิตี้เกมในปี 2027",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-20",
+      "day": 8,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "Discord API",
+        "App Monetization",
+        "Subscriptions",
+        "SKU",
+        "Entitlements",
+        "Bot",
+        "2027"
+      ],
+      "file": "data/lessons/134-discord-app-monetization-subscriptions-api-2027.json"
+    },
+    {
+      "id": "135-pydantic-ai-durable-mcp-agents-2027",
+      "slug": "pydantic-ai-durable-mcp-agents-2027",
+      "title": "Pydantic AI ปี 2027 มือใหม่: สร้าง Python AI Agent แบบ Type-Safe เชื่อม MCP และรันแบบ Durable Execution ไม่หลุดกลางทาง",
+      "subtitle": "สรุปสั้นๆ: Pydantic AI คือเฟรมเวิร์กสร้าง AI Agent บน Python ที่เน้นข้อมูลเป๊ะตาม Type เชื่อมเครื่องมือผ่าน MCP ได้ทันที และรองรับ Durable Execution (รันต่อได้แม้เซิร์ฟเวอร์รีสตาร์ตหรือรอคนอนุมัติข้ามวัน) เหมาะสำหรับทำระบบ AI Agent ขายลูกค้าจริงในปี 2027",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-20",
+      "day": 8,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Pydantic AI",
+        "Python",
+        "AI Agent",
+        "Durable Execution",
+        "MCP",
+        "US AI",
+        "2027"
+      ],
+      "file": "data/lessons/135-pydantic-ai-durable-mcp-agents-2027.json"
+    },
+    {
+      "id": "136-shopee-ams-max-direct-indirect-affiliate-2027",
+      "slug": "shopee-ams-max-direct-indirect-affiliate-2027",
+      "title": "Shopee Affiliate ไทย ปี 2027 (Direct vs Indirect Order + ร้านค้าพลัส AMS MAX): รู้กติกาค่าคอมให้ไม่เสียเปอร์เซ็นต์ฟรี",
+      "subtitle": "สรุปสั้นๆ: Shopee Affiliate ไทยปรับกติกาสำคัญในปี 2569 ที่ส่งผลตรงถึงปี 2027 ทั้งเกณฑ์ Direct vs Indirect Order (Indirect ได้ 30% ของอัตรา Direct) และโครงการร้านค้าพลัส (AMS MAX) ที่ให้ค่าคอมสูงขึ้นผ่านช่องทาง Discovery (Live และ Video) รู้ไว้ก่อนทำคอนเทนต์จะได้ไม่เหนื่อยฟรี",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-20",
+      "day": 8,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Shopee Affiliate",
+        "AMS MAX",
+        "Direct Order",
+        "Indirect Order",
+        "Discovery",
+        "Thailand",
+        "2027"
+      ],
+      "file": "data/lessons/136-shopee-ams-max-direct-indirect-affiliate-2027.json"
     }
   ],
   "updatedAt": "2026-12-19T10:55:00+07:00"
