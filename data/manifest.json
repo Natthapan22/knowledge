@@ -2966,6 +2966,76 @@
         "2027"
       ],
       "file": "data/lessons/136-shopee-ams-max-direct-indirect-affiliate-2027.json"
+    },
+    {
+      "id": "137-manus-api-openmanus-agent-workflows-2027",
+      "slug": "manus-api-openmanus-agent-workflows-2027",
+      "title": "Manus API & OpenManus มือใหม่ (ปี 2027): สั่ง AI Agent ทำงานครบจบหลายขั้นตอนผ่าน API หรือรันฟรีเองด้วยโอเพนซอร์สจากจีน",
+      "subtitle": "สรุปสั้นๆ: แทนที่จะเรียก AI API มาตอบแค่ข้อความสั้นๆ Manus API ให้คุณส่ง 'โจทย์ทั้งงาน' เพื่อให้ Agent วางแผน ค้นเว็บ ใช้เครื่องมือ และส่งไฟล์ผลลัพธ์กลับมา ส่วนถ้าอยากรันเองฟรีไม่ผูกเครดิต ก็มี OpenManus (MIT) จากทีม MetaGPT ที่รองรับ MCP และ Multi-Agent บนเครื่องตัวเอง",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-20",
+      "day": 8,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Manus API",
+        "OpenManus",
+        "AI Agent",
+        "China AI",
+        "MCP",
+        "Multi-Agent",
+        "2027"
+      ],
+      "file": "data/lessons/137-manus-api-openmanus-agent-workflows-2027.json"
+    },
+    {
+      "id": "138-shopify-agentic-storefronts-ucp-mcp-2027",
+      "slug": "shopify-agentic-storefronts-ucp-mcp-2027",
+      "title": "Shopify Agentic Storefronts & Storefront Catalog MCP (UCP) ปี 2027: ให้ลูกค้าค้นหาและซื้อสินค้าในร้านผ่าน ChatGPT และ Gemini",
+      "subtitle": "สรุปสั้นๆ: ปี 2026–2027 การช้อปปิ้งไม่ได้เกิดแค่บนหน้าเว็บ แต่ลูกค้าจะให้ AI (ChatGPT, Google AI Mode/Gemini, Copilot, Meta) ค้นหาและซื้อของให้แทน Shopify จึงเปิด Agentic Storefronts และอัปเกรด Storefront Catalog MCP เป็นมาตรฐาน UCP (`https://{storedomain}/api/ucp/mcp`) เพื่อให้นักพัฒนาเชื่อมร้านค้ากับ AI Agent ได้โดยตรง",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-20",
+      "day": 8,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "Shopify",
+        "Agentic Storefronts",
+        "Storefront Catalog MCP",
+        "UCP",
+        "MCP",
+        "E-commerce API",
+        "2027"
+      ],
+      "file": "data/lessons/138-shopify-agentic-storefronts-ucp-mcp-2027.json"
+    },
+    {
+      "id": "139-tencent-hunyuan-image-3-instruct-2027",
+      "slug": "tencent-hunyuan-image-3-instruct-2027",
+      "title": "Tencent HunyuanImage-3.0-Instruct & Distil ปี 2027: โมเดลเจนและแก้ภาพโอเพนซอร์ส 80B MoE จากจีน คิดขยายพรอมต์เองได้",
+      "subtitle": "สรุปสั้นๆ: HunyuanImage-3.0 จาก Tencent เป็นโมเดลเจนภาพโอเพนซอร์สแบบ Unified Multimodal MoE ขนาด 80B (เปิดใช้ 13B ต่อ token) และอัปเดตใหญ่ ม.ค. 2026 ออกรุ่น Instruct ที่คิดขยายพรอมต์สั้นๆ เองได้ + แก้ภาพแบบ Image-to-Image พร้อมรุ่น Distil ที่เร่งสปีดเหลือ 8 steps เหมาะกับสายทำกราฟิกและงานแอดปี 2027",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-20",
+      "day": 8,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Tencent",
+        "HunyuanImage-3.0",
+        "Instruct",
+        "Distil",
+        "China AI",
+        "Open Source",
+        "Image-to-Image",
+        "2027"
+      ],
+      "file": "data/lessons/139-tencent-hunyuan-image-3-instruct-2027.json"
     }
   ],
   "updatedAt": "2026-12-19T10:55:00+07:00"
