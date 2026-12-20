@@ -1,0 +1,207 @@
+{
+  "id": "134-discord-app-monetization-subscriptions-api-2027",
+  "slug": "discord-app-monetization-subscriptions-api-2027",
+  "title": "Discord App Monetization & Subscriptions API ปี 2027: ขายสมาชิก/ไอเทมดิจิทัลและบอทในเซิร์ฟเวอร์เกมผ่าน SKU + Entitlements",
+  "subtitle": "สรุปสั้นๆ: Discord มีระบบ Monetization API ในตัวสำหรับ Bot และ Activities ให้คุณขายทั้งแบบซื้อครั้งเดียว (One-Time Purchase) และรายเดือน (User/Guild Subscriptions) ผ่านหน้าจ่ายเงินของ Discord เอง ไม่ต้องเขียนระบบตัดบัตรเอง เหมาะกับสายทำบอทเกมและคอมมูนิตี้เกมในปี 2027",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-20",
+  "day": 8,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Discord API",
+    "App Monetization",
+    "Subscriptions",
+    "SKU",
+    "Entitlements",
+    "Bot",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "เข้าใจ 3 ก้อนหลักของ Discord Monetization API ที่ช่วยเปลี่ยนบอท Discord ให้ทำเงินอัตโนมัติ",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "เมื่อก่อนถ้า dev ทำบอท Discord (เช่น บอทแจ้งโปรเกม, บอทจัดตี้, บอท AI ในดิสคอร์ด) แล้วอยากเก็บเงินสมาชิก ต้องไปเชื่อมระบบจ่ายเงินภายนอกเอง ตรวจสลิปเอง แล้วค่อยมายิง API ปลดล็อกสิทธิ์",
+            "Discord App Monetization API มีระบบเช็กเอาต์และรับชำระเงินในตัว Discord สำหรับทั้ง Bots และ Activities โดยวางโครงสร้างเป็น 3 ชิ้นหลักคือ SKU (สินค้า/แพ็กเกจ), Entitlement (ใบสิทธิ์ว่าคนนี้หรือเซิร์ฟเวอร์นี้ซื้อแล้ว) และ Subscription (สัญญาต่ออายุรายรอบ)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "text": "เปรียบเทียบง่ายๆ: SKU คือ 'ป้ายราคาบัตร VIP' หน้าเคาน์เตอร์, Subscription คือ 'สัญญาต่ออายุรายเดือน', ส่วน Entitlement คือ 'สายรัดข้อมือ' ที่ Discord แปะให้ลูกค้าทันทีที่จ่ายเงิน บอทเราแค่เช็กว่ามีสายรัดข้อมือไหมก็เปิดฟีเจอร์ได้เลย"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "โฟลว์การทำงานตั้งแต่เปิด Monetization จนถึงปลดล็อกฟีเจอร์ให้ลูกค้า",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เปิดใช้งาน Monetization และสร้าง SKU ใน Developer Portal",
+              "detail": "ยืนยันคุณสมบัติของแอปและทีมให้ผ่านก่อน จากนั้นสร้าง SKU โดยเลือกระหว่าง One-Time Purchase (ซื้อครั้งเดียว) หรือ Subscription (รายเดือน)"
+            },
+            {
+              "title": "2. เลือกประเภท Subscription ให้ตรงโมเดลรายได้",
+              "detail": "เลือกได้ 2 แบบ: User Subscription (ลูกค้าจ่ายคนเดียว ใช้ฟีเจอร์พรีเมียมได้ทุกเซิร์ฟเวอร์ที่มีบอทเรา) หรือ Guild Subscription (เจ้าของเซิร์ฟเวอร์จ่ายครั้งเดียว ปลดล็อกสิทธิ์ให้สมาชิกทั้งเซิร์ฟเวอร์)"
+            },
+            {
+              "title": "3. รับ Event เมื่อลูกค้ากดซื้อผ่าน Gateway",
+              "detail": "ทันทีที่ลูกค้าชำระเงินผ่านหน้า Checkout ของ Discord ระบบจะสร้าง Entitlement ให้และส่งอีเวนต์ ENTITLEMENT_CREATE มาที่บอทของคุณผ่าน Gateway"
+            },
+            {
+              "title": "4. เช็ก Entitlement ทุกครั้งที่มี Interaction",
+              "detail": "เวลาลูกค้าพิมพ์คำสั่ง (Slash Command) บอทสามารถตรวจสิทธิ์ Entitlement จากข้อมูล Interaction หรือ REST API เพื่อเปิดฟีเจอร์พรีเมียมหรือตอบกลับปุ่มอัปเกรดได้ทันที"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "ช่องทางทำเงินจริงสำหรับสาย Dev และคอมมูนิตี้เกม",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ทำบอท SaaS ขายแบบ Guild Subscription ให้เจ้าของดิสคอร์ดเกม",
+              "text": "กลุ่มเกมเมอร์ ทีมอีสปอร์ต และแคลนเกมอยู่บน Discord กันเยอะมาก คุณสร้างบอทช่วยจัดการแคลน, แจ้งเตือนแพตช์เกม หรือบอท AI ช่วยสรุปแชต แล้วเก็บค่าเช่ารายเดือนแบบ Guild Subscription"
+            },
+            {
+              "title": "ขายฟีเจอร์เสริมหรือมินิเกม (Activities) แบบ One-Time Purchase",
+              "text": "ถ้าทำ Discord Activity หรือบอทเครื่องมือเฉพาะทาง สามารถขายแพ็กเครดิตหรือปลดล็อกฟีเจอร์พิเศษแบบซื้อครั้งเดียวผ่านระบบจ่ายเงินที่ผู้ใช้ Discord คุ้นเคยอยู่แล้ว"
+            },
+            {
+              "title": "ต่อยอดคอมมูนิตี้ร้านเติมเกมด้วยบอทบริการลูกค้า",
+              "text": "ใช้บอทช่วยดูแลสมาชิกในดิสคอร์ดคอมมูนิตี้เกม แจ้งข่าวอัปเดตเกมและกิจกรรม พร้อมสร้างรายได้เสริมจากเครื่องมือบอทสำหรับเซิร์ฟเวอร์อื่น (ใช้เฉพาะช่องทางและกฎที่ Discord อนุญาต)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-simple",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่พบบ่อยเกี่ยวกับ Discord App Monetization API",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "SKU กับ Entitlement ต่างกันยังไง? — SKU คือ 'ตัวสินค้า/แพ็กเกจ' ที่เราสร้างไว้ขาย ส่วน Entitlement คือ 'หลักฐานสิทธิ์' ว่าผู้ใช้หรือเซิร์ฟเวอร์นั้นๆ ถือครอง SKU นี้อยู่จริง",
+            "User Subscription กับ Guild Subscription เลือกแบบไหนดี? — ถ้าฟีเจอร์ผูกกับตัวบุคคลข้ามเซิร์ฟเวอร์ได้เลือก User Subscription แต่ถ้าเป็นฟีเจอร์บริหารเซิร์ฟเวอร์ที่ทุกคนในห้องได้ประโยชน์เลือก Guild Subscription",
+            "ต้องทำหน้าจ่ายเงินเองไหม? — ไม่ต้อง Discord มีระบบ Checkout และการรับชำระเงินในตัวให้เลย",
+            "เมื่อลูกค้าซื้อสำเร็จ บอทจะรู้ได้ยังไง? — Discord จะสร้าง Entitlement และส่ง Gateway event ชื่อ ENTITLEMENT_CREATE มาให้แอปของคุณ",
+            "ใช้ได้กับอะไรบ้างใน Discord? — เอกสารทางการระบุว่า App Monetization ใช้ได้กับทั้ง Bots และ Activities"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ขั้นตอนเริ่มต้นสำหรับ Dev ที่อยากลองระบบนี้",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เข้าไปอ่านภาพรวมและเงื่อนไขคุณสมบัติ (Eligibility) ในหน้า Discord Monetization Overview",
+            "วางแผนฟีเจอร์ของบอท 1 ตัว แยกว่าอันไหนฟรี อันไหนพรีเมียม และเหมาะกับ User หรือ Guild Subscription",
+            "เตรียมโค้ดบอทให้รองรับการฟังอีเวนต์ ENTITLEMENT_CREATE และการตรวจสิทธิ์ Entitlement ใน Slash Command"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการสำหรับนักพัฒนาจาก Discord Developer Documentation",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://docs.discord.com/developers/monetization/overview",
+            "https://docs.discord.com/developers/monetization/implementing-app-subscriptions"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "SKU ใน Discord Monetization คืออะไร?",
+      "simpleThai": "รหัสแทนสินค้าหรือแพ็กเกจสมาชิกแต่ละตัวที่แอปของคุณเปิดขาย (เช่น แพ็ก Pro รายเดือน หรือไอเทมซื้อครั้งเดียว)",
+      "example": "ตัวอย่าง: สร้าง 1 SKU สำหรับ Guild Pro Monthly"
+    },
+    {
+      "term": "Entitlement คืออะไร?",
+      "simpleThai": "สิทธิ์การใช้งานที่ยืนยันว่าผู้ใช้หรือเซิร์ฟเวอร์นั้นมีสิทธิ์เข้าถึง SKU หรือฟีเจอร์พรีเมียมนั้นๆ อยู่",
+      "example": "ตัวอย่าง: บอทตรวจว่า user มี Entitlement ของแพ็ก Pro ก่อนรันคำสั่งพรีเมียม"
+    },
+    {
+      "term": "User Subscription คืออะไร?",
+      "simpleThai": "การสมัครสมาชิกแบบผูกกับรายบุคคล ลูกค้าจ่ายคนเดียวแล้วใช้ฟีเจอร์พรีเมียมของบอทได้ในทุกเซิร์ฟเวอร์ที่ติดตั้งบอทนั้น",
+      "example": "ตัวอย่าง: บอท AI ส่วนตัวที่ผู้ใช้เรียกใช้ได้ทุกดิสคอร์ด"
+    },
+    {
+      "term": "Guild Subscription คืออะไร?",
+      "simpleThai": "การสมัครสมาชิกแบบผูกกับเซิร์ฟเวอร์ (Guild) จ่ายครั้งเดียวแล้วสมาชิกทุกคนในเซิร์ฟเวอร์นั้นได้ใช้ฟีเจอร์พรีเมียมร่วมกัน",
+      "example": "ตัวอย่าง: แอดมินเซิร์ฟเวอร์เกมซื้อแพ็ก Pro ให้ลูกเซิร์ฟเวอร์ทุกคนใช้บอทจัดตี้"
+    },
+    {
+      "term": "ENTITLEMENT_CREATE คืออะไร?",
+      "simpleThai": "อีเวนต์ที่ Discord ส่งมาทาง Gateway ทันทีที่มีการสร้าง Entitlement ใหม่ เช่น ตอนลูกค้ากดสมัครสมาชิกสำเร็จ",
+      "example": "ตัวอย่าง: บอทรับ ENTITLEMENT_CREATE แล้วบันทึกสิทธิ์ลงฐานข้อมูลหรือส่งข้อความขอบคุณ"
+    },
+    {
+      "term": "One-Time Purchase SKU คืออะไร?",
+      "simpleThai": "สินค้าแบบจ่ายเงินครั้งเดียวไม่ตัดรอบอัตโนมัติ แยกจากแบบ Subscription ที่ต่ออายุเป็นรอบๆ",
+      "example": "ตัวอย่าง: ซื้อธีมหรือแพ็กปลดล็อกฟีเจอร์ถาวรใน Discord Activity"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ใน Discord Monetization API ส่วนประกอบใดที่ทำหน้าที่บอกว่า 'ผู้ใช้หรือเซิร์ฟเวอร์นี้มีสิทธิ์เข้าถึงฟีเจอร์พรีเมียมอยู่หรือไม่'?",
+      "choices": [
+        "SKU",
+        "Entitlement",
+        "Webhook",
+        "OAuth Token"
+      ],
+      "answer": 1,
+      "explain": "SKU คือตัวสินค้า ส่วน Entitlement คือข้อมูลสิทธิ์ที่ยืนยันว่าผู้ใช้หรือเซิร์ฟเวอร์มีสิทธิ์ใช้งาน SKU นั้น"
+    },
+    {
+      "q": "หากต้องการให้แอดมินเซิร์ฟเวอร์จ่ายเงินครั้งเดียวแล้วสมาชิกทุกคนในเซิร์ฟเวอร์ได้ใช้ฟีเจอร์พรีเมียมของบอท ควรเลือก Subscription แบบใด?",
+      "choices": [
+        "User Subscription",
+        "Guild Subscription",
+        "One-Time Purchase",
+        "Bot-Only Subscription"
+      ],
+      "answer": 1,
+      "explain": "Guild Subscription ให้สิทธิ์พรีเมียมครอบคลุมสมาชิกทั้งหมดภายในเซิร์ฟเวอร์นั้นๆ"
+    },
+    {
+      "q": "เมื่อลูกค้าซื้อ Subscription SKU สำเร็จ Discord จะส่ง Gateway event ชื่ออะไรมาที่แอป?",
+      "choices": [
+        "PAYMENT_SUCCESS",
+        "SKU_PURCHASED",
+        "ENTITLEMENT_CREATE",
+        "SUB_STARTED"
+      ],
+      "answer": 2,
+      "explain": "เอกสารทางการของ Discord ระบุว่าเมื่อลูกค้าซื้อ Subscription SKU ระบบจะสร้าง Entitlement และส่งอีเวนต์ ENTITLEMENT_CREATE ผ่าน Gateway"
+    }
+  ]
+}

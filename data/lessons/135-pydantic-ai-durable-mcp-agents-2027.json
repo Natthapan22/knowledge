@@ -1,0 +1,207 @@
+{
+  "id": "135-pydantic-ai-durable-mcp-agents-2027",
+  "slug": "pydantic-ai-durable-mcp-agents-2027",
+  "title": "Pydantic AI ปี 2027 มือใหม่: สร้าง Python AI Agent แบบ Type-Safe เชื่อม MCP และรันแบบ Durable Execution ไม่หลุดกลางทาง",
+  "subtitle": "สรุปสั้นๆ: Pydantic AI คือเฟรมเวิร์กสร้าง AI Agent บน Python ที่เน้นข้อมูลเป๊ะตาม Type เชื่อมเครื่องมือผ่าน MCP ได้ทันที และรองรับ Durable Execution (รันต่อได้แม้เซิร์ฟเวอร์รีสตาร์ตหรือรอคนอนุมัติข้ามวัน) เหมาะสำหรับทำระบบ AI Agent ขายลูกค้าจริงในปี 2027",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-20",
+  "day": 8,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Pydantic AI",
+    "Python",
+    "AI Agent",
+    "Durable Execution",
+    "MCP",
+    "US AI",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "short-summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร",
+      "summary": "ทำไม AI Agent ที่รันจริงในโปรดักชันปี 2027 ต้องมีทั้ง Type-Safety, MCP และ Durable Execution",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "ปัญหาใหญ่เวลาเอา AI Agent ไปรับงานจริงคือ 1) ข้อมูลที่ AI ตอบกลับมาโครงสร้างเพี้ยนทำระบบพัง 2) งานที่ต้องยิงหลาย API หรือรอคนกดอนุมัติข้ามชั่วโมง พอรันไทม์รีสตาร์ตหรือ API ล่มชั่วคราวก็พังต้องเริ่มใหม่หมด",
+            "Pydantic AI แก้โจทย์นี้ด้วย 2 ความสามารถหลักในเอกสารปี 2026: 1) MCP Capability ที่ให้ Agent เชื่อมต่อเครื่องมือภายนอกผ่านมาตรฐาน MCP ได้ทั้งแบบรันในเครื่อง (local) และแบบ native 2) Durable Execution ที่จับคู่กับเอนจินอย่าง Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task หรือ Apache Airflow เพื่อให้รันต่อจากจุดเดิมได้แม้ระบบดับกลางทาง"
+          ]
+        },
+        {
+          "type": "analogy",
+          "text": "เปรียบเทียบง่ายๆ: Durable Execution เหมือนระบบ 'เซฟเกมอัตโนมัติทุกด่าน' ของเกม RPG ถ้าไฟดับตอนบอสด่าน 5 เปิดเครื่องใหม่มันโหลดเซฟที่ด่าน 5 ต่อทันที ไม่ต้องเริ่มฟาร์มใหม่ตั้งแต่เลเวล 1 และไม่ต้องจ่ายค่า Token ยิงโมเดลซ้ำในด่านที่ผ่านไปแล้ว"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง ทีละขั้น",
+      "summary": "เข้าใจกลไก Journal + Replay ของ Durable Execution และการใช้ MCP Capability",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เชื่อมเครื่องมือด้วย MCP Capability",
+              "detail": "ใช้ MCP capability เป็นจุดเข้าหลักเพื่อเชื่อม MCP Server โดยค่าเริ่มต้นจะรันฝั่ง local เพื่อให้คุณคุม credential, hooks และ tracing ได้เอง รองรับทั้ง URL, fastmcp.Client, transport หรือ FastMCP ในโปรเซสเดียวกัน"
+            },
+            {
+              "title": "2. ระวังเรื่อง id ของ MCP Server",
+              "detail": "ถ้าไม่ได้ระบุ id= ระบบจะใช้เฉพาะ hostname ของ URL มาตั้งเป็นชื่อ id (ไม่รวม path หรือ query เพราะอาจมี credential ติดมา) เพื่อใช้ตั้งชื่อ toolset และ durable operations"
+            },
+            {
+              "title": "3. จดบันทึกทุกก้าวด้วย Durable Engine (Journal & Replay)",
+              "detail": "เมื่อรันบนเอนจิน Durable เช่น Temporal, DBOS หรือ Prefect ระบบจะจดบันทึก (journal) ผลการเรียกโมเดลและ tool call ที่สำเร็จแล้ว ถ้าโปรเซสโดนรีสตาร์ตตอนดีพลอยหรือเน็ตหลุด รอบที่รันใหม่จะรีเพลย์ผลเดิมจาก journal แล้วลองใหม่เฉพาะขั้นที่ค้างอยู่"
+            },
+            {
+              "title": "4. แยกให้ออกระหว่าง Durability กับการเซฟเพื่อ Fork งาน",
+              "detail": "Durable Engine ช่วยให้รันเดียวรอดจากการแครชกลางทาง ส่วนถ้าแค่อยากเซฟงานเป็นจังหวะแล้วกลับมาเปิดต่อหรือแตกแขนง (fork) ทีหลังโดยไม่ตั้งเอนจินใหญ่ สามารถใช้ StepPersistence จาก Pydantic AI Harness ได้"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027",
+      "summary": "วิธีเอาไปสร้างระบบอัตโนมัติและรับงานพัฒนา AI Agent ให้ลูกค้า",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รับจ้างทำ AI Workflow ที่ต้องรอคนอนุมัติ (Human-in-the-Loop)",
+              "text": "เช่น Agent สรุปรีพอร์ตโฆษณาหรือร่างโพสต์ขายของแล้วหยุดรอเจ้าของร้านกดอนุมัติผ่านแชตข้ามคืน พอเจ้าของกดยืนยันค่อยทำงานต่อโดยไม่หลุดและไม่เสีย Token รันซ้ำ"
+            },
+            {
+              "title": "ทำระบบหลังบ้านร้านค้า/ร้านเติมเกมที่เชื่อถือได้",
+              "text": "ใช้ความเป๊ะแบบ Type-Safe ของ Pydantic ตรวจข้อมูลคำสั่งซื้อหรือรายงานลูกค้าก่อนส่งต่อเข้าฐานข้อมูล ลดบั๊กจากการที่ AI ตอบ JSON ผิดรูปแบบ"
+            },
+            {
+              "title": "เชื่อมต่อเครื่องมือหลายเจ้าผ่านมาตรฐาน MCP เดียว",
+              "text": "ต่อฐานข้อมูล, Google Sheets, GitHub หรือระบบหลังบ้านผ่าน MCP Server โดยคุมสิทธิ์และ log ฝั่ง local ได้เต็มที่ พร้อมขยายไปรับงานองค์กรปี 2027"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-simple",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่พบบ่อยก่อนเริ่มใช้ Pydantic AI",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Durable Execution ต่างจากการลองใหม่ (retry) ธรรมดายังไง? — retry ธรรมดาหายทันทีถ้าเซิร์ฟเวอร์ดับหรือรีสตาร์ตตอนดีพลอย แต่ Durable Execution จดบันทึกทุกขั้นที่เสร็จแล้วและรันต่อจากจุดเดิมได้แม้ข้ามวัน",
+            "Pydantic AI รองรับ Durable Engine ตัวไหนบ้าง? — เอกสารทางการระบุว่ารองรับ Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Absurd, pgtask, Azure Durable Task และ Apache Airflow",
+            "ถ้าอยากแค่เซฟสถานะงานแล้วมาเปิดต่อทีหลัง ต้องลง Temporal เลยไหม? — ไม่จำเป็น ถ้าไม่ได้ต้องการกันโปรเซสแครชกลางขั้น สามารถใช้ StepPersistence จาก Pydantic AI Harness เก็บ snapshot ลง store ที่เลือกได้",
+            "MCP Capability ใน Pydantic AI รันที่ไหนเป็นค่าเริ่มต้น? — รันฝั่ง local เป็นค่าเริ่มต้น เพื่อให้เราคุม credential, hooks และ tracing ได้เอง",
+            "ทำไม MCP Capability ใช้แค่ hostname เป็น default id ไม่เอาทั้ง URL? — เพื่อความปลอดภัย เพราะส่วน path หรือ query ของ URL อาจมี credential หรือ token ติดอยู่"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start-today",
+      "heading": "เริ่มได้วันนี้",
+      "summary": "3 ก้าวแรกสำหรับสาย Python/TypeScript ที่อยากลอง Pydantic AI",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "เปิดอ่านหน้า Durable Execution Overview และ MCP Capability ในเอกสารทางการของ Pydantic Docs",
+            "ลองสร้าง Python Agent เล็กๆ 1 ตัวที่ต่อ MCP Server ฝั่ง local เพื่อดึงข้อมูลหรือสรุปรายงาน",
+            "ทดลองเทียบการเลือกเอนจิน (เช่น DBOS หรือ Prefect สำหรับโปรเจกต์ขนาดเล็ก-กลาง) กับการใช้ StepPersistence ให้เหมาะกับขนาดงานจริง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "heading": "แหล่งที่มา",
+      "summary": "เอกสารทางการจาก Pydantic Docs ที่ตรวจสอบแล้วในรอบนี้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/",
+            "https://pydantic.dev/docs/ai/capabilities/mcp/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Durable Execution คืออะไร?",
+      "simpleThai": "กลไกการรันงานที่จดบันทึกทุกขั้นที่สำเร็จแล้วลง journal เพื่อให้รันต่อจากจุดเดิมได้แม้เซิร์ฟเวอร์ดับ รีสตาร์ต หรือรอคนอนุมัติหลายวัน",
+      "example": "ตัวอย่าง: Agent ทำงานถึงขั้นที่ 4 แล้วเซิร์ฟเวอร์รีบูต พอเปิดใหม่ก็รันขั้นที่ 4 ต่อโดยไม่ยิง API ขั้น 1–3 ซ้ำ"
+    },
+    {
+      "term": "Journal & Replay ใน Durable Engine คืออะไร?",
+      "simpleThai": "การบันทึกผลลัพธ์ของโมเดลและ tool call ที่เสร็จแล้วไว้ แล้วดึงผลเดิมมาเล่นซ้ำ (replay) ตอนกู้คืนงานเพื่อไม่ต้องเสียเวลาและค่า Token รันใหม่",
+      "example": "ตัวอย่าง: ขั้นเรียก LLM ที่สำเร็จแล้วจะถูกดึงคำตอบเดิมจาก journal ทันที"
+    },
+    {
+      "term": "StepPersistence คืออะไร?",
+      "simpleThai": "ฟีเจอร์จาก Pydantic AI Harness ที่บันทึก snapshot ของแต่ละขั้นที่จบแล้วลงใน store เพื่อกลับมาเปิดต่อหรือ fork งานทีหลังได้โดยไม่ต้องตั้ง Durable Engine",
+      "example": "ตัวอย่าง: เซฟผลวิเคราะห์ลูกค้าไว้แล้วค่อยแตกแขนงลอง prompt อีกแบบภายหลัง"
+    },
+    {
+      "term": "MCP Capability ใน Pydantic AI คืออะไร?",
+      "simpleThai": "จุดเชื่อมต่อหลักสำหรับให้ Pydantic AI Agent ใช้งาน MCP Server ทั้งแบบ local (MCPToolset) และแบบ native (MCPServerTool)",
+      "example": "ตัวอย่าง: ต่อ FastMCP server ในเครื่องเพื่อคุม API key และ tracing เองทั้งหมด"
+    },
+    {
+      "term": "ทำไม default id ของ MCP ใช้เฉพาะ hostname?",
+      "simpleThai": "เพื่อป้องกันไม่ให้ credential ที่อาจติดอยู่ใน path หรือ query ของ URL หลุดไปอยู่ในชื่อ id หรือ log ของระบบ",
+      "example": "ตัวอย่าง: https://api.example.com/mcp?key=xxx จะใช้แค่ api.example.com เป็น id"
+    },
+    {
+      "term": "เอนจิน Durable ที่ Pydantic AI รองรับมีอะไรบ้าง?",
+      "simpleThai": "รองรับหลายตัว เช่น Temporal, DBOS, Prefect, Restate, Hatchet, AWS Lambda, Azure Durable Task และ Apache Airflow",
+      "example": "ตัวอย่าง: ทีมเล็กอาจเริ่มจาก DBOS หรือ Prefect ส่วนระบบองค์กรนิยม Temporal"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "เมื่อโปรเซสของ Pydantic AI ที่รันบน Durable Engine ดับกลางทางแล้วรีสตาร์ตใหม่ ระบบจัดการกับขั้นที่ทำเสร็จไปแล้วอย่างไร?",
+      "choices": [
+        "เริ่มยิงโมเดลและ tool call ใหม่ทั้งหมดตั้งแต่ขั้นแรก",
+        "รีเพลย์ผลลัพธ์ที่เสร็จแล้วจาก journal และลองใหม่เฉพาะขั้นที่ค้างอยู่",
+        "ยกเลิกงานและลบข้อมูลทิ้งอัตโนมัติ",
+        "ข้ามขั้นที่ค้างอยู่ไปทำขั้นสุดท้ายเลย"
+      ],
+      "answer": 1,
+      "explain": "Durable engine จะจดบันทึก (journal) การเรียกโมเดลและ tool calls ที่สำเร็จแล้ว พอกลับมารันใหม่จะ replay ผลเดิมและ retry เฉพาะขั้นที่ค้างอยู่"
+    },
+    {
+      "q": "โดยค่าเริ่มต้น MCP Capability ใน Pydantic AI จะรัน MCP Server แบบใด?",
+      "choices": [
+        "รันฝั่ง local เพื่อให้คุม credential, hooks และ tracing ได้เอง",
+        "รันบนเบราว์เซอร์ของผู้ใช้เท่านั้น",
+        "ปิดการใช้งานจนกว่าจะซื้อแพ็ก Enterprise",
+        "รันเฉพาะบน Apache Airflow"
+      ],
+      "answer": 0,
+      "explain": "เอกสารทางการระบุว่า MCP Capability รันฝั่ง local เป็นค่าเริ่มต้น เพื่อให้ผู้ใช้ควบคุม credential, hooks และ tracing ได้เอง"
+    },
+    {
+      "q": "หากต้องการแค่บันทึก snapshot ของแต่ละขั้นเพื่อกลับมา resume หรือ fork งานทีหลังโดยไม่ใช้ Durable Engine ควรใช้อะไร?",
+      "choices": [
+        "StepPersistence จาก Pydantic AI Harness",
+        "CSV Bulk Export",
+        "OAuth Redirect",
+        "DNS Hostname"
+      ],
+      "answer": 0,
+      "explain": "เอกสาร Pydantic Docs ระบุว่า StepPersistence จาก Pydantic AI Harness ใช้บันทึก snapshot ของแต่ละขั้นเพื่อ resume หรือ fork ทีหลังโดยไม่ต้องพึ่ง Durable Engine"
+    }
+  ]
+}
