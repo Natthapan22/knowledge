@@ -3104,6 +3104,75 @@
         "2027"
       ],
       "file": "data/lessons/142-pippit-ai-capcut-ecommerce-video-ads-2027.json"
+    },
+    {
+      "id": "143-vidu-q4-q3-reference-to-video-api-2027",
+      "slug": "vidu-q4-q3-reference-to-video-api-2027",
+      "day": 9,
+      "date": "2026-12-21",
+      "category": "Graphic & Video",
+      "icon": "🎨",
+      "accentColor": "#fb923c",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "title": "Vidu API (Vidu Q4 Preview & Q3) ปี 2027: เจนคลิปโฆษณา 3–16 วิ ล็อกหน้าคนและสินค้าเป๊ะด้วยรูปอ้างอิงจากจีน",
+      "subtitle": "เจาะฟีเจอร์ Reference-to-Video (อัปโหลดได้สูงสุด 15 รูป) + เสียงในตัว + ราคานอกเวลาพีคของ Vidu จากจีน สำหรับทำคลิปขายของและรับจ้างตัดต่อปี 2027",
+      "tags": [
+        "Vidu AI",
+        "Vidu Q4",
+        "China AI",
+        "AI Video",
+        "Reference-to-Video",
+        "Video Ads",
+        "2027"
+      ],
+      "file": "data/lessons/143-vidu-q4-q3-reference-to-video-api-2027.json"
+    },
+    {
+      "id": "144-mastra-typescript-ai-agent-mcp-2027",
+      "slug": "mastra-typescript-ai-agent-mcp-2027",
+      "day": 9,
+      "date": "2026-12-21",
+      "category": "AI & Automation",
+      "icon": "🤖",
+      "accentColor": "#a78bfa",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "title": "Mastra TypeScript AI Agent Framework ปี 2027: สร้าง AI Agent + Workflows + Built-in MCP Server ด้วย TypeScript",
+      "subtitle": "เฟรมเวิร์กโอเพนซอร์สสาย TypeScript สำหรับนักพัฒนาเว็บที่อยากสร้าง AI Agent ใช้งานจริง มีทั้งหน่วยความจำ, Workflow คุมลำดับ และเปิด /api/mcp ให้เครื่องมืออื่นเรียกใช้ได้ทันที",
+      "tags": [
+        "Mastra",
+        "TypeScript",
+        "AI Agent",
+        "MCP",
+        "Workflows",
+        "Open Source",
+        "2027"
+      ],
+      "file": "data/lessons/144-mastra-typescript-ai-agent-mcp-2027.json"
+    },
+    {
+      "id": "145-instagram-trial-reels-growth-2027",
+      "slug": "instagram-trial-reels-growth-2027",
+      "day": 9,
+      "date": "2026-12-21",
+      "category": "Marketing & Ads",
+      "icon": "📣",
+      "accentColor": "#f472b6",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "title": "Instagram Trial Reels ปี 2027 (อัปเดตปลดล็อกฟีเจอร์ 2026): ทดลองลงคลิปกับคนที่ไม่ติดตามก่อน 24 ชม. แบบไม่เสียหน้าฟีด",
+      "subtitle": "วิธีใช้ Trial Reels ทดสอบไอเดียคลิปขายของและคลิป Affiliate กับคนใหม่ก่อนปล่อยลงหน้าโปรไฟล์จริง พร้อมเกณฑ์ปลดล็อกล่าสุดจาก Meta (อัปเดต ก.พ. 2026)",
+      "tags": [
+        "Instagram",
+        "Trial Reels",
+        "Organic Growth",
+        "Reels",
+        "Marketing",
+        "Affiliate",
+        "2027"
+      ],
+      "file": "data/lessons/145-instagram-trial-reels-growth-2027.json"
     }
   ],
   "updatedAt": "2026-12-19T10:55:00+07:00"
