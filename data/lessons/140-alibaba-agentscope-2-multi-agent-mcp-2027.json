@@ -1,0 +1,235 @@
+{
+  "id": "140-alibaba-agentscope-2-multi-agent-mcp-2027",
+  "slug": "alibaba-agentscope-2-multi-agent-mcp-2027",
+  "title": "Alibaba AgentScope 2.0 (ปี 2027): สร้างทีม AI Agent โอเพนซอร์สจากจีน รองรับ MCP, TeamPipeline และคุยเสียง Realtime",
+  "subtitle": "เฟรมเวิร์ก Python (Apache 2.0) ที่ให้เราประกอบทีม AI Agent เชื่อม MCP, รันงานตาม SOP และเปิดเป็นเว็บแอป FastAPI พร้อมใช้ได้เลย",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-21",
+  "day": 9,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "AgentScope",
+    "Alibaba",
+    "China AI",
+    "Multi-Agent",
+    "MCP",
+    "Python",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "สรุปสั้นๆ: มันคืออะไร ทำไมน่าสนใจในปี 2027",
+      "summary": "เฟรมเวิร์กสร้าง AI Agent โอเพนซอร์สจากทีมจีน (Apache 2.0) ที่พร้อมขึ้นระบบจริง",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "AgentScope 2.0 คือเฟรมเวิร์ก Python โอเพนซอร์ส (สัญญาอนุญาต Apache-2.0) จากทีม AgentScope (Alibaba) ที่ออกแบบมาให้สร้าง AI Agent และทีม Agent หลายตัวทำงานร่วมกันได้ง่ายๆ โดยไม่ต้องเขียนโค้ดโครงสร้างพื้นฐานเองทั้งหมด",
+            "จุดเด่นที่อัปเดตปลายปี 2026 (ก.ย.–ต.ค. 2026) คือรองรับทั้ง TeamPipeline (หัวหน้าทีมสั่งงานลูกทีม Agent), SOP (รันงานหลายขั้นตอนตามคู่มือ), ModelRouterMiddleware (สลับโมเดลอัตโนมัติ), MCP เต็มรูปแบบ และ Realtime Voice Agent ผ่าน WebRTC — แหล่งทางการ: https://github.com/agentscope-ai/agentscope"
+          ]
+        },
+        {
+          "type": "analogy",
+          "text": "เปรียบเทียบง่ายๆ: ถ้าเรียก LLM API ตรงๆ เหมือนจ้างพนักงานฟรีแลนซ์ 1 คนมานั่งตอบแชตอย่างเดียว การใช้ AgentScope 2.0 เหมือนมี 'ออฟฟิศสำเร็จรูป' ที่จัดโต๊ะให้หัวหน้าทีม (Leader Agent) จ่ายงานให้ลูกทีม มีกล่องเครื่องมือ (Toolkit + MCP) มีตู้เอกสาร (Memory/RAG) และมีระบบขออนุมัติคน (HITL) ก่อนกดทำเรื่องสำคัญ"
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ทำงานยังไง: ชิ้นส่วนหลักที่ประกอบกันเป็น Agent 1 ตัว",
+      "summary": "แยกเป็นบล็อกชัดเจน ติดตั้งด้วย Python 3.11+ แล้วเลือกเสียบโมเดล/เครื่องมือได้อิสระ",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. ติดตั้งและเลือกโมเดล (Model)",
+              "detail": "ต้องใช้ Python 3.11+ ติดตั้งด้วยคำสั่ง uv pip install agentscope แล้วเลือกเชื่อมโมเดลเจ้าไหนก็ได้ ทั้ง DashScope (Qwen), DeepSeek, Moonshot (Kimi), MiniMax-M3, OpenAI, Anthropic, Gemini, xAI หรือ Ollama บนเครื่อง"
+            },
+            {
+              "title": "2. ใส่กล่องเครื่องมือ (Toolkit + MCP)",
+              "detail": "เสียบฟังก์ชัน Python, สกิล หรือ MCP Server ได้ทั้งแบบ Streamable HTTP, SSE และ StdIO (เลือกได้ทั้ง Stateful Client ที่ค้างเซสชัน และ Stateless Client) พร้อมคุมสิทธิ์ได้ละเอียดถึงระดับฟังก์ชัน ดูคู่มือ MCP: https://doc.agentscope.io/tutorial/task_mcp.html"
+            },
+            {
+              "title": "3. คุมบริบทและความปลอดภัย (Context + Permission & HITL)",
+              "detail": "มี Middleware ช่วยย่อบริบทอัตโนมัติเมื่อแชตยาว (Auto Compaction) แยกผลลัพธ์จากเครื่องมือที่ยาวเกินไป และตั้งจุดให้คนกดยืนยันก่อนรันคำสั่งเสี่ยง"
+            },
+            {
+              "title": "4. ขยายเป็นทีมและเปิดเป็นเว็บ (TeamPipeline + Agent Service)",
+              "detail": "ใช้ TeamPipeline ให้หัวหน้า Agent กระจายงานให้ลูกทีม ใช้ SOP คุมขั้นตอนงานประจำ และเปิดเป็น FastAPI + Web UI รองรับหลายผู้ใช้พร้อมกันได้ทันที"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "python",
+          "title": "ตัวอย่างรัน Agent ตัวแรกบน Terminal (จากเอกสารทางการ AgentScope 2.0)",
+          "code": "from agentscope.agent import Agent\nfrom agentscope.console import launch_console\nfrom agentscope.tool import Toolkit, Read, Grep, Glob\nfrom agentscope.credential import DashScopeCredential\nfrom agentscope.model import DashScopeChatModel\nimport os, asyncio\n\nasync def main():\n    agent = Agent(\n        name=\"Friday\",\n        system_prompt=\"You are a helpful assistant.\",\n        model=DashScopeChatModel(\n            credential=DashScopeCredential(api_key=os.environ[\"DASHSCOPE_API_KEY\"]),\n            model=\"qwen3.6-plus\",\n        ),\n        toolkit=Toolkit(tools=[Read(), Grep(), Glob()]),\n    )\n    await launch_console(agent)\n\nasyncio.run(main())"
+        }
+      ]
+    },
+    {
+      "id": "mcp-and-2026-features",
+      "heading": "ฟีเจอร์เด่นปลายปี 2026 ที่พร้อมใช้งานจริงในปี 2027",
+      "summary": "จุดที่ทำให้ AgentScope 2.0 แตกต่างจากไลบรารีแชตบอททั่วไป",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ฟีเจอร์",
+            "ทำอะไรได้",
+            "เหมาะกับงานแบบไหน"
+          ],
+          "rows": [
+            [
+              "TeamPipeline",
+              "หัวหน้า Agent แตกงานและสั่งลูกทีมหลายตัวทำพร้อมกัน",
+              "ระบบรีเสิร์ชตลาด + เขียนสรุป + ตรวจคุณภาพอัตโนมัติ"
+            ],
+            [
+              "SOP (Experimental)",
+              "รันงานหลายขั้นตอนตามคู่มือมาตรฐาน (Standard Operating Procedure)",
+              "งานหลังบ้านที่มีขั้นตอนตายตัว เช่น ตรวจออเดอร์ สรุปรายงาน"
+            ],
+            [
+              "ModelRouterMiddleware",
+              "สลับโมเดลถูก/แพงให้เหมาะกับความยากของแต่ละคำถาม",
+              "ลดค่า API 30–70% เมื่อเปิดให้บริการลูกค้าจำนวนมาก"
+            ],
+            [
+              "MCP Client (3 แบบ)",
+              "HttpStatefulClient, HttpStatelessClient, StdIOStatefulClient",
+              "เชื่อมฐานข้อมูล, Notion, GitHub หรือ API ร้านค้าผ่านมาตรฐานกลาง"
+            ],
+            [
+              "Realtime Voice (WebRTC)",
+              "คุยเสียงสดและแชตข้อความในเซสชันเดียวกัน + โคลนเสียง",
+              "ระบบคอลเซ็นเตอร์ AI หรือผู้ช่วยตอบคำถามลูกค้าแบบเรียลไทม์"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027 (สำหรับงาน dev, รายได้เสริม และร้านเติมเกม)",
+      "summary": "แนวทางประยุกต์ที่ทำเงินและลดงานซ้ำได้จริงในปี 2027",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รับทำระบบ AI Agent ให้ SME / องค์กร",
+              "text": "ใช้ AgentScope Agent Service (FastAPI + Web UI) + Sandbox (Docker/E2B) ส่งมอบเว็บแอป AI ให้ลูกค้าได้เร็ว โดยไม่ต้องจ่ายค่ารายเดือนแพลตฟอร์ม No-Code แพงๆ และเลือกเสียบโมเดลจีนราคาประหยัดอย่าง Qwen หรือ DeepSeek ได้"
+            },
+            {
+              "title": "งานหลังบ้านร้านเติมเกม",
+              "text": "สร้างทีม Agent 2–3 ตัวด้วย TeamPipeline + SOP เช่น ตัวแรกดึงข้อมูลคำถามที่ลูกค้าถามบ่อย ตัวที่สองจัดหมวดหมู่เกมยอดฮิต และตัวที่สามร่างคอนเทนต์ส่งให้คนตรวจอนุมัติก่อนโพสต์ (HITL)"
+            },
+            {
+              "title": "คุมต้นทุน API ด้วย ModelRouter",
+              "text": "ตั้ง ModelRouterMiddleware ให้คำถามง่ายๆ ใช้โมเดลราคาถูก (เช่น Qwen/DeepSeek) และส่งเฉพาะโจทย์ซับซ้อนไปโมเดลเรือธง ทำให้ขายบริการ SaaS หรือบอทได้กำไรเหลือเยอะขึ้นในปี 2027"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "เปิดดูหน้า repo และตัวอย่างโค้ดจริงที่ https://github.com/agentscope-ai/agentscope",
+            "ลองติดตั้งในเครื่องด้วย Python 3.11+ (uv pip install agentscope) แล้วรันตัวอย่าง Console Agent 1 ตัวด้วยโมเดลที่มี API key อยู่แล้ว",
+            "ลองเชื่อม MCP Server อย่างน้อย 1 ตัวตามคู่มือ https://doc.agentscope.io/tutorial/task_mcp.html แล้วทดสอบให้ Agent เรียกเครื่องมือจริง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่มือใหม่มักสงสัยก่อนเริ่มใช้ AgentScope 2.0",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ฟรีไหม? — ตัวเฟรมเวิร์กโอเพนซอร์สฟรี (Apache-2.0) เราจ่ายแค่ค่า API ของโมเดลที่เลือกเชื่อม หรือรันฟรีกับ Ollama บนเครื่อง",
+            "ต้องใช้กับโมเดลจีน (Qwen) อย่างเดียวไหม? — ไม่จำเป็น รองรับทั้ง OpenAI, Anthropic, Gemini, xAI, DeepSeek, Kimi, MiniMax และ Ollama",
+            "ต่างจาก LangChain / n8n ยังไง? — AgentScope เน้นโค้ด Python ที่เบา ไม่บังคับกรอบพรอมต์แข็งๆ แต่ให้ FastAPI Web UI, Sandbox และ MCP พร้อมขึ้นโปรดักชัน",
+            "ต้องใช้ Python เวอร์ชันไหน? — เอกสารทางการ AgentScope 2.0 ระบุว่าต้องใช้ Python 3.11 ขึ้นไป",
+            "ฟีเจอร์ SOP กับ Realtime Voice เสถียรหรือยัง? — ในบันทึกอัปเดต ก.ย.–ต.ค. 2026 ยังติดป้าย Experimental ดังนั้นควรเทสต์ใน Sandbox ก่อนขึ้นงานลูกค้าจริง"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "AgentScope 2.0 คืออะไร?",
+      "simpleThai": "เฟรมเวิร์ก Python โอเพนซอร์ส (Apache-2.0) จากทีมจีนสำหรับสร้าง AI Agent และทีม Multi-Agent พร้อม FastAPI Web UI",
+      "example": "ใช้สร้างระบบผู้ช่วยตอบคำถามหรือทีม Agent วิเคราะห์ข้อมูลส่งมอบให้ลูกค้า"
+    },
+    {
+      "term": "TeamPipeline ทำงานยังไง?",
+      "simpleThai": "โครงสร้างที่ให้หัวหน้า Agent 1 ตัวรับโจทย์แล้วกระจายงานย่อยให้ลูกทีม Agent หลายตัวช่วยกันทำ",
+      "example": "หัวหน้าสั่ง Agent A ค้นข้อมูล สั่ง Agent B สรุปตาราง แล้วตรวจงานก่อนส่ง"
+    },
+    {
+      "term": "Stateful vs Stateless MCP Client ต่างกันยังไง?",
+      "simpleThai": "Stateful ค้างการเชื่อมต่อเซสชันกับ MCP Server ไว้ตลอด ส่วน Stateless เชื่อมเมื่อเรียกใช้แล้วจบเป็นรอบๆ",
+      "example": "งานที่ต้องจำสถานะเบราว์เซอร์ใช้ Stateful ส่วนงานยิง API สั้นๆ ใช้ Stateless"
+    },
+    {
+      "term": "ModelRouterMiddleware ช่วยอะไร?",
+      "simpleThai": "ตัวคั่นกลางที่ช่วยเลือกโมเดล AI ให้เหมาะกับแต่ละคำตอบอัตโนมัติ",
+      "example": "งานจัดหมวดหมู่ง่ายๆ ส่งไปโมเดลถูก งานวางแผนซับซ้อนส่งไปโมเดลใหญ่"
+    },
+    {
+      "term": "HITL (Human-in-the-Loop) สำคัญยังไง?",
+      "simpleThai": "จุดหยุดรอให้คนกดอนุมัติก่อนที่ Agent จะรันคำสั่งที่มีผลกระทบจริง",
+      "example": "ให้ Agent ร่างโพสต์หรือเตรียมแก้ไฟล์ได้ แต่ต้องรอคนกดยืนยันก่อนส่งจริง"
+    },
+    {
+      "term": "Auto Compaction ใน Context คืออะไร?",
+      "simpleThai": "การที่ระบบช่วยย่อประวัติแชตและแยกผลลัพธ์จากเครื่องมือที่ยาวเกินไปออกอัตโนมัติ",
+      "example": "ช่วยไม่ให้ Agent คุยยาวจน Token เต็มและค่า API บานปลาย"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "AgentScope 2.0 ใช้สัญญาอนุญาต (License) แบบใด และต้องใช้ Python เวอร์ชันขั้นต่ำเท่าไร?",
+      "choices": [
+        "MIT / Python 3.8+",
+        "Apache-2.0 / Python 3.11+",
+        "GPL-3.0 / Python 3.10+",
+        "Closed Source / Node.js 20+"
+      ],
+      "answer": 1,
+      "explain": "หน้า README ทางการของ AgentScope 2.0 ระบุชัดว่าเป็น Apache-2.0 และต้องใช้ Python 3.11 ขึ้นไป"
+    },
+    {
+      "q": "ถ้าต้องการประหยัดค่า API โดยสลับโมเดลถูกและแพงให้เหมาะกับแต่ละคำตอบ ควรใช้ความสามารถใดใน AgentScope 2.0?",
+      "choices": [
+        "Voice Cloning",
+        "ModelRouterMiddleware",
+        "StdIOStatefulClient",
+        "WebRTC"
+      ],
+      "answer": 1,
+      "explain": "ModelRouterMiddleware ถูกเพิ่มเข้ามาในเดือน ก.ย. 2026 เพื่อให้เลือกโมเดลแชตที่เหมาะกับแต่ละคำตอบได้อัตโนมัติ"
+    },
+    {
+      "q": "AgentScope 2.0 รองรับการเชื่อมต่อกับ MCP Server ผ่านโปรโตคอลใดบ้าง?",
+      "choices": [
+        "StdIO อย่างเดียว",
+        "Streamable HTTP, SSE และ StdIO",
+        "GraphQL อย่างเดียว",
+        "ยังไม่รองรับ MCP"
+      ],
+      "answer": 1,
+      "explain": "คู่มือ MCP ของ AgentScope ระบุว่ารองรับทั้ง Streamable HTTP, SSE และ StdIO พร้อมตัวเลือก Stateful และ Stateless client"
+    }
+  ]
+}

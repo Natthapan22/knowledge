@@ -1,0 +1,222 @@
+{
+  "id": "141-lazada-sponsored-affiliate-api-2027",
+  "slug": "lazada-sponsored-affiliate-api-2027",
+  "title": "Lazada Open Platform Sponsored Affiliate API ปี 2027: ตั้งค่าคอมและดึงรายงานยอดขายอัตโนมัติ",
+  "subtitle": "เจาะ 4 กลุ่ม API ทางการของ Lazada (อัปเดต พ.ย. 2026) สำหรับจัดการแคมเปญ Affiliate, ปรับเรตสินค้าขายดี และดึงรายงาน ROI ในไทย",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-21",
+  "day": 9,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Lazada API",
+    "Affiliate",
+    "Ecommerce API",
+    "Thailand",
+    "Automation",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "สรุปสั้นๆ: Lazada Sponsored Affiliate API คืออะไร",
+      "summary": "API ทางการจาก Lazada Open Platform ให้ระบบหลังบ้านคุมแคมเปญค่าคอมและดึงยอดขายได้เอง",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Lazada Open Platform มีชุด Sponsored Affiliate API (อัปเดตเอกสารล่าสุด 26–27 พ.ย. 2026) ที่เปิดให้นักพัฒนาและร้านค้าเชื่อมระบบหลังบ้านเข้ากับเครื่องมือ Affiliate ของ Lazada ได้โดยตรง ไม่ต้องมานั่งคลิกแก้ค่าคอมทีละชิ้นใน Seller Center",
+            "สำหรับประเทศไทย มี Endpoint ทางการอยู่ที่ https://api.lazada.co.th/rest — เอกสารภาพรวม: https://open.lazada.com/apps/doc/doc?docId=304820&nodeId=10544 และตัวอย่าง Endpoint: https://open.lazada.com/apps/doc/api?path=%2Faffiliate%2Fsa%2Ftc%2Fagreement%2Fget"
+          ]
+        },
+        {
+          "type": "analogy",
+          "text": "เปรียบเทียบง่ายๆ: ถ้าเข้าหลังบ้าน Lazada กดปรับค่าคอมทีละเมนูเหมือน 'เดินไปหมุนวาล์วน้ำทีละตัว' การใช้ Sponsored Affiliate API เหมือน 'ต่อแผงควบคุมดิจิทัล' ให้ตั้งเวลาเพิ่มค่าคอมสินค้าขายดีช่วงวันโปร 1.1 / 2.2 แล้วดึงยอดขายมาขึ้นกราฟอัตโนมัติทุกเช้า"
+        }
+      ]
+    },
+    {
+      "id": "four-api-groups",
+      "heading": "โครงสร้าง 4 กลุ่ม API หลัก (ทำตามลำดับนี้)",
+      "summary": "ต้องเริ่มจากเซ็นเงื่อนไข (T&C) ก่อน แล้วค่อยตั้งเรตหมวดหมู่ เรตรายสินค้า และดึงรายงาน",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "กลุ่ม API",
+            "ชื่อ Endpoint หลัก",
+            "หน้าที่ใช้งานจริง"
+          ],
+          "rows": [
+            [
+              "1. Affiliate T&C API",
+              "SATCAgreementQuery, SATCAgreementSign",
+              "เช็กและกดยอมรับเงื่อนไข Sponsored Affiliate (บังคับต้องเซ็นก่อนเปิดแคมเปญ)"
+            ],
+            [
+              "2. Store-Commission API",
+              "SACampaignRateQuery, SACampaignRateUpdate, SACampaignPause",
+              "สร้าง/เปิด/แก้เรตค่าคอมพื้นฐานระดับหมวดหมู่สินค้า (บังคับมี) หรือหยุดแคมเปญ"
+            ],
+            [
+              "3. Item-Commission API",
+              "SAItemCommissionUpdate, SAItemCommissionRemove",
+              "ตั้งหรือลบค่าคอมพิเศษรายชิ้น (Batch) เพื่อดันสินค้าตัวทำเงินให้ครีเอเตอร์หยิบไปขาย"
+            ],
+            [
+              "4. Data Insight API",
+              "SARevenueReportQuery, SAOrderReportList, SAProductReportList",
+              "ดึงรายงานรายได้รายวัน รายละเอียดออเดอร์/SKU สถานะเคลียร์เงิน และค่าใช้จ่ายโปรโมต"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "จุดที่ต้องระวังจากเอกสารทางการ: 1) ต้องให้ร้านเซ็น T&C ผ่าน SATCAgreementSign ก่อนจึงจะเรียก SACampaignRateUpdate ได้ 2) เวลาสั่ง SACampaignPause พร้อม remove_item=true ระบบจะลบค่าคอมรายชิ้นแบบ asynchronous (การตอบกลับว่าสำเร็จยังไม่ได้แปลว่าลบครบทุกชิ้นในวินาทีนั้น)"
+        }
+      ]
+    },
+    {
+      "id": "auth-and-params",
+      "heading": "วิธีเรียกใช้งานเบื้องต้น (Endpoint ไทย + พารามิเตอร์บังคับ)",
+      "summary": "ทุกคำขอต้องเซ็นลายเซ็น HMAC และส่ง timestamp ที่ต่างจากเวลา UTC ไม่เกิน 7200 วินาที",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. สมัครแอปใน Lazada Open Platform Console",
+              "detail": "เลือกหมวดหมู่แอปให้ตรงกับงาน Affiliate เพื่อรับ app_key และ app_secret พร้อมขอสิทธิ์ OAuth จากร้านค้าเพื่อให้ได้ access_token"
+            },
+            {
+              "title": "2. ชี้ไปที่ Endpoint ประจำประเทศ",
+              "detail": "ประเทศไทยใช้ https://api.lazada.co.th/rest (สิงคโปร์ .sg, มาเลเซีย .com.my, เวียดนาม .vn, ฟิลิปปินส์ .com.ph, อินโดนีเซีย .co.id)"
+            },
+            {
+              "title": "3. แนบ Common Parameters ครบชุด",
+              "detail": "ส่ง app_key, timestamp (หน่วยมิลลิวินาที ห้ามคลาดเคลื่อนจาก UTC เกิน 7200 วินาที), access_token, sign_method (HMAC) และ sign ที่คำนวณจากพารามิเตอร์ทั้งหมด"
+            },
+            {
+              "title": "4. ดึงข้อมูลแบบแบ่งหน้า (Pagination)",
+              "detail": "เวลาดึง SAOrderReportList หรือ SAProductReportList ให้รองรับ pagination, filter และ sorting เพื่อไม่ให้ข้อมูลตกหล่นเวลาออเดอร์เยอะช่วงแคมเปญ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027 (ทำเงินจากการเขียนระบบเชื่อม API)",
+      "summary": "ปี 2027 ร้านค้าและแบรนด์แข่งกันใช้ครีเอเตอร์ Affiliate หนักขึ้น เครื่องมือช่วยคุม ROI จึงขายง่าย",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รับทำ Dashboard รวมยอด Affiliate ให้แบรนด์",
+              "text": "แบรนด์ที่มีหลายร้านบน Lazada มักปวดหัวกับการกดโหลดไฟล์รายงานทีละร้าน เราสามารถใช้ SARevenueReportQuery + SAProductReportList ดึงยอดขาย/ค่าคอม/ROI มารวมในเว็บเดียวแล้วคิดค่าดูแลรายเดือน"
+            },
+            {
+              "title": "ระบบปรับค่าคอมอัตโนมัติช่วงโปร",
+              "text": "เขียนสคริปต์ใช้ SAItemCommissionUpdate ดันค่าคอมสินค้าที่กำไรหนาในช่วง Double Day (เช่น 2.2, 3.3) แล้วค่อยลดกลับหลังจบโปร ช่วยร้านค้าคุมงบไม่ให้บาน"
+            },
+            {
+              "title": "เช็กสถานะออเดอร์และเคลียร์บัญชี",
+              "text": "ใช้ SAOrderReportList ดึงหมายเลข parent/sub-order และสถานะ settlement ไปเทียบกับบัญชีร้านอัตโนมัติ ลดงานแอดมิน"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "อ่านภาพรวมเอกสารทางการที่ https://open.lazada.com/apps/doc/doc?docId=304820&nodeId=10544",
+            "จดรายชื่อ 4 กลุ่ม Endpoint ที่ต้องใช้ และออกแบบตารางเก็บข้อมูลยอดขาย/ค่าคอม (SKU, spend, revenue, orders)",
+            "ลองสมัครบัญชีนักพัฒนาใน Lazada Open Platform แล้วทดสอบเรียก SATCAgreementQuery ด้วย Endpoint ไทย https://api.lazada.co.th/rest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่พบบ่อยก่อนเริ่มเชื่อม Lazada Sponsored Affiliate API",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "API ชุดนี้สำหรับร้านค้า (Seller) หรือครีเอเตอร์? — ชุด Sponsored Affiliate API (/affiliate/sa/*) เน้นฝั่งร้านค้า/แบรนด์ในการตั้งค่าคอมและดูรายงานยอดขายจาก Affiliate",
+            "ต้องตั้งค่าคอมทุกรายการสินค้าไหม? — ไม่ต้องครับ แค่ตั้งเรตพื้นฐานระดับหมวดหมู่ (Store-Commission) เป็นภาคบังคับ ส่วน Item-Commission เอาไว้เพิ่มเรตพิเศษเฉพาะสินค้าตัวท็อป",
+            "ถ้าส่ง SACampaignRateUpdate โดยไม่ใส่บางหมวดหมู่ หมวดนั้นจะหายไหม? — เอกสารระบุว่าหมวดหมู่ที่ไม่ได้ส่งมาในคำขอจะยังคงใช้เรตเดิมที่มีอยู่",
+            "เวลาเครื่องเซิร์ฟเวอร์ไม่ตรงมีผลไหม? — มีครับ เพราะ timestamp ต้องต่างจาก UTC น้อยกว่า 7200 วินาที ไม่งั้นคำขอจะถูกปฏิเสธ",
+            "ใช้ API นี้ดูยอดขายเทียบช่วงเวลาก่อนหน้าได้ไหม? — ได้ครับ SARevenueReportQuery รองรับทั้งตัวเลขรายวันและช่วงเปรียบเทียบ (comparison period)"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Sponsored Affiliate บน Lazada คืออะไร?",
+      "simpleThai": "เครื่องมือให้ร้านค้าตั้งค่าคอมมิชชันเพื่อจูงใจครีเอเตอร์และนายหน้า Affiliate ช่วยแชร์ลิงก์ขายสินค้า",
+      "example": "ร้านตั้งค่าคอมพื้นฐาน 5% ทั้งหมวด และให้พิเศษ 12% สำหรับสินค้าขายดี"
+    },
+    {
+      "term": "Store-Commission vs Item-Commission ต่างกันยังไง?",
+      "simpleThai": "Store-Commission คือเรตพื้นฐานระดับหมวดหมู่ (บังคับตั้ง) ส่วน Item-Commission คือเรตพิเศษรายชิ้นสำหรับดันสินค้าเฉพาะตัว",
+      "example": "ตั้งหมวดอุปกรณ์เกม 5% แต่ตั้งหูฟังรุ่นใหม่พิเศษ 10% ด้วย SAItemCommissionUpdate"
+    },
+    {
+      "term": "SATCAgreementSign มีไว้ทำอะไร?",
+      "simpleThai": "API สำหรับกดยอมรับเงื่อนไข Sponsored Affiliate แทนร้านค้า ซึ่งต้องทำก่อนเปิดแคมเปญเสมอ",
+      "example": "ก่อนเปิดปุ่มสร้างแคมเปญในแอปของเรา ให้เช็กด้วย SATCAgreementQuery ก่อนว่าเซ็นแล้วหรือยัง"
+    },
+    {
+      "term": "HMAC Signature (sign) คืออะไร?",
+      "simpleThai": "รหัสยืนยันความถูกต้องที่คำนวณจากพารามิเตอร์คำขอและ app_secret เพื่อป้องกันการปลอมแปลงคำขอ API",
+      "example": "ทุกครั้งที่ยิงไป https://api.lazada.co.th/rest ต้องแนบ sign_method และ sign เสมอ"
+    },
+    {
+      "term": "Asynchronous removal ใน SACampaignPause คืออะไร?",
+      "simpleThai": "การที่ระบบรับคำสั่งลบค่าคอมรายชิ้นไปทำต่อเบื้องหลัง ไม่ได้เสร็จทันทีในตอนที่ API ตอบกลับมา",
+      "example": "ถ้าส่ง remove_item=true ควรรอและเช็กสถานะซ้ำแทนที่จะนึกว่าลบเสร็จใน 1 วินาที"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Endpoint ทางการของ Lazada Open Platform สำหรับประเทศไทยคือ URL ใด?",
+      "choices": [
+        "https://api.lazada.com/th",
+        "https://api.lazada.co.th/rest",
+        "https://open.lazada.th/v2",
+        "https://seller.lazada.co.th/api"
+      ],
+      "answer": 1,
+      "explain": "ตาราง Service Endpoints ในเอกสารทางการระบุว่าประเทศไทยใช้ https://api.lazada.co.th/rest"
+    },
+    {
+      "q": "ก่อนที่จะสร้างหรือเปิดแคมเปญด้วย SACampaignRateUpdate ร้านค้าต้องทำสิ่งใดให้เรียบร้อยก่อน?",
+      "choices": [
+        "ลบสินค้าทั้งหมดในร้าน",
+        "เซ็นยอมรับเงื่อนไข Sponsored Affiliate (T&C)",
+        "ปิดแคมเปญด้วย SACampaignPause",
+        "ดึงรายงาน SARevenueReportQuery"
+      ],
+      "answer": 1,
+      "explain": "เอกสารทางการระบุชัดเจนว่าต้องเซ็น Sponsored Affiliate T&C (SATCAgreementSign) ก่อน มิฉะนั้นจะไม่สามารถเข้าร่วมหรืออัปเดตแคมเปญได้"
+    },
+    {
+      "q": "หากต้องการตั้งค่าคอมมิชชันพิเศษให้สูงขึ้นเฉพาะสินค้าขายดีหลายชิ้นพร้อมกัน ควรใช้ API ตัวใด?",
+      "choices": [
+        "SATCAgreementQuery",
+        "SAItemCommissionUpdate",
+        "SACampaignPause",
+        "SARevenueReportQuery"
+      ],
+      "answer": 1,
+      "explain": "SAItemCommissionUpdate รองรับการสร้างและอัปเดตค่าคอมพิเศษรายสินค้าแบบ Batch พร้อมส่งคืนรายการที่สำเร็จและล้มเหลวทีละชิ้น"
+    }
+  ]
+}
