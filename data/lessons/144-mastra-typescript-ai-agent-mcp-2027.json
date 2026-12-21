@@ -1,0 +1,223 @@
+{
+  "id": "144-mastra-typescript-ai-agent-mcp-2027",
+  "slug": "mastra-typescript-ai-agent-mcp-2027",
+  "title": "Mastra TypeScript AI Agent Framework ปี 2027: สร้าง AI Agent + Workflows + Built-in MCP Server ด้วย TypeScript",
+  "subtitle": "เฟรมเวิร์กโอเพนซอร์สสาย TypeScript สำหรับนักพัฒนาเว็บที่อยากสร้าง AI Agent ใช้งานจริง มีทั้งหน่วยความจำ, Workflow คุมลำดับ และเปิด /api/mcp ให้เครื่องมืออื่นเรียกใช้ได้ทันที",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-21",
+  "day": 9,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Mastra",
+    "TypeScript",
+    "AI Agent",
+    "MCP",
+    "Workflows",
+    "Open Source",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "สรุปสั้นๆ: Mastra คืออะไร ทำไมสาย TypeScript ต้องรู้จักในปี 2027",
+      "summary": "เฟรมเวิร์กโอเพนซอร์สสำหรับสร้าง AI Agent ด้วย TypeScript ครบจบทั้ง Memory, Tools, Workflows, MCP และ Observability",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Mastra (https://mastra.ai/) คือเฟรมเวิร์กโอเพนซอร์สสาย TypeScript สำหรับสร้าง AI Agent และแอป AI ระดับใช้งานจริง จุดเด่นคือไม่ต้องย้ายไปเขียน Python — นักพัฒนาเว็บสาย Next.js / Node.js / TypeScript สามารถสร้างเอเจนต์ที่มีหน่วยความจำ ต่อเครื่องมือ คุมลำดับงาน (Workflows) และเปิดเป็น MCP Server ได้ในโปรเจกต์เดียว",
+            "เอกสารทางการ: https://mastra.ai/docs · คู่มือ Workflows: https://mastra.ai/docs/workflows/overview · คู่มือ MCP: https://mastra.ai/docs/connections/mcp และ Built-in MCP Server: https://mastra.ai/docs/server/mcp"
+          ]
+        },
+        {
+          "type": "analogy",
+          "text": "เปรียบเทียบง่ายๆ: ถ้าเรียก OpenAI/Claude API ตรงๆ เหมือน 'ซื้อเครื่องยนต์เปล่ามาประกอบรถเอง' ตัว Mastra เหมือน 'โครงรถสำเร็จรูปสาย TypeScript' ที่ติดเบรก (Workflows), กล่องเก็บของ (Memory), ปลั๊กพ่วงมาตรฐาน (MCP) และหน้าปัดวัดความเร็ว (Observability) มาให้พร้อมวิ่งขึ้นโปรดักชัน"
+        }
+      ]
+    },
+    {
+      "id": "core-blocks",
+      "heading": "4 ชิ้นส่วนหลักของ Mastra ที่ทำงานร่วมกัน",
+      "summary": "เข้าใจ Agents, createTool(), Workflows และ Built-in MCP Server ใน 2 นาที",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. ติดตั้งด้วยคำสั่งเดียวและระบุโมเดลเป็นสตริง",
+              "desc": "ติดตั้งผ่าน npm install @mastra/core@latest zod@latest typescript@latest @types/node@latest mastra@latest แล้วกำหนด model เป็นสตริงแบบ provider/model (เช่น openai/<model>) หรือผ่าน Mastra Gateway (mastra/<provider>/<model>) ไม่ต้องเขียนโค้ดห่อ provider ซับซ้อน"
+            },
+            {
+              "title": "2. สร้างเครื่องมือด้วย createTool() เท่านั้น",
+              "desc": "ใน Mastra ต้องสร้าง Tool ผ่านฟังก์ชัน createTool() พร้อมกำหนด id และ schema ด้วย Zod (เอกสารทางการเตือนชัดว่าถ้าเขียนเป็น plain object ธรรมดา ตัว tool จะไม่ทำงานเงียบๆ)"
+            },
+            {
+              "title": "3. คุมงานหลายขั้นด้วย Workflows",
+              "desc": "งานที่ต้องทำตามลำดับเป๊ะๆ (เช่น ดึงข้อมูล → ตรวจเงื่อนไข → บันทึก) ไม่ควรปล่อยให้เอเจนต์เดาเอง ใช้ Mastra Workflows กำหนดทีละขั้นได้ รันบน engine ในตัวหรือต่อกับ runner อย่าง Inngest และสั่งรันผ่าน CLI ด้วย npx mastra api workflow run start ได้เลย"
+            },
+            {
+              "title": "4. เปิด /api/mcp อัตโนมัติด้วย @mastra/mcp",
+              "desc": "แค่ติดตั้ง @mastra/mcp ตัวเซิร์ฟเวอร์ Mastra จะเปิด endpoint /api/mcp ให้ AI Coding Agent อย่าง Cursor หรือ Claude Code เรียกใช้ Agent, Workflow และ Tool ทั้งหมดที่ลงทะเบียนไว้ทันที โดยผ่านระบบ Auth, RBAC และตรวจสิทธิ์ชุดเดียวกับ HTTP API เดิม"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agent-vs-workflow",
+      "heading": "เมื่อไรควรใช้ Agent vs เมื่อไรควรใช้ Workflow?",
+      "summary": "เลือกให้ถูกงาน จะได้ทั้งความแม่นยำและประหยัดค่าโทเค็น",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "หัวข้อ",
+            "Mastra Agent",
+            "Mastra Workflow"
+          ],
+          "rows": [
+            [
+              "เหมาะกับงานแบบไหน",
+              "งานปลายเปิดที่ต้องคิดเลือกเครื่องมือเอง เช่น ตอบแชตลูกค้าหรือค้นข้อมูล",
+              "งานที่มีลำดับขั้นชัดเจน เช่น รับออเดอร์ → เช็กสต็อก → ส่งแจ้งเตือน"
+            ],
+            [
+              "การคุมลำดับ",
+              "LLM ตัดสินใจเลือกขั้นตอนเองตามบริบท",
+              "นักพัฒนาคุมลำดับการไหลของข้อมูลและเวลาได้ 100%"
+            ],
+            [
+              "การรันและตรวจสอบ",
+              "มี Memory + Observability ดูการเรียก Tool",
+              "ใช้ built-in execution engine หรือต่อ Inngest สำหรับงานรันยาว"
+            ],
+            [
+              "เปิดให้ MCP Client ใช้",
+              "โผล่บน /api/mcp อัตโนมัติเมื่อลงทะเบียน",
+              "โผล่บน /api/mcp อัตโนมัติเช่นกัน"
+            ]
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "เคล็ดลับสาย Dev: Mastra มีแพ็กเกจสกิลทางการสำหรับ AI Coding Agent ด้วย สั่งติดตั้งได้ผ่าน npx skills add mastra-ai/skills เพื่อให้ Cursor / Codex เขียนโค้ดตรง API เวอร์ชันล่าสุดไม่หลอน"
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027 (รับงานฟรีแลนซ์ + สร้างเครื่องมือหลังบ้านร้านเติมเกม)",
+      "summary": "เปลี่ยนสกิล TypeScript ที่มีอยู่แล้วให้เป็นบริการสร้าง AI Agent ราคาสูงขึ้น",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "1. รับทำระบบ AI Agent ให้ธุรกิจ SME ด้วย Stack เดิม",
+              "text": "ลูกค้ายุค 2027 อยากได้บอทช่วยสรุปรายงาน ตอบคำถามจากฐานข้อมูล หรือดึงข้อมูลหลายระบบมารวมกัน ใช้ Mastra เขียนด้วย TypeScript ต่อกับเว็บ Next.js/Node.js ได้เลย ไม่ต้องดูแล 2 ภาษา"
+            },
+            {
+              "title": "2. ทำ Internal MCP Server สำหรับงานร้านและทีมการตลาด",
+              "text": "รวม Workflow สรุปยอดขาย ตรวจแคมเปญ หรือสร้างคอนเทนต์ไว้ใน Mastra แล้วเปิด /api/mcp ให้ทีมเรียกใช้จาก Cursor/AI Client ได้อย่างปลอดภัยเพราะคุมสิทธิ์ผ่าน RBAC เดียวกับหลังบ้าน"
+            },
+            {
+              "title": "3. สร้าง Micro-SaaS ที่ขายเป็นรายเดือน",
+              "text": "ใช้ Mastra Workflow คุมงานอัตโนมัติที่ต้องแม่นยำ (เช่น เครื่องมือวิเคราะห์โฆษณาหรือสร้างสคริปต์คลิปจากลิงก์) คุมต้นทุนโทเค็นได้ง่ายกว่าปล่อย Agent คิดวนลูป"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้น)",
+          "items": [
+            "อ่าน Quickstart ทางการที่ https://mastra.ai/docs และลองสร้างโปรเจกต์ทดสอบด้วย @mastra/core + zod",
+            "ลองติดตั้งสกิลทางการด้วยคำสั่ง npx skills add mastra-ai/skills เพื่อให้ AI Coding Agent ช่วยเขียนโค้ดตรงสเปกล่าสุด",
+            "ลองสร้าง 1 Workflow ง่ายๆ 2 ขั้นตอน แล้วรันทดสอบด้วย npx mastra dev"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่พบบ่อยเกี่ยวกับ Mastra",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Mastra ต้องเขียน Python ไหม? — ไม่ต้องครับ Mastra เป็นเฟรมเวิร์กสาย TypeScript ล้วน",
+            "ต้องใช้ API Key ของเจ้าไหน? — ใช้ได้หลายเจ้าผ่านรูปแบบ provider/model เช่น openai/<model> หรือใช้ Mastra Gateway (ขึ้นต้นด้วย mastra/)",
+            "ทำไม Tool ที่เขียนเองถึงไม่ทำงาน? — เช็กว่าสร้างด้วย createTool() และใส่ id + Zod schema ครบไหม เพราะเอกสารทางการระบุว่าถ้าส่งเป็น plain object ธรรมดาจะไม่ทำงาน",
+            "Built-in MCP Server ปลอดภัยไหม? — ปลอดภัยตามสิทธิ์ระบบเดิม เพราะทุกคำขอผ่าน /api/mcp จะวิ่งผ่าน validation, auth, RBAC และ ownership check ชุดเดียวกับ HTTP API",
+            "ถ้าอยากเลือกเปิดแค่บาง Tool เป็น MCP ต้องทำยังไง? — แทนที่จะใช้ Built-in /api/mcp ให้สร้าง MCPServer แยกเองตามคู่มือ https://mastra.ai/docs/connections/mcp"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Mastra คืออะไร?",
+      "simpleThai": "เฟรมเวิร์กโอเพนซอร์สภาษา TypeScript สำหรับสร้าง AI Agent ที่มี Memory, Tools, Workflows, MCP และ Observability ครบในตัว",
+      "example": "ใช้สร้างระบบเอเจนต์หลังบ้านในโปรเจกต์ Node.js / Next.js"
+    },
+    {
+      "term": "createTool() ใน Mastra คืออะไร?",
+      "simpleThai": "ฟังก์ชันทางการสำหรับประกาศ Tool ให้เอเจนต์เรียกใช้ พร้อมกำหนด id และ Zod schema ตรวจสอบข้อมูลเข้า-ออก",
+      "example": "สร้าง tool ดึงราคาแพ็กเกจเกมจากฐานข้อมูลแบบ Type-safe"
+    },
+    {
+      "term": "Mastra Workflows ต่างจาก Agent ยังไง?",
+      "simpleThai": "Workflows ใช้คุมลำดับขั้นตอนที่ชัดเจนและตายตัว ส่วน Agent เหมาะกับงานปลายเปิดที่ให้ AI ตัดสินใจเลือกขั้นตอนเอง",
+      "example": "Workflow: ดึงยอดขาย → คำนวณ ROAS → ส่งสรุป"
+    },
+    {
+      "term": "Built-in MCP Server (/api/mcp) คืออะไร?",
+      "simpleThai": "ฟีเจอร์ที่เปิดให้ MCP Client เรียกใช้ Agent, Workflow และ Tool ที่ลงทะเบียนบน Mastra ได้อัตโนมัติเมื่อติดตั้ง @mastra/mcp",
+      "example": "ให้ Cursor เรียกใช้ workflow หลังบ้านโดยยังติด Auth/RBAC เหมือนเดิม"
+    },
+    {
+      "term": "MCPClient vs MCPServer ใน Mastra",
+      "simpleThai": "MCPClient ใช้ให้ Mastra ไปต่อกับ MCP ภายนอก ส่วน MCPServer ใช้เปิดเครื่องมือของ Mastra ให้ระบบอื่นมาเรียกใช้",
+      "example": "ใช้ MCPClient ต่อกับ Notion/GitHub และใช้ MCPServer เปิดบริการของตัวเอง"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ตามเอกสารทางการของ Mastra ถ้าประกาศ Tool เป็น plain object ธรรมดาแทนการใช้ createTool() จะเกิดอะไรขึ้น?",
+      "choices": [
+        "ระบบจะแปลงเป็น createTool() ให้อัตโนมัติ",
+        "Tool จะไม่ทำงานเงียบๆ (silently fail to execute)",
+        "จะรันได้เฉพาะในโหมด Production",
+        "จะใช้งานได้เฉพาะกับโมเดลตระกูล OpenAI"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร Get Started ของ Mastra ระบุชัดเจนว่า Plain object tool definitions silently fail to execute จึงต้องใช้ createTool() เสมอ"
+    },
+    {
+      "q": "เมื่อเปิดใช้งาน Built-in MCP Server ของ Mastra (ติดตั้ง @mastra/mcp) ระบบจะเปิด Endpoint ใดโดยอัตโนมัติ?",
+      "choices": [
+        "/v1/agents",
+        "/graphql/mcp",
+        "/api/mcp",
+        "/mcp/stream"
+      ],
+      "answer": 2,
+      "explain": "Mastra server เปิด endpoint ที่ /api/mcp เพื่อ expose agents, workflows และ tools ที่ลงทะเบียนไว้โดยผ่านระบบ Auth/RBAC เดียวกับ HTTP route"
+    },
+    {
+      "q": "งานแบบไหนที่ควรใช้ Mastra Workflows มากกว่าปล่อยให้ Agent ตัวเดียวคิดเองทั้งหมด?",
+      "choices": [
+        "งานคุยเล่นทั่วไปกับผู้ใช้",
+        "งานที่มีหลายขั้นตอนชัดเจนและต้องคุมลำดับการทำงานกับการไหลของข้อมูลให้เป๊ะ",
+        "งานที่ไม่มีโครงสร้างและไม่รู้ว่าจะทำอะไรต่อ",
+        "งานที่ต้องการปิดระบบตรวจสอบสิทธิ์"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร Workflows ของ Mastra แนะนำให้ใช้ Workflows กับงานที่มีหลายขั้นตอนและลำดับการทำงานชัดเจน เพื่อคุม flow และ timing ของข้อมูลได้แม่นยำ"
+    }
+  ]
+}
