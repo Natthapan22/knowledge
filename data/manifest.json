@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -3036,6 +3036,74 @@
         "2027"
       ],
       "file": "data/lessons/139-tencent-hunyuan-image-3-instruct-2027.json"
+    },
+    {
+      "id": "140-alibaba-agentscope-2-multi-agent-mcp-2027",
+      "slug": "alibaba-agentscope-2-multi-agent-mcp-2027",
+      "title": "Alibaba AgentScope 2.0 (ปี 2027): สร้างทีม AI Agent โอเพนซอร์สจากจีน รองรับ MCP, TeamPipeline และคุยเสียง Realtime",
+      "subtitle": "เฟรมเวิร์ก Python (Apache 2.0) ที่ให้เราประกอบทีม AI Agent เชื่อม MCP, รันงานตาม SOP และเปิดเป็นเว็บแอป FastAPI พร้อมใช้ได้เลย",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-21",
+      "day": 9,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "AgentScope",
+        "Alibaba",
+        "China AI",
+        "Multi-Agent",
+        "MCP",
+        "Python",
+        "2027"
+      ],
+      "file": "data/lessons/140-alibaba-agentscope-2-multi-agent-mcp-2027.json"
+    },
+    {
+      "id": "141-lazada-sponsored-affiliate-api-2027",
+      "slug": "lazada-sponsored-affiliate-api-2027",
+      "title": "Lazada Open Platform Sponsored Affiliate API ปี 2027: ตั้งค่าคอมและดึงรายงานยอดขายอัตโนมัติ",
+      "subtitle": "เจาะ 4 กลุ่ม API ทางการของ Lazada (อัปเดต พ.ย. 2026) สำหรับจัดการแคมเปญ Affiliate, ปรับเรตสินค้าขายดี และดึงรายงาน ROI ในไทย",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-21",
+      "day": 9,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "Lazada API",
+        "Affiliate",
+        "Ecommerce API",
+        "Thailand",
+        "Automation",
+        "2027"
+      ],
+      "file": "data/lessons/141-lazada-sponsored-affiliate-api-2027.json"
+    },
+    {
+      "id": "142-pippit-ai-capcut-ecommerce-video-ads-2027",
+      "slug": "pippit-ai-capcut-ecommerce-video-ads-2027",
+      "title": "Pippit AI (ชื่อเดิม CapCut Commerce Pro) ปี 2027: เอเจนต์ทำคลิปโฆษณาและภาพสินค้าจากลิงก์เดียว",
+      "subtitle": "รีแบรนด์ใหม่จากทีม CapCut (ต.ค. 2026) วางลิงก์เว็บหรือสินค้าแล้วเจนคลิปสั้น อวตารพูดขายของ และโปสเตอร์โปรโมชันครบจบในที่เดียว",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-21",
+      "day": 9,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Pippit AI",
+        "CapCut",
+        "ByteDance",
+        "Video Ads",
+        "Ecommerce",
+        "Graphic Design",
+        "2027"
+      ],
+      "file": "data/lessons/142-pippit-ai-capcut-ecommerce-video-ads-2027.json"
     }
   ],
   "updatedAt": "2026-12-19T10:55:00+07:00"
