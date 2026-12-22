@@ -3173,6 +3173,99 @@
         "2027"
       ],
       "file": "data/lessons/145-instagram-trial-reels-growth-2027.json"
+    },
+    {
+      "id": "146-gemini-omni-flash-video-ads-2027",
+      "slug": "gemini-omni-flash-video-ads-2027",
+      "title": "Gemini Omni Flash (gemini-omni-1.2-flash) ปี 2027: ตัวแทน Veo 3.1 บน Gemini API สร้างและแก้วิดีโอโฆษณา 3–15 วิ พร้อมเสียงในตัว",
+      "subtitle": "สรุปสั้นๆ: Google ปิด Veo 3.1 Preview บน Gemini API ไปแล้วตั้งแต่ 22 ต.ค. 2026 และย้ายมาใช้ Gemini Omni Flash (gemini-omni-1.2-flash) แทน สร้างคลิปสั้น 3–15 วิ พร้อมเสียงจริงและสั่งแก้ต่อแบบแชตหลายรอบได้ เหมาะกับสายทำคลิปยิงแอดและรับผลิตวิดีโอปี 2027",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-22",
+      "day": 10,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Gemini API",
+        "Gemini Omni Flash",
+        "Veo 3.1 Migration",
+        "AI Video",
+        "Video Ads",
+        "Google AI",
+        "2027"
+      ],
+      "file": "data/lessons/146-gemini-omni-flash-video-ads-2027.json"
+    },
+    {
+      "id": "147-fastgpt-china-ai-agent-mcp-workflow-2027",
+      "slug": "fastgpt-china-ai-agent-mcp-workflow-2027",
+      "title": "FastGPT (AI Agent โอเพนซอร์สจากจีน) ปี 2027: ลากวาง Flow + ฐานความรู้ RAG + เปิดเป็น MCP Server ให้ Claude/Cursor เรียกใช้",
+      "subtitle": "สรุปสั้นๆ: FastGPT เป็นแพลตฟอร์มสร้าง AI Agent และฐานความรู้ (RAG) โอเพนซอร์สชื่อดังจากจีน ที่ลากวาง Workflow ได้ง่าย รันบน Docker เองได้ และจุดเด่นเด็ดคือ 'กดเปิด Flow เป็น MCP Server' ให้ Claude หรือ Cursor เรียกใช้เป็นเครื่องมือได้ทันที",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-22",
+      "day": 10,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "FastGPT",
+        "China AI",
+        "AI Agent",
+        "RAG",
+        "MCP Server",
+        "Docker",
+        "Workflow",
+        "2027"
+      ],
+      "file": "data/lessons/147-fastgpt-china-ai-agent-mcp-workflow-2027.json"
+    },
+    {
+      "id": "148-accesstrade-thailand-cpa-cps-affiliate-2027",
+      "slug": "accesstrade-thailand-cpa-cps-affiliate-2027",
+      "title": "ACCESSTRADE ไทย ปี 2027 (CPA & CPS Affiliate): แพลตฟอร์มสายการเงิน อีคอมเมิร์ซ ท่องเที่ยว ที่โต 145% ในปี 2026",
+      "subtitle": "สรุปสั้นๆ: ถ้าทำ Affiliate แค่ Shopee/TikTok ค่าคอมต่อชิ้นอาจน้อย ลองขยายมา ACCESSTRADE Thailand ที่รวมกว่า 200 แคมเปญแบรนด์ดังทั้งสายการเงิน ประกัน ท่องเที่ยว อีคอมเมิร์ซ จ่ายทั้งแบบ CPS (ยอดขาย) และ CPA (สมัคร/กรอกฟอร์ม) โตถึง 145% ในปี 2026",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-22",
+      "day": 10,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "ACCESSTRADE",
+        "Affiliate Marketing",
+        "CPA",
+        "CPS",
+        "Thailand",
+        "Online Income",
+        "2027"
+      ],
+      "file": "data/lessons/148-accesstrade-thailand-cpa-cps-affiliate-2027.json"
+    },
+    {
+      "id": "149-resend-email-broadcasts-api-2027",
+      "slug": "resend-email-broadcasts-api-2027",
+      "title": "Resend API & Broadcasts ปี 2027: ส่งอีเมลแจ้งเตือนออเดอร์ + ยิงแคมเปญโปรโมชันผ่าน API สำหรับสาย Dev และเจ้าของเว็บ",
+      "subtitle": "สรุปสั้นๆ: Resend คือ Email API ยุคใหม่ที่สาย Next.js/Full-stack นิยมมากที่สุด รวมทั้ง Transactional Email (ใบเสร็จ/ยืนยันออเดอร์) และ Broadcasts API (ยิงอีเมลการตลาด/ตั้งเวลาส่ง) ในที่เดียว มีแผนฟรี 3,000 อีเมล/เดือน เริ่มใช้ทำระบบแจ้งเตือนและดึงลูกค้าซื้อซ้ำได้เลย",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-22",
+      "day": 10,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "Resend",
+        "Email API",
+        "Broadcasts API",
+        "Transactional Email",
+        "Next.js",
+        "SaaS",
+        "2027"
+      ],
+      "file": "data/lessons/149-resend-email-broadcasts-api-2027.json"
     }
   ],
   "updatedAt": "2026-12-19T10:55:00+07:00"
