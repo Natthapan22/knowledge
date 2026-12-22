@@ -1,0 +1,230 @@
+{
+  "id": "151-firecrawl-api-mcp-server-agents-2027",
+  "slug": "firecrawl-api-mcp-server-agents-2027",
+  "title": "Firecrawl API & MCP Server ปี 2027: แปลงหน้าเว็บเป็น Markdown/JSON สะอาดให้ AI Agent ค้นหาและดึงข้อมูลอัตโนมัติ",
+  "subtitle": "สรุปสั้นๆ: Firecrawl คือโครงสร้างพื้นฐานเชื่อม AI Agent เข้ากับข้อมูลเว็บ (Search, Scrape, Parse) แปลงหน้าเว็บรกๆ เป็น Markdown/JSON สะอาดพร้อมให้ LLM อ่านทันที มี Remote MCP Server แบบ Keyless ให้ลองใช้ได้เลย และแผนฟรี 1,000 เครดิต/เดือน",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-22",
+  "day": 10,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Firecrawl",
+    "MCP Server",
+    "AI Agent",
+    "Web Data API",
+    "Markdown",
+    "Automation",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "สรุปสั้นๆ: Firecrawl คืออะไร และทำไม AI Agent ปี 2027 ขาดไม่ได้",
+      "summary": "ตัวช่วยอ่านเว็บและค้นหาข้อมูลที่แปลงหน้าเว็บ HTML รกๆ ให้เป็น Markdown/JSON สะอาด ช่วยประหยัด Token และให้ AI ทำงานแม่นขึ้น",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "เวลาเราสั่ง AI Agent ไปอ่านหน้าเว็บหรือเช็กข้อมูลคู่แข่ง ถ้าส่ง HTML ดิบทั้งหน้าเข้าไป AI จะเจอโค้ดเมนู โฆษณา และสคริปต์รกๆ ทำให้เปลือง Token มหาศาลแถมตอบมั่วได้ง่าย",
+            "Firecrawl แก้ปัญหานี้ด้วยการเป็นชั้นกลางเชื่อม AI Agent เข้ากับเว็บ (Search, Scrape, Parse) และ Firecrawl Alexandria (คลังข้อมูลเสริมอย่างเอกสารบริษัทและงานวิจัย) โดยแปลงเนื้อหาหน้าเว็บให้เป็น Markdown หรือ JSON ที่สะอาดพร้อมใช้ทันที ผ่านบัญชีเดียวและคีย์เดียวทั้ง MCP Server, CLI, SDK และ API (ดูเอกสารทางการที่ https://docs.firecrawl.dev/introduction )",
+            "จุดที่สะดวกมากในปี 2026–2027 คือ Firecrawl มี Remote MCP Server ที่ `https://mcp.firecrawl.dev/v2/mcp` รองรับโหมด Keyless ให้ลองต่อกับ Claude Code, Codex หรือ Cursor ได้ทันทีโดยยังไม่ต้องสมัครคีย์ (ภายในโควต้ารายวัน) แล้วค่อยใส่ API Key ทีหลังเพื่อปลดล็อกโควต้าเต็ม ( https://docs.firecrawl.dev/mcp-server/keyless )"
+          ]
+        },
+        {
+          "type": "analogy",
+          "text": "เปรียบเทียบง่ายๆ: การให้ AI อ่าน HTML ดิบเหมือน 'โยนหนังสือพิมพ์ทั้งฉบับรวมโฆษณาให้พนักงานอ่าน' แต่ใช้ Firecrawl เหมือน 'มีเลขาตัดเอาเฉพาะข่าวที่ต้องการ พิมพ์สรุปเป็นใบงานสะอาดๆ' ให้ AI เอาไปใช้งานต่อได้ทันที"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "heading": "แผนราคาและโควต้าทางการของ Firecrawl (เช็กจริงเพื่อวางแผนปี 2027)",
+      "summary": "เริ่มลองฟรีได้ 1,000 เครดิต/เดือน ไม่ต้องผูกบัตรเครดิต",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "แผน (คิดราคารายปี)",
+            "ราคา/เดือน",
+            "เครดิต/เดือน",
+            "ปริมาณงานโดยประมาณ / Concurrent"
+          ],
+          "rows": [
+            [
+              "Free Plan",
+              "$0 / เดือน",
+              "1,000 credits",
+              "500 searches หรือ 1,000 หน้า / 2 concurrent requests"
+            ],
+            [
+              "Hobby",
+              "$16 / เดือน",
+              "15,000 credits",
+              "7,500 searches หรือ 15,000 หน้า / 5 concurrent requests"
+            ],
+            [
+              "Standard",
+              "$83 / เดือน",
+              "100,000 credits",
+              "50,000 searches หรือ 100,000 หน้า / 25 concurrent requests"
+            ],
+            [
+              "Growth",
+              "$333 / เดือน",
+              "500,000 credits",
+              "250,000 searches หรือ 500,000 หน้า / 50 concurrent requests"
+            ]
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "หมายเหตุ: ราคาในตารางอ้างอิงจากหน้า Pricing ทางการของ Firecrawl แบบ Billed yearly ( https://www.firecrawl.dev/pricing ) และแผนเสียเงินสามารถซื้อเครดิตเพิ่มได้ (เช่น Hobby 3,000 extra credits ต่อ $5)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "วิธีเชื่อมต่อ Firecrawl MCP Server กับ AI Coding Agent ใน 3 ขั้น",
+      "summary": "ต่อใช้งานผ่าน Remote MCP endpoint เดียว ไม่ต้องลงเซิร์ฟเวอร์เอง",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. เลือกวิธีเชื่อมต่อ (Keyless / Sign in / API Key)",
+              "text": "ถ้าแค่อยากลองใช้งาน Search, Scrape, Parse เบื้องต้น สามารถเริ่มแบบ Keyless ได้ทันที หรือสมัครบัญชีฟรีที่ Firecrawl เพื่อรับ API Key (1,000 credits/เดือน)"
+            },
+            {
+              "title": "2. เพิ่ม MCP Config ใน Cursor / Claude Code / Codex",
+              "text": "ชี้ endpoint ไปที่ https://mcp.firecrawl.dev/v2/mcp (type: http) และใส่ Header Authorization: Bearer <FIRECRAWL_API_KEY> เมื่อต้องการใช้โควต้าบัญชีเต็มรูปแบบ (ดูคู่มือที่ https://docs.firecrawl.dev/mcp-server )"
+            },
+            {
+              "title": "3. สั่ง AI Agent ทำงานจริงจากข้อมูลหน้าเว็บสาธารณะ",
+              "text": "เช่น สั่งให้ AI อ่านหน้าเอกสาร API ล่าสุดของแพลตฟอร์ม, สรุปโครงสร้างหน้า Landing Page ของสินค้าในตลาด, หรือดึงรายการหัวข้อบทความมาทำ Content Calendar"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "text": "ใช้ Firecrawl กับหน้าเว็บสาธารณะที่อนุญาตให้เข้าถึงและเคารพเงื่อนไขการใช้งาน (Terms of Service) ของแต่ละเว็บไซต์เท่านั้น ห้ามนำไปใช้ดูดข้อมูลส่วนตัว ข้อมูลหลังล็อกอินของผู้อื่น หรือละเมิดกฎแพลตฟอร์ม"
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027 (สาย Dev + การตลาดออนไลน์ + รับงาน Automation)",
+      "summary": "เปลี่ยน AI Agent ที่เคยตาบอดเว็บ ให้กลายเป็นผู้ช่วยวิจัยตลาดและอ่าน Docs ล่าสุดได้เอง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "1. ให้ AI อ่าน Official Docs ล่าสุดก่อนเขียนโค้ด",
+              "text": "API ปี 2026–2027 เปลี่ยนไวมาก แทนที่จะปล่อยให้ AI เดาโค้ดจากความรู้เก่า ให้ต่อ Firecrawl MCP เพื่อให้ AI ไปอ่านหน้า Docs ทางการล่าสุดแล้วเขียนโค้ดตรงเวอร์ชันตั้งแต่ครั้งแรก"
+            },
+            {
+              "title": "2. วิเคราะห์หน้า Landing Page และโปรโมชันสาธารณะในตลาด",
+              "text": "สั่ง AI อ่านหน้าโปรโมชันสาธารณะของร้านค้าหรือสินค้าในกลุ่มธุรกิจ เพื่อสรุปจุดขาย โครงสร้างหน้าเว็บ และคำถามที่พบบ่อย (FAQ) เอามาปรับปรุงหน้าเว็บและคอนเทนต์ของเราให้ดีกว่าเดิม"
+            },
+            {
+              "title": "3. รับทำระบบ AI Research / Content Pipeline ขายลูกค้า",
+              "text": "เชื่อม Firecrawl API เข้ากับ n8n หรือสคริปต์ TypeScript เพื่อดึงข่าวสารอุตสาหกรรมรายวันมาสรุปเป็นโพสต์หรือสคริปต์วิดีโอสั้นให้ลูกค้าองค์กร/เพจข่าว"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "เริ่มได้วันนี้ 1: อ่านคู่มือต่อ Firecrawl MCP แบบ Keyless ที่ https://docs.firecrawl.dev/mcp-server/keyless",
+            "เริ่มได้วันนี้ 2: สมัคร Free Plan ที่ https://www.firecrawl.dev/pricing (ฟรี 1,000 credits/เดือน ไม่ต้องใส่บัตร)",
+            "เริ่มได้วันนี้ 3: ลองสั่ง AI Agent ผ่าน Firecrawl MCP อ่านหน้าเอกสาร API ที่คุณกำลังใช้อยู่แล้วสรุปเป็นตัวอย่างโค้ด TypeScript"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่พบบ่อยเกี่ยวกับ Firecrawl API และ MCP Server",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Firecrawl แผนฟรีให้กี่เครดิตต่อเดือน? — 1,000 credits/เดือนครับ (เท่ากับประมาณ 500 searches หรือ 1,000 หน้า) โดยไม่ต้องผูกบัตรเครดิต",
+            "โหมด Keyless MCP คืออะไร? — คือโหมดที่ให้ AI Agent ลองเรียก Search, Scrape และ Parse ผ่าน MCP ได้เลยโดยไม่ต้องตั้ง API Key ก่อน (แต่จำกัดโควต้ารายวัน)",
+            "Endpoint ของ Firecrawl Remote MCP Server คืออะไร? — https://mcp.firecrawl.dev/v2/mcp ครับ",
+            "Firecrawl Alexandria คืออะไร? — คือคลังข้อมูลเสริมของ Firecrawl ที่ให้ AI Agent เรียกผู้ให้บริการข้อมูลเฉพาะทาง เช่น เอกสารบริษัท บันทึกศาล และงานวิจัยได้จากแหล่งต้นทางโดยตรง",
+            "ใช้ Firecrawl แทนการเขียนโค้ดดึง HTML เองดียังไง? — ได้ Markdown/JSON สะอาดพร้อมส่งเข้า LLM เลย ไม่ต้องมานั่งเขียน Parser ลบแท็ก HTML เอง และประหยัด Token กว่ามาก"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Firecrawl คืออะไร?",
+      "simpleThai": "บริการ API และ MCP Server ที่แปลงหน้าเว็บให้เป็น Markdown/JSON สะอาดเพื่อให้ AI Agent อ่านและนำไปใช้งานต่อได้ง่าย",
+      "example": "ให้ AI อ่านหน้าเอกสาร API เวอร์ชันใหม่ผ่าน Firecrawl แล้วเขียนโค้ดเชื่อมต่อให้ทันที"
+    },
+    {
+      "term": "Keyless MCP คืออะไร?",
+      "simpleThai": "การเชื่อมต่อ Firecrawl MCP Server เพื่อทดลองใช้งาน Search, Scrape และ Parse ได้ทันทีโดยไม่ต้องสมัคร API Key (ภายใต้โควต้ารายวัน)",
+      "example": "เพิ่ม URL https://mcp.firecrawl.dev/v2/mcp เข้า Cursor เพื่อลองใช้งานก่อนสมัครแพ็กเกจ"
+    },
+    {
+      "term": "Concurrent Requests คืออะไร?",
+      "simpleThai": "จำนวนคำขอดึงข้อมูลที่ส่งพร้อมกันได้ในเวลาเดียวกัน (แผน Free ได้ 2 concurrent, Hobby ได้ 5)",
+      "example": "ถ้าต้องดึงข้อมูล 10 หน้าพร้อมกัน แผนที่มี concurrent สูงกว่าจะทำงานเสร็จเร็วกว่า"
+    },
+    {
+      "term": "Firecrawl Alexandria คืออะไร?",
+      "simpleThai": "คลังแหล่งข้อมูลเฉพาะทางของ Firecrawl ที่ให้ AI Agent ค้นหาและเรียกข้อมูลจากผู้ให้บริการ เช่น เอกสารบริษัทและงานวิจัยได้ด้วยบัญชีเดียว",
+      "example": "ใช้ในงานวิจัยธุรกิจที่ต้องการข้อมูลจากเอกสารต้นทางไม่ใช่แค่หน้าเว็บทั่วไป"
+    },
+    {
+      "term": "LLM-ready Markdown คืออะไร?",
+      "simpleThai": "ข้อความเนื้อหาหน้าเว็บที่ตัดเมนู โฆษณา และโค้ด HTML รกๆ ออก เหลือแต่หัวข้อ ย่อหน้า และตารางในรูปแบบ Markdown",
+      "example": "ลดขนาดข้อมูลจากหน้า HTML 100 KB เหลือ Markdown แค่ 5 KB ทำให้ประหยัด Token AI มหาศาล"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "แผน Free ของ Firecrawl ให้เครดิตใช้งานกี่เครดิตต่อเดือน?",
+      "choices": [
+        "100 credits / เดือน",
+        "1,000 credits / เดือน (500 searches หรือ 1,000 หน้า)",
+        "15,000 credits / เดือน",
+        "ไม่มีแผนฟรี ต้องสมัคร Hobby $16/เดือน"
+      ],
+      "answer": 1,
+      "explain": "หน้า Pricing ทางการของ Firecrawl ระบุว่า Free Plan ($0/เดือน) ให้ 1,000 credits/เดือน (500 searches หรือ 1,000 หน้า) และไม่ต้องผูกบัตรเครดิต"
+    },
+    {
+      "q": "ข้อดีหลักของการใช้ Firecrawl แทนการส่งโค้ด HTML ดิบเข้า AI Agent คืออะไร?",
+      "choices": [
+        "ช่วยแปลงหน้าเว็บเป็น Markdown/JSON ที่สะอาด ลดขยะ HTML ทำให้ประหยัด Token และ AI อ่านแม่นขึ้น",
+        "ทำให้เข้าถึงข้อมูลหลังรหัสผ่านของคนอื่นได้",
+        "ช่วยสร้างวิดีโอ MP4 จากหน้าเว็บอัตโนมัติ",
+        "ใช้แทนฐานข้อมูล SQL ของร้านค้าได้"
+      ],
+      "answer": 0,
+      "explain": "Firecrawl ตัดส่วนรกของ HTML ออกและคืนค่าเป็นข้อมูลสะอาดที่พร้อมให้ LLM ประมวลผล ช่วยประหยัด Token และลดความผิดพลาดของคำตอบ"
+    },
+    {
+      "q": "Remote MCP Server URL ทางการของ Firecrawl คือข้อใด?",
+      "choices": [
+        "https://mcp.firecrawl.dev/v2/mcp",
+        "https://api.firecrawl.com/free-html",
+        "http://localhost:3000/firecrawl",
+        "https://mcp.github.com/firecrawl"
+      ],
+      "answer": 0,
+      "explain": "เอกสาร Firecrawl MCP ระบุชัดเจนว่า Remote MCP endpoint คือ https://mcp.firecrawl.dev/v2/mcp โดยรองรับทั้งโหมด Keyless และ Bearer API Key"
+    }
+  ]
+}
