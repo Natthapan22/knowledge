@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -3266,7 +3266,76 @@
         "2027"
       ],
       "file": "data/lessons/149-resend-email-broadcasts-api-2027.json"
+    },
+    {
+      "id": "150-remotion-programmatic-video-agent-skills-2027",
+      "slug": "remotion-programmatic-video-agent-skills-2027",
+      "title": "Remotion + Agent Skills ปี 2027: สร้างคลิปโฆษณาและคลิปโปรโมชันอัตโนมัติด้วยโค้ด React/TypeScript (ฟรีสำหรับทีมไม่เกิน 3 คน)",
+      "subtitle": "สรุปสั้นๆ: Remotion คือเครื่องมือสร้างวิดีโอด้วยโค้ด React/TypeScript ที่สั่งเรนเดอร์คลิปโปรโมชัน ตารางราคา หรือ Reels/TikTok ทีละหลายสิบคลิปอัตโนมัติจากข้อมูล JSON ได้เลย แถมมี Agent Skills ให้ Claude Code/Codex/Cursor ช่วยเขียนคลิปให้ ฟรี 100% สำหรับบุคคลและทีมไม่เกิน 3 คน",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-22",
+      "day": 10,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Remotion",
+        "React",
+        "TypeScript",
+        "Programmatic Video",
+        "Agent Skills",
+        "Video Ads",
+        "2027"
+      ],
+      "file": "data/lessons/150-remotion-programmatic-video-agent-skills-2027.json"
+    },
+    {
+      "id": "151-firecrawl-api-mcp-server-agents-2027",
+      "slug": "firecrawl-api-mcp-server-agents-2027",
+      "title": "Firecrawl API & MCP Server ปี 2027: แปลงหน้าเว็บเป็น Markdown/JSON สะอาดให้ AI Agent ค้นหาและดึงข้อมูลอัตโนมัติ",
+      "subtitle": "สรุปสั้นๆ: Firecrawl คือโครงสร้างพื้นฐานเชื่อม AI Agent เข้ากับข้อมูลเว็บ (Search, Scrape, Parse) แปลงหน้าเว็บรกๆ เป็น Markdown/JSON สะอาดพร้อมให้ LLM อ่านทันที มี Remote MCP Server แบบ Keyless ให้ลองใช้ได้เลย และแผนฟรี 1,000 เครดิต/เดือน",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-22",
+      "day": 10,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "Firecrawl",
+        "MCP Server",
+        "AI Agent",
+        "Web Data API",
+        "Markdown",
+        "Automation",
+        "2027"
+      ],
+      "file": "data/lessons/151-firecrawl-api-mcp-server-agents-2027.json"
+    },
+    {
+      "id": "152-line-oa-broadcast-crm-marketing-thailand-2027",
+      "slug": "line-oa-broadcast-crm-marketing-thailand-2027",
+      "title": "LINE Official Account (LINE OA) Broadcast & CRM ไทย ปี 2027: เปลี่ยนเพื่อนในแชตให้กลับมาซื้อซ้ำด้วยแพ็กเกจและฟีเจอร์ล่าสุด",
+      "subtitle": "สรุปสั้นๆ: ในไทย LINE OA เข้าถึงผู้ใช้ถึง 56 ล้านบัญชี และเป็นช่องทาง 'ปิดการขายซ้ำ' ที่คุ้มที่สุดในปี 2027 เพราะไม่ต้องจ่ายค่ายิงแอดซ้ำทุกรอบ บทนี้สรุปแพ็กเกจราคาไทยล่าสุด (ฟรี 300 ข้อความ, เบสิก 1,280 บาท, โปร 1,780 บาท) และวิธีใช้ Broadcast + Card-based Message ให้ได้ยอดขายจริง",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-22",
+      "day": 10,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "LINE OA",
+        "Broadcast",
+        "CRM",
+        "Thailand Marketing",
+        "Retention",
+        "MyCustomer",
+        "2027"
+      ],
+      "file": "data/lessons/152-line-oa-broadcast-crm-marketing-thailand-2027.json"
     }
   ],
-  "updatedAt": "2026-12-19T10:55:00+07:00"
+  "updatedAt": "2026-12-22T18:00:00+07:00"
 }
