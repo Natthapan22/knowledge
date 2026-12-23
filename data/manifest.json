@@ -3404,6 +3404,77 @@
         "2027"
       ],
       "file": "data/lessons/155-manychat-comment-to-dm-automation-2027.json"
+    },
+    {
+      "id": "156-opusclip-ai-short-video-clipping-mcp-2027",
+      "slug": "opusclip-ai-short-video-clipping-mcp-2027",
+      "title": "OpusClip ปี 2027 มือใหม่: ตัดคลิปยาวเป็น 10 คลิปสั้น Reels/TikTok/Shorts อัตโนมัติ พร้อม MCP Server และส่งต่อ Premiere/DaVinci",
+      "subtitle": "สรุปสั้นๆ: ถ้ามีคลิปยาวจากไลฟ์เกม รีวิว หรือพอดแคสต์ แล้วไม่มีเวลานั่งตัดเอง OpusClip ช่วยหั่นเป็นคลิปสั้นแนวตั้ง 9:16 พร้อมซับไตเติลแอนิเมชัน คะแนนไวรัล (Virality Score) และ AI B-Roll ในไม่กี่นาที แถมแผน Pro รองรับ MCP Server และ Export ไปแต่งต่อใน Premiere Pro / DaVinci Resolve ได้",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-23",
+      "day": 11,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "OpusClip",
+        "Short-Form Video",
+        "AI Video Editing",
+        "TikTok",
+        "Reels",
+        "YouTube Shorts",
+        "MCP",
+        "2027"
+      ],
+      "file": "data/lessons/156-opusclip-ai-short-video-clipping-mcp-2027.json"
+    },
+    {
+      "id": "157-bytedance-agent-tars-ui-tars-desktop-2027",
+      "slug": "bytedance-agent-tars-ui-tars-desktop-2027",
+      "title": "ByteDance Agent TARS & UI-TARS Desktop ปี 2027: โอเพนซอร์ส GUI Agent จากจีนที่มองหน้าจอ กดคอม และเชื่อม MCP ทำงานแทนคนได้",
+      "subtitle": "สรุปสั้นๆ: ทีม ByteDance จากจีนปล่อยสแตกโอเพนซอร์ส TARS ที่รวม Agent TARS (CLI + Web UI + MCP) และ UI-TARS Desktop (แอปเดสก์ท็อปที่ใช้โมเดล Vision มองหน้าจอแล้วคลิก/พิมพ์บนคอมแทนคน) เหมาะมากกับงานที่เว็บหรือโปรแกรมไม่มี API ให้ต่อ",
+      "category": "AI & Automation",
+      "level": "กลาง",
+      "readTime": 4,
+      "date": "2026-12-23",
+      "day": 11,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "ByteDance",
+        "UI-TARS",
+        "Agent TARS",
+        "GUI Agent",
+        "China AI",
+        "Open Source",
+        "MCP",
+        "2027"
+      ],
+      "file": "data/lessons/157-bytedance-agent-tars-ui-tars-desktop-2027.json"
+    },
+    {
+      "id": "158-posthog-analytics-session-replay-mcp-2027",
+      "slug": "posthog-analytics-session-replay-mcp-2027",
+      "title": "PostHog Analytics + Session Replay + MCP Server ปี 2027: ดูคลิปลูกค้ากดเว็บจริง และให้ AI Agent วิเคราะห์จุดหลุดยอดขายจาก Editor",
+      "subtitle": "สรุปสั้นๆ: PostHog คือชุดเครื่องมือวัดผลเว็บแบบครบวงจรที่มีแผนฟรีรายเดือนใหญ่มาก (ฟรี 1M events + 5,000 คลิป Session Replay + 1M Feature Flags ทุกเดือนไม่ต้องผูกบัตร) แถมปี 2026–2027 มี PostHog MCP Server ให้ Cursor/Claude Code/Codex ถามข้อมูลยอดขายและไล่แก้บั๊กจากใน Editor ได้เลย",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-23",
+      "day": 11,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "PostHog",
+        "Product Analytics",
+        "Session Replay",
+        "MCP Server",
+        "Conversion",
+        "SaaS",
+        "2027"
+      ],
+      "file": "data/lessons/158-posthog-analytics-session-replay-mcp-2027.json"
     }
   ],
   "updatedAt": "2026-12-22T18:00:00+07:00"
