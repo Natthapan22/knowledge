@@ -1,0 +1,241 @@
+{
+  "id": "158-posthog-analytics-session-replay-mcp-2027",
+  "slug": "posthog-analytics-session-replay-mcp-2027",
+  "title": "PostHog Analytics + Session Replay + MCP Server ปี 2027: ดูคลิปลูกค้ากดเว็บจริง และให้ AI Agent วิเคราะห์จุดหลุดยอดขายจาก Editor",
+  "subtitle": "สรุปสั้นๆ: PostHog คือชุดเครื่องมือวัดผลเว็บแบบครบวงจรที่มีแผนฟรีรายเดือนใหญ่มาก (ฟรี 1M events + 5,000 คลิป Session Replay + 1M Feature Flags ทุกเดือนไม่ต้องผูกบัตร) แถมปี 2026–2027 มี PostHog MCP Server ให้ Cursor/Claude Code/Codex ถามข้อมูลยอดขายและไล่แก้บั๊กจากใน Editor ได้เลย",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-23",
+  "day": 11,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "PostHog",
+    "Product Analytics",
+    "Session Replay",
+    "MCP Server",
+    "Conversion",
+    "SaaS",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "สรุปสั้นๆ: ทำไมสาย Dev และเจ้าของเว็บปี 2027 ถึงติด PostHog คู่กับ GA4",
+      "summary": "เห็นไม่ใช่แค่ตัวเลขคนเข้าเว็บ แต่เห็น 'คลิปวิดีโอตอนลูกค้ากดติดบั๊ก' และถาม AI Agent ได้ตรงๆ ผ่าน MCP",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "เวลาทำเว็บขายของ เว็บร้านเติมเกม หรือเว็บ SaaS ปัญหาคลาสสิกคือ GA4 บอกเราได้ว่า 'คนเข้าหน้าจ่ายเงิน 100 คน แต่ซื้อแค่ 10 คน' แต่ไม่บอกว่าอีก 90 คนกดติดตรงไหน ทำไมถึงปิดเว็บหนี",
+            "PostHog (https://posthog.com/) แก้จุดนี้ด้วยการรวม Product Analytics, Session Replay (บันทึกวิดีโอการกดหน้าจอของลูกค้า), Feature Flags, A/B Experiments, Error Tracking และ Surveys ไว้ในที่เดียว แถมมี PostHog MCP Server (https://posthog.com/mcp) ให้เราถาม AI ใน Cursor, Claude Code หรือ Codex ได้เลยว่า 'เมื่อวานยอดสมัครตกเพราะอะไร' หรือ 'เปิด Feature Flag ทดสอบหน้าใหม่ให้หน่อย'"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบให้เห็นภาพ",
+          "text": "GA4 เหมือนเครื่องนับคนเดินเข้า-ออกหน้าร้าน ส่วน PostHog Session Replay เหมือนกล้องวงจรปิดในร้านที่ทำให้เห็นเลยว่าลูกค้าเดินมาหยิบของแล้ววางกลับเพราะป้ายราคาไม่ชัดหรือปุ่มจ่ายเงินกดไม่ติด แถมมี MCP เป็นผู้ช่วยคอยสรุปกล้องให้เราฟังในโปรแกรมเขียนโค้ด"
+        }
+      ]
+    },
+    {
+      "id": "free-tier",
+      "heading": "แผนฟรี PostHog ที่รีเซ็ตให้ทุกเดือน (เช็กจากหน้า Pricing ทางการ)",
+      "summary": "PostHog ระบุว่า 97% ของบริษัทใช้แผนฟรีได้โดยไม่ต้องผูกบัตรเครดิต เหมาะมากกับโปรเจกต์เริ่มต้นและเว็บ SME",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ฟีเจอร์ใน PostHog",
+            "โควตาฟรีทุกเดือน (ไม่ต้องผูกบัตร)",
+            "เอาไว้ใช้ทำอะไร"
+          ],
+          "rows": [
+            [
+              "Product Analytics",
+              "1,000,000 events / เดือน",
+              "นับการคลิก ดู Funnel ตั้งแต่เข้าเว็บ → เลือกแพ็ก → ชำระเงิน"
+            ],
+            [
+              "Session Replay",
+              "5,000 recordings / เดือน",
+              "ดูคลิปย้อนหลังว่าลูกค้าเลื่อน กด หรือติดขัดตรงไหนบนมือถือ/คอม"
+            ],
+            [
+              "Feature Flags & Experiments",
+              "1,000,000 requests / เดือน",
+              "ทำ A/B Test ปุ่มซื้อ หรือเปิดฟีเจอร์ใหม่ให้คนบางกลุ่มก่อน"
+            ],
+            [
+              "Error Tracking",
+              "100,000 exceptions / เดือน",
+              "จับ JS/API Error ที่เกิดจริงบนเครื่องลูกค้าพร้อม Stack Trace"
+            ],
+            [
+              "Surveys",
+              "1,500 responses / เดือน",
+              "เด้งแบบสอบถามสั้นๆ ถามลูกค้าว่าทำไมยังไม่ซื้อ หรืออยากได้เกมไหนเพิ่ม"
+            ],
+            [
+              "AI Observability & PostHog AI",
+              "100,000 AI events + 500 credits ($5)",
+              "วัดต้นทุน/ผลลัพธ์ของฟีเจอร์ AI ในเว็บ และใช้คำสั่ง AI วิเคราะห์ข้อมูล"
+            ]
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "แหล่งอ้างอิงโควตาฟรีและราคาทางการ: https://posthog.com/pricing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "วิธีติดตั้ง PostHog + MCP Server ใน 4 ขั้น (สาย Next.js/React ทำเสร็จในไม่กี่นาที)",
+      "summary": "ไม่ต้องมานั่งเปิดแดชบอร์ดคลิกกราฟเองทุกวัน ให้ AI Agent ใน Editor ช่วยคิวรีและไล่บั๊กแทน",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. สมัครและติด SDK ในเว็บ",
+              "detail": "สร้างโปรเจกต์ฟรีที่ https://posthog.com/ แล้วติด PostHog SDK (รองรับ Next.js, React, Python และอีกกว่า 24 แพลตฟอร์ม) เพื่อเริ่มเก็บ Events และ Session Replay"
+            },
+            {
+              "title": "2. วาง Event สำคัญใน Funnel ยอดขาย",
+              "detail": "กำหนดชื่อ Event หลักๆ เช่น view_pack, click_topup, checkout_started, order_completed เพื่อดูอัตราหลุดในแต่ละขั้น"
+            },
+            {
+              "title": "3. ติดตั้ง PostHog MCP Server ใน 30 วินาที",
+              "detail": "รันคำสั่ง npx hog mcp add (ตามคู่มือ https://posthog.com/docs/model-context-protocol) เพื่อเชื่อมเข้ากับ Cursor, Claude Code, Codex, VS Code หรือ Windsurf"
+            },
+            {
+              "title": "4. ถามข้อมูลและไล่แก้บั๊กจากใน Editor",
+              "detail": "PostHog MCP มีเครื่องมือกว่า 1,400+ tools ใน 81 หมวดหมู่ สามารถสั่งให้ AI รันคำสั่ง HogQL เช็กยอดตก ดู Stack Trace ของ Error และเปิด-ปิด Feature Flag ได้ทันที"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "เรื่องความเป็นส่วนตัวและค่าใช้จ่าย MCP",
+          "text": "เวลาเปิด Session Replay ต้องตั้งค่า Mask ช่องกรอกรหัสผ่าน เบอร์โทร หรือข้อมูลส่วนตัวลูกค้าเสมอ และจำไว้ว่าตัว PostHog MCP เชื่อมฟรี แต่บางเครื่องมือที่ใช้ LLM ภายในจะหักจากเครดิต PostHog AI (ฟรี 500 credits/เดือน)"
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027 (เพิ่ม Conversion เว็บร้านเติมเกม + รับวางระบบให้ลูกค้า)",
+      "summary": "เปลี่ยนจาก 'เดาว่าลูกค้าไม่ซื้อเพราะอะไร' เป็น 'เห็นหลักฐานจริงแล้วแก้ตรงจุด'",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "1. อุดรูรั่ว Conversion เว็บร้านเติมเกม/ร้านค้า",
+              "text": "เปิดดู Session Replay เฉพาะคนที่กดถึงหน้าจ่ายเงินแล้วออก (Drop-off) จะเห็นทันทีว่าปุ่มล้นจอมือถือ โหลดช้า หรือขั้นตอนกรอก UID งงตรงไหน แก้ทีเดียวเห็นยอดขายเพิ่มชัดเจน"
+            },
+            {
+              "title": "2. ทำ A/B Test โปรโมชันด้วย Feature Flags",
+              "text": "แบ่งลูกค้า 50/50 เพื่อทดสอบพาดหัวหน้าเว็บหรือตำแหน่งปุ่มซื้อ โดยใช้โควตาฟรี 1M requests/เดือน วัดผลจริงว่าแบบไหนปิดการขายดีกว่า"
+            },
+            {
+              "title": "3. รับจ้างติด Analytics + Conversion Audit ให้ธุรกิจออนไลน์",
+              "text": "รับงานฟรีแลนซ์ติด PostHog + ตั้ง Funnel + สรุปรายงานจุดหลุดยอดขายจาก Session Replay ให้เจ้าของเว็บ SME หรือร้านค้าออนไลน์ เป็นบริการที่ลูกค้าเห็นคุณค่าเป็นตัวเงินได้ง่ายในปี 2027"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้น)",
+          "items": [
+            "สมัครบัญชีฟรีที่ https://posthog.com/pricing (ไม่ต้องผูกบัตร) และเปิดโปรเจกต์ทดสอบ 1 ตัว",
+            "ติด PostHog SDK บนเว็บโปรเจกต์ส่วนตัวหรือเว็บ Staging แล้วลองดูคลิป Session Replay ของตัวเองบนจอมือถือ",
+            "ลองรัน npx hog mcp add ใน Cursor หรือ Codex แล้วทดสอบถามว่า 'ช่วยสรุป Event ที่เกิดขึ้นมากที่สุดใน 7 วันล่าสุด'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่มือใหม่ถามบ่อยเรื่อง PostHog และ PostHog MCP",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "แผนฟรีของ PostHog หมดอายุไหม ต้องผูกบัตรไหม? — แผนฟรีรีเซ็ตโควตาให้ใหม่ทุกเดือนโดยไม่ต้องผูกบัตรเครดิต เช่น 1M events และ 5,000 Session Replays ต่อเดือน",
+            "ติด PostHog แล้วต้องลบ GA4 ไหม? — ไม่จำเป็นครับ หลายเว็บใช้ GA4 คู่กับ Google Ads เพื่อวัดโฆษณา และใช้ PostHog เพื่อดู Session Replay, Funnel เชิงลึก, Error Tracking และ A/B Testing",
+            "PostHog MCP Server เสียเงินเพิ่มไหม? — การเชื่อมต่อ MCP และเรียกเครื่องมือทั่วไปฟรีครับ แต่บางเครื่องมือที่ใช้ LLM ภายในจะคิดเป็น PostHog AI spend (ซึ่งแผนฟรีมีให้ 500 credits/เดือน)",
+            "ใช้ PostHog MCP กับโปรแกรมเขียนโค้ดไหนได้บ้าง? — ใช้ได้กับ MCP client ทั่วไป เช่น Cursor, Claude Code, Codex, Claude Desktop, VS Code, Windsurf และ Zed",
+            "Session Replay จะแอบอัดรหัสผ่านลูกค้าไหม? — PostHog มีระบบ Mask input อัตโนมัติสำหรับช่องรหัสผ่านและตั้งค่าซ่อนข้อมูลอ่อนไหว (PII) เพิ่มเติมได้ก่อนบันทึก"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Session Replay คืออะไร?",
+      "simpleThai": "การบันทึกการเลื่อนหน้าจอ การคลิก และการเปลี่ยนหน้าของผู้ใช้งานบนเว็บเป็นคลิปย้อนหลัง เพื่อให้เห็นปัญหาการใช้งานจริง",
+      "example": "ตัวอย่าง: เห็นลูกค้ากดปุ่ม 'ยืนยัน' รัวๆ 5 ครั้งแต่ไม่มีอะไรขึ้น เพราะปุ่มติดบั๊กบนจอมือถือ"
+    },
+    {
+      "term": "Funnel (กรวยยอดขาย) คืออะไร?",
+      "simpleThai": "กราฟแสดงลำดับขั้นตอนที่ลูกค้าทำบนเว็บตั้งแต่ต้นจนจบ เพื่อให้เห็นว่าคนหลุดออกไปมากที่สุดที่ขั้นไหน",
+      "example": "ตัวอย่าง: เข้าหน้าเว็บ 1,000 คน → เลือกสินค้า 400 คน → กดจ่ายเงิน 120 คน → จ่ายสำเร็จ 45 คน"
+    },
+    {
+      "term": "Feature Flag คืออะไร?",
+      "simpleThai": "สวิตช์เปิด-ปิดฟีเจอร์บนเว็บจากระยะไกลโดยไม่ต้องแก้โค้ดและ Deploy ใหม่ ใช้ทยอยปล่อยฟีเจอร์หรือทำ A/B Test",
+      "example": "ตัวอย่าง: เปิดปุ่มชำระเงินแบบใหม่ให้ลูกค้า 20% ดูก่อน ถ้าไม่มี Error ค่อยเปิด 100%"
+    },
+    {
+      "term": "PostHog MCP Server คืออะไร?",
+      "simpleThai": "ตัวเชื่อมมาตรฐาน MCP จาก PostHog ที่ทำให้ AI Agent ใน Editor (เช่น Cursor, Codex, Claude Code) อ่านข้อมูล Analytics, Error และจัดการ Feature Flag ได้ด้วยภาษาธรรมชาติ",
+      "example": "ตัวอย่าง: พิมพ์ใน Cursor ว่า 'เช็ก Error ล่าสุดที่เกิดในหน้า Checkout แล้วแก้โค้ดให้หน่อย'"
+    },
+    {
+      "term": "HogQL คืออะไร?",
+      "simpleThai": "ภาษาคิวรีสไตล์ SQL ของ PostHog สำหรับดึงและวิเคราะห์ข้อมูล Event เชิงลึกแบบยืดหยุ่น",
+      "example": "ตัวอย่าง: ให้ AI Agent ผ่าน MCP เขียน HogQL หาว่าลูกค้าที่ซื้อซ้ำมากที่สุดมาจากหน้าไหน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ตามหน้า https://posthog.com/pricing แผนฟรีของ PostHog ให้โควตา Product Analytics และ Session Replay เท่าไรต่อเดือน?",
+      "choices": [
+        "10,000 events และ 100 recordings",
+        "1,000,000 events และ 5,000 recordings (รีเซ็ตทุกเดือนโดยไม่ต้องผูกบัตร)",
+        "ไม่จำกัด events แต่ไม่มี Session Replay ในแผนฟรี",
+        "ฟรีเฉพาะ 14 วันแรกเท่านั้น"
+      ],
+      "answer": 1,
+      "explain": "แผนฟรีของ PostHog รีเซ็ตทุกเดือนโดยไม่ต้องผูกบัตร ได้ 1M analytics events, 5,000 session replay recordings, 1M feature flag requests และ 100K error exceptions"
+    },
+    {
+      "q": "คำสั่งทางการสำหรับติดตั้ง PostHog MCP Server เข้ากับ Cursor / Claude Code / Codex ใน 30 วินาทีคือข้อใด?",
+      "choices": [
+        "npm run posthog-install",
+        "npx hog mcp add",
+        "git clone posthog/mcp",
+        "brew install posthog-ai"
+      ],
+      "answer": 1,
+      "explain": "ตามคู่มือ https://posthog.com/docs/model-context-protocol สามารถติดตั้ง PostHog MCP ด้วยคำสั่ง npx hog mcp add"
+    },
+    {
+      "q": "ข้อใดคือวิธีใช้ PostHog Session Replay ที่ถูกต้องและปลอดภัยที่สุดบนเว็บร้านค้า?",
+      "choices": [
+        "ปิดระบบ Mask ข้อมูลทั้งหมดเพื่อให้เห็นรหัสผ่านลูกค้า",
+        "เปิด Mask ข้อมูลอ่อนไหว/รหัสผ่าน แล้วไล่ดูคลิปเฉพาะกลุ่มลูกค้าที่หลุดออกจากหน้า Checkout เพื่อหาจุดติดขัดและแก้ Conversion",
+        "ดูเฉพาะยอดคนเข้าเว็บโดยไม่ต้องดูคลิปหรือ Funnel",
+        "ใช้แทนฐานข้อมูลออเดอร์หลักของร้าน"
+      ],
+      "answer": 1,
+      "explain": "การเปิด Mask ข้อมูลส่วนตัวช่วยรักษาความปลอดภัยของลูกค้า ขณะที่การกรองดูคลิปกลุ่มที่หลุดหน้าจ่ายเงินช่วยเจอปัญหา UX/บั๊กได้ตรงจุดที่สุด"
+    }
+  ]
+}

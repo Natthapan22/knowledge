@@ -1,0 +1,226 @@
+{
+  "id": "157-bytedance-agent-tars-ui-tars-desktop-2027",
+  "slug": "bytedance-agent-tars-ui-tars-desktop-2027",
+  "title": "ByteDance Agent TARS & UI-TARS Desktop ปี 2027: โอเพนซอร์ส GUI Agent จากจีนที่มองหน้าจอ กดคอม และเชื่อม MCP ทำงานแทนคนได้",
+  "subtitle": "สรุปสั้นๆ: ทีม ByteDance จากจีนปล่อยสแตกโอเพนซอร์ส TARS ที่รวม Agent TARS (CLI + Web UI + MCP) และ UI-TARS Desktop (แอปเดสก์ท็อปที่ใช้โมเดล Vision มองหน้าจอแล้วคลิก/พิมพ์บนคอมแทนคน) เหมาะมากกับงานที่เว็บหรือโปรแกรมไม่มี API ให้ต่อ",
+  "category": "AI & Automation",
+  "level": "กลาง",
+  "readTime": 4,
+  "date": "2026-12-23",
+  "day": 11,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "ByteDance",
+    "UI-TARS",
+    "Agent TARS",
+    "GUI Agent",
+    "China AI",
+    "Open Source",
+    "MCP",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "สรุปสั้นๆ: Agent TARS และ UI-TARS Desktop คืออะไร ต่างจากบอตทั่วไปยังไง",
+      "summary": "โอเพนซอร์สจาก ByteDance ที่ให้ AI 'มองเห็นหน้าจอจริง' แล้วกดคอม-เปิดเว็บ-ใช้ MCP ได้ในชุดเดียว",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "ปกติเวลาเราเขียนบอตอัตโนมัติ (เช่น Playwright หรือสคริปต์ดึงเว็บ) พอหน้าเว็บเปลี่ยนชื่อปุ่มหรือเปลี่ยนโครง HTML บอตก็พังทันที หรือถ้าเป็นโปรแกรมเดสก์ท็อปที่ไม่มี API ก็ทำ Automation ยากมาก",
+            "ทีม ByteDance จากจีนเลยสร้างสแตกโอเพนซอร์ส TARS (https://github.com/bytedance/UI-TARS-desktop และ https://agent-tars.com/) ที่แยกออกเป็น 2 เครื่องมือหลัก คือ Agent TARS (Multimodal Agent Stack ที่รวม Terminal + Browser + GUI + MCP ผ่าน CLI/Web UI) และ UI-TARS Desktop (แอปเดสก์ท็อปที่ใช้โมเดล UI-TARS เช่น ByteDance-Seed/UI-TARS-1.5-7B มองภาพหน้าจอแล้วกดคลิก-พิมพ์แทนคนได้จริง)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบให้เห็นภาพ",
+          "text": "บอตแบบเก่าเหมือนคนหลับตาแล้วจำว่าต้องเดินกี่ก้าวไปกดปุ่ม พอโต๊ะย้ายที่ก็ชนทันที ส่วน UI-TARS เหมือนคนลืมตามองหน้าจอคอมจริงๆ เห็นปุ่ม 'ส่งออกรายงาน' อยู่ตรงไหนก็เลื่อนเมาส์ไปกดตรงนั้นได้เลย"
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "heading": "เทียบ 2 โปรเจกต์หลักในตระกูล TARS + ตัวช่วยฝั่งเว็บ",
+      "summary": "เลือกใช้ให้ถูกชิ้นงานจะได้ไม่เสียเวลาตั้งค่าเกินจำเป็น",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "เครื่องมือ",
+            "หน้าที่หลัก",
+            "วิธีเริ่ม / ลิงก์ทางการ"
+          ],
+          "rows": [
+            [
+              "Agent TARS",
+              "Multimodal AI Agent ครบเครื่อง เชื่อม Terminal, Browser, GUI และ MCP Tools มีทั้ง CLI และ Web UI",
+              "รัน CLI: npx @agent-tars/cli@latest (ดูเพิ่มที่ https://agent-tars.com/)"
+            ],
+            [
+              "UI-TARS Desktop",
+              "แอปเดสก์ท็อป Native GUI Agent ใช้โมเดล UI-TARS คุมเครื่องเราเอง (Local Operator) หรือเครื่องรีโมต (Remote Operator)",
+              "https://github.com/bytedance/UI-TARS-desktop"
+            ],
+            [
+              "UI-TARS Model",
+              "โมเดล Vision-Language โอเพนซอร์ส (เช่น UI-TARS-1.5-7B บนฐาน Qwen 2.5 VL) ที่แปลงภาพหน้าจอเป็นพิกัดคลิก",
+              "https://github.com/bytedance/UI-TARS และ https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B"
+            ],
+            [
+              "Midscene.js (โปรเจกต์ร่วม)",
+              "ตัวช่วยทำ Web Browser Automation ด้วย UI-TARS สำหรับงานเทสต์เว็บหรือกดเว็บอัตโนมัติ",
+              "https://github.com/web-infra-dev/Midscene"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "ขั้นตอนการทำงานของ GUI Agent ใน 4 ขั้น",
+      "summary": "เข้าใจลูป มองจอ → คิด → กด → เช็กผล เพื่อออกแบบงานให้เสถียรและปลอดภัย",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. จับภาพหน้าจอ (Perception)",
+              "detail": "Agent ถ่ายภาพหน้าจอปัจจุบัน (Screenshot) ส่งให้โมเดล Vision เช่น UI-TARS-1.5-7B หรือ Multimodal LLM ดูว่ามีหน้าต่างและปุ่มอะไรบ้าง"
+            },
+            {
+              "title": "2. วางแผนและหาพิกัด (Grounding)",
+              "detail": "โมเดลคิดขั้นตอนถัดไป แล้วคำนวณพิกัด (x, y) บนหน้าจอที่ต้องคลิก เลื่อน หรือพิมพ์ข้อความ"
+            },
+            {
+              "title": "3. ลงมือทำผ่าน Operator หรือ MCP",
+              "detail": "สั่ง Local/Remote Operator ให้คลิกและพิมพ์จริง หรือถ้าเป็นงานที่ต่อ MCP ได้ (เช่น อ่านไฟล์/รันคำสั่ง Terminal) Agent TARS จะเรียก MCP Tool แทนเพื่อความเร็วและแม่นยำ"
+            },
+            {
+              "title": "4. ตรวจหน้าจอซ้ำจนจบงาน",
+              "detail": "ถ่ายหน้าจอใหม่เพื่อเช็กว่าผลลัพธ์ตรงตามเป้าหมายหรือยัง ถ้ายังไม่จบก็วนทำขั้นถัดไป"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ความปลอดภัยสำคัญมากสำหรับ GUI Agent",
+          "text": "เพราะ GUI Agent กดปุ่มบนเครื่องได้จริง ห้ามรันแบบไม่คุมขอบเขตบนบัญชีที่มีเงิน บัญชีโฆษณา หรือระบบแอดมินจริง ควรทดสอบใน Sandbox / เครื่องแยก หรือตั้งจุดให้คนกดยืนยันก่อนทำรายการสำคัญเสมอ"
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "ใช้ยังไงในปี 2027 (QA อัตโนมัติ + รับวางระบบให้ SME + ลดค่า API)",
+      "summary": "ตลาดปี 2027 ต้องการ Agent ที่ทำงานข้ามแอปเก่าๆ ที่ไม่มี API ได้จริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "1. ทำระบบ QA เทสต์หน้าเว็บร้านเติมเกม/SaaS",
+              "text": "ใช้ Agent TARS หรือ Midscene.js + UI-TARS จำลองเป็นลูกค้าเปิดหน้าเว็บ เลือกแพ็ก ตรวจความเพี้ยนของ UI บนหน้าจอจริง ช่วยจับบั๊กที่ Unit Test มองไม่เห็น"
+            },
+            {
+              "title": "2. รับวางระบบ Automation ให้ธุรกิจที่ใช้โปรแกรมเก่า",
+              "text": "SME ไทยจำนวนมากยังใช้โปรแกรมบัญชี/หลังบ้านที่ไม่มี API เราสามารถรับออกแบบเวิร์กโฟลว์ด้วย UI-TARS Desktop + MCP ให้ดึงข้อมูลหรือกรอกเอกสารซ้ำๆ แบบมีคนอนุมัติขั้นตอนสุดท้าย"
+            },
+            {
+              "title": "3. คุมต้นทุนด้วยโมเดลโอเพนซอร์สจากจีน",
+              "text": "เพราะ UI-TARS-1.5-7B เปิดให้ดาวน์โหลดบน Hugging Face (https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B) และมีงานวิจัยรองรับ (https://arxiv.org/abs/2501.12326) ทำให้โฮสต์เองบน GPU หรือใช้ผู้ให้บริการราคาประหยัดได้ ไม่ต้องผูกขาดกับค่ายปิดเจ้าเดียว"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้น)",
+          "items": [
+            "เปิดดูโครงสร้างและคู่มือเริ่มต้นที่ https://github.com/bytedance/UI-TARS-desktop และ https://agent-tars.com/",
+            "ลองรัน Agent TARS บนเครื่องทดสอบด้วยคำสั่ง npx @agent-tars/cli@latest เพื่อดูการทำงานของ CLI + Web UI + MCP",
+            "ถ้าจะเน้นงานเทสต์เว็บ/บราวเซอร์ ลองดู https://github.com/web-infra-dev/Midscene ควบคู่กันเพื่อสั่งกดเว็บด้วยภาษาธรรมชาติ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "Q&A ง่ายๆ",
+      "summary": "คำถามที่มือใหม่ถามบ่อยเรื่อง ByteDance Agent TARS & UI-TARS",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Agent TARS กับ UI-TARS Desktop ต่างกันยังไง? — Agent TARS เป็นสแตกตัวใหญ่ที่รวม Terminal + Browser + GUI + MCP (ใช้ผ่าน CLI/Web UI) ส่วน UI-TARS Desktop เป็นแอปเดสก์ท็อปที่โฟกัสการมองหน้าจอและกดคอมด้วยโมเดล UI-TARS",
+            "ใช้ฟรีไหม? — ตัวซอฟต์แวร์ Agent TARS, UI-TARS Desktop และน้ำหนักโมเดล UI-TARS-1.5-7B เป็นโอเพนซอร์สฟรี แต่ถ้าต่อกับ LLM API ภายนอกหรือเช่า GPU โฮสต์โมเดลเอง จะมีค่าใช้จ่ายตามการใช้งานจริง",
+            "ต้องมี API ของแอปปลายทางไหมถึงจะสั่งงานได้? — ไม่จำเป็นครับ เพราะ UI-TARS ใช้การมองภาพหน้าจอและคลิกพิกัดจริง แต่ถ้างานไหนมี MCP หรือ API อยู่แล้ว การใช้ MCP ผ่าน Agent TARS จะเร็วและนิ่งกว่า",
+            "ใช้กับงานเทสต์เว็บได้ไหม? — ได้ครับ ทีมผู้พัฒนายังแนะนำโปรเจกต์โอเพนซอร์ส Midscene.js (https://github.com/web-infra-dev/Midscene) สำหรับทำ Web Automation ด้วย UI-TARS โดยเฉพาะ",
+            "มีข้อควรระวังอะไรบ้างเวลาเอาไปรันจริง? — ต้องระวัง Prompt Injection จากหน้าเว็บแปลกๆ และไม่ควรให้สิทธิ์กดยืนยันการโอนเงิน ส่งข้อความ หรือลบข้อมูลโดยไม่มีคนตรวจ"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "GUI Agent คืออะไร?",
+      "simpleThai": "AI Agent ที่ทำงานผ่านหน้าจอผู้ใช้จริง (มองภาพหน้าจอ เลื่อนเมาส์ คลิกปุ่ม พิมพ์คีย์บอร์ด) เหมือนมนุษย์ใช้งานคอมพิวเตอร์",
+      "example": "ตัวอย่าง: สั่งให้เปิดเบราว์เซอร์ กดดาวน์โหลดรายงาน แล้วเอาไฟล์ไปวางในโฟลเดอร์ที่กำหนด"
+    },
+    {
+      "term": "Visual Grounding คืออะไร?",
+      "simpleThai": "ความสามารถของโมเดล AI ในการระบุพิกัด (x, y) บนภาพหน้าจอได้อย่างแม่นยำว่าปุ่มหรือช่องกรอกที่เราสั่งอยู่ตรงจุดไหน",
+      "example": "ตัวอย่าง: เห็นภาพหน้าจอแล้วรู้ว่าปุ่ม 'ชำระเงิน' อยู่ที่พิกัด x=840, y=520"
+    },
+    {
+      "term": "Local Operator vs Remote Operator ต่างกันยังไง?",
+      "simpleThai": "Local Operator คือสั่งคลิกบนเครื่องคอมของเราเอง ส่วน Remote Operator คือสั่งควบคุมเครื่องระยะไกลหรือ Sandbox ที่แยกไว้ต่างหาก",
+      "example": "ตัวอย่าง: ใช้ Remote Operator รันงานอัตโนมัติใน VM แยก เพื่อไม่ให้เมาส์มาแย่งเครื่องหลักที่เราทำงานอยู่"
+    },
+    {
+      "term": "Agent TARS คืออะไร?",
+      "simpleThai": "สแตก Multimodal AI Agent โอเพนซอร์สจาก ByteDance ที่รวม GUI, Vision, Terminal, Browser และ MCP ไว้ในเครื่องมือเดียว",
+      "example": "ตัวอย่าง: รัน npx @agent-tars/cli@latest แล้วสั่งงานผสมทั้งค้นเว็บและรันคำสั่งใน Terminal"
+    },
+    {
+      "term": "Midscene.js คืออะไร?",
+      "simpleThai": "เครื่องมือโอเพนซอร์สสำหรับทำ Web Browser Automation ที่ต่อกับโมเดล UI-TARS เพื่อสั่งกดและตรวจหน้าเว็บด้วยภาษาธรรมชาติ",
+      "example": "ตัวอย่าง: เขียนเทสต์เช็กหน้า Checkout ร้านค้าโดยไม่ต้องมานั่งอัปเดต CSS selector ทุกครั้งที่แก้หน้าเว็บ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "จุดเด่นหลักของ UI-TARS ที่ต่างจากสคริปต์บอตดึงเว็บ (DOM-based) แบบเดิมคืออะไร?",
+      "choices": [
+        "ต้องเขียนโค้ดดึง API ของแอปปลายทางทุกครั้ง",
+        "ใช้การมองภาพหน้าจอ (Vision) และคำนวณพิกัดคลิกจริงเหมือนคน จึงทำงานกับแอปที่ไม่มี API หรือเว็บที่เปลี่ยนโครง HTML ได้",
+        "ใช้งานได้เฉพาะบนระบบปฏิบัติการ Linux เท่านั้น",
+        "ไม่สามารถเชื่อมต่อกับ MCP Tools ได้"
+      ],
+      "answer": 1,
+      "explain": "UI-TARS เป็น Native GUI Agent ที่มองภาพหน้าจอและหาพิกัดคลิกจริง ทำให้ทำงานข้ามโปรแกรมหรือหน้าเว็บที่ไม่มี API ได้"
+    },
+    {
+      "q": "คำสั่ง CLI ทางการสำหรับเริ่มต้นรัน Agent TARS บนหน้า https://agent-tars.com/ คือข้อใด?",
+      "choices": [
+        "npm install -g ui-tars-server",
+        "npx @agent-tars/cli@latest",
+        "python -m agent_tars.run",
+        "docker compose up tars-only"
+      ],
+      "answer": 1,
+      "explain": "หน้าทางการ https://agent-tars.com/ แสดงคำสั่งเริ่มต้น CLI คือ npx @agent-tars/cli@latest"
+    },
+    {
+      "q": "แนวทางที่ปลอดภัยที่สุดเมื่อนำ GUI Agent ไปใช้งานจริงในปี 2027 คือข้อใด?",
+      "choices": [
+        "ให้สิทธิ์กดโอนเงินและแก้แคมเปญโฆษณาอัตโนมัติ 100% บนเครื่องหลัก",
+        "รันในเครื่องแยก/Sandbox และกำหนดจุดให้คนตรวจสอบยืนยันก่อนทำรายการสำคัญที่มีผลต่อเงินหรือข้อมูลจริง",
+        "ปิดหน้าจอคอมพิวเตอร์ทิ้งไว้แล้วไม่ต้องเช็กผลลัพธ์",
+        "ใส่รหัสผ่านทุกบัญชีไว้ใน Prompt ตรงๆ"
+      ],
+      "answer": 1,
+      "explain": "GUI Agent สามารถคลิกและพิมพ์แทนคนได้จริง จึงควรจำกัดขอบเขตใน Sandbox และมี Human-in-the-loop ก่อนทำรายการที่มีความเสี่ยง"
+    }
+  ]
+}
