@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -3335,6 +3335,75 @@
         "2027"
       ],
       "file": "data/lessons/152-line-oa-broadcast-crm-marketing-thailand-2027.json"
+    },
+    {
+      "id": "153-browser-use-ai-browser-agent-mcp-2027",
+      "slug": "browser-use-ai-browser-agent-mcp-2027",
+      "title": "Browser Use ปี 2027 มือใหม่: เปิดเบราว์เซอร์ให้ AI Agent กดเว็บ เช็กราคา และเชื่อม MCP ใช้กับ Cursor/Claude Code",
+      "subtitle": "สรุปสั้นๆ: Browser Use คือเครื่องมือโอเพนซอร์ส (MIT) ที่ทำให้ AI Agent เปิดและควบคุมเบราว์เซอร์จริงแทนคนได้ ทั้งค้นข้อมูล เช็กราคา กรอกฟอร์ม และเชื่อมต่อผ่าน MCP เข้า Cursor/Codex/Claude Code ได้ทันที ฟรีบนเครื่องตัวเอง หรือรันบน Cloud เริ่ม $0.06/ชม.",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-23",
+      "day": 11,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Browser Use",
+        "AI Agent",
+        "MCP",
+        "Automation",
+        "Open Source",
+        "2027"
+      ],
+      "file": "data/lessons/153-browser-use-ai-browser-agent-mcp-2027.json"
+    },
+    {
+      "id": "154-dreamina-ai-bytedance-image-video-ads-2027",
+      "slug": "dreamina-ai-bytedance-image-video-ads-2027",
+      "title": "Dreamina AI (ByteDance / CapCut) ปี 2027 มือใหม่: สตูดิโอเจนภาพและคลิปโฆษณาด้วย Seedance 2.5 + Seedream ครบจบในเว็บเดียว",
+      "subtitle": "สรุปสั้นๆ: Dreamina AI คือแพลตฟอร์มสร้างภาพและวิดีโอ AI ของ ByteDance (ทีมเดียวกับ CapCut) ที่รวมโมเดล Seedance 2.5 เจนคลิปยาวสูงสุด 30 วิ + เครื่องมือแต่งภาพสินค้า/เปลี่ยนฉาก/แก้ Green Screen ไว้ในเว็บเดียว เหมาะทำชิ้นงานโฆษณาและรับทำกราฟิกปี 2027",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-23",
+      "day": 11,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Dreamina",
+        "ByteDance",
+        "CapCut",
+        "Seedance",
+        "Seedream",
+        "AI Video",
+        "AI Image",
+        "2027"
+      ],
+      "file": "data/lessons/154-dreamina-ai-bytedance-image-video-ads-2027.json"
+    },
+    {
+      "id": "155-manychat-comment-to-dm-automation-2027",
+      "slug": "manychat-comment-to-dm-automation-2027",
+      "title": "Manychat Comment-to-DM Automation ปี 2027 มือใหม่: เปลี่ยนคอมเมนต์บน IG/TikTok/Facebook เป็นลิงก์ปิดการขายในแชตอัตโนมัติ",
+      "subtitle": "สรุปสั้นๆ: Manychat คือเครื่องมือตอบแชตและส่งลิงก์เข้า DM อัตโนมัติทันทีที่มีคนคอมเมนต์ใต้โพสต์หรือคลิป (เช่น 'พิมพ์สนใจ') รองรับ Instagram, TikTok, Facebook Messenger, Telegram และ WhatsApp ช่วยเพิ่มยอดคลิกลิงก์ขายของและ Affiliate แบบไม่ต้องนั่งตอบเอง 24 ชม.",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-23",
+      "day": 11,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Manychat",
+        "DM Automation",
+        "Instagram",
+        "TikTok",
+        "Facebook Messenger",
+        "Affiliate",
+        "2027"
+      ],
+      "file": "data/lessons/155-manychat-comment-to-dm-automation-2027.json"
     }
   ],
   "updatedAt": "2026-12-22T18:00:00+07:00"
