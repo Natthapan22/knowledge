@@ -1,0 +1,269 @@
+{
+  "id": "162-siliconflow-china-ai-cloud-api-2027",
+  "slug": "siliconflow-china-ai-cloud-api-2027",
+  "title": "SiliconFlow (ซิลิคอนโฟลว์) AI Cloud API จีน ปี 2027 มือใหม่: ยิงคีย์เดียวใช้ DeepSeek, Qwen, GLM, Kimi ราคาประหยัดผ่าน OpenAI SDK",
+  "subtitle": "สรุปสั้นๆ: SiliconFlow คือแพลตฟอร์มคลาวด์รวมโมเดล AI จีนตัวท็อป (DeepSeek, Qwen, GLM, Kimi) แบบจ่ายตามจริง (Pay-as-You-Go) ที่ใช้โค้ด OpenAI SDK เดิมได้ทันที แค่เปลี่ยน base_url เป็น https://api.siliconflow.com/v1 ช่วยลดต้นทุน API ให้สาย dev และคนทำบอต/SaaS ในปี 2027",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-24",
+  "day": 12,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "SiliconFlow",
+    "China AI",
+    "DeepSeek",
+    "Qwen",
+    "GLM",
+    "Kimi",
+    "OpenAI SDK",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: SiliconFlow คืออะไร และทำไมสายทำระบบปี 2027 ควรรู้จัก?",
+      "summary": "รวมโมเดล Open-weight ตัวแรงจากจีนไว้ที่เดียว จ่ายตามโทเคนจริง ไม่มีค่าสมาชิกรายเดือน และเสียบเข้าโค้ดเดิมที่เขียนด้วย OpenAI SDK ได้เลย",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**SiliconFlow** (https://www.siliconflow.com/pricing) คือผู้ให้บริการ Serverless AI Infrastructure จากจีนที่เปิดให้เรียกใช้โมเดลชั้นนำฝั่งจีนอย่าง **DeepSeek, Qwen (Alibaba), GLM (Zhipu AI) และ Kimi (Moonshot AI)** ผ่านบัญชีเดียวแบบ Pay-as-You-Go โดยไม่ต้องสมัครหลายค่ายหรือตั้งเซิร์ฟเวอร์ GPU เอง",
+            "จุดแข็งที่คนทำแอปชอบมากคือรองรับ **OpenAI-compatible API** ตามเอกสาร Quick Start (https://docs.siliconflow.com/en/userguide/quickstart) แค่เปลี่ยน `base_url` เป็น `https://api.siliconflow.com/v1` แล้วใส่ API Key ก็สลับโมเดลและอ่าน `reasoning_content` จากโมเดลสายคิดวิเคราะห์ได้ทันที"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบให้เห็นภาพ",
+          "text": "เหมือนตลาดค้าส่งอุปกรณ์ทำอาหารที่รวมของดีจากหลายเจ้าดังไว้ในบิลเดียว แทนที่จะต้องขับรถไปซื้อทีละร้าน (สมัคร DeepSeek ที, Qwen ที, GLM ที) คุณเปิดบัญชี SiliconFlow บัญชีเดียว ใช้โค้ดเดิม (OpenAI SDK) สลับเลือกโมเดลที่คุ้มสุดสำหรับแต่ละงานได้เลย"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "heading": "2. เทียบราคาโมเดลจีนยอดนิยมบน SiliconFlow (เช็กจริงจากหน้า Pricing)",
+      "summary": "ราคาต่อ 1 ล้านโทเคน (USD) ของโมเดลเด่นบนหน้า https://www.siliconflow.com/pricing — มีทั้งรุ่น Flash ราคาหลักเซ็นต์และรุ่นเรือธง",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "โมเดล",
+            "Context",
+            "Input (/1M)",
+            "Cached Input (/1M)",
+            "Output (/1M)",
+            "เหมาะกับงานอะไร"
+          ],
+          "rows": [
+            [
+              "DeepSeek-V4.1-Flash-1214",
+              "1,049K",
+              "$0.075",
+              "$0.0015",
+              "$0.30",
+              "บอตตอบแชต, สรุปข้อความจำนวนมาก, งานอัตโนมัติต้นทุนต่ำ"
+            ],
+            [
+              "GLM-5.3-Flash",
+              "1,049K",
+              "$0.15",
+              "$0.03",
+              "$0.50",
+              "เอเจนต์เรียกใช้เครื่องมือ (Tool use) งานเร็ว ราคาประหยัด"
+            ],
+            [
+              "Qwen3.8-27B",
+              "262K",
+              "$0.425",
+              "$0.085",
+              "$2.55",
+              "งานเขียน/แปลภาษาไทย-จีน-อังกฤษ และงานโค้ดทั่วไป"
+            ],
+            [
+              "Kimi-K2.6",
+              "262K",
+              "$0.77",
+              "$0.14",
+              "$3.40",
+              "งานค้นคว้า อ่านเอกสารยาว และสรุปข้อมูลซับซ้อน"
+            ],
+            [
+              "GLM-5.3",
+              "1,049K",
+              "$1.40",
+              "$0.26",
+              "$4.40",
+              "งานเอเจนต์ซับซ้อน เขียนโค้ดและคอนเทนต์คุณภาพสูง"
+            ],
+            [
+              "Qwen3.8-2.4T-A95B",
+              "1,049K",
+              "$2.00",
+              "$0.25",
+              "$6.00",
+              "งานวิเคราะห์ลึกและงานเรือธงที่ต้องการความแม่นยำสูงสุด"
+            ]
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "สังเกตช่อง **Cached Input** จะเห็นว่าถูกกว่า Input ปกติหลายเท่า (เช่น DeepSeek-V4.1-Flash-1214 เหลือเพียง `$0.0015` ต่อ 1 ล้านโทเคน) ดังนั้นถ้าออกแบบ System Prompt ให้คงที่ไว้ด้านบน บอตที่รันซ้ำทั้งวันจะประหยัดต้นทุนได้มหาศาล"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "3. เริ่มใช้งาน 4 ขั้นตอนใน 5 นาที (จาก Quick Start ทางการ)",
+      "summary": "สร้างคีย์ ทดลองใน Playground แล้ววาง `base_url` ลงโค้ด OpenAI SDK เดิมได้ทันที",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. สมัครและตรวจชื่อรุ่น/ราคาบนหน้า Models",
+              "detail": "ล็อกอินเข้า SiliconFlow แล้วเปิดหน้า Models เพื่อเช็กชื่อรุ่น โควตา และราคาล่าสุด (https://www.siliconflow.com/pricing)"
+            },
+            {
+              "title": "2. ทดลองพรอมต์จริงในหน้า Playground",
+              "detail": "ลองพรอมต์กับโมเดลภาษา Text-to-Image หรือ Image-to-Image ในหน้า Playground ก่อนเขียนโค้ดเพื่อเทียบคุณภาพคำตอบ"
+            },
+            {
+              "title": "3. สร้าง API Key และเก็บใน .env",
+              "detail": "ไปที่หน้า API Keys กด Create API Key แล้วเก็บคีย์ไว้ในตัวแปรสภาพแวดล้อม (.env) อย่าฝังตรงในโค้ด"
+            },
+            {
+              "title": "4. เรียกผ่าน OpenAI SDK ด้วย base_url ของ SiliconFlow",
+              "detail": "ตั้ง base_url=\"https://api.siliconflow.com/v1\" ใน OpenAI SDK และอ่านทั้ง delta.content กับ delta.reasoning_content (ตาม https://docs.siliconflow.com/en/userguide/quickstart)"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อควรระวังก่อนเปิดใช้จริง",
+          "text": "เช็กชื่อรุ่นโมเดลและราคาบนหน้า Pricing ทุกครั้งก่อนยิงงานแบตช์ใหญ่ และอย่าสลับโดเมนระหว่างเวอร์ชันจีน (`siliconflow.cn`) กับเวอร์ชันอินเตอร์ (`siliconflow.com`) เพราะบัญชีและคีย์แยกกัน"
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 (งานประจำ + รายได้เสริม + ร้านเติมเกม)",
+      "summary": "ใช้โมเดลราคาถูกหลักเซ็นต์ทำงานปริมาณมาก แล้วเก็บงบไว้ใช้โมเดลแพงเฉพาะจุดที่จำเป็น",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งาน Full-stack / Side SaaS",
+              "text": "เสียบ `DeepSeek-V4.1-Flash-1214` หรือ `GLM-5.3-Flash` เป็นตัวหลักสำหรับฟีเจอร์สรุปข้อมูล จัดหมวดหมู่ หรือแชตบอตในแอป ทำให้ขายแพ็กเกจราคาจับต้องได้แต่ยังเหลือกําไรสูง"
+            },
+            {
+              "title": "รับงานทำ AI Automation / เอเจนต์ให้ลูกค้า",
+              "text": "ต่อเข้า n8n, Dify หรือสคริปต์ Node/Python ด้วย OpenAI node เดิมได้เลย แค่เปลี่ยน Base URL ก็คุมต้นทุนโทเคนให้ลูกค้าได้ชัดเจน"
+            },
+            {
+              "title": "ร้านเติมเกม & คอนเทนต์การตลาด",
+              "text": "ใช้ทำสคริปต์หลังบ้านช่วยจัดกลุ่มคำถามลูกค้า สรุปคอมเมนต์เกมฮิต หรือร่างไอเดียแคปชันหลายเวอร์ชันด้วยต้นทุนต่อเดือนแค่หลักสิบ-หลักร้อยบาท"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ข้อ)",
+          "items": [
+            "สมัครบัญชีที่ https://www.siliconflow.com และลองเทสต์โมเดล DeepSeek กับ Qwen ในหน้า Playground",
+            "สร้าง API Key 1 ดอก แล้วลองยิงคำขอแรกผ่าน OpenAI SDK ไปที่ `https://api.siliconflow.com/v1`",
+            "เปรียบเทียบต้นทุนงานจริง 1 งาน (เช่น สรุป 100 แชต) ระหว่างโมเดลรุ่น Flash กับโมเดลเดิมที่ใช้อยู่"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่นักพัฒนาและคนทำบอตถามบ่อยเกี่ยวกับ SiliconFlow",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "ต้องเขียนโค้ดใหม่ทั้งหมดไหมถ้าเดิมใช้ OpenAI API อยู่แล้ว? — ไม่ต้องครับ ใช้ไลบรารี `openai` เดิมได้เลย แค่เปลี่ยน `base_url` เป็น `https://api.siliconflow.com/v1` และเปลี่ยนชื่อ `model`",
+            "มีค่าธรรมเนียมรายเดือนขั้นต่ำไหม? — หน้า Pricing ระบุว่าเป็น Serverless Pay-as-You-Go จ่ายเฉพาะโทเคนที่ใช้จริง ไม่มีค่าผูกมัดรายเดือน",
+            "ต่างจาก OpenRouter ยังไง? — OpenRouter รวมโมเดลทั้งอเมริกาและจีนหลายร้อยรุ่น ส่วน SiliconFlow โฟกัสโครงสร้างพื้นฐานและโมเดล Open-weight ฝั่งจีน (DeepSeek, Qwen, GLM, Kimi) ด้วยราคาตรงจากคลาวด์อินเฟอเรนซ์ของตัวเอง",
+            "Cached Input ช่วยประหยัดเงินยังไง? — ถ้าคุณส่ง System Prompt หรือคู่มือสินค้าเดิมซ้ำๆ โทเคนส่วนที่ซ้ำจะคิดราคา Cached Input ซึ่งถูกกว่าปกติมาก",
+            "ถ้าอยากลองก่อนเสียเงินทำยังไง? — เข้าไปเทสต์ในหน้า Playground บนเว็บได้เลยเพื่อดูคุณภาพคำตอบก่อนเอา API Key ไปผูกกับระบบจริง",
+            "ใช้กับโมเดลสายคิดลึก (Reasoning) ได้ไหม? — ได้ครับ ใน Quick Start มีตัวอย่างอ่านฟิลด์ `delta.reasoning_content` คู่กับ `delta.content` ตอนสตรีมคำตอบ"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "SiliconFlow คืออะไร?",
+      "simpleThai": "แพลตฟอร์มคลาวด์ API จากจีนที่รวมโมเดล AI ดังอย่าง DeepSeek, Qwen, GLM และ Kimi ให้เรียกใช้แบบจ่ายตามจริง",
+      "example": "ตัวอย่าง: ยิง API เรียก DeepSeek-V4.1-Flash-1214 เพื่อสรุปข้อความลูกค้าในแอป"
+    },
+    {
+      "term": "OpenAI-compatible API คืออะไร?",
+      "simpleThai": "รูปแบบ API ที่ใช้โครงสร้างคำขอเหมือน OpenAI ทำให้ใช้โค้ดหรือปลั๊กอินเดิมได้แค่เปลี่ยน URL กับ Key",
+      "example": "ตัวอย่าง: เปลี่ยน base_url เป็น https://api.siliconflow.com/v1 ในไฟล์ .env แล้วรันได้เลย"
+    },
+    {
+      "term": "Cached Input (/1M Tokens) คืออะไร?",
+      "simpleThai": "ราคาพิเศษที่ถูกลงมากสำหรับโทเคนข้อความต้นทางที่ส่งซ้ำเหมือนเดิมบ่อยๆ",
+      "example": "ตัวอย่าง: ส่งคู่มือราคาสินค้าความยาว 5,000 คำไว้ใน System Prompt ทุกครั้งที่ลูกค้าถาม"
+    },
+    {
+      "term": "Serverless Pricing (Pay-as-You-Go) คืออะไร?",
+      "simpleThai": "ระบบคิดเงินตามจำนวนโทเคนที่ใช้จริง ไม่ต้องเช่าเครื่อง GPU ทิ้งไว้ตลอด 24 ชั่วโมง",
+      "example": "ตัวอย่าง: วันไหนไม่มีคนใช้แอปก็เสียค่า API เป็น 0 บาท"
+    },
+    {
+      "term": "reasoning_content ในการสตรีมคืออะไร?",
+      "simpleThai": "ฟิลด์พิเศษที่ส่งขั้นตอนการคิดของโมเดลสาย Reasoning แยกออกมาจากคำตอบสุดท้าย",
+      "example": "ตัวอย่าง: ซ่อน reasoning_content ไว้ใน log แล้วโชว์เฉพาะ delta.content ให้ลูกค้าอ่าน"
+    },
+    {
+      "term": "Context Length 1,049K หมายถึงอะไร?",
+      "simpleThai": "ความจุสูงสุดที่โมเดลอ่านข้อความได้ในครั้งเดียว (~1 ล้านโทเคน) เหมาะกับเอกสารหรือโค้ดเบสขนาดใหญ่",
+      "example": "ตัวอย่าง: โยนไฟล์เอกสารยาวหลายร้อยหน้าเข้าไปให้โมเดลช่วยสรุปประเด็นสำคัญในรอบเดียว"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "จากเอกสาร Quick Start ของ SiliconFlow หากต้องการเรียกผ่าน OpenAI SDK ต้องตั้งค่า `base_url` เป็นอะไร?",
+      "choices": [
+        "https://api.openai.com/v1",
+        "https://api.siliconflow.com/v1",
+        "https://playground.siliconflow.com/api",
+        "https://models.siliconflow.com/v2"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร https://docs.siliconflow.com/en/userguide/quickstart ระบุตัวอย่าง `OpenAI(api_key=\"YOUR_API_KEY\", base_url=\"https://api.siliconflow.com/v1\")`"
+    },
+    {
+      "q": "ทำไมการวาง System Prompt ให้คงที่ไว้ด้านบนถึงช่วยลดบิลบน SiliconFlow ได้มาก?",
+      "choices": [
+        "เพราะจะได้สิทธิ์ใช้ราคา Cached Input ที่ถูกกว่า Input ปกติหลายเท่า",
+        "เพราะระบบจะไม่คิดเงินค่า Output Tokens",
+        "เพราะทำให้โมเดลปิดการใช้งาน Context Length",
+        "เพราะระบบจะเปลี่ยนเป็นแพ็กเกจฟรีอัตโนมัติ"
+      ],
+      "answer": 0,
+      "explain": "บนหน้า https://www.siliconflow.com/pricing ราคา Cached Input ถูกกว่า Input ปกติมาก เช่น DeepSeek-V4.1-Flash-1214 คิด Input $0.075/M แต่ Cached Input เหลือเพียง $0.0015/M"
+    },
+    {
+      "q": "เมื่อเรียกโมเดลสายคิดวิเคราะห์แบบ Stream ผ่าน SiliconFlow ฟิลด์ใดที่ใช้เก็บขั้นตอนการคิดของโมเดล?",
+      "choices": [
+        "delta.thinking_log",
+        "delta.reasoning_content",
+        "delta.system_prompt",
+        "delta.cache_hit"
+      ],
+      "answer": 1,
+      "explain": "โค้ดตัวอย่างใน Quick Start ของ SiliconFlow ดึงขั้นตอนการคิดจาก `getattr(chunk.choices[0].delta, \"reasoning_content\", None)`"
+    }
+  ]
+}
