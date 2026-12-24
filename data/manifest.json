@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -3475,7 +3475,74 @@
         "2027"
       ],
       "file": "data/lessons/158-posthog-analytics-session-replay-mcp-2027.json"
+    },
+    {
+      "id": "159-openrouter-unified-ai-api-cn-us-2027",
+      "slug": "openrouter-unified-ai-api-cn-us-2027",
+      "title": "OpenRouter API ปี 2027 มือใหม่: ยิงคีย์เดียวเรียก AI จีน+อเมริกา 400+ โมเดล สลับอัตโนมัติไม่ล่ม และคุมงบได้",
+      "subtitle": "สรุปสั้นๆ: OpenRouter คือประตูกลาง (API Gateway) ที่ให้เราใช้ API Key เดียวกับ URL เดียว เรียกโมเดล AI ทั้งฝั่งอเมริกาและจีนกว่า 400+ ตัว (Claude, GPT, Gemini, DeepSeek, Qwen, Kimi, GLM, MiniMax) คิดราคาตรงตามผู้ให้บริการ มีระบบสลับค่ายสำรองอัตโนมัติ (Fallback) และเลือกยิงเฉพาะเซิร์ฟเวอร์ Zero Data Retention นอกจีนได้",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-24",
+      "day": 12,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "OpenRouter",
+        "AI API",
+        "China AI",
+        "US AI",
+        "Provider Routing",
+        "ZDR",
+        "2027"
+      ],
+      "file": "data/lessons/159-openrouter-unified-ai-api-cn-us-2027.json"
+    },
+    {
+      "id": "160-line-mini-app-thailand-2027",
+      "slug": "line-mini-app-thailand-2027",
+      "title": "LINE MINI App ไทย ปี 2027 มือใหม่: เปิดให้ทุกคนสร้างได้แล้ว ทำเว็บขายของ-ร้านเติมเกมใน LINE ไม่ต้องโหลดแอป",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ 11 มีนาคม 2026 เป็นต้นมา LINE เปิดให้นักพัฒนาไทยทุกคนสร้าง LINE MINI App Channel เองได้ทันทีโดยไม่ต้องส่งคำร้องขอสิทธิ์ก่อน ทำเว็บขายของ บัตรสะสมแต้ม จองคิว หรือหน้าร้านเติมเกมที่เปิดใช้งานในแอป LINE ได้เลยแบบไม่ต้องให้ลูกค้าโหลดแอปใหม่",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-24",
+      "day": 12,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "LINE MINI App",
+        "LINE Developers",
+        "Thailand",
+        "LIFF",
+        "E-commerce",
+        "2027"
+      ],
+      "file": "data/lessons/160-line-mini-app-thailand-2027.json"
+    },
+    {
+      "id": "161-midjourney-v9-web-editor-commercial-2027",
+      "slug": "midjourney-v9-web-editor-commercial-2027",
+      "title": "Midjourney V9 & Web Editor ปี 2027 มือใหม่: เจนภาพ+วิดีโอ คิดลึกด้วย Thinking Mode 4K Upscaler และกฎใช้เชิงพาณิชย์",
+      "subtitle": "สรุปสั้นๆ: Midjourney ปล่อยโมเดล V9 (ธันวาคม 2026) พร้อมรีเฟรชหน้าเว็บใหม่ที่มี Live Preview เห็นภาพทันทีระหว่างพิมพ์, Thinking Mode สำหรับงานซับซ้อน, พิมพ์ข้อความยาวและ Typography ได้สวยขึ้น, อัปสเกลเป็น 4K แทน 2K แถมทุกแพ็กเกจทำวิดีโอได้และใช้ภาพ/วิดีโอเชิงพาณิชย์ได้ถูกต้องตามเงื่อนไข",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-24",
+      "day": 12,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Midjourney V9",
+        "AI Image",
+        "AI Video",
+        "Web Editor",
+        "Commercial License",
+        "2027"
+      ],
+      "file": "data/lessons/161-midjourney-v9-web-editor-commercial-2027.json"
     }
   ],
-  "updatedAt": "2026-12-22T18:00:00+07:00"
+  "updatedAt": "2026-12-24T12:00:00+07:00"
 }
