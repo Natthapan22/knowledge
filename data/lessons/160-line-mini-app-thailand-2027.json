@@ -1,0 +1,236 @@
+{
+  "id": "160-line-mini-app-thailand-2027",
+  "slug": "line-mini-app-thailand-2027",
+  "title": "LINE MINI App ไทย ปี 2027 มือใหม่: เปิดให้ทุกคนสร้างได้แล้ว ทำเว็บขายของ-ร้านเติมเกมใน LINE ไม่ต้องโหลดแอป",
+  "subtitle": "สรุปสั้นๆ: ตั้งแต่ 11 มีนาคม 2026 เป็นต้นมา LINE เปิดให้นักพัฒนาไทยทุกคนสร้าง LINE MINI App Channel เองได้ทันทีโดยไม่ต้องส่งคำร้องขอสิทธิ์ก่อน ทำเว็บขายของ บัตรสะสมแต้ม จองคิว หรือหน้าร้านเติมเกมที่เปิดใช้งานในแอป LINE ได้เลยแบบไม่ต้องให้ลูกค้าโหลดแอปใหม่",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-24",
+  "day": 12,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "LINE MINI App",
+    "LINE Developers",
+    "Thailand",
+    "LIFF",
+    "E-commerce",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: LINE MINI App คืออะไร และข่าวใหญ่ปี 2026–2027 คืออะไร?",
+      "summary": "LINE MINI App คือเว็บแอปที่เราเขียนด้วย HTML/React/Next.js ปกติ แต่รันในแอป LINE ได้เนียนเหมือนแอปมือถือ และตอนนี้คนไทยทุกคนเปิดสร้างเองได้แล้ว",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "เมื่อก่อนในไทย ถ้าอยากทำ LINE MINI App ต้องส่งคำร้องขอสิทธิ์กับทาง LINE ก่อน ทำให้ร้านเล็กๆ หรือ Freelance Dev เข้าถึงยาก แต่ประกาศทางการจาก LINE Developers Thailand (https://linedevth.line.me/th/knowledge-api/mini-app-full-open) ระบุว่า **ตั้งแต่วันที่ 11 มีนาคม 2569 (2026) เป็นต้นไป นักพัฒนาไทยทุกคนสามารถสร้าง LINE MINI App Channel ได้เองทันทีโดยไม่ต้องส่งคำร้องขอสิทธิ์ก่อน**",
+            "สำหรับปี 2027 นี่คือช่องทางทำเงินที่แรงมากในไทย เพราะคนไทยแทบทุกคนเปิด LINE ทุกวัน ลูกค้ากดลิงก์จากแชต LINE OA หรือเมนู Rich Menu แล้วสั่งซื้อ จ่ายเงิน หรือสะสมแต้มได้ทันทีโดยไม่ต้องโหลดแอปจาก App Store / Play Store และไม่ต้องสมัครรหัสผ่านใหม่"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบให้เห็นภาพ",
+          "text": "การให้ลูกค้าโหลดแอปใหม่เหมือนชวนคนเดินข้ามถนนไปอีกร้านหนึ่ง (คนหายกลางทาง 80%) แต่ LINE MINI App เหมือนตั้งเคาน์เตอร์ขายของอยู่ข้างในห้าง LINE ที่ลูกค้าเดินอยู่แล้ว แค่กดเปิดก็หยิบของจ่ายเงินได้ทันที"
+        }
+      ]
+    },
+    {
+      "id": "unverified-vs-verified",
+      "heading": "2. Unverified vs Verified MINI App ต่างกันยังไง?",
+      "summary": "เริ่มสร้างและเปิดใช้งานได้ทันทีในโหมด Unverified แล้วค่อยยื่นตรวจเป็น Verified เมื่ออยากได้ฟีเจอร์เต็มรูปแบบ",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "หัวข้อ",
+            "Unverified MINI App (สร้างแล้วใช้ได้เลย)",
+            "Verified MINI App (ยื่นผ่านการตรวจจาก LINE)"
+          ],
+          "rows": [
+            [
+              "การเปิดใช้งาน",
+              "สร้าง Channel ใน LINE Developers Console แล้วทำได้ทันที",
+              "ต้องยื่น Submit ตามคู่มือที่ https://developers.line.biz/en/docs/line-mini-app/submit/submission-guide/"
+            ],
+            [
+              "Service Messages",
+              "จำกัด/ไม่ครบทุกสิทธิ์ของ Verified",
+              "ส่งข้อความแจ้งสถานะออเดอร์/ใบเสร็จเข้าแชตลูกค้าผ่าน Service Messages ได้"
+            ],
+            [
+              "การค้นหาและทางลัด",
+              "เปิดผ่านลิงก์/Rich Menu ของร้าน",
+              "แสดงในหน้าค้นหา Discover ของ LINE และให้ลูกค้ากดเพิ่ม Shortcut ไว้หน้าจอมือถือได้"
+            ],
+            [
+              "เหมาะกับใคร",
+              "ทำ MVP ทดสอบตลาด หรือทำเดโมเสนอขายลูกค้า SME",
+              "ร้านค้าจริงที่ต้องการความน่าเชื่อถือสูงและส่งแจ้งเตือนออเดอร์อัตโนมัติ"
+            ]
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "ดูโครงสร้างฟีเจอร์ทั้งหมดของ LINE MINI App (Built-in features, Service messages, Custom Path, Handling payments, Common Profile Quick-fill) ได้ที่เอกสารทางการ https://developers.line.biz/en/docs/line-mini-app/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "3. ขั้นตอนสร้าง LINE MINI App ตัวแรก (4 ขั้นง่ายๆ)",
+      "summary": "ใช้เว็บแอปที่มีอยู่แล้ว (เช่น Next.js/React/Vite) มาครอบด้วย LIFF SDK แล้วผูกกับ Channel ใน LINE Developers Console",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. สร้าง LINE MINI App Channel",
+              "detail": "เข้า LINE Developers Console → เลือก Provider → กด `Channels > Create a new channel > LINE MINI App` แล้วเลือก Region เป็น `Thailand` (อ้างอิง https://developers.line.biz/en/docs/line-mini-app/develop/develop-overview/)"
+            },
+            {
+              "title": "2. ตั้งชื่อและไอคอนตามกติกา",
+              "detail": "ตั้ง Channel name (ห้ามมีคำว่า `LINE` หรือคำใกล้เคียงอยู่ในชื่อ) และเตรียมไอคอนแอปตามขนาดที่กำหนด"
+            },
+            {
+              "title": "3. เชื่อมเว็บแอปด้วย LIFF SDK",
+              "detail": "เอาเว็บที่โฮสต์บน HTTPS (เช่น Vercel หรือ Cloudflare Pages) มาติดตั้ง LIFF SDK เพื่อดึงข้อมูลโปรไฟล์ผู้ใช้ LINE และทำงานร่วมกับปุ่มแชร์/การปิดหน้าจอใน LINE"
+            },
+            {
+              "title": "4. ทดสอบบนมือถือจริงแล้วค่อยยื่น Verified",
+              "detail": "ลองเปิดจากลิงก์ในห้องแชต LINE บนทั้ง iOS และ Android เช็ก Safe Area ไม่ให้ปุ่มโดนแถบบน/ล่างบัง เมื่อนิ่งแล้วค่อยยื่นขอ Verified MINI App"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อควรระวังก่อนส่งตรวจ Verified",
+          "text": "1) ห้ามใส่คำว่า LINE ในชื่อ Channel 2) ถ้าขายสินค้าดิจิทัลบน iOS ให้เช็กเอกสาร In-app purchase และ Mini Apps Partner Program ในหน้า https://developers.line.biz/en/docs/line-mini-app/ ให้เรียบร้อยก่อนออกแบบระบบชำระเงิน 3) อย่าลืมเว้น Safe Area ของหน้าจอมือถือ"
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 (งานประจำ + รายได้เสริม + ร้านเติมเกม)",
+      "summary": "ตลาดไทยใช้ LINE เป็นแอปหลัก การรับทำ LINE MINI App ให้ร้านค้าและทำหน้าร้านตัวเองคือโอกาสทำเงินที่แข่งขันยังไม่ล้น",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "1. ทำหน้าร้านเติมเกมแบบกดเลือกแพ็กใน LINE",
+              "text": "ลูกค้าที่ทักแชต LINE OA ร้านเติมเกมสามารถกดปุ่มใน Rich Menu เพื่อเปิดหน้าเลือกเกม กรอก UID และเช็กสถานะออเดอร์ใน LINE ได้ทันที ลดภาระแอดมินตอบซ้ำๆ"
+            },
+            {
+              "title": "2. รับจ้างทำ MINI App ให้ร้านอาหาร/คลินิก/ฟิตเนส",
+              "text": "เจ้าของร้านในไทยอยากได้ระบบจองคิว สะสมแต้ม หรือสั่งของใน LINE แต่ไม่อยากเสียค่าทำแอป iOS/Android หลักแสน คุณใช้ Next.js + LINE MINI App ส่งงานได้ไวในงบที่ SME จ่ายไหว"
+            },
+            {
+              "title": "3. ผูกกับ LINE OA Broadcast ดึงลูกค้ากลับมาซื้อซ้ำ",
+              "text": "ส่งโปรโมชันทาง LINE OA แล้วแนบ Permanent Link เข้าหน้าสินค้าใน MINI App ตรงๆ ลูกค้ากดปุ๊บพร้อมจ่ายปั๊บ ช่วยเพิ่ม Conversion มากกว่าส่งไปเปิดเบราว์เซอร์นอกแอป"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้น)",
+          "items": [
+            "เปิด LINE Developers Console แล้วลองสร้าง `LINE MINI App` Channel เลือก Region `Thailand` (ฟรี)",
+            "เอาเว็บโปรเจกต์เล็กๆ ที่มีอยู่บน Vercel/HTTPS มาผูกเป็น Endpoint ทดสอบเปิดในห้องแชต LINE บนมือถือตัวเอง",
+            "ทำเดโมง่ายๆ 1 ชิ้น (เช่น หน้าบัตรสะสมแต้ม หรือหน้าเลือกแพ็กสินค้า) เก็บลง Portfolio ไว้รับงานลูกค้า SME ปี 2027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่นักพัฒนาและเจ้าของร้านไทยถามบ่อยเรื่อง LINE MINI App",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "คนทั่วไปที่ไม่ได้เป็นบริษัทใหญ่สร้าง LINE MINI App ในไทยได้แล้วหรือยัง? — ได้แล้วครับ ตั้งแต่ 11 มีนาคม 2026 นักพัฒนาไทยทุกคนสร้าง Channel เองได้โดยไม่ต้องส่งคำร้องขอสิทธิ์ก่อน",
+            "ต้องเขียนภาษา Swift หรือ Kotlin ทำแอปมือถือไหม? — ไม่ต้องครับ เขียนเป็นเว็บแอปปกติ (HTML/CSS/JS, React, Next.js, Vue) แล้วโฮสต์บน HTTPS ได้เลย",
+            "ต่างจากเว็บ LIFF ธรรมดายังไง? — LINE MINI App ต่อยอดจาก LIFF แต่ได้ฟีเจอร์เฉพาะของแพลตฟอร์ม เช่น หน้าจอโหลดเฉพาะของแอป, ปุ่มแชร์มาตรฐาน, Service Messages และหน้าค้นหา Discover (เมื่อ Verified)",
+            "ถ้าทำร้านค้าในหลายประเทศ ใช้ Channel เดียวได้ไหม? — ตามเอกสารทางการต้องสร้างแยก 1 Channel ต่อ 1 Region (Japan, Thailand, Taiwan)",
+            "ตั้งชื่อ Channel ว่า 'SuperSix LINE Shop' ได้ไหม? — ไม่ได้ครับ เอกสารทางการระบุว่าห้ามมีคำว่า 'LINE' หรือคำใกล้เคียงในชื่อ Channel",
+            "มีค่าใช้จ่ายในการสร้าง Channel ไหม? — การสร้าง LINE MINI App Channel บน LINE Developers Console ไม่มีค่าธรรมเนียมเปิดช่องครับ เสียแค่ค่าโฮสต์เว็บของเราเอง"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "LINE MINI App คืออะไร?",
+      "simpleThai": "เว็บแอปพลิเคชันที่เปิดใช้งานได้ทันทีภายในแอป LINE โดยลูกค้าไม่ต้องดาวน์โหลดแอปเพิ่ม",
+      "example": "ตัวอย่าง: กดปุ่มใน LINE OA แล้วเด้งหน้าสั่งอาหาร จองคิว หรือเลือกแพ็กเติมเกมขึ้นมาทันที"
+    },
+    {
+      "term": "Unverified vs Verified MINI App ต่างกันยังไง?",
+      "simpleThai": "Unverified คือโหมดที่สร้างแล้วใช้งานได้ทันที ส่วน Verified คือโหมดที่ส่งให้ LINE ตรวจผ่านแล้วเพื่อปลดล็อกฟีเจอร์ครบทุกอย่าง",
+      "example": "ตัวอย่าง: ทำระบบเสร็จทดสอบแบบ Unverified ก่อน แล้วค่อยยื่น Verified เพื่อใช้ Service Messages และ Discover"
+    },
+    {
+      "term": "Service Messages คืออะไร?",
+      "simpleThai": "ข้อความแจ้งเตือนธุรกรรมอัตโนมัติ (เช่น ยืนยันออเดอร์ จองคิวสำเร็จ) ที่ LINE MINI App ส่งให้ผู้ใช้ในแชตได้โดยไม่ปนกับโฆษณา",
+      "example": "ตัวอย่าง: ลูกค้าจ่ายเงินสำเร็จแล้วได้รับใบสรุปออเดอร์เด้งเข้าแชต LINE ทันที"
+    },
+    {
+      "term": "LIFF (LINE Front-end Framework) คืออะไร?",
+      "simpleThai": "ชุดเครื่องมือ JavaScript ของ LINE ที่ช่วยให้เว็บแอปรู้จักผู้ใช้ LINE และเรียกความสามารถของแอป LINE ได้",
+      "example": "ตัวอย่าง: ดึงชื่อและรูปโปรไฟล์ LINE มาโชว์ต้อนรับลูกค้าอัตโนมัติโดยไม่ต้องกรอกสมัครสมาชิก"
+    },
+    {
+      "term": "Safe Area คืออะไร?",
+      "simpleThai": "พื้นที่ปลอดภัยบนหน้าจอมือถือที่ไม่โดนแถบหัวแอป รอยบากกล้อง หรือแถบปัดด้านล่างของ iOS/Android บัง",
+      "example": "ตัวอย่าง: เว้นระยะขอบล่างปุ่ม 'ชำระเงิน' เพื่อไม่ให้ทับกับแถบ Home ของ iPhone"
+    },
+    {
+      "term": "Permanent Link คืออะไร?",
+      "simpleThai": "ลิงก์ถาวรของ LINE MINI App ที่เอาไปแปะใน Rich Menu, QR Code หน้าร้าน หรือยิงแอดเพื่อให้กดเข้าหน้าเป้าหมายได้ตรงๆ",
+      "example": "ตัวอย่าง: แปะลิงก์เข้าหน้าโปรโมชันเฉพาะเกมในข้อความ Broadcast ของ LINE OA"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ตามประกาศทางการของ LINE Developers Thailand นักพัฒนาไทยทุกคนสามารถสร้าง LINE MINI App Channel เองได้โดยไม่ต้องส่งคำร้องตั้งแต่เมื่อไร?",
+      "choices": [
+        "1 มกราคม 2025",
+        "11 มีนาคม 2026 (2569)",
+        "1 มกราคม 2027",
+        "ยังไม่เปิดให้บุคคลทั่วไปสร้างในไทย"
+      ],
+      "answer": 1,
+      "explain": "ประกาศที่ https://linedevth.line.me/th/knowledge-api/mini-app-full-open ระบุว่าตั้งแต่วันที่ 11 มีนาคม 2569 (2026) นักพัฒนาไทยทุกคนสร้าง LINE MINI App Channel ได้เองทันที"
+    },
+    {
+      "q": "ข้อใดคือข้อห้ามสำคัญในการตั้งชื่อ `Channel name` ของ LINE MINI App ตามเอกสาร Getting Started?",
+      "choices": [
+        "ห้ามใช้ภาษาอังกฤษ",
+        "ห้ามมีคำว่า 'LINE' หรือข้อความที่ใกล้เคียงอยู่ในชื่อ Channel",
+        "ห้ามยาวเกิน 5 ตัวอักษร",
+        "ต้องใส่คำว่า 'App' ต่อท้ายเสมอ"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร https://developers.line.biz/en/docs/line-mini-app/develop/develop-overview/ ระบุชัดว่า Channel name ห้ามมีคำว่า LINE หรือคำที่ใกล้เคียง"
+    },
+    {
+      "q": "ถ้าอยากใช้ LINE MINI App เพื่อส่ง Service Messages และให้คนค้นหาเจอใน Discover ของ LINE ต้องทำอย่างไร?",
+      "choices": [
+        "เปิดใช้งานได้ทันทีตั้งแต่ตอนยังเป็น Unverified",
+        "ต้องยื่น Submit เพื่ออัปเกรดจาก Unverified เป็น Verified MINI App ตาม Submission Guide",
+        "ต้องเขียนใหม่เป็นแอป Swift และ Kotlin",
+        "ต้องเปลี่ยน Region เป็น Japan เท่านั้น"
+      ],
+      "answer": 1,
+      "explain": "ฟีเจอร์เต็มรูปแบบอย่างการแสดงใน Discover และ Service Messages ต้องยื่นตรวจเป็น Verified MINI App ที่ https://developers.line.biz/en/docs/line-mini-app/submit/submission-guide/"
+    }
+  ]
+}
