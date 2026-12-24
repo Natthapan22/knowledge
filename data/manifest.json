@@ -3542,7 +3542,75 @@
         "2027"
       ],
       "file": "data/lessons/161-midjourney-v9-web-editor-commercial-2027.json"
+    },
+    {
+      "id": "162-siliconflow-china-ai-cloud-api-2027",
+      "slug": "siliconflow-china-ai-cloud-api-2027",
+      "title": "SiliconFlow (ซิลิคอนโฟลว์) AI Cloud API จีน ปี 2027 มือใหม่: ยิงคีย์เดียวใช้ DeepSeek, Qwen, GLM, Kimi ราคาประหยัดผ่าน OpenAI SDK",
+      "subtitle": "สรุปสั้นๆ: SiliconFlow คือแพลตฟอร์มคลาวด์รวมโมเดล AI จีนตัวท็อป (DeepSeek, Qwen, GLM, Kimi) แบบจ่ายตามจริง (Pay-as-You-Go) ที่ใช้โค้ด OpenAI SDK เดิมได้ทันที แค่เปลี่ยน base_url เป็น https://api.siliconflow.com/v1 ช่วยลดต้นทุน API ให้สาย dev และคนทำบอต/SaaS ในปี 2027",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-24",
+      "day": 12,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "SiliconFlow",
+        "China AI",
+        "DeepSeek",
+        "Qwen",
+        "GLM",
+        "Kimi",
+        "OpenAI SDK",
+        "2027"
+      ],
+      "file": "data/lessons/162-siliconflow-china-ai-cloud-api-2027.json"
+    },
+    {
+      "id": "163-suno-ai-commercial-music-studio-2027",
+      "slug": "suno-ai-commercial-music-studio-2027",
+      "title": "Suno AI & Studio 2.1 ปี 2027 มือใหม่: ทำเพลงประกอบโฆษณา-Jingle คลิปสั้น พร้อม Spin โหมดไม่ต้องพรอมต์ และกฎลิขสิทธิ์เชิงพาณิชย์ล่าสุด",
+      "subtitle": "สรุปสั้นๆ: Suno AI อัปเดตใหญ่ปลายปี 2026 ทั้ง Studio 2.1 (21 ธ.ค. 2026) ที่อัปโหลดวิดีโอมาทำเพลงประกอบตรงจังหวะได้ และโหมด Spin (17 ธ.ค. 2026) ที่ปรับแนวเพลง/อารมณ์ได้โดยไม่ต้องเขียนพรอมต์ พร้อมกติกาโควตาดาวน์โหลดใหม่และสิทธิ์ใช้เชิงพาณิชย์ที่คนทำคลิปขายของปี 2027 ต้องรู้",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-24",
+      "day": 12,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Suno AI",
+        "Suno Studio 2.1",
+        "AI Music",
+        "Video Ads",
+        "Commercial Rights",
+        "2027"
+      ],
+      "file": "data/lessons/163-suno-ai-commercial-music-studio-2027.json"
+    },
+    {
+      "id": "164-framer-creator-affiliate-templates-2027",
+      "slug": "framer-creator-affiliate-templates-2027",
+      "title": "Framer Creator & Affiliate Program ปี 2027 มือใหม่: ขายเทมเพลตเว็บรับเต็ม 100% + รับค่าคอมฯ Affiliate 50% นาน 12 เดือน",
+      "subtitle": "สรุปสั้นๆ: Framer เปิดทางให้สายเว็บและดีไซเนอร์สร้างรายได้ 2 ต่อในปี 2027 — ต่อแรกขายเทมเพลต/ปลั๊กอินบน Marketplace เก็บรายได้เต็ม 100% และต่อสองรับค่าคอมฯ Affiliate 50% ของค่าสมาชิกลูกค้าตลอด 12 เดือนเมื่อคนอัปเกรดผ่านลิงก์ Remix หรือส่งมอบเว็บให้ลูกค้า",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-24",
+      "day": 12,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Framer",
+        "Affiliate Marketing",
+        "Digital Products",
+        "Web Design",
+        "Templates",
+        "2027"
+      ],
+      "file": "data/lessons/164-framer-creator-affiliate-templates-2027.json"
     }
   ],
-  "updatedAt": "2026-12-24T12:00:00+07:00"
+  "updatedAt": "2026-12-24"
 }
