@@ -1,0 +1,235 @@
+{
+  "id": "167-opn-payments-omise-promptpay-api-thailand-2027",
+  "slug": "opn-payments-omise-promptpay-api-thailand-2027",
+  "title": "Opn Payments (Omise) API ไทย ปี 2027 มือใหม่: รับเงิน PromptPay QR, โมบายแบงก์กิ้ง 10 บาท และ TrueMoney พร้อม Webhook ตัดยอดอัตโนมัติ",
+  "subtitle": "สรุปสั้นๆ: ถ้าคุณทำเว็บขายของ, micro-SaaS ไทย หรือร้านเติมเกมแล้วไม่อยากมานั่งตรวจสลิปเอง Opn Payments (Omise) มี API รับเงินครบทั้ง PromptPay QR (1.65%), โมบายแบงก์กิ้ง 5 แบงก์ใหญ่ (เหมา 10 บาท/รายการ) และ TrueMoney พร้อม Webhook ยิงแจ้งเซิร์ฟเวอร์คุณทันทีเมื่อเงินเข้า",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-25",
+  "day": 13,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Opn Payments",
+    "Omise",
+    "PromptPay API",
+    "Webhook",
+    "Payment Gateway",
+    "Thailand",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: ทำไมเว็บไทยและร้านเติมเกมถึงใช้ Opn Payments (Omise) API?",
+      "summary": "จบปัญหาลูกค้าโอนผิดยอดหรือส่งสลิปปลอม ด้วยการสร้าง QR เฉพาะออเดอร์และให้ Webhook แจ้งระบบส่งของอัตโนมัติ",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**Opn Payments (เดิมชื่อ Omise)** (https://omise.co/en/pricing/thailand) คือ Payment Gateway ยอดนิยมในไทยที่คิดค่าธรรมเนียมเฉพาะรายการที่จ่ายสำเร็จ (ไม่มีค่าบริการรายเดือนตามหน้า Pricing) รองรับช่องทางที่คนไทยใช้จริงครบทั้ง **PromptPay QR**, **Mobile Banking** (K Plus, SCB Easy, Krungthai Next, Bualuang, Krungsri), **TrueMoney**, **ShopeePay**, **LINE Pay** และบัตรเครดิต/เดบิต",
+            "สำหรับนักพัฒนา ระบบมี REST API (Sources + Charges + Webhooks) ที่เชื่อมกับ Node.js / Next.js / NestJS ได้ตรงๆ พอลูกค้าสแกนจ่ายปุ๊บ เซิร์ฟเวอร์ Opn จะยิง **Webhook (HTTPS POST)** มาบอกหลังบ้านคุณให้เปลี่ยนสถานะออเดอร์เป็นจ่ายแล้วและส่งสินค้า/เติมเครดิตอัตโนมัติทันที"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบให้เห็นภาพ",
+          "text": "เหมือนตู้กดน้ำอัตโนมัติที่สร้าง QR ระบุราคาเป๊ะๆ ของแต่ละแก้ว พอลูกค้าสแกนจ่ายเสร็จ ตู้ได้รับสัญญาณยืนยันจากธนาคาร (Webhook) แล้วปล่อยน้ำลงมาเองทันที ไม่ต้องให้คนมายืนเล็งสลิปทีละใบ"
+        }
+      ]
+    },
+    {
+      "id": "pricing-thailand",
+      "heading": "2. ค่าธรรมเนียม Opn Payments ประเทศไทย (เช็กจริงจากหน้าเว็บทางการ)",
+      "summary": "ค่าธรรมเนียมด้านล่างยังไม่รวม VAT 7% — สังเกตว่า Mobile Banking คิดเหมา 10 บาท/รายการ ซึ่งถูกกว่า PromptPay มากถ้ายอดบิลเกิน ~606 บาท!",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "ช่องทางชำระเงิน",
+            "ค่าธรรมเนียม (ยังไม่รวม VAT 7%)",
+            "เหมาะกับออเดอร์แบบไหน"
+          ],
+          "rows": [
+            [
+              "PromptPay QR",
+              "1.65% ต่อรายการ",
+              "ออเดอร์ยอดเล็ก–กลาง (เช่น 50–500 บาท) สแกนง่ายทุกธนาคาร"
+            ],
+            [
+              "Mobile Banking (K Plus, SCB Easy, Krungthai Next, Bualuang, Krungsri)",
+              "10 บาท ต่อรายการ (เหมาจ่าย)",
+              "ออเดอร์ยอดสูง (เกิน ~610 บาทขึ้นไป) ประหยัดค่าธรรมเนียมกว่าแบบ % ชัดเจน"
+            ],
+            [
+              "Direct Debit (KBank, SCB, Krungthai)",
+              "10 บาท ต่อรายการ",
+              "หักบัญชีอัตโนมัติสำหรับลูกค้าที่ผูกสิทธิ์ไว้ล่วงหน้า"
+            ],
+            [
+              "TrueMoney / ShopeePay",
+              "2.65% ต่อรายการ*",
+              "ลูกค้าสายเกมและวัยรุ่นที่ชอบจ่ายผ่านอีวอลเล็ต"
+            ],
+            [
+              "บัตรเครดิต/เดบิต (Visa, Mastercard, JCB, Amex, UnionPay) / LINE Pay",
+              "สูงสุด 3.65% ต่อรายการ*",
+              "ลูกค้าที่ต้องการจ่ายผ่านบัตรหรือ LINE Pay"
+            ],
+            [
+              "ค่าโอนเงินเข้าบัญชีธนาคารของคุณ (Transfers)",
+              "20 บาท (≤ 2 ล้านบาท) / 150 บาท (> 2 ล้านบาท)",
+              "ถอนรวมเป็นรอบใหญ่จะคุ้มกว่าถอนถี่ๆ"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ดอกจันสำคัญสำหรับธุรกิจ Digital Content / ร้านเติมเกม!",
+          "text": "หน้า Pricing ทางการ (https://omise.co/en/pricing/thailand) มีหมายเหตุ ** ชัดเจนว่า 'For businesses selling digital content, please check the rates for accepting TrueMoney and LINE Pay' ดังนั้นถ้าเปิดให้ร้านเติมเกมหรือขายสินค้าดิจิทัล ต้องสอบถามเรตจริงกับทีม Opn ก่อนคำนวณกำไร และสำหรับการเปิดใช้ PromptPay ต้องส่งอีเมลขอเปิดฟีเจอร์ที่ support@omise.co ก่อนใช้งานจริง (https://docs.opn.ooo/promptpay/thailand)"
+        }
+      ]
+    },
+    {
+      "id": "api-flow",
+      "heading": "3. ขั้นตอนการทำงานของ PromptPay API + Webhook (4 สเต็ปจบ)",
+      "summary": "เข้าใจลำดับ Source → Charge → QR → Webhook ก็เอาไปเขียนเชื่อมต่อในโปรเจกต์ Next.js หรือ Express ได้ทันที",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. สร้าง Source (ระบุ type: promptpay และยอดเงิน)",
+              "detail": "ส่งยอดเงินหน่วยสตางค์ (เช่น 100 บาท = 10000) และสกุลเงิน THB เพื่อสร้าง Source สำหรับรับเงินผ่าน PromptPay"
+            },
+            {
+              "title": "2. สร้าง Charge ผูกกับ Source ID",
+              "detail": "ยิง Charges API (https://docs.opn.ooo/charges-api) โดยระบุยอดเงินและสกุลเงินให้ตรงกับ Source ระบบจะส่งข้อมูลรูป QR Code กลับมาให้แสดงบนหน้าเว็บของคุณ"
+            },
+            {
+              "title": "3. รอรับแจ้งเตือนผ่าน Webhook (HTTPS เท่านั้น)",
+              "detail": "ตั้งค่า Endpoint ฝั่งหลังบ้านในแดชบอร์ด (https://docs.opn.ooo/api-webhooks) ต้องเป็นโดเมน HTTPS จริง ห้ามใช้ localhost หรือเลข IP เปล่าๆ เมื่อเงินเข้า Opn จะ POST event payload มาให้ทันที"
+            },
+            {
+              "title": "4. ตรวจยืนยัน Charge ซ้ำผ่าน API ก่อนส่งของ (กันปลอม)",
+              "detail": "เมื่อรับ Webhook แล้ว ให้เอา charge ID ยิง GET กลับไปเช็กสถานะที่ Opn API อีกรอบว่า paid === true และยอดตรงกับออเดอร์จริง แล้วค่อยอัปเดตฐานข้อมูลแบบ idempotent (กันตัดยอดซ้ำ)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-in-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 (งานประจำ + รายได้เสริม + ร้านเติมเกม)",
+      "summary": "ทักษะเชื่อม Payment Gateway ไทย + Webhook คือสกิลที่ลูกค้าจ้างแพงและเอาไปปั้นเว็บหาเงินเองได้ทันที",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รับงานฟรีแลนซ์เชื่อมระบบชำระเงินไทย",
+              "text": "ธุรกิจไทยจำนวนมากอยากรับ PromptPay/Mobile Banking อัตโนมัติบนเว็บ Next.js, Laravel หรือ LINE MINI App การวางระบบ Source + Charge + Webhook + Idempotency เป็นงานที่คิดค่าจ้างได้ดีมาก"
+            },
+            {
+              "title": "ปั้น Micro-SaaS หรือเว็บขายคอร์ส/ไฟล์ดิจิทัล",
+              "text": "ใช้ Mobile Banking (10 บาท/รายการ) สำหรับแพ็กเกจราคา 990–2,990 บาท ช่วยประหยัดค่าธรรมเนียมได้หลายสิบบาทต่อบิลเมื่อเทียบกับบัตรเครดิต 3.65%"
+            },
+            {
+              "title": "อัปเกรดระบบชำระเงินร้านเติมเกม",
+              "text": "แยกช่องทางตามยอดบิล: แพ็กเล็กแสดง PromptPay QR (1.65%), แพ็กใหญ่แนะนำ Mobile Banking (10 บาท) และเช็กเรต Digital Content สำหรับ TrueMoney ให้ชัดเจนก่อนเปิดใช้"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ข้อ)",
+          "items": [
+            "เปิดดูตารางค่าธรรมเนียมล่าสุดที่ https://omise.co/en/pricing/thailand เพื่อคำนวณจุดคุ้มทุนระหว่าง PromptPay (1.65%) กับ Mobile Banking (10 บาท)",
+            "สมัครบัญชี Test Mode ของ Opn Payments แล้วลองยิงสร้าง Source + Charge ในโหมดทดสอบก่อนเชื่อมบัญชีจริง",
+            "วางโครง Webhook Endpoint แบบ HTTPS (เช่นบน Vercel/Cloudflare/Railway) ที่มีทั้งการตรวจสถานะ Charge ซ้ำและบันทึก event ID กันทำงานซ้ำ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่นักพัฒนามือใหม่ถามบ่อยเวลาเชื่อม Opn Payments",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Opn Payments กับ Omise คือเจ้าเดียวกันไหม? — เจ้าเดียวกันครับ Omise รีแบรนด์ฝั่งบริการรับชำระเงินเป็น Opn Payments โดยเว็บ pricing (omise.co) และเอกสาร API (docs.opn.ooo) ยังเชื่อมโยงกัน",
+            "ยอดเท่าไรถึงควรแนะนำลูกค้าจ่ายผ่าน Mobile Banking (10 บาท) แทน PromptPay (1.65%)? — จุดตัดอยู่ที่ประมาณ 606 บาทครับ (606 × 1.65% ≈ 10 บาท) ถ้ายอดสูงกว่านี้ Mobile Banking จะถูกกว่า",
+            "ทดสอบ Webhook บน localhost ได้ไหม? — เอกสาร Charges/Webhooks ระบุว่า URL ปลายทางต้องเป็น HTTPS และห้ามเป็น localhost หรือ IP ตรงๆ ตอนเทสต์บนเครื่องให้ใช้ Tunnel อย่าง Cloudflare Tunnel หรือ ngrok แปลงเป็น HTTPS ก่อน",
+            "ทำไมต้องเช็กสถานะ Charge กลับไปที่ API อีกรอบหลังได้รับ Webhook? — เพื่อความปลอดภัยครับ ป้องกันคนยิง POST ปลอมเข้ามาที่ Webhook URL ของคุณเพื่อหลอกให้ระบบส่งสินค้าฟรี",
+            "ต้องขอเปิด PromptPay แยกไหม? — ใช่ครับ เอกสาร https://docs.opn.ooo/promptpay/thailand ระบุว่าต้องส่งอีเมลไปที่ support@omise.co เพื่อเปิดฟีเจอร์และยอมรับเงื่อนไขก่อนใช้จริง"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Source vs Charge ใน Opn API ต่างกันยังไง?",
+      "simpleThai": "Source คือ 'วิธีจ่ายเงิน' ที่ลูกค้าเลือก (เช่น PromptPay + ยอดเงิน) ส่วน Charge คือ 'คำสั่งเรียกเก็บเงินจริง' ที่ผูกกับ Source นั้น",
+      "example": "สร้าง Source (promptpay, 100 บาท) → ส่งเข้า Charge → ได้รูป QR ให้ลูกค้าสแกน"
+    },
+    {
+      "term": "Webhook คืออะไร?",
+      "simpleThai": "การที่เซิร์ฟเวอร์ Opn ยิง HTTP POST มาแจ้งหลังบ้านเว็บคุณอัตโนมัติทันทีที่ลูกค้าจ่ายเงินสำเร็จ",
+      "example": "ลูกค้าสแกนจ่ายเสร็จแล้วปิดหน้าเว็บหนี ระบบหลังบ้านก็ยังได้รับ Webhook และเติมเครดิตให้ได้ไม่ตกหล่น"
+    },
+    {
+      "term": "Idempotency (กันทำงานซ้ำ) คืออะไร?",
+      "simpleThai": "การออกแบบโค้ดให้แม้ระบบจะส่ง Webhook เดิมมาซ้ำ 2 รอบ ระบบก็จะส่งของหรือเติมเครดิตให้ลูกค้าแค่ครั้งเดียว",
+      "example": "เช็กในฐานข้อมูลก่อนว่า order_status เป็น 'paid' ไปแล้วหรือยัง ถ้าใช่ให้ตอบ 200 OK แล้วจบเลย"
+    },
+    {
+      "term": "Mobile Banking Fee (10 THB) คืออะไร?",
+      "simpleThai": "ค่าธรรมเนียมแบบเหมาจ่าย 10 บาท/รายการ (ไม่รวม VAT 7%) สำหรับการจ่ายผ่านแอป 5 ธนาคารใหญ่ในไทย",
+      "example": "ลูกค้าซื้อแพ็ก 2,000 บาท จ่ายค่าธรรมเนียมแค่ 10 บาท แทนที่จะเสีย 33 บาทถ้าใช้ PromptPay 1.65%"
+    },
+    {
+      "term": "Subunit (หน่วยสตางค์) คืออะไร?",
+      "simpleThai": "การส่งยอดเงินเข้า API เป็นจำนวนเต็มหน่วยย่อยสุดเพื่อกันเลขทศนิยมเพี้ยน โดย 1 บาท = 100 สตางค์",
+      "example": "ยอด 150.00 บาท ต้องส่ง amount: 15000 เข้า Opn API"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ตามหน้า Pricing ประเทศไทยของ Omise / Opn Payments ค่าธรรมเนียม PromptPay QR และ Mobile Banking (ยังไม่รวม VAT 7%) อยู่ที่เท่าไร?",
+      "choices": [
+        "PromptPay 3.65% / Mobile Banking 20 บาท",
+        "PromptPay 1.65% / Mobile Banking 10 บาท",
+        "PromptPay 0% / Mobile Banking 1.65%",
+        "PromptPay 2.65% / Mobile Banking 15 บาท"
+      ],
+      "answer": 1,
+      "explain": "หน้า https://omise.co/en/pricing/thailand ระบุชัดว่า PromptPay อยู่ที่ 1.65% ต่อรายการ และ Mobile Banking (5 ธนาคารใหญ่) อยู่ที่ 10 บาทต่อรายการ (ยังไม่รวม VAT 7%)"
+    },
+    {
+      "q": "ข้อใดคือเงื่อนไขที่ถูกต้องของ Webhook Endpoint สำหรับรับแจ้งเตือนจาก Opn Payments?",
+      "choices": [
+        "ใช้ http://localhost:3000 ได้เลยบนโปรดักชัน",
+        "ใช้เลข IPv4 เปล่าๆ ได้โดยไม่ต้องมีโดเมน",
+        "ต้องเป็น URL แบบ HTTPS ที่ไม่ใช่ localhost หรือเลข IP เปล่า",
+        "ไม่ต้องใช้ Webhook ให้ลูกค้าแคปสลิปส่งอย่างเดียว"
+      ],
+      "answer": 2,
+      "explain": "เอกสารทางการระบุว่า URL แจ้งเตือนต้องเป็น HTTPS และห้ามเป็น localhost, IPv4/IPv6 หรือ hostname ที่มีแต่ตัวเลข"
+    },
+    {
+      "q": "เมื่อเซิร์ฟเวอร์ของคุณได้รับ Webhook แจ้งว่าลูกค้าจ่ายเงินแล้ว ควรทำอะไรเพิ่มเพื่อความปลอดภัยสูงสุด?",
+      "choices": [
+        "ส่งของทันทีโดยไม่ต้องเช็กอะไรเพิ่ม",
+        "นำ Charge ID ยิง GET ตรวจสอบสถานะกับ Opn API ซ้ำ และตรวจ Idempotency กันส่งของซ้ำ",
+        "ส่ง Secret Key กลับไปให้ฝั่งหน้าเว็บ",
+        "ลบออเดอร์ออกจากฐานข้อมูลทันที"
+      ],
+      "answer": 1,
+      "explain": "การตรวจสอบสถานะ Charge กลับไปที่ Opn API ช่วยกัน Webhook ปลอม และการตรวจ Idempotency ช่วยกันเติมเครดิตซ้ำหาก Webhook ถูกส่งซ้ำ"
+    }
+  ]
+}
