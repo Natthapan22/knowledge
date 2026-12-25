@@ -3610,6 +3610,74 @@
         "2027"
       ],
       "file": "data/lessons/164-framer-creator-affiliate-templates-2027.json"
+    },
+    {
+      "id": "165-gemini-notebook-notebooklm-2027",
+      "slug": "gemini-notebook-notebooklm-2027",
+      "title": "Gemini Notebook (ชื่อใหม่ของ NotebookLM) ปี 2027 มือใหม่: วิจัยข้อมูล รันโค้ดวิเคราะห์ และสร้าง Cinematic Video Overviews จากไฟล์ของคุณเอง",
+      "subtitle": "สรุปสั้นๆ: Google รีแบรนด์ NotebookLM เป็น Gemini Notebook เมื่อ ก.ค. 2026 พร้อมอัปเกรดใหญ่ให้รันโค้ดวิเคราะห์ข้อมูลบนคลาวด์ได้ ซิงก์ข้ามแอป Gemini และ Google Search คุยด้วยเสียงแบบเรียลไทม์ และแปลงเอกสารของคุณเป็นคลิป Cinematic Video Overviews ด้วย Gemini 3 + Veo 3",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-25",
+      "day": 13,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Gemini Notebook",
+        "NotebookLM",
+        "Google AI",
+        "AI Research",
+        "Video Overviews",
+        "2027"
+      ],
+      "file": "data/lessons/165-gemini-notebook-notebooklm-2027.json"
+    },
+    {
+      "id": "166-krea-ai-multimodel-creative-studio-2027",
+      "slug": "krea-ai-multimodel-creative-studio-2027",
+      "title": "Krea AI ปี 2027 มือใหม่: สตูดิโอรวมโมเดลภาพ+วิดีโอตัวท็อปจีน-อเมริกา (Flux 3.1, Kling 4.5, Seedance 2.6, Wan) พร้อมอัปสเกล 22K และ Krea Nodes",
+      "subtitle": "สรุปสั้นๆ: แทนที่จะจ่ายค่าสมาชิกรายเดือนแยก 5–6 เจ้า Krea AI รวมโมเดลเจนภาพและวิดีโอตัวท็อปทั้งฝั่งอเมริกาและจีนไว้ในเว็บเดียว พร้อมอัปสเกลภาพสูงสุด 22K, เทรน LoRA สไตล์แบรนด์, Krea Nodes และสิทธิ์ใช้เชิงพาณิชย์ตั้งแต่แผน Basic ($5/เดือนแบบรายปี)",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-25",
+      "day": 13,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Krea AI",
+        "AI Image",
+        "AI Video",
+        "Flux",
+        "Kling",
+        "Seedance",
+        "2027"
+      ],
+      "file": "data/lessons/166-krea-ai-multimodel-creative-studio-2027.json"
+    },
+    {
+      "id": "167-opn-payments-omise-promptpay-api-thailand-2027",
+      "slug": "opn-payments-omise-promptpay-api-thailand-2027",
+      "title": "Opn Payments (Omise) API ไทย ปี 2027 มือใหม่: รับเงิน PromptPay QR, โมบายแบงก์กิ้ง 10 บาท และ TrueMoney พร้อม Webhook ตัดยอดอัตโนมัติ",
+      "subtitle": "สรุปสั้นๆ: ถ้าคุณทำเว็บขายของ, micro-SaaS ไทย หรือร้านเติมเกมแล้วไม่อยากมานั่งตรวจสลิปเอง Opn Payments (Omise) มี API รับเงินครบทั้ง PromptPay QR (1.65%), โมบายแบงก์กิ้ง 5 แบงก์ใหญ่ (เหมา 10 บาท/รายการ) และ TrueMoney พร้อม Webhook ยิงแจ้งเซิร์ฟเวอร์คุณทันทีเมื่อเงินเข้า",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-25",
+      "day": 13,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "Opn Payments",
+        "Omise",
+        "PromptPay API",
+        "Webhook",
+        "Payment Gateway",
+        "Thailand",
+        "2027"
+      ],
+      "file": "data/lessons/167-opn-payments-omise-promptpay-api-thailand-2027.json"
     }
   ],
   "updatedAt": "2026-12-24"
