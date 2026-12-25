@@ -3678,6 +3678,74 @@
         "2027"
       ],
       "file": "data/lessons/167-opn-payments-omise-promptpay-api-thailand-2027.json"
+    },
+    {
+      "id": "168-whop-digital-products-affiliate-marketplace-2027",
+      "slug": "whop-digital-products-affiliate-marketplace-2027",
+      "title": "Whop (วอป) ปี 2027 มือใหม่: ขายสินค้าดิจิทัล-คอร์ส-คอมมูนิตี้ และรับค่าคอมฯ Affiliate ข้ามโลกในที่เดียว",
+      "subtitle": "สรุปสั้นๆ: Whop คือแพลตฟอร์มขายของดิจิทัล คอร์ส โปรแกรม หรือกลุ่ม VIP แบบครบจบในตัว รับเงินได้ 195 ประเทศ ค่าธรรมเนียมบัตรเริ่มต้น 2.7% + $0.30 และมีระบบ Affiliate Marketplace ให้คนอื่นช่วยขาย หรือให้เราหยิบสินค้าคนอื่นไปโปรโมตกินค่าคอมฯ ได้เลย",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-25",
+      "day": 13,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Whop",
+        "Digital Products",
+        "Affiliate Marketing",
+        "Online Income",
+        "Payment",
+        "2027"
+      ],
+      "file": "data/lessons/168-whop-digital-products-affiliate-marketplace-2027.json"
+    },
+    {
+      "id": "169-cherry-studio-china-ai-desktop-mcp-2027",
+      "slug": "cherry-studio-china-ai-desktop-mcp-2027",
+      "title": "Cherry Studio (เชอร์รีสตูดิโอ) ปี 2027 มือใหม่: แอป AI เดสก์ท็อปโอเพนซอร์สจากจีน รวม 900+ โมเดล, MCP และ Knowledge Base ในเครื่องเดียว",
+      "subtitle": "สรุปสั้นๆ: Cherry Studio คือแอป AI บนคอม (Windows/macOS/Linux + มือถือ iOS/Android) แบบโอเพนซอร์สจากจีน ที่ให้คุณเสียบ API Key เอง ใช้ได้กว่า 900 โมเดลจาก 68 เจ้า ทั้ง DeepSeek, Qwen, Claude, GPT พร้อมระบบ MCP, RAG คลังความรู้ และ Agent ตั้งเวลาทำงานอัตโนมัติ",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-25",
+      "day": 13,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Cherry Studio",
+        "China AI",
+        "Open Source",
+        "MCP",
+        "Knowledge Base",
+        "AI Agent",
+        "2027"
+      ],
+      "file": "data/lessons/169-cherry-studio-china-ai-desktop-mcp-2027.json"
+    },
+    {
+      "id": "170-gamma-ai-presentations-carousels-api-mcp-2027",
+      "slug": "gamma-ai-presentations-carousels-api-mcp-2027",
+      "title": "Gamma AI (แกมมา) ปี 2027 มือใหม่: ทำสไลด์ขายงาน การ์ดโซเชียล และเชื่อม Gamma API/MCP สร้างงานอัตโนมัติ",
+      "subtitle": "สรุปสั้นๆ: Gamma AI ช่วยเปลี่ยนโน้ตสั้นๆ เป็นสไลด์พรีเซนต์ การ์ดโซเชียล Carousel หรือหน้าเว็บสวยพร้อมส่งลูกค้าในไม่กี่นาที แถมปี 2026–2027 เปิดให้ใช้ทั้ง API Key และ MCP Server ได้ทุกแผนรวมถึงแผน Free",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-25",
+      "day": 13,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Gamma AI",
+        "Presentations",
+        "Social Carousel",
+        "Gamma API",
+        "MCP",
+        "Freelance",
+        "2027"
+      ],
+      "file": "data/lessons/170-gamma-ai-presentations-carousels-api-mcp-2027.json"
     }
   ],
   "updatedAt": "2026-12-24"
