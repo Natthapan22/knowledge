@@ -1,0 +1,231 @@
+{
+  "id": "176-composio-agent-tool-router-mcp-oauth-2027",
+  "slug": "composio-agent-tool-router-mcp-oauth-2027",
+  "title": "Composio API & Tool Router ปี 2027 มือใหม่: ต่อ AI Agent เข้า 2,000+ แอปพร้อมระบบ OAuth และ Custom MCP ฟรี 100,000 เรียก/เดือน",
+  "subtitle": "สรุปสั้นๆ: Composio คือตัวกลางเชื่อม AI Agent เข้ากับแอปจริงกว่า 2,000 ตัว (Gmail, Slack, GitHub, Notion, CRM ฯลฯ) โดยจัดการ OAuth ให้ลูกค้าแต่ละคนอัตโนมัติ แผนฟรี Hobby ให้ 100,000 tool calls/เดือน และรองรับ Custom Remote MCP ของเราเองด้วย",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-26",
+  "day": 14,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "Composio",
+    "Tool Router",
+    "MCP",
+    "OAuth",
+    "AI Agent",
+    "API",
+    "SaaS",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: Composio คืออะไร และแก้ปัญหาอะไรของคนทำ AI Agent ปี 2027?",
+      "summary": "ไม่ต้องเขียนระบบ OAuth และบำรุงรักษา API แยกทีละแอปเองอีกต่อไป",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**Composio** (https://docs.composio.dev/docs/quickstart) คือแพลตฟอร์มเชื่อมต่อเครื่องมือ (Tool Integration Layer) สำหรับ AI Agent ที่รวมแอปไว้กว่า **2,000+ toolkits** พร้อมระบบจัดการสิทธิ์ OAuth แยกตามผู้ใช้แต่ละคน (`user_id`) และระบบ Webhook Trigger",
+            "จุดเด่นมากของเวอร์ชันล่าสุดคือ **Session & Tool Router** ที่ส่งแค่ meta tools ชุดเล็กให้โมเดล AI แล้วค่อยโหลด schema ของแอปที่ต้องใช้จริงตอนรัน (ช่วยประหยัด Token มหาศาล) แถมแผนฟรี **Hobby ($0/เดือน)** ให้ถึง **100,000 tool calls/เดือน** และ **50,000 trigger events/เดือน** โดยไม่ต้องผูกบัตรเครดิต (https://composio.dev/pricing/platform)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "แทนที่จะเดินสายไฟและขอปลั๊กแปลงแยก 20 แบบเพื่อต่อ AI เข้ากับ Gmail, Notion, GitHub และ Google Sheets ทีละเจ้า Composio เหมือนปลั๊กพ่วงกลางที่มีเบรกเกอร์แยกห้องให้ลูกค้าแต่ละคน (user_id) แถมส่งลิงก์ให้ลูกค้ากดอนุญาต OAuth เองได้เลย"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. 4 ความสามารถหลัก + แผนราคาจริง (Hobby ฟรี vs Pro $29)",
+      "summary": "ดูสเปกจริงก่อนเลือกไปใช้ทำ SaaS หรืองานรับจ้าง Automation",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "รายการ",
+            "แผน Hobby ($0/เดือน)",
+            "แผน Pro ($29/เดือน)"
+          ],
+          "rows": [
+            [
+              "App Toolkits & Custom MCP",
+              "2,000+ toolkits + Custom MCP",
+              "2,000+ toolkits + Custom MCP"
+            ],
+            [
+              "Tool calls / เดือน",
+              "100,000 ครั้ง (Managed apps สูงสุด 20,000)",
+              "รวมเครดิตใช้งาน $29/เดือน + Pay-as-you-go"
+            ],
+            [
+              "Trigger events / เดือน",
+              "50,000 events (Managed apps สูงสุด 10,000)",
+              "ขยายตามเครดิต + Spend caps"
+            ],
+            [
+              "API Rate Limit & ทีม",
+              "2,000 req/min • สูงสุด 3 คน",
+              "10,000 req/min • สมาชิกไม่จำกัด"
+            ],
+            [
+              "Instant tools credit",
+              "แถมเครดิตลองใช้ $2 (เช่น SEO/Enrichment/Maps)",
+              "จ่ายตามจริงจากเครดิต $29/เดือน"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ข้อควรรู้เรื่อง Custom MCP และการเก็บ Session",
+          "text": "ตามเอกสาร https://docs.composio.dev/docs/extending-sessions/custom-mcp เมื่อเพิ่ม Custom MCP server ของเราเอง ต้องใส่ `mcp_url` เป็น URL ปลายทางจริงแบบไม่มี redirect และค่า `mcp_url`, `auth_schemes`, `user_id` แก้ทีหลังไม่ได้ (ถ้าเปลี่ยนต้องลบแล้วสร้างใหม่) รวมถึงคำสั่ง `upsert()` ถูกเลิกใช้แล้ว ให้ใช้ `create()` และ `update()` แทน"
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "heading": "3. ขั้นตอนการทำงานของ Composio Session & Custom MCP",
+      "summary": "แยกสิทธิ์ลูกค้าเป็นรายคนและต่อ MCP ของบริษัทเราเข้าไปใช้ร่วมกันได้",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: สร้าง Session ผูกกับ `user_id` ของลูกค้า",
+              "desc": "เรียก `composio.sessions.create()` พร้อมระบุ `user_id` (เช่น `user_123`) แล้วเก็บ `sessionId` ไว้ในฐานข้อมูลเพื่อเรียกคืนด้วย `composio.use(sessionId)` ในรอบถัดไป"
+            },
+            {
+              "title": "ขั้นที่ 2: ให้ Agent สร้าง Connect Link เมื่อยังไม่ต่อแอป",
+              "desc": "เมื่อลูกค้าสั่งงาน เช่น สรุปอีเมลหรือเช็ก GitHub Issue แล้วบัญชีนั้นยังไม่ได้เชื่อม Agent จะส่ง Connect Link ให้ลูกค้ากดอนุมัติ OAuth เสร็จแล้วสั่งทำงานต่อในแชตเดิมได้ทันที"
+            },
+            {
+              "title": "ขั้นที่ 3: เสียบ Custom Remote MCP Server ของเราเอง (ถ้ามี)",
+              "desc": "เรียก `composio.customToolkits.create()` (TypeScript) หรือ `composio.custom_toolkits.create()` (Python) ระบุ `mcp_url` โดยใส่ `user_id: \"all\"` เพื่อแชร์ให้ทุกผู้ใช้ในโปรเจกต์ หรือระบุรายคนก็ได้"
+            },
+            {
+              "title": "ขั้นที่ 4: ตั้ง Trigger Webhook รับเหตุการณ์อัตโนมัติ",
+              "desc": "ใช้โควตา Trigger events (ฟรี 50,000/เดือน) ให้แอปภายนอกยิงแจ้งเตือนเข้า Webhook ของเราเมื่อมีอีเมลใหม่ ออเดอร์ใหม่ หรือ Issue ใหม่"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "ลดเวลาทำระบบเชื่อมต่อแอปจากหลายสัปดาห์เหลือหลักชั่วโมง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รับจ้างทำ AI Agent Automation ให้ SME / เอเจนซี่ไทย",
+              "text": "ลูกค้าอยากให้ AI อ่านอีเมล สรุปลง Notion และแจ้งเตือนใน Slack/LINE — ใช้ Composio จัดการ OAuth และ Trigger แทนการเขียนโค้ดต่อ API เอง ส่งงานไวและคิดค่าดูแลรายเดือนได้"
+            },
+            {
+              "title": "สร้าง Micro-SaaS แบบ Multi-tenant (ลูกค้าล็อกอินแอปของตัวเอง)",
+              "text": "เพราะ Composio แยกสิทธิ์ตาม `user_id` และมี Connect Link สำเร็จรูป ทำให้เดฟคนเดียวสร้าง SaaS ที่เชื่อม Gmail/Sheets/Calendar ของลูกค้าหลายร้อยคนได้ปลอดภัย"
+            },
+            {
+              "title": "รวมระบบหลังบ้านร้านเติมเกม (Custom MCP) เข้ากับแอปการตลาด",
+              "text": "ห่อ API เช็กยอด/รายงานของร้านเป็น Custom MCP Server แล้วใช้ใน Session เดียวกับ Google Sheets และเครื่องมือวิเคราะห์ ช่วยให้ทีมทำงานจบในจุดเดียว"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "สมัครแผน Hobby ฟรี (ไม่ต้องใส่บัตรเครดิต) และดูรายละเอียดโควตาที่ https://composio.dev/pricing/platform",
+            "ลองรันตัวอย่างแรกตาม https://docs.composio.dev/docs/quickstart ด้วย `COMPOSIO_API_KEY` เพื่อทดสอบ Connect Link กับ GitHub หรือ Gmail",
+            "อ่านวิธีต่อ Remote MCP Server ของตัวเองที่ https://docs.composio.dev/docs/extending-sessions/custom-mcp เพื่อเตรียมเชื่อมระบบภายในของโปรเจกต์"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่มือใหม่ถามบ่อยก่อนเริ่มใช้ Composio",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "แผนฟรี Hobby ต้องใส่บัตรเครดิตไหม? — ไม่ต้องครับ ได้ 100,000 tool calls/เดือน และ 50,000 trigger events/เดือนเลย",
+            "ทำไม Composio ช่วยประหยัด Token ของ LLM ได้? — เพราะใช้ Session & Tool Router ส่งแค่ meta tools ชุดเล็กไปก่อน แล้วค่อยโหลด schema ของแอปที่จำเป็นตอนรันจริง",
+            "ถ้ามีลูกค้าใช้เว็บเรา 50 คน บัญชี Gmail ของลูกค้าจะปนกันไหม? — ไม่ปนครับ เพราะทุก Session และ OAuth connection ถูกแยกขอบเขตด้วย `user_id` ของแต่ละคน",
+            "เอา MCP Server ที่เราเขียนเองมาต่อรวมใน Composio ได้ไหม? — ได้ครับ ผ่านฟีเจอร์ Custom MCP โดยต้องเปิดเป็น public HTTPS URL ที่ไม่มี redirect",
+            "เครดิต $29 ของแผน Pro ถ้าใช้ไม่หมดทบไปเดือนหน้าไหม? — ไม่ทบครับ หน้า Pricing ระบุว่าเครดิตที่เหลือจะหมดอายุเมื่อจบรอบบิลเดือนนั้น"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Composio Tool Router / Meta Tools คืออะไร?",
+      "simpleThai": "กลไกที่ให้ AI Agent ค้นหาและโหลดเครื่องมือเฉพาะแอปที่ต้องใช้ตอนนั้น แทนที่จะยัดสเปกของ 100 แอปลง Prompt พร้อมกัน",
+      "example": "ลูกค้าถามเรื่อง GitHub ระบบจะโหลดเฉพาะเครื่องมือ GitHub ทำให้ประหยัด Token และโมเดลไม่สับสน"
+    },
+    {
+      "term": "Connect Link คืออะไร?",
+      "simpleThai": "ลิงก์ OAuth สำเร็จรูปที่ Agent ส่งให้ลูกค้ากดอนุญาตเชื่อมบัญชี (เช่น Gmail, Notion) โดยเดฟไม่ต้องสร้างหน้าจอ OAuth Flow เอง",
+      "example": "ลูกค้ากด Connect Link ยืนยัน Gmail เสร็จแล้วบอก Agent ว่า 'ต่อเลย' ก็ทำงานได้ทันที"
+    },
+    {
+      "term": "Custom MCP ใน Composio คืออะไร?",
+      "simpleThai": "การนำ Remote MCP Server ที่รันบน public HTTPS URL ของเราเองมาลงทะเบียนเป็น toolkit (`CUSTOM_*`) เพื่อใช้ร่วมกับแอปอื่นใน Session เดียว",
+      "example": "ต่อ MCP ฐานข้อมูลสต็อกร้านเราเข้ากับ Google Sheets ใน Session เดียวกัน"
+    },
+    {
+      "term": "Trigger Events คืออะไร?",
+      "simpleThai": "เหตุการณ์จากแอปที่เชื่อมต่อ (เช่น มีอีเมลเข้า หรือมีแถวใหม่ในชีต) ที่ถูกส่งมายัง Webhook ของเราอัตโนมัติโดยไม่ต้องคอยยิงเช็กเอง",
+      "example": "ตั้ง Trigger เมื่อลูกค้ากรอกฟอร์ม ให้ Agent สรุปข้อมูลและส่งเข้า Slack ทันที"
+    },
+    {
+      "term": "`user_id` ใน Composio Session สำคัญยังไง?",
+      "simpleThai": "รหัสประจำตัวผู้ใช้ที่ใช้แยกบัญชี OAuth และสิทธิ์เรียกเครื่องมือออกจากกันอย่างเด็ดขาด สำหรับแอปที่มีผู้ใช้หลายคน (Multi-tenant)",
+      "example": "`user_A` จะเรียกดูได้เฉพาะอีเมลของตัวเอง ไม่มีทางข้ามไปเห็นของ `user_B`"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "แผนฟรี Hobby ของ Composio ให้โควตา Tool calls และ Trigger events เท่าไรต่อเดือน?",
+      "choices": [
+        "1,000 tool calls และ 500 triggers",
+        "100,000 tool calls และ 50,000 trigger events (ไม่ต้องใช้บัตรเครดิต)",
+        "ไม่จำกัดทั้งหมด",
+        "ทดลองใช้ได้แค่ 7 วันแล้วล็อก"
+      ],
+      "answer": 1,
+      "explain": "หน้า https://composio.dev/pricing/platform ระบุว่าแผน Hobby ($0) ได้ 100,000 tool calls/เดือน (Managed apps สูงสุด 20,000) และ 50,000 trigger events/เดือน"
+    },
+    {
+      "q": "ข้อใดคือวิธีที่ถูกต้องในการสร้างหรืออัปเดต Custom MCP toolkit ใน Composio ปัจจุบัน?",
+      "choices": [
+        "ใช้ `upsert()` เสมอ",
+        "ใช้ `create()` และ `update()` (เพราะ `upsert()` ถูกเลิกใช้แล้ว) และใส่ `mcp_url` ปลายทางจริงแบบไม่มี redirect",
+        "ใช้ URL แบบ `http://localhost:3000`",
+        "ต้องส่งรหัสผ่าน Gmail ของลูกค้ามาเก็บในโค้ดเอง"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร https://docs.composio.dev/docs/extending-sessions/custom-mcp ระบุว่า `upsert()` deprecated แล้ว และ `mcp_url` ต้องเป็น public HTTPS URL ปลายทางจริงโดยไม่มี redirect"
+    },
+    {
+      "q": "Composio ช่วยให้ LLM ไม่เปลือง Token ตอนมีแอปให้เลือกเยอะๆ ได้อย่างไร?",
+      "choices": [
+        "ตัดข้อความของลูกค้าให้สั้นลง",
+        "ส่งแค่ meta tools ชุดเล็กไปให้ Agent แล้วค่อยโหลด schema ของแอปที่ต้องใช้จริงตอนรัน",
+        "บังคับให้ใช้ได้แค่ 1 แอปต่อโปรเจกต์",
+        "ปิดระบบ OAuth ออกทั้งหมด"
+      ],
+      "answer": 1,
+      "explain": "Quickstart ของ Composio อธิบายว่า Session เปิดแค่ meta tools ชุดเล็กและโหลด app schemas ตามที่ Agent ต้องการจริง"
+    }
+  ]
+}
