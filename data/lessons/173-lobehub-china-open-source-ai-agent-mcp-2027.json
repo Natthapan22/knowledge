@@ -1,0 +1,221 @@
+{
+  "id": "173-lobehub-china-open-source-ai-agent-mcp-2027",
+  "slug": "lobehub-china-open-source-ai-agent-mcp-2027",
+  "title": "LobeHub (LobeChat) ปี 2027 มือใหม่: แพลตฟอร์ม AI Agent โอเพนซอร์สจากจีน ที่มี MCP Server เชื่อม Cursor/Claude Code/Codex ได้ตรง",
+  "subtitle": "สรุปสั้นๆ: LobeHub (ชื่อเดิม LobeChat) คือแพลตฟอร์ม AI Agent โอเพนซอร์สระดับโลกจากทีมพัฒนาจีน จุดเด่นล่าสุดปลายปี 2026 คือตัวมันเองเป็น MCP Server (/api/v1/mcp) ให้ Cursor, Claude Code และ Codex เรียกใช้ Agent คลังความรู้ และประวัติแชตของทีมได้โดยตรง",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-26",
+  "day": 14,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "LobeHub",
+    "LobeChat",
+    "China AI",
+    "Open Source",
+    "MCP Server",
+    "AI Agent",
+    "Cursor",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: LobeHub คืออะไร และทำไมสายเดฟ/เอเจนซี่ปี 2027 ถึงควรจับตา?",
+      "summary": "จากแอปแชต AI โอเพนซอร์สจีนยอดฮิต สู่แพลตฟอร์ม Super-Agents ของทีมที่ทั้ง Self-host ได้และเปิดเป็น MCP Server ให้เครื่องมือเขียนโค้ดเรียกใช้ตรงๆ",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**LobeHub** (https://github.com/lobehub/lobe-chat เดิมชื่อ LobeChat) คือแพลตฟอร์มสร้างและใช้งาน AI Agent แบบโอเพนซอร์สจากทีมพัฒนาจีน ที่รองรับทั้งการใช้ผ่านคลาวด์และการติดตั้งบนเซิร์ฟเวอร์ตัวเอง (Self-host) เพื่อสร้างพื้นที่ทำงานรวม Agent, ไฟล์ และคลังความรู้ (Knowledge Base) ของทีม",
+            "ฟีเจอร์เด็ดที่เพิ่งอัปเดตเอกสารเมื่อวันที่ 23 ธ.ค. 2026 (https://lobehub.com/docs/usage/integrations/mcp-server) คือ **LobeHub เป็น Streamable HTTP MCP Server ในตัว** (`https://app.lobehub.com/api/v1/mcp` หรือโดเมน Self-host ของคุณเอง) แปลว่าคุณสามารถสั่งให้ **Cursor, Claude Code หรือ Codex** วิ่งมาเรียก Agent ค้นประวัติแชต และอ่านไฟล์ในคลังความรู้ LobeHub ได้ทันทีโดยไม่ต้องก๊อปปี้วาง"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "ปกติความรู้ทีมกับ AI Agent จะติดอยู่ในหน้าเว็บแชต พอคุณสลับมาเขียนโค้ดใน Cursor ก็ต้องก๊อปบรีฟมาแปะใหม่ แต่ LobeHub MCP เหมือนต่อท่อตรงจากห้องทำงาน AI ของทีมเข้ามาใน Editor ทำให้ Cursor หยิบไฟล์ อ่านประวัติคุย และสั่งรัน Agent ใน LobeHub แทนคุณได้ทันที"
+        }
+      ]
+    },
+    {
+      "id": "mcp-tools",
+      "heading": "2. 11 เครื่องมือ MCP ที่ LobeHub เปิดให้ Cursor / Claude Code / Codex ใช้",
+      "summary": "แบ่งสิทธิ์ด้วย Scoped API Key (sk-lh-…) แยกพื้นที่ส่วนตัวกับ Workspace ของลูกค้า/ทีมได้ปลอดภัย",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "กลุ่มเครื่องมือ",
+            "ชื่อ Tool จริง",
+            "Scope ที่ต้องเปิด",
+            "เอาไปทำอะไรได้"
+          ],
+          "rows": [
+            [
+              "จัดการ & รัน Agent",
+              "`list_agents`, `get_agent`, `run_agent`, `get_run`",
+              "`agent:read`, `run:write`, `model:invoke`",
+              "ค้นหาและสั่งรัน Agent เฉพาะทางจากใน Cursor/Codex (รองรับงานรันยาวด้วย `get_run`)"
+            ],
+            [
+              "ค้นประวัติคุยของทีม",
+              "`search_topics`, `get_topic`, `search_messages`",
+              "`chat:read`",
+              "ค้นบรีฟหรือข้อตกลงเก่าในห้องแชตทั้ง Workspace ไม่ต้องไถหาเอง"
+            ],
+            [
+              "ไฟล์ & คลังความรู้",
+              "`list_files`, `read_file`, `upload_file`, `list_knowledge_bases`",
+              "`file:read`, `file:write`, `knowledge:read`",
+              "อ่านเอกสารและอัปโหลดไฟล์ใหม่เข้า Knowledge Base ของทีมโดยตรง"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "เรื่องสิทธิ์และความปลอดภัยที่ต้องรู้",
+          "text": "เอกสาร https://lobehub.com/docs/usage/integrations/mcp-server ระบุชัดว่าเมื่อสั่ง `run_agent` ผ่าน MCP เครื่องมือของ Agent ที่ปกติจะถามขออนุมัติจะรันต่ออัตโนมัติ ดังนั้นควรสร้าง API Key (`sk-lh-…`) โดยเปิด **เฉพาะ Scope ที่จำเป็น** (เช่น เปิดแค่ `chat:read` กับ `file:read` ถ้าแค่อยากให้ Cursor อ่านบรีฟ)"
+        }
+      ]
+    },
+    {
+      "id": "pricing-setup",
+      "heading": "3. วิธีต่อกับ Cursor / Claude Code และเทียบราคาคลาวด์ vs Self-host",
+      "summary": "เชื่อมผ่าน JSON/CLI แค่ 3 บรรทัด เลือกได้ทั้ง Self-host โอเพนซอร์สหรือ Cloud เริ่ม $0–$18/เดือน",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: สร้าง Scoped API Key ใน LobeHub",
+              "desc": "ไปที่ Settings → API Keys (ถ้าอยากแยกงานลูกค้าให้สร้างใน Workspace นั้นๆ) เลือก Scope ที่ต้องการ แล้วก๊อปคีย์ `sk-lh-…`"
+            },
+            {
+              "title": "ขั้นที่ 2: เสียบเข้า Cursor หรือ Claude Code",
+              "desc": "ใน Claude Code รัน `claude mcp add --transport http lobehub https://app.lobehub.com/api/v1/mcp --header \"Authorization: Bearer sk-lh-your-key\"` หรือใส่ URL + Header เดียวกันลงใน `.cursor/mcp.json`"
+            },
+            {
+              "title": "ขั้นที่ 3: เลือกรุ่น Cloud หรือ Self-host ให้คุ้มงบ",
+              "desc": "ตามหน้า https://lobehub.com/pricing แผน Cloud มี Free ($0 ได้เครดิตทดลอง ~50 งาน, พื้นที่ 15 MB, ค่า Agent run $0.01/งาน), Plus ($18/เดือนรายปี เชื่อมคอมตัวเองได้ 2 เครื่อง, 2 GB, 10,000 vector entries), Pro ($90/เดือน) หรือติดตั้ง Self-host จาก repo โอเพนซอร์สสำหรับงานลูกค้าที่ต้องการเก็บข้อมูลไว้ในองค์กร"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "ใช้เป็นศูนย์กลางความรู้ของทีมเอง หรือรับจ้างติดตั้งระบบ AI Workspace + MCP ให้ธุรกิจ SME",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รับจ้างติดตั้ง AI Workspace (Self-host) ให้บริษัท/เอเจนซี่",
+              "text": "ธุรกิจไทยจำนวนมากอยากมีระบบแชต AI ภายในที่รวมเอกสารบริษัท (Knowledge Base) และติดโลโก้ตัวเองได้ LobeHub โอเพนซอร์สช่วยลดเวลาสร้างหน้าเว็บจากหลายเดือนเหลือไม่กี่วัน"
+            },
+            {
+              "title": "เชื่อมบรีฟการตลาด/ร้านเติมเกมเข้า Cursor & Codex ตรงๆ",
+              "text": "เก็บข้อมูลโปรโมชัน กฎแบรนด์ และเอกสารเทคนิคไว้ใน LobeHub Workspace แล้วเปิด MCP Key แบบอ่านอย่างเดียวให้ Cursor ดึงมาเขียนโค้ดหรือสร้างแลนดิ้งเพจได้ตรงบรีฟทันที"
+            },
+            {
+              "title": "สร้างทีม Agent แยกตามหน้าที่ (Marketing / Support / Dev)",
+              "text": "ตั้ง Agent เฉพาะทางใน LobeHub แล้วให้ IDE หรือ Automation เรียกผ่าน `run_agent` เพื่อประมวลผลและส่งผลลัพธ์กลับมาใช้งานต่อ"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "เปิดดูโครงสร้างและวิธี Self-host ที่ https://github.com/lobehub/lobe-chat หรือสมัครแผน Free ที่ https://lobehub.com/pricing",
+            "ลองอัปโหลดเอกสารบรีฟโปรเจกต์ 1 ไฟล์เข้า Knowledge Base แล้วสร้าง API Key ที่มีสิทธิ์ `file:read` + `knowledge:read`",
+            "เพิ่ม URL `https://app.lobehub.com/api/v1/mcp` ลงใน `.cursor/mcp.json` แล้วลองสั่ง Cursor เรียก `list_knowledge_bases` และ `read_file`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนเริ่มใช้ LobeHub และ LobeHub MCP ถามบ่อย",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "LobeHub กับ LobeChat คือตัวเดียวกันไหม? — ตัวเดียวกันครับ ใช้ repo เดิมคือ https://github.com/lobehub/lobe-chat โดยพัฒนาต่อจากแอปแชตมาเป็นแพลตฟอร์ม Super-Agents สำหรับทีม",
+            "ถ้า Self-host LobeHub เอง ใช้ MCP Server ได้ไหม? — ได้ครับ เปลี่ยนปลายทางเป็น `https://<โดเมนของคุณ>/api/v1/mcp` ตามเอกสาร https://lobehub.com/docs/usage/integrations/mcp-server",
+            "API Key ของ Workspace กับ Personal ต่างกันยังไง? — Personal key เข้าถึงได้เฉพาะพื้นที่ส่วนตัว ส่วน Workspace key จะเข้าถึง Agent, ไฟล์ และประวัติแชตของ Workspace นั้นๆ ทำให้แยกงานลูกค้าแต่ละรายได้ปลอดภัย",
+            "ถ้า `run_agent` ใช้เวลานานกว่า 50 วินาทีจะหลุดไหม? — ไม่หลุดครับ ระบบจะคืน `id` และสถานะกลับมา แล้วตัว MCP client สามารถเรียก `get_run` ตามจนกว่าสถานะจะเป็น `completed`",
+            "แผน Free ของ LobeHub Cloud ใช้ทำอะไรได้บ้าง? — ได้เครดิตทดลองครั้งเดียว ~50 agent tasks, พื้นที่ไฟล์ 15 MB, 100 vector entries และเผยแพร่ Artifact site ได้ 3 เว็บ เหมาะสำหรับลองระบบก่อนขยับไป Plus ($18/เดือน) หรือ Self-host"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "LobeHub (LobeChat) ต่างจากแอปแชต AI ทั่วไปยังไง?",
+      "simpleThai": "เป็นแพลตฟอร์ม AI Agent โอเพนซอร์สจากจีนที่ทั้ง Self-host ได้ รองรับหลายโมเดล มี Knowledge Base และเปิดตัวเองเป็น MCP Server ให้ IDE เรียกใช้ได้ตรงๆ",
+      "example": "ติดตั้งบนเซิร์ฟเวอร์บริษัทแล้วให้ทีมเดฟต่อ Cursor เข้ามาอ่านเอกสารในคลังความรู้เดียวกัน"
+    },
+    {
+      "term": "Streamable HTTP MCP Server (`/api/v1/mcp`) คืออะไร?",
+      "simpleThai": "จุดเชื่อมต่อมาตรฐานที่ทำให้โปรแกรมอย่าง Cursor, Claude Code และ Codex คุยกับ LobeHub ผ่าน HTTPS โดยใช้ Bearer Token ได้ทันทีไม่ต้องรันโปรเซสเสริมในเครื่อง",
+      "example": "ใส่ URL + คีย์ `sk-lh-…` ใน `.cursor/mcp.json` แล้วใช้ 11 เครื่องมือของ LobeHub ได้เลย"
+    },
+    {
+      "term": "Scoped API Key ของ LobeHub สำคัญยังไง?",
+      "simpleThai": "การกำหนดสิทธิ์ให้คีย์แต่ละดอกเห็นเฉพาะเครื่องมือที่อนุญาต เช่น อ่านไฟล์ได้อย่างเดียวแต่ห้ามสั่งรัน Agent หรือแก้ไขไฟล์",
+      "example": "สร้างคีย์ `file:read` + `chat:read` เพื่อความปลอดภัยเวลาให้ AI ช่วยอ่านบรีฟ"
+    },
+    {
+      "term": "`run_agent` กับ `get_run` ใช้คู่กันยังไง?",
+      "simpleThai": "`run_agent` สั่งรัน Agent (รอได้สูงสุด 120 วิ, ค่าเริ่มต้น 50 วิ) ถ้างา่นยังไม่เสร็จจะได้ run id กลับมาให้ใช้ `get_run` เช็กผลจนจบ",
+      "example": "สั่ง Agent สรุปรายงานยาวๆ จากเอกสารหลายไฟล์แล้วรอรับผลเมื่อสถานะเป็น `completed`"
+    },
+    {
+      "term": "Cloud กับ Self-host ควรเลือกแบบไหน?",
+      "simpleThai": "อยากเริ่มไวไม่ต้องดูแลเซิร์ฟเวอร์เลือก Cloud (Free $0 / Plus $18/เดือน) แต่ถ้ารับงานองค์กรที่ห้ามส่งข้อมูลออกนอกเซิร์ฟเวอร์ให้เลือก Self-host",
+      "example": "ใช้ Cloud ทดลองเวิร์กโฟลว์ส่วนตัว และใช้ Self-host เวลาขายงานวางระบบให้ลูกค้า SME"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Endpoint มาตรฐานของ LobeHub MCP Server สำหรับต่อกับ Cursor / Claude Code / Codex คือข้อใด?",
+      "choices": [
+        "`https://app.lobehub.com/graphql`",
+        "`https://app.lobehub.com/api/v1/mcp` (หรือ `https://<your-domain>/api/v1/mcp` เมื่อ Self-host)",
+        "`ws://localhost:9999/lobe`",
+        "ต้องใช้ปลั๊กอิน Chrome เท่านั้น"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร https://lobehub.com/docs/usage/integrations/mcp-server ระบุ endpoint `/api/v1/mcp` แบบ Streamable HTTP พร้อม Bearer token `sk-lh-…`"
+    },
+    {
+      "q": "ทำไมเอกสาร LobeHub จึงแนะนำให้จำกัด Scope ของ API Key เมื่อต่อ MCP?",
+      "choices": [
+        "เพราะ API Key เปิดทุก Scope ไม่ได้",
+        "เพราะคีย์จะเห็นเฉพาะเครื่องมือตาม Scope ที่เปิด และเวลาสั่ง `run_agent` ผ่าน MCP เครื่องมือของ Agent จะรันโดยไม่ถามอนุมัติซ้ำ",
+        "เพราะถ้าเปิดหลาย Scope จะเสียค่าบริการเพิ่ม 10 เท่า",
+        "เพราะ Cursor รองรับแค่ 1 Scope ต่อไฟล์"
+      ],
+      "answer": 1,
+      "explain": "การจำกัด Scope (เช่น `file:read`, `chat:read`) ช่วยคุมขอบเขตการเข้าถึงข้อมูลและการรันเครื่องมืออัตโนมัติได้อย่างปลอดภัย"
+    },
+    {
+      "q": "หากต้องการให้ AI ใน Cursor เข้าถึงเฉพาะ Agent และข้อมูลของลูกค้า 1 รายใน LobeHub ควรทำอย่างไร?",
+      "choices": [
+        "สร้าง API Key ภายใน Workspace ของลูกค้ารายนั้น",
+        "แชร์รหัสผ่านบัญชีหลักให้ลูกค้า",
+        "อัปโหลดไฟล์ทั้งหมดไว้ใน Personal space รวมกัน",
+        "ปิดระบบ MCP แล้วส่งไฟล์ทางอีเมลแทน"
+      ],
+      "answer": 0,
+      "explain": "Workspace key จะเข้าถึงได้เฉพาะ Agent และข้อมูลภายใน Workspace นั้นๆ ส่วน Personal key เข้าถึงได้เฉพาะพื้นที่ส่วนตัว"
+    }
+  ]
+}
