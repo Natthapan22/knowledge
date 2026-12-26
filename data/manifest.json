@@ -3746,6 +3746,76 @@
         "2027"
       ],
       "file": "data/lessons/170-gamma-ai-presentations-carousels-api-mcp-2027.json"
+    },
+    {
+      "id": "171-google-gemini-omni-1-2-flash-video-api-2027",
+      "slug": "google-gemini-omni-1-2-flash-video-api-2027",
+      "title": "Google Gemini Omni 1.2 Flash ปี 2027 มือใหม่: เจนและแก้วิดีโอพร้อมเสียงด้วยแชต (แทน Veo 3.1 Preview ที่ปิดไปแล้ว)",
+      "subtitle": "สรุปสั้นๆ: Google ปิด Veo 3.1 Preview บน Gemini API ไปตั้งแต่วันที่ 22 ต.ค. 2026 และให้ย้ายมาใช้ Gemini Omni 1.2 Flash แทน จุดเด่นคือเจนคลิปสั้น 3–15 วินาทีพร้อมเสียงในตัว ใส่ภาพอ้างอิงได้สูงสุด 6 รูป และแชตสั่งแก้หรือต่อคลิปยาวได้ถึง 30 วินาที",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-26",
+      "day": 14,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Gemini Omni",
+        "Google AI Studio",
+        "AI Video",
+        "Veo Migration",
+        "Video Ads",
+        "Interactions API",
+        "2027"
+      ],
+      "file": "data/lessons/171-google-gemini-omni-1-2-flash-video-api-2027.json"
+    },
+    {
+      "id": "172-beehiiv-newsletter-monetization-ad-network-2027",
+      "slug": "beehiiv-newsletter-monetization-ad-network-2027",
+      "title": "beehiiv ปี 2027 มือใหม่: ปั้นรายได้จาก Newsletter + Ad Network + ขายสินค้าดิจิทัลหัก 0% (อัปเดตแผนใหม่ ต.ค. 2026)",
+      "subtitle": "สรุปสั้นๆ: beehiiv เพิ่งปรับแผนใหม่เมื่อ 1 ต.ค. 2026 เปิดให้ทุกแผนรวมถึง Free ใช้ครบทั้ง Newsletter, เว็บไซต์, Podcast, Community, ขายสินค้าดิจิทัล (หักค่าแพลตฟอร์ม 0%) และ MCP แถมแผนจ่ายเงินมี Ad Network ที่จ่ายเงินให้ครีเอเตอร์รวมกว่า $1M ต่อเดือนโดยไม่ต้องวิ่งขายสปอนเซอร์เอง",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-26",
+      "day": 14,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "beehiiv",
+        "Newsletter",
+        "Ad Network",
+        "Digital Products",
+        "Monetization",
+        "MCP",
+        "2027"
+      ],
+      "file": "data/lessons/172-beehiiv-newsletter-monetization-ad-network-2027.json"
+    },
+    {
+      "id": "173-lobehub-china-open-source-ai-agent-mcp-2027",
+      "slug": "lobehub-china-open-source-ai-agent-mcp-2027",
+      "title": "LobeHub (LobeChat) ปี 2027 มือใหม่: แพลตฟอร์ม AI Agent โอเพนซอร์สจากจีน ที่มี MCP Server เชื่อม Cursor/Claude Code/Codex ได้ตรง",
+      "subtitle": "สรุปสั้นๆ: LobeHub (ชื่อเดิม LobeChat) คือแพลตฟอร์ม AI Agent โอเพนซอร์สระดับโลกจากทีมพัฒนาจีน จุดเด่นล่าสุดปลายปี 2026 คือตัวมันเองเป็น MCP Server (/api/v1/mcp) ให้ Cursor, Claude Code และ Codex เรียกใช้ Agent คลังความรู้ และประวัติแชตของทีมได้โดยตรง",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-26",
+      "day": 14,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "LobeHub",
+        "LobeChat",
+        "China AI",
+        "Open Source",
+        "MCP Server",
+        "AI Agent",
+        "Cursor",
+        "2027"
+      ],
+      "file": "data/lessons/173-lobehub-china-open-source-ai-agent-mcp-2027.json"
     }
   ],
   "updatedAt": "2026-12-24"
