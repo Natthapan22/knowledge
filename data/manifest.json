@@ -3816,6 +3816,76 @@
         "2027"
       ],
       "file": "data/lessons/173-lobehub-china-open-source-ai-agent-mcp-2027.json"
+    },
+    {
+      "id": "174-tencent-hunyuan3d-hy3d-36-api-2027",
+      "slug": "tencent-hunyuan3d-hy3d-36-api-2027",
+      "title": "Tencent Hunyuan3D (Hy3D 3.6) API ปี 2027 มือใหม่: ปั้นโมเดล 3D พร้อม PBR Texture 8K จากรูปเดียวหรือข้อความ มีโควตาฟรี 200 เครดิต",
+      "subtitle": "สรุปสั้นๆ: Hy3D 3.6 จาก Tencent Cloud (อัปเดตเอกสาร API ล่าสุด 25 ธ.ค. 2026) เปลี่ยนข้อความหรือรูป 1–หลายมุม เป็นไฟล์ 3D (GLB/OBJ/FBX/STL/USDZ) พร้อมพื้นผิว PBR สูงสุด 8K และเปิดให้ลองฟรี 200 เครดิตสำหรับบัญชีใหม่",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-26",
+      "day": 14,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Tencent",
+        "Hunyuan3D",
+        "Hy3D 3.6",
+        "China AI",
+        "3D Generation",
+        "PBR",
+        "GLB",
+        "2027"
+      ],
+      "file": "data/lessons/174-tencent-hunyuan3d-hy3d-36-api-2027.json"
+    },
+    {
+      "id": "175-skool-paid-community-affiliate-40-recurring-2027",
+      "slug": "skool-paid-community-affiliate-40-recurring-2027",
+      "title": "Skool ปี 2027 มือใหม่: เปิดคอมมูนิตี้เก็บรายเดือน (แผน Hobby เริ่ม $9) + ทำ Affiliate รับค่าคอมฯ 40% ตลอดชีพ",
+      "subtitle": "สรุปสั้นๆ: Skool รวมกลุ่มแชต คอร์สเรียน ปฏิทินไลฟ์ และระบบเก็บเงินไว้ที่เดียว แผน Hobby เริ่มต้นเพียง $9/เดือน (ค่าธรรมเนียม 10%) และมีโปรแกรม Affiliate จ่าย 40% รายเดือนตลอดชีพ พร้อมผูกสิทธิ์ให้อัตโนมัติเมื่อสมาชิกในกลุ่มเราไปเปิดกลุ่มต่อ",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-26",
+      "day": 14,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Skool",
+        "Paid Community",
+        "Affiliate",
+        "Recurring Income",
+        "Creator Economy",
+        "2027"
+      ],
+      "file": "data/lessons/175-skool-paid-community-affiliate-40-recurring-2027.json"
+    },
+    {
+      "id": "176-composio-agent-tool-router-mcp-oauth-2027",
+      "slug": "composio-agent-tool-router-mcp-oauth-2027",
+      "title": "Composio API & Tool Router ปี 2027 มือใหม่: ต่อ AI Agent เข้า 2,000+ แอปพร้อมระบบ OAuth และ Custom MCP ฟรี 100,000 เรียก/เดือน",
+      "subtitle": "สรุปสั้นๆ: Composio คือตัวกลางเชื่อม AI Agent เข้ากับแอปจริงกว่า 2,000 ตัว (Gmail, Slack, GitHub, Notion, CRM ฯลฯ) โดยจัดการ OAuth ให้ลูกค้าแต่ละคนอัตโนมัติ แผนฟรี Hobby ให้ 100,000 tool calls/เดือน และรองรับ Custom Remote MCP ของเราเองด้วย",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-26",
+      "day": 14,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "Composio",
+        "Tool Router",
+        "MCP",
+        "OAuth",
+        "AI Agent",
+        "API",
+        "SaaS",
+        "2027"
+      ],
+      "file": "data/lessons/176-composio-agent-tool-router-mcp-oauth-2027.json"
     }
   ],
   "updatedAt": "2026-12-24"
