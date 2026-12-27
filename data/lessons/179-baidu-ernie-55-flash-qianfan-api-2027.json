@@ -1,0 +1,243 @@
+{
+  "id": "179-baidu-ernie-55-flash-qianfan-api-2027",
+  "slug": "baidu-ernie-55-flash-qianfan-api-2027",
+  "title": "Baidu ERNIE 5.5-Flash + Qianfan API ปี 2027 มือใหม่: AI จีนราคาถูก เรียกด้วยโค้ด OpenAI เดิม แค่เปลี่ยน base_url",
+  "subtitle": "สรุปสั้นๆ: Qianfan (千帆) คือแพลตฟอร์ม AI ของ Baidu ที่มีโมเดล ERNIE 5.5-Flash ราคาเข้า $0.28 / ออก $1.13 ต่อ 1 ล้าน token (หน้าราคาอัปเดต 3 ธ.ค. 2026) และเรียกผ่าน OpenAI SDK ได้ทันที เหมาะทำบอทและงานอัตโนมัติต้นทุนต่ำ",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-27",
+  "day": 15,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Baidu",
+    "ERNIE 5.5",
+    "Qianfan",
+    "China AI",
+    "OpenAI SDK",
+    "API",
+    "DeepSeek",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: ERNIE กับ Qianfan คืออะไร?",
+      "summary": "โมเดล AI ของ Baidu + ตลาดโมเดลจีนในที่เดียว",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**ERNIE (文心)** คือโมเดล AI ตระกูลของ **Baidu** ส่วน **Qianfan (千帆)** คือแพลตฟอร์มที่ให้เราเรียกใช้โมเดลผ่าน API ทั้ง ERNIE และโมเดลจีนอื่น เช่น DeepSeek และ GLM ในบัญชีเดียว (https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en)",
+            "จุดเด่นสำหรับเรา: ราคาต่อ token ต่ำ และ **ใช้โค้ด OpenAI SDK เดิมได้** แค่เปลี่ยน api_key, base_url และชื่อ model (https://cloud.baidu.com/doc/qianfan/s/Hmh4suq26 อัปเดต 7 พ.ย. 2026)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนร้านเติมเกมที่รับหลายเกมในหน้าเดียว ลูกค้าจ่ายช่องทางเดิม แค่เลือกเกมใหม่ Qianfan ก็คือหน้าเดียวที่เลือกได้ทั้ง ERNIE, DeepSeek, GLM โดยโค้ดเราแทบไม่ต้องแก้"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "heading": "2. ราคาที่เห็นบนหน้าทางการ (อัปเดต 3 ธ.ค. 2026)",
+      "summary": "หน่วยเป็นดอลลาร์ต่อ 1 ล้าน token",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "โมเดล",
+            "Input",
+            "Cache Hit",
+            "Output"
+          ],
+          "rows": [
+            [
+              "ERNIE-5.5-Flash (Preview)",
+              "$0.28",
+              "$0.028",
+              "$1.13"
+            ],
+            [
+              "ERNIE 5.1 (input ≤32k)",
+              "$0.56",
+              "-",
+              "$2.53"
+            ],
+            [
+              "DeepSeek-V4-Flash",
+              "$0.14",
+              "$0.028",
+              "$0.28"
+            ],
+            [
+              "GLM-5.4",
+              "$1.4",
+              "$0.26",
+              "$4.4"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ราคาเปลี่ยนได้",
+          "text": "ตัวเลขนี้คัดจากหน้า Price ของ Baidu AI Cloud International ณ วันที่หน้าแจ้ง (3 ธ.ค. 2026) และ ERNIE-5.5-Flash ยังเป็นรุ่น Preview ก่อนใช้จริงให้เปิดหน้าราคาเช็กอีกครั้ง"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. เริ่มเรียก API ทีละขั้น",
+      "summary": "ใช้ OpenAI SDK ที่คุ้นอยู่แล้ว",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: สมัคร Baidu AI Cloud แล้วเปิด Qianfan",
+              "desc": "สร้าง API Key ในคอนโซล (เก็บไว้ใน .env ห้าม commit)"
+            },
+            {
+              "title": "ขั้นที่ 2: ตั้ง base_url",
+              "desc": "ใช้ https://qianfan.baidubce.com/v2 ตามเอกสาร OpenAI SDK兼容介绍"
+            },
+            {
+              "title": "ขั้นที่ 3: ใส่ชื่อ model ตามหน้าราคา",
+              "desc": "เช่น รุ่น ERNIE 5.5 Flash ตามชื่อที่คอนโซลแสดง แล้วยิงคำถามสั้นๆ 1 ครั้งเพื่อทดสอบ"
+            },
+            {
+              "title": "ขั้นที่ 4: เปิด cache และจำกัด token",
+              "desc": "ถาม system prompt เดิมซ้ำๆ จะได้ราคา Cache Hit ถูกกว่า 10 เท่า (ตามตาราง $0.28 → $0.028)"
+            }
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "Baidu มีบทความสอนต่อ ERNIE 5.5 Flash เข้า Cursor ด้วย (https://cloud.baidu.com/article/9844696) และบทความ Apidog อธิบายการเรียกผ่าน Qianfan และ OpenRouter (https://apidog.com/blog/ernie-5-5-flash-api/)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปทำงานจริงและหารายได้",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งานเดฟ",
+              "text": "ทำ fallback: ถ้าโมเดลหลักล่มหรือแพง ให้สลับ base_url ไป Qianfan โดยโค้ดเดิมไม่ต้องรื้อ"
+            },
+            {
+              "title": "รับงานฟรีแลนซ์",
+              "text": "ทำแชตบอทตอบลูกค้า/สรุปข้อความราคาถูกให้ร้านค้า แล้วคิดค่าดูแลรายเดือน"
+            },
+            {
+              "title": "ร้านเติมเกม",
+              "text": "ให้ AI ช่วยร่างแคปชันโพสต์หรือจัดหมวดคำถามลูกค้าจำนวนมากในต้นทุนต่ำ (คนตรวจก่อนโพสต์เสมอ)"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "เปิดดูราคาล่าสุดที่ https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en",
+            "อ่านวิธีตั้ง base_url ที่ https://cloud.baidu.com/doc/qianfan/s/Hmh4suq26",
+            "ลองเรียก 1 คำถามด้วยโค้ด OpenAI SDK เดิม แล้วเทียบคุณภาพกับโมเดลที่ใช้อยู่"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Qianfan คืออะไร?** แพลตฟอร์มเรียกโมเดล AI ของ Baidu ทั้ง ERNIE และโมเดลจีนอื่น",
+            "**ต้องเขียนโค้ดใหม่ไหม?** ไม่ต้อง ใช้ OpenAI SDK เดิม เปลี่ยน api_key, base_url, model",
+            "**ERNIE-5.5-Flash ราคาเท่าไร?** เข้า $0.28 ออก $1.13 ต่อ 1 ล้าน token (หน้าราคา 3 ธ.ค. 2026)",
+            "**Cache Hit คืออะไร?** ข้อความต้นแชตที่ส่งซ้ำ ระบบคิดราคาถูกลง",
+            "**Preview แปลว่าอะไร?** รุ่นทดลอง อาจเปลี่ยนชื่อหรือราคาได้",
+            "**ปลอดภัยไหมที่จะส่งข้อมูลลูกค้า?** อย่าส่งข้อมูลส่วนตัวหรือรหัสผ่าน ตัดข้อมูลส่วนตัวออกก่อนเสมอ"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Qianfan คืออะไร?",
+      "simpleThai": "แพลตฟอร์มเรียกโมเดล AI ของ Baidu ทั้ง ERNIE และโมเดลจีนอื่น",
+      "example": "บัญชีเดียวเรียกได้ทั้ง ERNIE และ DeepSeek"
+    },
+    {
+      "term": "ต้องเขียนโค้ดใหม่ไหม?",
+      "simpleThai": "ไม่ต้อง ใช้ OpenAI SDK เดิม เปลี่ยน api_key, base_url, model",
+      "example": "base_url = https://qianfan.baidubce.com/v2"
+    },
+    {
+      "term": "ERNIE-5.5-Flash ราคาเท่าไร?",
+      "simpleThai": "เข้า $0.28 ออก $1.13 ต่อ 1 ล้าน token (หน้าราคา 3 ธ.ค. 2026)",
+      "example": "cache hit เหลือ $0.028"
+    },
+    {
+      "term": "Cache Hit คืออะไร?",
+      "simpleThai": "ข้อความต้นแชตที่ส่งซ้ำ ระบบคิดราคาถูกลง",
+      "example": "system prompt เดิมทุกครั้ง = จ่ายน้อยลง"
+    },
+    {
+      "term": "Preview แปลว่าอะไร?",
+      "simpleThai": "รุ่นทดลอง อาจเปลี่ยนชื่อหรือราคาได้",
+      "example": "งานสำคัญควรมีโมเดลสำรอง"
+    },
+    {
+      "term": "ปลอดภัยไหมที่จะส่งข้อมูลลูกค้า?",
+      "simpleThai": "อย่าส่งข้อมูลส่วนตัวหรือรหัสผ่าน ตัดข้อมูลส่วนตัวออกก่อนเสมอ",
+      "example": "ส่งแค่คำถาม ไม่ส่งเบอร์โทรลูกค้า"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "base_url ของ Qianfan แบบ OpenAI-compatible คืออะไร?",
+      "choices": [
+        "https://api.openai.com/v1",
+        "https://qianfan.baidubce.com/v2",
+        "https://baidu.com/ai",
+        "ไม่ต้องตั้ง"
+      ],
+      "answer": 1,
+      "explain": "เอกสาร OpenAI SDK兼容介绍 ระบุ base_url นี้"
+    },
+    {
+      "q": "ราคา Input ของ ERNIE-5.5-Flash บนหน้าราคา (3 ธ.ค. 2026) คือเท่าไร?",
+      "choices": [
+        "$0.28 / 1M token",
+        "$2.53 / 1M token",
+        "ฟรีตลอด",
+        "$10 / 1M token"
+      ],
+      "answer": 0,
+      "explain": "ตาราง Text Generation แสดง Input 0.28 $/M tokens"
+    },
+    {
+      "q": "บน Qianfan เรียกโมเดลค่ายไหนได้นอกจาก ERNIE?",
+      "choices": [
+        "เฉพาะ ERNIE",
+        "DeepSeek และ GLM",
+        "Sora",
+        "ไม่มี"
+      ],
+      "answer": 1,
+      "explain": "หน้าราคามี DeepSeek-V4 และ GLM-5.4 ด้วย"
+    }
+  ]
+}

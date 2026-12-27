@@ -1,0 +1,229 @@
+{
+  "id": "181-chatgpt-codex-plugins-mcp-checkout-2027",
+  "slug": "chatgpt-codex-plugins-mcp-checkout-2027",
+  "title": "ChatGPT & Codex Plugins ปี 2027 มือใหม่: รวม Skill + MCP Server เป็นปลั๊กอินเดียว ใช้ได้ทั้ง ChatGPT และ Codex พร้อมระบบ Checkout",
+  "subtitle": "สรุปสั้นๆ: OpenAI รวม ChatGPT และ Codex ไว้ในไดเรกทอรีปลั๊กอินเดียว ปลั๊กอินหนึ่งตัวมีได้ทั้ง Skills, MCP Server และ UI เสริม ทำครั้งเดียวคนเจอได้ทั้งสองที่ และมีแนวทางขายของผ่าน External Checkout",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-27",
+  "day": 15,
+  "accentColor": "#2dd4bf",
+  "icon": "🔌",
+  "tags": [
+    "OpenAI",
+    "ChatGPT",
+    "Codex",
+    "Plugins",
+    "MCP",
+    "Skills",
+    "Checkout",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: Plugin ของ OpenAI คืออะไร?",
+      "summary": "แพ็กเกจที่คนติดตั้งเพื่อให้ ChatGPT/Codex ทำงานกับระบบของเราได้",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "ตามเอกสาร OpenAI ปลั๊กอินคือแพ็กเกจที่คนค้นหา ติดตั้ง แชร์ และเผยแพร่ใน **ChatGPT และ Codex** ข้างในมีได้ 3 อย่าง: **Skills** (คำสั่งงานซ้ำๆ), **MCP Server** (เครื่องมือเรียกระบบจริง) และ **UI เสริม** (https://developers.openai.com/plugins/concepts/plugins)",
+            "**ChatGPT และ Codex ใช้ไดเรกทอรีปลั๊กอินเดียวกัน** เผยแพร่ครั้งเดียว คนเจอได้ทั้งสองที่ (https://developers.openai.com/plugins/quickstart)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนทำแอปขึ้นร้านค้าเดียว แต่มือถือสองรุ่นโหลดได้ ปลั๊กอินเราเขียนครั้งเดียว ใช้ได้ทั้งในแชต ChatGPT และในงานโค้ด Codex"
+        }
+      ]
+    },
+    {
+      "id": "quickstart",
+      "heading": "2. ลองทำปลั๊กอินแรกใน 5 นาที (Quickstart)",
+      "summary": "ต่อ MCP Server ตัวอย่างแล้วเรียกในแชต",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: ไปหน้า ChatGPT Plugins",
+              "desc": "กดปุ่มบวก แล้วเลือก Add custom MCP server"
+            },
+            {
+              "title": "ขั้นที่ 2: ใส่ Server URL ตัวอย่าง",
+              "desc": "https://tinymcp.dev/api/moldy-aloof-zettabyte/mcp (เครื่องมือ roll_dice อ่านอย่างเดียว ไม่ต้องล็อกอิน) เลือก No authentication"
+            },
+            {
+              "title": "ขั้นที่ 3: กด Create as a plugin",
+              "desc": "อ่านคำเตือนความเสี่ยงก่อน แล้วปลั๊กอินจะไปอยู่ใน personal plugins"
+            },
+            {
+              "title": "ขั้นที่ 4: ติดตั้งแล้วทดสอบ",
+              "desc": "เปิดแชตใหม่ พิมพ์ @ เลือกปลั๊กอิน แล้วขอทอยลูกเต๋า 20 หน้า ต้องเห็นมันเรียก roll_dice 1 ครั้ง"
+            }
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "เอกสารแนะนำให้ลองหลายแบบ ทั้งค่าที่ผิดและคำถามที่ **ไม่ควร** เรียกเครื่องมือ ถ้ามันเลือกเครื่องมือผิด ให้แก้คำอธิบาย (metadata) ของเครื่องมือ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checkout",
+      "heading": "3. ขายของผ่านปลั๊กอินได้ไหม?",
+      "summary": "มีแนวทางแต่ยังจำกัด",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "วิธี",
+            "สถานะตามเอกสาร"
+          ],
+          "rows": [
+            [
+              "External Checkout (แนะนำ)",
+              "พาลูกค้าไปจ่ายบนเว็บเราเอง เราดูแลราคา ภาษี คืนเงินเอง"
+            ],
+            [
+              "Saved payment methods",
+              "ใช้บัตรที่ลูกค้าเคยบันทึกกับร้านเรา เก็บบัตรใหม่ไม่ได้"
+            ],
+            [
+              "ChatGPT payment sheet",
+              "private beta เฉพาะ marketplace ที่คัดเลือก"
+            ]
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ตอนนี้อนุมัติเฉพาะสินค้าจับต้องได้",
+          "text": "หน้า Checkout API ระบุว่าการอนุมัติปัจจุบันจำกัดที่ปลั๊กอินขายสินค้าจับต้องได้ (physical goods) และ OpenAI กำลังขยายเพิ่ม สินค้าดิจิทัลอย่างบัตรเติมเกมจึงยังไม่ควรวางแผนขายผ่านช่องนี้ (https://developers.openai.com/plugins/build/monetization)"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "งานเดฟที่กำลังมา",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งานเดฟ",
+              "text": "ห่อ API ภายในของทีมเป็น MCP Server + Skill แล้วใช้ใน Codex ตอนเขียนโค้ด และใน ChatGPT ตอนตอบคำถามทีม"
+            },
+            {
+              "title": "รับงานฟรีแลนซ์",
+              "text": "รับทำปลั๊กอินให้ร้านค้าที่ขายสินค้าจับต้องได้ ต่อแคตตาล็อก + External Checkout บนเว็บเขา"
+            },
+            {
+              "title": "ร้านเติมเกม",
+              "text": "ทำปลั๊กอินส่วนตัวที่อ่านสถานะออเดอร์หรือรายการเกม (อ่านอย่างเดียว) ให้ทีมแอดมินถามในแชตได้"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "อ่านภาพรวมที่ https://developers.openai.com/plugins",
+            "ทำตาม Quickstart ที่ https://developers.openai.com/plugins/quickstart ด้วย MCP ตัวอย่าง",
+            "อ่านกติกาขายของที่ https://developers.openai.com/plugins/build/monetization ก่อนรับงานลูกค้า"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Plugin ต่างจาก MCP ยังไง?** MCP คือเครื่องมือ ส่วน Plugin คือกล่องที่ห่อ MCP + Skills + UI ให้คนติดตั้ง",
+            "**ทำครั้งเดียวใช้ได้ทั้ง ChatGPT และ Codex จริงไหม?** จริง เอกสารบอกว่าใช้ไดเรกทอรีปลั๊กอินเดียวกัน",
+            "**ต้องทำ UI ไหม?** ไม่จำเป็น UI เป็นของเสริม",
+            "**ขายบัตรเติมเกมผ่านปลั๊กอินได้ไหม?** ตอนนี้การอนุมัติจำกัดที่สินค้าจับต้องได้",
+            "**External Checkout คืออะไร?** ส่งลูกค้าไปจ่ายเงินบนเว็บเราเอง",
+            "**ต่อ MCP ที่ไม่รู้จักปลอดภัยไหม?** มีความเสี่ยง ChatGPT จึงขึ้นคำเตือนก่อน ต่อเฉพาะเซิร์ฟเวอร์ที่ไว้ใจ"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Plugin ต่างจาก MCP ยังไง?",
+      "simpleThai": "MCP คือเครื่องมือ ส่วน Plugin คือกล่องที่ห่อ MCP + Skills + UI ให้คนติดตั้ง",
+      "example": "MCP roll_dice ถูกห่อเป็นปลั๊กอินแล้วเรียกด้วย @"
+    },
+    {
+      "term": "ทำครั้งเดียวใช้ได้ทั้ง ChatGPT และ Codex จริงไหม?",
+      "simpleThai": "จริง เอกสารบอกว่าใช้ไดเรกทอรีปลั๊กอินเดียวกัน",
+      "example": "เผยแพร่สาธารณะครั้งเดียว"
+    },
+    {
+      "term": "ต้องทำ UI ไหม?",
+      "simpleThai": "ไม่จำเป็น UI เป็นของเสริม",
+      "example": "Quickstart ไม่มี UI เลย"
+    },
+    {
+      "term": "ขายบัตรเติมเกมผ่านปลั๊กอินได้ไหม?",
+      "simpleThai": "ตอนนี้การอนุมัติจำกัดที่สินค้าจับต้องได้",
+      "example": "รอ OpenAI ขยายก่อน"
+    },
+    {
+      "term": "External Checkout คืออะไร?",
+      "simpleThai": "ส่งลูกค้าไปจ่ายเงินบนเว็บเราเอง",
+      "example": "ปุ่ม Buy now พาไปหน้าชำระเงินร้าน"
+    },
+    {
+      "term": "ต่อ MCP ที่ไม่รู้จักปลอดภัยไหม?",
+      "simpleThai": "มีความเสี่ยง ChatGPT จึงขึ้นคำเตือนก่อน ต่อเฉพาะเซิร์ฟเวอร์ที่ไว้ใจ",
+      "example": "เริ่มจากเครื่องมืออ่านอย่างเดียว"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ปลั๊กอินของ OpenAI มีอะไรได้บ้าง?",
+      "choices": [
+        "รูปภาพอย่างเดียว",
+        "Skills, MCP Server และ UI เสริม",
+        "เฉพาะโค้ด Python",
+        "เฉพาะธีมสี"
+      ],
+      "answer": 1,
+      "explain": "หน้า Plugin architecture ระบุ 3 ส่วนนี้"
+    },
+    {
+      "q": "ถ้าปลั๊กอินเลือกเครื่องมือผิด ควรทำอะไร?",
+      "choices": [
+        "ลบปลั๊กอิน",
+        "แก้คำอธิบาย (metadata) ของเครื่องมือ",
+        "เปลี่ยนบัญชี",
+        "รอเฉยๆ"
+      ],
+      "answer": 1,
+      "explain": "Quickstart แนะนำ refine tool metadata"
+    },
+    {
+      "q": "วิธีรับเงินที่ OpenAI แนะนำสำหรับคนส่วนใหญ่คืออะไร?",
+      "choices": [
+        "External Checkout",
+        "โอนผ่านแชต",
+        "ChatGPT payment sheet ทุกคน",
+        "ไม่มี"
+      ],
+      "answer": 0,
+      "explain": "หน้า Checkout API ระบุ External Checkout (recommended)"
+    }
+  ]
+}
