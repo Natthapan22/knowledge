@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-24",
+  "updated": "2026-12-27",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -3886,7 +3886,55 @@
         "2027"
       ],
       "file": "data/lessons/176-composio-agent-tool-router-mcp-oauth-2027.json"
+    },
+    {
+      "id": "177-lovable-native-mobile-apps-2027",
+      "slug": "lovable-native-mobile-apps-2027",
+      "title": "Lovable Native Mobile Apps ปี 2027 มือใหม่: แชตสร้างแอป iPhone + Android แล้วส่งขึ้น App Store / Google Play ได้ (เปิดตัว 17 ธ.ค. 2026)",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่วันที่ 17 ธ.ค. 2026 Lovable สร้างแอปมือถือจริง (Expo + React Native) จากการแชตได้ ลองบนมือถือจำลองบนคลาวด์หรือมือถือเราเอง และช่วยเตรียมไฟล์ส่งขึ้น App Store / Google Play โดยใช้เครดิตชุดเดียวกับงานเว็บ",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-27",
+      "day": 15,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Lovable",
+        "Mobile App",
+        "Expo",
+        "React Native",
+        "App Store",
+        "Google Play",
+        "Vibe Coding",
+        "2027"
+      ],
+      "file": "data/lessons/177-lovable-native-mobile-apps-2027.json"
+    },
+    {
+      "id": "178-higgsfield-mcp-sound-effects-video-2027",
+      "slug": "higgsfield-mcp-sound-effects-video-2027",
+      "title": "Higgsfield MCP + Sound Effects ปี 2027 มือใหม่: สั่งเจนรูป/คลิป AI จาก Claude, ChatGPT, Cursor และใส่เสียงประกอบคลิปด้วย /sfx",
+      "subtitle": "สรุปสั้นๆ: Higgsfield รวมโมเดลภาพและวิดีโอ AI หลายค่ายไว้ที่เดียว และต่อเข้า Claude, ChatGPT, Cursor ผ่าน MCP ได้โดยไม่ต้องใช้ API key (คู่มืออัปเดต 26 ธ.ค. 2026) ส่วนสกิล /sfx ที่ออก 21 ธ.ค. 2026 ช่วยใส่เสียงประกอบให้คลิปที่ทำเสร็จแล้ว",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-27",
+      "day": 15,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Higgsfield",
+        "MCP",
+        "Sound Effects",
+        "AI Video",
+        "Claude",
+        "ChatGPT",
+        "Cursor",
+        "2027"
+      ],
+      "file": "data/lessons/178-higgsfield-mcp-sound-effects-video-2027.json"
     }
   ],
-  "updatedAt": "2026-12-24"
+  "updatedAt": "2026-12-27"
 }
