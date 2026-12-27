@@ -3934,6 +3934,101 @@
         "2027"
       ],
       "file": "data/lessons/178-higgsfield-mcp-sound-effects-video-2027.json"
+    },
+    {
+      "id": "179-baidu-ernie-55-flash-qianfan-api-2027",
+      "slug": "baidu-ernie-55-flash-qianfan-api-2027",
+      "title": "Baidu ERNIE 5.5-Flash + Qianfan API ปี 2027 มือใหม่: AI จีนราคาถูก เรียกด้วยโค้ด OpenAI เดิม แค่เปลี่ยน base_url",
+      "subtitle": "สรุปสั้นๆ: Qianfan (千帆) คือแพลตฟอร์ม AI ของ Baidu ที่มีโมเดล ERNIE 5.5-Flash ราคาเข้า $0.28 / ออก $1.13 ต่อ 1 ล้าน token (หน้าราคาอัปเดต 3 ธ.ค. 2026) และเรียกผ่าน OpenAI SDK ได้ทันที เหมาะทำบอทและงานอัตโนมัติต้นทุนต่ำ",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-27",
+      "day": 15,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Baidu",
+        "ERNIE 5.5",
+        "Qianfan",
+        "China AI",
+        "OpenAI SDK",
+        "API",
+        "DeepSeek",
+        "2027"
+      ],
+      "file": "data/lessons/179-baidu-ernie-55-flash-qianfan-api-2027.json"
+    },
+    {
+      "id": "180-sora-2-api-shutdown-ai-video-migration-2027",
+      "slug": "sora-2-api-shutdown-ai-video-migration-2027",
+      "title": "Sora 2 ปิดแล้ว (24 ก.ย. 2026) ปี 2027 มือใหม่: ย้ายงานคลิป AI ไปเครื่องมืออื่นยังไงไม่ให้งานลูกค้าสะดุด",
+      "subtitle": "สรุปสั้นๆ: OpenAI ปิด Sora 2 และ Videos API แล้วเมื่อ 24 ก.ย. 2026 และแจ้งว่าไม่มี API ตัวแทนแบบหนึ่งต่อหนึ่ง ใครเคยทำคลิปโฆษณาด้วย Sora ต้องย้ายพรอมต์และโค้ดไปเครื่องมืออื่น บทนี้สอนย้ายแบบเป็นขั้นตอน",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-27",
+      "day": 15,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Sora 2",
+        "OpenAI",
+        "AI Video",
+        "Migration",
+        "Kling",
+        "Seedance",
+        "Veo",
+        "2027"
+      ],
+      "file": "data/lessons/180-sora-2-api-shutdown-ai-video-migration-2027.json"
+    },
+    {
+      "id": "181-chatgpt-codex-plugins-mcp-checkout-2027",
+      "slug": "chatgpt-codex-plugins-mcp-checkout-2027",
+      "title": "ChatGPT & Codex Plugins ปี 2027 มือใหม่: รวม Skill + MCP Server เป็นปลั๊กอินเดียว ใช้ได้ทั้ง ChatGPT และ Codex พร้อมระบบ Checkout",
+      "subtitle": "สรุปสั้นๆ: OpenAI รวม ChatGPT และ Codex ไว้ในไดเรกทอรีปลั๊กอินเดียว ปลั๊กอินหนึ่งตัวมีได้ทั้ง Skills, MCP Server และ UI เสริม ทำครั้งเดียวคนเจอได้ทั้งสองที่ และมีแนวทางขายของผ่าน External Checkout",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-27",
+      "day": 15,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "Codex",
+        "Plugins",
+        "MCP",
+        "Skills",
+        "Checkout",
+        "2027"
+      ],
+      "file": "data/lessons/181-chatgpt-codex-plugins-mcp-checkout-2027.json"
+    },
+    {
+      "id": "182-etsy-digital-downloads-ai-rules-2027",
+      "slug": "etsy-digital-downloads-ai-rules-2027",
+      "title": "Etsy Digital Downloads ปี 2027 มือใหม่: ขายไฟล์ดิจิทัล (เทมเพลต/กราฟิก/คู่มือ) ทั่วโลก + กติกา AI ใหม่ 22 ต.ค. 2026",
+      "subtitle": "สรุปสั้นๆ: Etsy ให้ขายไฟล์ดิจิทัลได้ 2 แบบ คือดาวน์โหลดทันทีกับทำตามสั่ง ทำครั้งเดียวขายได้ซ้ำ แต่ตั้งแต่ 22 ต.ค. 2026 Etsy เข้มเรื่อง AI ขึ้น ต้องบอกเมื่อใช้ AI และมีกฎรูปจริงเพิ่ม",
+      "category": "Career & Business",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-27",
+      "day": 15,
+      "accentColor": "#fbbf24",
+      "icon": "🚀",
+      "tags": [
+        "Etsy",
+        "Digital Products",
+        "Templates",
+        "Side Income",
+        "AI Policy",
+        "Canva",
+        "2027"
+      ],
+      "file": "data/lessons/182-etsy-digital-downloads-ai-rules-2027.json"
     }
   ],
   "updatedAt": "2026-12-27"
