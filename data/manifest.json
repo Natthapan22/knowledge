@@ -4076,6 +4076,121 @@
         "2027"
       ],
       "file": "data/lessons/184-qwen4-35b-a3b-on-device-ai-2027.json"
+    },
+    {
+      "id": "185-google-demand-gen-december-2026-drop-2027",
+      "slug": "google-demand-gen-december-2026-drop-2027",
+      "title": "Google Demand Gen รอบ ธ.ค. 2026 ปี 2027 มือใหม่: ดูผลแยกช่องทาง ปรับคลิปทุกขนาดด้วย Gemini Omni และแอดช้อปได้บน YouTube",
+      "subtitle": "สรุปสั้นๆ: 10 ธ.ค. 2026 Google สรุปของใหม่ของ Demand Gen (แอดบน YouTube, Discover, Gmail, Maps) เพื่อเตรียมแคมเปญปี 2027 เช่น รายงานผลแยกช่องทาง ปรับภาพ/คลิปเป็นหลายขนาดอัตโนมัติ และแอดที่กดซื้อได้",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-28",
+      "day": 16,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Google Ads",
+        "Demand Gen",
+        "YouTube",
+        "Gemini Omni",
+        "Marketing",
+        "2027"
+      ],
+      "file": "data/lessons/185-google-demand-gen-december-2026-drop-2027.json"
+    },
+    {
+      "id": "186-pinterest-visual-search-ads-2027",
+      "slug": "pinterest-visual-search-ads-2027",
+      "title": "Pinterest Visual Search Ads ปี 2027 มือใหม่: แอดในผลค้นหาด้วยภาพ พร้อม Priority Products และ A/B test ในตัว",
+      "subtitle": "สรุปสั้นๆ: 17 ก.ย. 2026 Pinterest เปิดตัว Visual Search Ads แอดที่ขึ้นเด่นในผลค้นหาและหน้า Pin ตอนคนกำลังค้นด้วยภาพ และเพิ่ม Priority Products กับ A/B testing แบบ self-serve ใน Performance+",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-28",
+      "day": 16,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Pinterest",
+        "Visual Search Ads",
+        "Performance+",
+        "Marketing",
+        "Ads",
+        "2027"
+      ],
+      "file": "data/lessons/186-pinterest-visual-search-ads-2027.json"
+    },
+    {
+      "id": "187-canva-cora-ai-creative-partner-2027",
+      "slug": "canva-cora-ai-creative-partner-2027",
+      "title": "Canva Cora ปี 2027 มือใหม่: ผู้ช่วย AI ที่ทำทั้งโปรเจกต์ในตัวแก้ไข ตั้งแต่โพสต์โซเชียลถึงแคมเปญ แก้ต่อได้ทุกชิ้น",
+      "subtitle": "สรุปสั้นๆ: Canva เปิดตัว Cora ผู้ช่วย AI รุ่นใหม่ ที่ใช้เอเจนต์ตัวเดียวทำงานทั้งโปรเจกต์ในตัวแก้ไข Canva ทุกอย่างที่สร้างแก้ต่อได้และปรับตามแบรนด์ได้ ใช้ได้กับแผน Free, Pro และ Business",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-28",
+      "day": 16,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Canva",
+        "Cora",
+        "AI Design",
+        "Graphic Design",
+        "Marketing",
+        "2027"
+      ],
+      "file": "data/lessons/187-canva-cora-ai-creative-partner-2027.json"
+    },
+    {
+      "id": "188-anytag-anycreator-affiliate-tiktok-shop-2027",
+      "slug": "anytag-anycreator-affiliate-tiktok-shop-2027",
+      "title": "AnyTag Affiliate & AnyCreator Affiliate ปี 2027 มือใหม่: จัดการแคมเปญ Affiliate บน TikTok Shop ทั้งฝั่งแบรนด์และครีเอเตอร์",
+      "subtitle": "สรุปสั้นๆ: 8 ธ.ค. 2026 AnyMind Group เปิดตัว AnyTag Affiliate สำหรับนักการตลาด และ AnyCreator Affiliate สำหรับครีเอเตอร์ รองรับแคมเปญ Affiliate บน TikTok Shop ตั้งแต่ตั้งโบนัส วัดผล ไปจนถึงจ่ายเงิน",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-28",
+      "day": 16,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "AnyMind",
+        "AnyTag",
+        "AnyCreator",
+        "TikTok Shop",
+        "Affiliate",
+        "Shopee",
+        "Lazada",
+        "2027"
+      ],
+      "file": "data/lessons/188-anytag-anycreator-affiliate-tiktok-shop-2027.json"
+    },
+    {
+      "id": "189-ant-group-ling-3-3-flash-multimodal-2027",
+      "slug": "ant-group-ling-3-3-flash-multimodal-2027",
+      "title": "Ant Group Ling-3.3-flash ปี 2027 มือใหม่: AI จีนตัวเปิด MIT อ่านข้อความ รูป วิดีโอ ใน 1M token เก่งงาน Agent ขึ้น",
+      "subtitle": "สรุปสั้นๆ: Ant Group (inclusionAI) ปล่อย Ling-3.3-flash บน Hugging Face วันที่ 24 ธ.ค. 2026 เป็นโมเดลเปิดไลเซนส์ MIT แบบ MoE 560B พารามิเตอร์ ใช้จริง 25B ต่อคำ รับข้อความ รูป วิดีโอ context 1M token",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-28",
+      "day": 16,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Ling",
+        "Ant Group",
+        "inclusionAI",
+        "China AI",
+        "Open Model",
+        "MIT",
+        "vLLM",
+        "SGLang",
+        "2027"
+      ],
+      "file": "data/lessons/189-ant-group-ling-3-3-flash-multimodal-2027.json"
     }
   ],
   "updatedAt": "2026-12-28"
