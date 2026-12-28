@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -4029,7 +4029,54 @@
         "2027"
       ],
       "file": "data/lessons/182-etsy-digital-downloads-ai-rules-2027.json"
+    },
+    {
+      "id": "183-meta-muse-interests-connector-ads-2027",
+      "slug": "meta-muse-interests-connector-ads-2027",
+      "title": "Meta Muse Interests Connector ปี 2027 มือใหม่: แชตกับ AI ของ Meta จะกลายเป็นข้อมูลเลือกโฆษณา (ไม่เร็วกว่า 31 มี.ค. 2027)",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ 18 ธ.ค. 2026 Meta เริ่มให้ AI ผู้ช่วย Muse สรุป 'ความสนใจ' จากแชตแล้วส่งไป Facebook/Instagram ตอนนี้ใช้เลือกคอนเทนต์ก่อน และจะใช้เลือกโฆษณาไม่เร็วกว่า 31 มี.ค. 2027 คนยิงแอดควรรู้ไว้ตั้งแต่วันนี้",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-28",
+      "day": 16,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Meta",
+        "Muse",
+        "Facebook Ads",
+        "Instagram",
+        "Targeting",
+        "Privacy",
+        "2027"
+      ],
+      "file": "data/lessons/183-meta-muse-interests-connector-ads-2027.json"
+    },
+    {
+      "id": "184-qwen4-35b-a3b-on-device-ai-2027",
+      "slug": "qwen4-35b-a3b-on-device-ai-2027",
+      "title": "Qwen 4 (Qwen4-35B-A3B) ปี 2027 มือใหม่: AI จีนตัวเปิด รันในเครื่องเองได้ อ่านรูป+วิดีโอ 1M token ใช้เชิงพาณิชย์ได้",
+      "subtitle": "สรุปสั้นๆ: 4 ธ.ค. 2026 ทีม Qwen ของ Alibaba ปล่อย Qwen4-35B-A3B บน Hugging Face เป็นโมเดลเปิด Apache-2.0 รับข้อความ/รูป/วิดีโอ ใช้งานจริงต่อคำแค่ ~3.8B พารามิเตอร์ รันผ่าน llama.cpp หรือ MLX บน Mac ได้ ไม่ต้องจ่ายค่า API ทุกครั้ง",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-28",
+      "day": 16,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Qwen",
+        "Alibaba",
+        "China AI",
+        "Open Model",
+        "llama.cpp",
+        "MLX",
+        "Local AI",
+        "2027"
+      ],
+      "file": "data/lessons/184-qwen4-35b-a3b-on-device-ai-2027.json"
     }
   ],
-  "updatedAt": "2026-12-27"
+  "updatedAt": "2026-12-28"
 }
