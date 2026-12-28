@@ -1,0 +1,203 @@
+{
+  "id": "185-google-demand-gen-december-2026-drop-2027",
+  "slug": "google-demand-gen-december-2026-drop-2027",
+  "title": "Google Demand Gen รอบ ธ.ค. 2026 ปี 2027 มือใหม่: ดูผลแยกช่องทาง ปรับคลิปทุกขนาดด้วย Gemini Omni และแอดช้อปได้บน YouTube",
+  "subtitle": "สรุปสั้นๆ: 10 ธ.ค. 2026 Google สรุปของใหม่ของ Demand Gen (แอดบน YouTube, Discover, Gmail, Maps) เพื่อเตรียมแคมเปญปี 2027 เช่น รายงานผลแยกช่องทาง ปรับภาพ/คลิปเป็นหลายขนาดอัตโนมัติ และแอดที่กดซื้อได้",
+  "category": "Marketing & Ads",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-28",
+  "day": 16,
+  "accentColor": "#f472b6",
+  "icon": "📣",
+  "tags": [
+    "Google Ads",
+    "Demand Gen",
+    "YouTube",
+    "Gemini Omni",
+    "Marketing",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: Demand Gen คืออะไร?",
+      "summary": "แอดภาพและวิดีโอที่ไปหาลูกค้าใหม่",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Demand Gen คือแคมเปญภาพ/วิดีโอของ Google ที่ขึ้นบน YouTube, Discover, Gmail, Google Maps และ Google Display Network (https://business.google.com/us/accelerate/announcements/google-ads-highlights-of-2026/)",
+            "วันที่ **10 ธ.ค. 2026** Google ออก \"December 2026 Demand Gen drop\" สรุปของที่เปิดในปี 2026 ให้ใช้วางแผนปี 2027 (https://blog.google/products/ads-commerce/demand-gen-drop-december-2026/)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนร้านเติมเกมไปตั้งบูธในงานเกม คนยังไม่ได้ค้นหาชื่อร้าน แต่เดินผ่านแล้วเห็นคลิปโปรก็แวะมาดู Demand Gen ทำงานแบบนี้ คือไปเจอคนก่อนที่เขาจะค้นหา"
+        }
+      ]
+    },
+    {
+      "id": "whats-new",
+      "heading": "2. ของใหม่ 4 กลุ่ม (ภาษาง่ายๆ)",
+      "summary": "ครีเอทีฟ ช่องทาง ช้อปปิ้ง การวัดผล",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**ครีเอทีฟทุกหน้าจอ**: เปิด image/video enhancements ที่ใช้ Gemini Omni ปรับภาพและคลิปเป็นหลายสัดส่วนเอง",
+            "**เห็นผลแยกช่องทาง**: channel performance report บอกว่าแต่ละที่ (เช่น YouTube, Gmail) ช่วยเป้าเราแค่ไหน และ channel prioritization ช่วยเทงบไปช่องที่ทำได้ดี ภายในเป้า CPA/ROAS",
+            "**แอดช้อปได้**: Shoppable CTV บน YouTube และ Demand Gen ใน Commerce Media Suite ทำให้จากเห็นคลิปไปถึงซื้อสั้นลง",
+            "**สัญญาณและการวัดผล**: ใช้ Google tag gateway และ Data Manager เพิ่มความแข็งแรงของข้อมูล และมี view-through conversion optimization กับการวัดแบบ Campaign Type Attribution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "heading": "3. ของเสริมจากสรุปปี 2026 ของ Google",
+      "summary": "ลิงก์ไปหน้าจ่ายเงิน และ Maps",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Checkout links**: กดแอด Demand Gen แล้วไปหน้าตะกร้า/จ่ายเงินตรงๆ ใช้ได้บน YouTube Shorts และ in-feed ใน 10+ ตลาด",
+            "**Product feeds**: ทำให้แอดเป็นเหมือนหน้าร้าน มีใน YouTube Pause Ads (ขึ้นตอนคนกดหยุดคลิป)",
+            "**Google Maps ใน Demand Gen**: ร้านขึ้นเป็น Promoted Pin ตอนคนดูแผนที่หรือขอเส้นทาง",
+            "**ปรับคลิปหลายสัดส่วน**: แปลงคลิปแนวตั้ง จัตุรัส แนวนอน ให้ขึ้นได้หลายที่ โดยไม่ต้องผลิตใหม่"
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "เช็กในบัญชีก่อน",
+          "text": "บางฟีเจอร์เปิดเป็นบางตลาดหรือบางบัญชี หน้าประกาศไม่ได้บอกว่าไทยใช้ได้ทุกตัว ให้ดูในบัญชี Google Ads ของเราก่อนวางแผน"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "ดูตัวเลขแยกช่อง แล้วค่อยปรับ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งานการตลาด",
+              "text": "เปิดรายงาน channel performance ดูว่าเงินไปช่องไหนแล้วได้ผล ก่อนจะปรับงบ"
+            },
+            {
+              "title": "ร้านเติมเกม",
+              "text": "ทำคลิปโปรแนวตั้ง 1 ชิ้น แล้วลองเปิด video enhancements ให้ระบบปรับเป็นขนาดอื่น ตรวจว่าข้อความโปรไม่โดนตัด"
+            },
+            {
+              "title": "รายได้เสริม",
+              "text": "รับทำรายงานสรุปผล Demand Gen แยกช่องทางให้ร้านเล็กที่ไม่มีเวลาดูเอง"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "อ่านประกาศ https://blog.google/products/ads-commerce/demand-gen-drop-december-2026/",
+            "เปิดรายงานแคมเปญ Demand Gen เดิม ดูว่ามี channel performance report หรือยัง (ดูอย่างเดียว ไม่แก้งบ)",
+            "เตรียมคลิปแนวตั้ง 1 ชิ้น และภาพสินค้า 1 ภาพ ไว้ทดสอบหลายขนาด"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Demand Gen ขึ้นที่ไหนบ้าง?** YouTube, Discover, Gmail, Google Maps และ Google Display Network",
+            "**ต่างจาก Search ยังไง?** Search ดักคนที่กำลังค้นหา ส่วน Demand Gen ไปเจอคนตอนดูคลิปหรือเลื่อนฟีด",
+            "**channel performance report ใช้ทำอะไร?** ดูว่าแต่ละช่องทางช่วยให้ถึงเป้าแค่ไหน",
+            "**channel prioritization คืออะไร?** ช่วยเทงบไปช่องที่ทำได้ดี ภายในเป้า CPA หรือ ROAS",
+            "**Gemini Omni เกี่ยวอะไร?** ใช้ปรับภาพและคลิปเป็นหลายสัดส่วนอัตโนมัติ",
+            "**checkout links คืออะไร?** กดแอดแล้วไปหน้าตะกร้าหรือจ่ายเงินตรงๆ",
+            "**ไทยใช้ได้ทุกฟีเจอร์ไหม?** ประกาศไม่ได้ระบุครบทุกตลาด ต้องเช็กในบัญชีเอง"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Demand Gen ขึ้นที่ไหนบ้าง?",
+      "simpleThai": "YouTube, Discover, Gmail, Google Maps และ Google Display Network",
+      "example": "คลิปโปรขึ้นข้างคลิป YouTube"
+    },
+    {
+      "term": "ต่างจาก Search ยังไง?",
+      "simpleThai": "Search ดักคนที่กำลังค้นหา ส่วน Demand Gen ไปเจอคนตอนดูคลิปหรือเลื่อนฟีด",
+      "example": "เหมือนตั้งบูธในงาน"
+    },
+    {
+      "term": "channel performance report ใช้ทำอะไร?",
+      "simpleThai": "ดูว่าแต่ละช่องทางช่วยให้ถึงเป้าแค่ไหน",
+      "example": "เทียบ YouTube กับ Gmail"
+    },
+    {
+      "term": "channel prioritization คืออะไร?",
+      "simpleThai": "ช่วยเทงบไปช่องที่ทำได้ดี ภายในเป้า CPA หรือ ROAS",
+      "example": "เน้นช่องที่คุ้มกว่า"
+    },
+    {
+      "term": "Gemini Omni เกี่ยวอะไร?",
+      "simpleThai": "ใช้ปรับภาพและคลิปเป็นหลายสัดส่วนอัตโนมัติ",
+      "example": "คลิปแนวตั้งกลายเป็นแนวนอน"
+    },
+    {
+      "term": "checkout links คืออะไร?",
+      "simpleThai": "กดแอดแล้วไปหน้าตะกร้าหรือจ่ายเงินตรงๆ",
+      "example": "ลดขั้นตอนก่อนซื้อ"
+    },
+    {
+      "term": "ไทยใช้ได้ทุกฟีเจอร์ไหม?",
+      "simpleThai": "ประกาศไม่ได้ระบุครบทุกตลาด ต้องเช็กในบัญชีเอง",
+      "example": "ดูในบัญชีก่อนวางแผน"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "December 2026 Demand Gen drop ออกวันที่เท่าไร?",
+      "choices": [
+        "10 ธ.ค. 2026",
+        "1 ม.ค. 2027",
+        "17 ก.ย. 2026",
+        "4 ธ.ค. 2026"
+      ],
+      "answer": 0,
+      "explain": "บล็อก Google ลงวันที่ Dec 10, 2026"
+    },
+    {
+      "q": "รายงานที่บอกผลแยกแต่ละช่องทางชื่ออะไร?",
+      "choices": [
+        "channel performance report",
+        "Search terms report",
+        "Auction insights",
+        "Keyword planner"
+      ],
+      "answer": 0,
+      "explain": "Google ระบุ channel performance report"
+    },
+    {
+      "q": "ข้อไหนไม่ใช่ที่ที่ Demand Gen ขึ้น?",
+      "choices": [
+        "YouTube",
+        "Gmail",
+        "Google Maps",
+        "หน้า SMS ของมือถือ"
+      ],
+      "answer": 3,
+      "explain": "Demand Gen ขึ้นบน YouTube, Discover, Gmail, Maps, Display Network"
+    }
+  ]
+}
