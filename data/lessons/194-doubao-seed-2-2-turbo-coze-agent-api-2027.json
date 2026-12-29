@@ -1,0 +1,226 @@
+{
+  "id": "194-doubao-seed-2-2-turbo-coze-agent-api-2027",
+  "slug": "doubao-seed-2-2-turbo-coze-agent-api-2027",
+  "title": "Doubao-Seed-2.2-Turbo ปี 2027 มือใหม่: AI จีนจาก ByteDance ฟังเสียงได้ อ่านได้ 1 ล้าน token สั่งงาน Agent และกดหน้าจอได้",
+  "subtitle": "สรุปสั้นๆ: Volcano Engine ของ ByteDance เปิดตัว Doubao-Seed-2.2-Turbo และ Coze-2.2-Turbo (16 ธ.ค. 2026) รับข้อความ รูป วิดีโอ และเสียง บริบท 1024K token เรียก tool และทำงานบนหน้าจอ (GUI) ได้ เหมาะทำ Agent งานยาวราคาถูก",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-29",
+  "day": 17,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "Doubao",
+    "Seed 2.2 Turbo",
+    "Coze",
+    "ByteDance",
+    "Volcano Engine",
+    "AI Agent",
+    "China AI",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "โมเดล Agent รุ่นใหม่ของ ByteDance",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "เอกสารทางการ Volcano Ark (อัปเดต 27 ธ.ค. 2026): https://ark.volcengine.com/region:cn-beijing/docs/coze-seed-2-2-turbo",
+            "สรุปภาษาอังกฤษ (CoAI, 16 ธ.ค. 2026): https://ai.codigital.co.jp/en/news/bytedance-seed-2-2-turbo/",
+            "เปิดตัวที่งาน **FORCE** เซี่ยงไฮ้ 16 ธ.ค. 2026 มี 2 ตัว: **Doubao-Seed-2.2-Turbo** (งานทั่วไป/Agent) และ **Coze-2.2-Turbo** (เน้นงานเขียนโค้ดและงานองค์กร ใช้ token น้อยลงตามที่ Volcano Engine บอก)"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนพนักงานแอดมินร้านเติมเกมที่อ่านแชตย้อนหลังได้ทั้งเดือน ฟังข้อความเสียงลูกค้าได้ ดูสลิป/สกรีนช็อตได้ และกดปุ่มในหน้าเว็บหลังร้านแทนเราได้"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. ทำอะไรได้บ้าง",
+      "summary": "สเปกจากเอกสารทางการ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "บริบท **1024K token**, ตอบได้สูงสุด **256K**, คิดได้สูงสุด 256K",
+            "รับ **ข้อความ รูป วิดีโอ เสียง และ PDF** (เสียงคือของใหม่ เทียบรุ่นก่อน)",
+            "**Function calling**, **Structured output (JSON)**, **GUI task** (ดูภาพหน้าจอแล้วบอกว่าจะกดตรงไหนต่อ)",
+            "**Context cache** ลดค่าใช้จ่ายเวลาส่งข้อความต้นเรื่องซ้ำ",
+            "รูปส่งได้ใหญ่สุด **50 MB ต่อรูป** (เดิม 10 MB)",
+            "ใช้ได้ทั้ง Chat API, Responses API และ Messages API"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. ใช้ยังไง + เรื่องต้องระวัง",
+      "summary": "ทีละขั้น",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ขั้นที่ 1: สมัคร Volcano Ark",
+              "text": "เปิดคอนโซล Volcano Engine (ฝั่งจีน) แล้วสร้าง API key (เทียบ: ต่างประเทศ ByteDance ให้บริการผ่าน BytePlus — เช็กว่ารุ่นนี้มีหรือยัง)"
+            },
+            {
+              "title": "ขั้นที่ 2: ใส่ชื่อรุ่น",
+              "text": "model = doubao-seed-2-2-turbo-261215 หรือ coze-2-2-turbo-261215"
+            },
+            {
+              "title": "ขั้นที่ 3: ตั้งความลึกการคิด",
+              "text": "reasoning_effort = low / high (ค่าเริ่มต้น) / max หรือ none เพื่อปิดการคิด งานง่ายใช้ low ประหยัด"
+            },
+            {
+              "title": "ขั้นที่ 4: ส่งงาน",
+              "text": "เช่น ส่งไฟล์เสียง + สกรีนช็อตแชตลูกค้า แล้วสั่งให้ตอบเป็น JSON {เกม, แพ็ก, ปัญหา}"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "temperature/top_p ถูกล็อก (1.0 / 0.95) ส่งไปก็ไม่มีผล, max output ค่าเริ่มต้น 256K ใช้ร่วมกับความคิด ควรตั้งให้เล็กลง และ input เสียงแพงกว่าข้อความ 15 เท่า ห้ามส่งข้อมูลส่วนตัวลูกค้าโดยไม่จำเป็น"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ร้านเติมเกม",
+              "text": "ทำผู้ช่วยแอดมินสรุปข้อความเสียง/สกรีนช็อตลูกค้าเป็นรายการ (เกม แพ็ก ปัญหา) ให้คนตรวจก่อนตอบ"
+            },
+            {
+              "title": "งาน Developer",
+              "text": "ลอง Coze-2.2-Turbo เป็นตัวสำรองราคาถูกสำหรับงานแก้โค้ดหลายไฟล์ หรือ Agent อ่านเอกสารยาว แล้วเทียบผลกับโมเดลเดิม"
+            },
+            {
+              "title": "รายได้เสริม",
+              "text": "รับทำบอทสรุปไฟล์เสียง/วิดีโอ/PDF ให้ร้านค้าออนไลน์ที่มีลูกค้าจีนหรือขายของจีน"
+            }
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "อ่านเอกสาร https://ark.volcengine.com/region:cn-beijing/docs/coze-seed-2-2-turbo",
+            "สมัคร Volcano Ark และเช็กราคา/โควตาในคอนโซล",
+            "ลองส่งสกรีนช็อตแชต 1 รูป + ขอผลเป็น JSON ด้วย reasoning_effort = low"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**ใครทำ?** Volcano Engine (คลาวด์ของ ByteDance) เปิดตัว 16 ธ.ค. 2026",
+            "**ชื่อรุ่นที่ต้องใส่ในโค้ด?** doubao-seed-2-2-turbo-261215 (และ coze-2-2-turbo-261215)",
+            "**อ่านได้ยาวแค่ไหน?** บริบท 1024K token ตอบได้สูงสุด 256K",
+            "**รับอะไรได้บ้าง?** ข้อความ รูป วิดีโอ เสียง PDF",
+            "**ราคาเท่าไร?** ตามหน้าราคา (สรุปโดย CoAI) input 3 หยวน / output 15 หยวน ต่อ 1 ล้าน token เสียง input 45 หยวน",
+            "**ปรับ temperature ได้ไหม?** ไม่ได้ ระบบล็อก temperature 1.0 และ top_p 0.95",
+            "**ใช้กับโค้ดแบบ OpenAI/Anthropic ได้ไหม?** เอกสารมี Chat API, Responses API และ Messages API",
+            "**มีโควตาฟรีไหม?** หน้าราคาที่ CoAI อ่านไม่ได้ระบุโควตาฟรี"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ใครทำ?",
+      "simpleThai": "Volcano Engine (คลาวด์ของ ByteDance) เปิดตัว 16 ธ.ค. 2026",
+      "example": "ตระกูลเดียวกับแอป Doubao"
+    },
+    {
+      "term": "ชื่อรุ่นที่ต้องใส่ในโค้ด?",
+      "simpleThai": "doubao-seed-2-2-turbo-261215 (และ coze-2-2-turbo-261215)",
+      "example": "ใส่ในช่อง model"
+    },
+    {
+      "term": "อ่านได้ยาวแค่ไหน?",
+      "simpleThai": "บริบท 1024K token ตอบได้สูงสุด 256K",
+      "example": "โยนเอกสารยาวทั้งชุดได้"
+    },
+    {
+      "term": "รับอะไรได้บ้าง?",
+      "simpleThai": "ข้อความ รูป วิดีโอ เสียง PDF",
+      "example": "ส่งไฟล์เสียงลูกค้ามาสรุปได้"
+    },
+    {
+      "term": "ราคาเท่าไร?",
+      "simpleThai": "ตามหน้าราคา (สรุปโดย CoAI) input 3 หยวน / output 15 หยวน ต่อ 1 ล้าน token เสียง input 45 หยวน",
+      "example": "เสียงแพงกว่าข้อความ 15 เท่า"
+    },
+    {
+      "term": "ปรับ temperature ได้ไหม?",
+      "simpleThai": "ไม่ได้ ระบบล็อก temperature 1.0 และ top_p 0.95",
+      "example": "ใช้ reasoning_effort แทน"
+    },
+    {
+      "term": "ใช้กับโค้ดแบบ OpenAI/Anthropic ได้ไหม?",
+      "simpleThai": "เอกสารมี Chat API, Responses API และ Messages API",
+      "example": "เปลี่ยน base URL + model"
+    },
+    {
+      "term": "มีโควตาฟรีไหม?",
+      "simpleThai": "หน้าราคาที่ CoAI อ่านไม่ได้ระบุโควตาฟรี",
+      "example": "เช็กในคอนโซลก่อนใช้"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Doubao-Seed-2.2-Turbo รับบริบทได้เท่าไร?",
+      "choices": [
+        "1024K token",
+        "4K token",
+        "ไม่จำกัด",
+        "รับแต่รูป"
+      ],
+      "answer": 0,
+      "explain": "上下文窗口：1024K"
+    },
+    {
+      "q": "อะไรเป็นความสามารถใหม่ที่เพิ่มจากรุ่นก่อน?",
+      "choices": [
+        "รับ input เสียง",
+        "ปิด API",
+        "รับแต่ภาษาจีน",
+        "ไม่มีอะไรใหม่"
+      ],
+      "answer": 0,
+      "explain": "FORCE summary: now supports audio input"
+    },
+    {
+      "q": "ถ้าอยากให้ตอบเร็วและประหยัด ควรตั้งอะไร?",
+      "choices": [
+        "reasoning_effort = low",
+        "temperature = 0",
+        "max_tokens = 1M",
+        "ส่งไฟล์เสียงเยอะๆ"
+      ],
+      "answer": 0,
+      "explain": "temperature ถูกล็อก ใช้ reasoning_effort แทน"
+    }
+  ]
+}
