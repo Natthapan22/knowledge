@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -4191,7 +4191,78 @@
         "2027"
       ],
       "file": "data/lessons/189-ant-group-ling-3-3-flash-multimodal-2027.json"
+    },
+    {
+      "id": "190-deepseek-v4-1-flash-1214-agent-computer-use-2027",
+      "slug": "deepseek-v4-1-flash-1214-agent-computer-use-2027",
+      "title": "DeepSeek V4.1-Flash-1214 ปี 2027 มือใหม่: AI จีนตัวเปิด MIT เรียก tool พร้อมกันได้ งาน Agent เสร็จเร็วขึ้น สั่งใช้คอมแทนได้",
+      "subtitle": "สรุปสั้นๆ: DeepSeek ปล่อย V4.1-Flash-1214 วันที่ 14 ธ.ค. 2026 ใช้ได้ทั้งเว็บ แอป และ API โดยโค้ดเรียก API เดิมไม่ต้องแก้ เด่นที่เรียก tool หลายตัวพร้อมกัน ทำให้งาน Agent จบเร็วขึ้น และเก่งงานควบคุมคอมพิวเตอร์ (Computer Use) มากขึ้น",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-29",
+      "day": 17,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "DeepSeek",
+        "V4.1-Flash",
+        "China AI",
+        "Open Model",
+        "MIT",
+        "Computer Use",
+        "AI Agent",
+        "2027"
+      ],
+      "file": "data/lessons/190-deepseek-v4-1-flash-1214-agent-computer-use-2027.json"
+    },
+    {
+      "id": "191-youtube-partner-program-2027-shorts-10m-rule",
+      "slug": "youtube-partner-program-2027-shorts-10m-rule",
+      "title": "YouTube Partner Program ปี 2027 มือใหม่: Shorts ต้องมี 10 ล้านวิว/90 วันถึงได้ส่วนแบ่ง เริ่ม 1 ก.พ. 2027",
+      "subtitle": "สรุปสั้นๆ: YouTube ประกาศเปลี่ยน YPP ครั้งใหญ่สุดตั้งแต่ 2018 ตั้งแต่ 1 ก.พ. 2027 ช่องต้องมี 10 ล้าน qualified Shorts views ใน 90 วันจึงได้ส่วนแบ่งโฆษณา/Premium จาก Shorts และเกณฑ์เข้าใหม่สูงขึ้น คนทำ Shorts ต้องวางแผนรายได้ใหม่",
+      "category": "Career & Business",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-29",
+      "day": 17,
+      "accentColor": "#fbbf24",
+      "icon": "🚀",
+      "tags": [
+        "YouTube",
+        "YPP",
+        "Shorts",
+        "Premium Lite",
+        "Creator",
+        "Monetization",
+        "2027"
+      ],
+      "file": "data/lessons/191-youtube-partner-program-2027-shorts-10m-rule.json"
+    },
+    {
+      "id": "192-capcut-dola-seed-audio-15-ai-dubbing-2027",
+      "slug": "capcut-dola-seed-audio-15-ai-dubbing-2027",
+      "title": "CapCut Dola Seed Audio 1.5 ปี 2027 มือใหม่: เจนเสียงพากย์ยาว 6 นาที คุมอารมณ์ทีละประโยค พากย์แปล 30+ ภาษา",
+      "subtitle": "สรุปสั้นๆ: ByteDance ปล่อย Dola Seed Audio 1.5 ให้ผู้ใช้ CapCut และ Dreamina แบบเสียเงินตั้งแต่ 2 ธ.ค. 2026 เจนเสียงได้ยาว 6 นาทีต่อครั้ง ใช้เสียงตัวละครเดิมซ้ำได้ แยกเสียงเป็นหลายแทร็ก และพากย์แปลกว่า 30 ภาษา",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-29",
+      "day": 17,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "CapCut",
+        "Dreamina",
+        "Seed Audio",
+        "ByteDance",
+        "AI Voice",
+        "Dubbing",
+        "C2PA",
+        "2027"
+      ],
+      "file": "data/lessons/192-capcut-dola-seed-audio-15-ai-dubbing-2027.json"
     }
   ],
-  "updatedAt": "2026-12-28"
+  "updatedAt": "2026-12-29"
 }
