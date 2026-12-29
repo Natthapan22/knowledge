@@ -4262,6 +4262,53 @@
         "2027"
       ],
       "file": "data/lessons/192-capcut-dola-seed-audio-15-ai-dubbing-2027.json"
+    },
+    {
+      "id": "193-google-ads-api-2027-twice-monthly-releases-sunset",
+      "slug": "google-ads-api-2027-twice-monthly-releases-sunset",
+      "title": "Google Ads API ปี 2027 มือใหม่: ออกเวอร์ชันเดือนละ 2 ครั้ง + ตารางปิด v23–v26 ที่ต้องอัปให้ทัน",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ v26 Google Ads API ออกอัปเดตเดือนละ 2 ครั้ง แต่ยังมี Major ปีละ 4 ตัวและอายุ ~1 ปีเหมือนเดิม ปี 2027 มีกำหนดปิด v23 (ก.พ.), v24 (พ.ค.), v25 (ส.ค.), v26 (พ.ย.) ใครมีสคริปต์รายงานหรือ Agent ต่อ API ต้องวางแผนอัปเดต",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-29",
+      "day": 17,
+      "accentColor": "#2dd4bf",
+      "icon": "🔌",
+      "tags": [
+        "Google Ads API",
+        "Sunset",
+        "v26",
+        "v27",
+        "Release Schedule",
+        "Automation",
+        "2027"
+      ],
+      "file": "data/lessons/193-google-ads-api-2027-twice-monthly-releases-sunset.json"
+    },
+    {
+      "id": "194-doubao-seed-2-2-turbo-coze-agent-api-2027",
+      "slug": "doubao-seed-2-2-turbo-coze-agent-api-2027",
+      "title": "Doubao-Seed-2.2-Turbo ปี 2027 มือใหม่: AI จีนจาก ByteDance ฟังเสียงได้ อ่านได้ 1 ล้าน token สั่งงาน Agent และกดหน้าจอได้",
+      "subtitle": "สรุปสั้นๆ: Volcano Engine ของ ByteDance เปิดตัว Doubao-Seed-2.2-Turbo และ Coze-2.2-Turbo (16 ธ.ค. 2026) รับข้อความ รูป วิดีโอ และเสียง บริบท 1024K token เรียก tool และทำงานบนหน้าจอ (GUI) ได้ เหมาะทำ Agent งานยาวราคาถูก",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-29",
+      "day": 17,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Doubao",
+        "Seed 2.2 Turbo",
+        "Coze",
+        "ByteDance",
+        "Volcano Engine",
+        "AI Agent",
+        "China AI",
+        "2027"
+      ],
+      "file": "data/lessons/194-doubao-seed-2-2-turbo-coze-agent-api-2027.json"
     }
   ],
   "updatedAt": "2026-12-29"
