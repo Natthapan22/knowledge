@@ -4507,6 +4507,28 @@
         "2027"
       ],
       "file": "data/lessons/203-nvidia-skillspector-scan-agent-skills-before-install-2027.json"
+    },
+    {
+      "id": "204-openai-skydive-vs-freefall-voice-computer-use-agent-2027",
+      "slug": "openai-skydive-vs-freefall-voice-computer-use-agent-2027",
+      "title": "OpenAI Skydive vs Freefall ปี 2027 มือใหม่: สั่งคอมด้วยเสียง ให้ AI ดูจอแล้วคลิกแทน ตัวเสียเงินกับตัวโอเพนซอร์ส",
+      "subtitle": "สรุปสั้นๆ: OpenAI Skydive (14 ธ.ค. 2026) ให้ AI ดูจอแล้วคลิก พิมพ์ เลื่อนแทนเราด้วยเสียง ส่วน Freefall คือตัวโอเพนซอร์ส (MIT) ที่ทำแบบเดียวกัน เลือกโมเดลเองได้ v0.6.0 ออก 30 ธ.ค. 2026 ปี 2027 การ \"สั่งคอมด้วยเสียง\" จะเป็นทักษะใหม่ที่ต้องรู้ทั้งวิธีใช้และวิธีกันพลาด",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "OpenAI Skydive",
+        "Freefall",
+        "Computer Use",
+        "Voice Agent",
+        "MCP",
+        "2027"
+      ],
+      "file": "data/lessons/204-openai-skydive-vs-freefall-voice-computer-use-agent-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
