@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -4441,7 +4441,29 @@
         "2027"
       ],
       "file": "data/lessons/200-google-flow-after-veo-3-1-retirement-omni-flash-credits-2027.json"
+    },
+    {
+      "id": "201-qwen-image-3-5-100-edits-rgba-10-refs-2027",
+      "slug": "qwen-image-3-5-100-edits-rgba-10-refs-2027",
+      "title": "Qwen-Image-3.5 ปี 2027 มือใหม่: เจนรูป+แก้รูป 100 รอบไม่เพี้ยน ใส่รูปอ้างอิง 10 รูป ออกพื้นหลังใสได้เลย",
+      "subtitle": "สรุปสั้นๆ: 30 ธ.ค. 2026 Alibaba ออก Qwen-Image-3.5 โมเดลเจนรูปและแก้รูปในตัวเดียว แก้ต่อเนื่องได้เกิน 100 รอบโดยภาพไม่เพี้ยน ใส่รูปอ้างอิงได้ 10 รูป และออกรูปพื้นหลังใส (RGBA) ได้เลย เหมาะทำรูปสินค้าและโฆษณาปี 2027",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Qwen-Image-3.5",
+        "Alibaba",
+        "AI Image",
+        "Product Photo",
+        "RGBA",
+        "2027"
+      ],
+      "file": "data/lessons/201-qwen-image-3-5-100-edits-rgba-10-refs-2027.json"
     }
   ],
-  "updatedAt": "2026-12-30"
+  "updatedAt": "2026-12-31"
 }
