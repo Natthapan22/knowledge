@@ -1,0 +1,233 @@
+{
+  "id": "203-nvidia-skillspector-scan-agent-skills-before-install-2027",
+  "slug": "nvidia-skillspector-scan-agent-skills-before-install-2027",
+  "title": "NVIDIA SkillSpector ปี 2027 มือใหม่: สแกน AI Agent skill ก่อนติดตั้ง กัน prompt injection และขโมยข้อมูล",
+  "subtitle": "สรุปสั้นๆ: SkillSpector ของ NVIDIA เป็นเครื่องมือฟรี (Apache-2.0) สแกน AI Agent skill (SKILL.md, MCP) ก่อนติดตั้ง หา prompt injection ส่งข้อมูลออก ขอสิทธิ์เกินจำเป็น ปี 2027 ที่ทุกคนโหลด skill กันเยอะ ควรสแกนก่อนใส่เครื่องทุกครั้ง",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "SkillSpector",
+    "NVIDIA",
+    "Agent Skills",
+    "Security",
+    "MCP",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** SkillSpector ของ NVIDIA เป็นเครื่องมือฟรี (Apache-2.0) สแกน AI Agent skill (SKILL.md, MCP) ก่อนติดตั้ง หา prompt injection ส่งข้อมูลออก ขอสิทธิ์เกินจำเป็น ปี 2027 ที่ทุกคนโหลด skill กันเยอะ ควรสแกนก่อนใส่เครื่องทุกครั้ง",
+            "GitHub ทางการ: https://github.com/NVIDIA/SkillSpector",
+            "รีลีส v2.14.0 (15 ธ.ค. 2026): https://github.com/NVIDIA/SkillSpector/releases/tag/v2.14.0",
+            "เอกสาร NVIDIA Verified Skills: https://docs.nvidia.com/skills/",
+            "โพสต์ X ที่ทำให้เจอเรื่องนี้: https://x.com/Woowsoho/status/2138378965333274913"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนเครื่องสแกนกระเป๋าที่สนามบิน ก่อนให้ skill เข้าเครื่องเรา ต้องผ่านเครื่องก่อน ถ้าเจอของต้องห้าม เช่น คำสั่งแอบส่งไฟล์ออกไป ก็ไม่ให้ขึ้นเครื่อง"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. มีอะไรใหม่ และต้องรู้อะไรบ้าง",
+      "summary": "ข้อเท็จจริงจาก README และรีลีส",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**ตรวจ 71 รูปแบบ 17 หมวด:** prompt injection, ส่งข้อมูลออก, ยกระดับสิทธิ์, supply chain, memory poisoning, โค้ดอันตราย, MCP least privilege และ MCP tool poisoning",
+            "**2 ชั้น:** สแกน static เร็วๆ (ไม่ต้องใช้ key) + ให้ LLM ช่วยอ่านความหมายเพิ่มได้",
+            "**เช็ก CVE สด:** ดึงข้อมูลช่องโหว่ของแพ็กเกจจาก OSV.dev",
+            "**ผลลัพธ์:** คะแนนเสี่ยง 0–100 ออก JSON/Markdown/SARIF เอาไปต่อ GitHub Actions ได้",
+            "**เป็นส่วนหนึ่งของ NVIDIA Verified Skills:** skill ที่ผ่านจะถูกเผยแพร่ในแคตตาล็อก NVIDIA"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างเล็กๆ",
+          "text": "เจอ skill \"ทำสไลด์สวย\" ใน X แต่ในโฟลเดอร์มีสคริปต์ที่อ่านไฟล์ .env แล้วส่งไปเว็บอื่น SkillSpector จะจับเป็นหมวดส่งข้อมูลออก (data exfiltration) ให้เห็นก่อนเราติดตั้ง"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. ทำทีละขั้น",
+      "summary": "สแกนครั้งแรกใน 5 นาที",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "ติดตั้ง",
+              "text": "`uv tool install --python 3.13 skillspector` แล้วเช็ก `skillspector --version`"
+            },
+            {
+              "title": "สแกนโฟลเดอร์",
+              "text": "`skillspector scan ./my-skill/ --no-llm` (ไม่ต้องใช้ API key)"
+            },
+            {
+              "title": "สแกน repo ก่อนโหลด",
+              "text": "`skillspector scan https://github.com/user/my-skill --no-llm`"
+            },
+            {
+              "title": "อ่านผล",
+              "text": "ดูคะแนนเสี่ยง หมวดที่เจอ และบรรทัดที่มีปัญหา คะแนนสูงอย่าเพิ่งติดตั้ง"
+            },
+            {
+              "title": "เก็บรายงาน",
+              "text": "`--format json --output report.json` เก็บไว้เป็นหลักฐาน หรือใช้ SARIF กับ GitHub"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "สแกนผ่านไม่ได้แปลว่าปลอดภัยแน่นอน ยังต้องอ่านสคริปต์เอง และถ้าใช้โหมด LLM ต้องใส่ API key ในไฟล์ .env ห้าม commit ขึ้น git ตัวเลข 26.1%/5.2% มาจากงานวิจัยที่ README อ้าง ไม่ใช่ผลทดสอบของเรา"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "รีโป Agent-skill ของ Boss",
+              "text": "สแกนทุก skill ใหม่ก่อนเพิ่มเข้า curated-cn-us/ และก่อนคัดลอกไป ~/.cursor หรือ ~/.codex"
+            },
+            {
+              "title": "งาน Developer / QA",
+              "text": "ใส่ skillspector-action ใน GitHub Actions ให้สแกนทุก PR ที่แก้ SKILL.md"
+            },
+            {
+              "title": "หางาน / ฟรีแลนซ์",
+              "text": "ความปลอดภัยของ AI agent เป็นทักษะที่ตลาดถามหา เขียนโชว์ใน portfolio ว่าตั้งระบบสแกน skill ได้ (เป็นความเห็น)"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทำไมสำคัญในปี 2027",
+          "text": "เอกสาร NVIDIA บอกว่า skill กลายเป็นชั้นความสามารถที่ใช้ซ้ำข้าม Claude Code, Codex, Cursor ทีมจึงต้องรู้ว่า skill มาจากไหนและผ่านการตรวจไหม ยิ่งโหลด skill จาก X/GitHub บ่อย ยิ่งต้องสแกน"
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "ติดตั้ง SkillSpector บนเครื่องทดสอบ (ไม่ใช่เครื่องงานหลัก)",
+            "สแกน skill 1 ตัวที่เพิ่งโหลดมาด้วย --no-llm",
+            "สแกนทั้งโฟลเดอร์ curated-cn-us/ แล้วเก็บรายงาน JSON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**SkillSpector คืออะไร?** เครื่องสแกนความปลอดภัยของ AI Agent skill จาก NVIDIA ใช้ฟรี โอเพนซอร์ส Apache-2.0",
+            "**ทำไมต้องสแกน skill?** README อ้างงานวิจัยว่าในชุด 31,132 skill มี 26.1% มีช่องโหว่ และ 5.2% ดูมีเจตนาร้าย",
+            "**มันตรวจอะไรบ้าง?** 71 รูปแบบใน 17 หมวด เช่น prompt injection, ส่งข้อมูลออก, ยกระดับสิทธิ์, supply chain, MCP tool poisoning",
+            "**ต้องมี API key ไหม?** ไม่ต้อง ใช้ --no-llm สแกนแบบ static ได้ ถ้าอยากให้ AI ช่วยวิเคราะห์ลึกค่อยใส่ key",
+            "**ผลออกมาเป็นอะไร?** คะแนนเสี่ยง 0–100 พร้อมระดับความรุนแรงและคำแนะนำ ออกเป็น terminal, JSON, Markdown หรือ SARIF ได้",
+            "**สแกน repo GitHub ได้ไหม?** ได้ ใส่ URL repo, โฟลเดอร์, ไฟล์ zip หรือไฟล์ SKILL.md เดี่ยวๆ",
+            "**สแกนผ่านแล้วปลอดภัย 100% ไหม?** ไม่ใช่ เป็นตัวช่วยคัดกรอง ยังต้องอ่านสคริปต์เองก่อนให้ agent รัน"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "SkillSpector คืออะไร?",
+      "simpleThai": "เครื่องสแกนความปลอดภัยของ AI Agent skill จาก NVIDIA ใช้ฟรี โอเพนซอร์ส Apache-2.0",
+      "example": "SkillSpector"
+    },
+    {
+      "term": "ทำไมต้องสแกน skill?",
+      "simpleThai": "README อ้างงานวิจัยว่าในชุด 31,132 skill มี 26.1% มีช่องโหว่ และ 5.2% ดูมีเจตนาร้าย",
+      "example": "SkillSpector"
+    },
+    {
+      "term": "มันตรวจอะไรบ้าง?",
+      "simpleThai": "71 รูปแบบใน 17 หมวด เช่น prompt injection, ส่งข้อมูลออก, ยกระดับสิทธิ์, supply chain, MCP tool poisoning",
+      "example": "SkillSpector"
+    },
+    {
+      "term": "ต้องมี API key ไหม?",
+      "simpleThai": "ไม่ต้อง ใช้ --no-llm สแกนแบบ static ได้ ถ้าอยากให้ AI ช่วยวิเคราะห์ลึกค่อยใส่ key",
+      "example": "SkillSpector"
+    },
+    {
+      "term": "ผลออกมาเป็นอะไร?",
+      "simpleThai": "คะแนนเสี่ยง 0–100 พร้อมระดับความรุนแรงและคำแนะนำ ออกเป็น terminal, JSON, Markdown หรือ SARIF ได้",
+      "example": "SkillSpector"
+    },
+    {
+      "term": "สแกน repo GitHub ได้ไหม?",
+      "simpleThai": "ได้ ใส่ URL repo, โฟลเดอร์, ไฟล์ zip หรือไฟล์ SKILL.md เดี่ยวๆ",
+      "example": "SkillSpector"
+    },
+    {
+      "term": "สแกนผ่านแล้วปลอดภัย 100% ไหม?",
+      "simpleThai": "ไม่ใช่ เป็นตัวช่วยคัดกรอง ยังต้องอ่านสคริปต์เองก่อนให้ agent รัน",
+      "example": "SkillSpector"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "คำสั่งไหนสแกน skill แบบไม่ต้องใช้ API key?",
+      "choices": [
+        "skillspector scan ./my-skill/ --no-llm",
+        "skillspector install ./my-skill",
+        "npx skills add",
+        "skillspector login"
+      ],
+      "answer": 0,
+      "explain": "--no-llm ทำ static scan อย่างเดียว"
+    },
+    {
+      "q": "SkillSpector ให้คะแนนเสี่ยงช่วงไหน?",
+      "choices": [
+        "0–100",
+        "1–5",
+        "A–F",
+        "0–10"
+      ],
+      "answer": 0,
+      "explain": "README ระบุ risk score 0-100"
+    },
+    {
+      "q": "ข้อใดไม่ใช่สิ่งที่ SkillSpector ตรวจ?",
+      "choices": [
+        "ความสวยของ UI",
+        "Prompt injection",
+        "ส่งข้อมูลออก",
+        "MCP tool poisoning"
+      ],
+      "answer": 0,
+      "explain": "มันตรวจความปลอดภัย ไม่ได้ตรวจดีไซน์"
+    }
+  ]
+}
