@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "siteTitle": "Diamante Knowledge Hub",
   "owner": "Boss Diamante",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "_howToAddLesson": "1) สร้างไฟล์ data/lessons/NN-slug.json ตาม schema (ดู README.md) 2) เพิ่ม object ใหม่ท้าย lessons[] (id ตรงกับชื่อไฟล์) 3) อัปเดต updated 4) commit + push → GitHub Pages deploy เอง",
   "categories": [
     {
@@ -4309,7 +4309,51 @@
         "2027"
       ],
       "file": "data/lessons/194-doubao-seed-2-2-turbo-coze-agent-api-2027.json"
+    },
+    {
+      "id": "195-facebook-ai-content-labels-recommendations-2027",
+      "slug": "facebook-ai-content-labels-recommendations-2027",
+      "title": "ป้าย AI บน Facebook และ Meta ปี 2027 มือใหม่: โพสต์ภาพ วิดีโอ เสียงเหมือนจริงต้องติดป้าย ไม่งั้นไม่ถูกแนะนำ",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ 2 ธ.ค. 2026 Facebook จำกัดการแนะนำโพสต์ที่ดูเหมือนจริงซึ่งสร้างด้วย AI แต่ไม่ติดป้าย ติดป้ายเองก่อนโพสต์ได้เลย Facebook บอกว่าป้ายนี้เป็นแค่ข้อมูล ไม่ใช่การลงโทษ",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-30",
+      "day": 18,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Facebook",
+        "Meta",
+        "Instagram",
+        "AI content",
+        "Marketing",
+        "2027"
+      ],
+      "file": "data/lessons/195-facebook-ai-content-labels-recommendations-2027.json"
+    },
+    {
+      "id": "196-comfyui-comfy-agent-reusable-ai-image-workflows-2027",
+      "slug": "comfyui-comfy-agent-reusable-ai-image-workflows-2027",
+      "title": "ComfyUI + Comfy Agent ปี 2027 มือใหม่: สั่ง AI ให้ต่อขั้นตอนทำภาพ แล้วเก็บไว้ใช้ซ้ำ",
+      "subtitle": "สรุปสั้นๆ: ComfyUI คือเครื่องมือโอเพนซอร์สสำหรับต่อขั้นตอนสร้างภาพ วิดีโอ และงาน AI อื่นๆ ส่วน Comfy Agent ใช้ได้บน Comfy Desktop แล้วตั้งแต่ 4 ธ.ค. 2026 แค่บอกสิ่งที่ต้องการ มันช่วยต่อและรัน workflow ให้",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-30",
+      "day": 18,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "ComfyUI",
+        "Comfy Agent",
+        "AI Image",
+        "Graphic Design",
+        "Workflow",
+        "2027"
+      ],
+      "file": "data/lessons/196-comfyui-comfy-agent-reusable-ai-image-workflows-2027.json"
     }
   ],
-  "updatedAt": "2026-12-29"
+  "updatedAt": "2026-12-30"
 }
