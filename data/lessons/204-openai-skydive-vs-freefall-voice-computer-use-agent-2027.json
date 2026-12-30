@@ -1,0 +1,233 @@
+{
+  "id": "204-openai-skydive-vs-freefall-voice-computer-use-agent-2027",
+  "slug": "openai-skydive-vs-freefall-voice-computer-use-agent-2027",
+  "title": "OpenAI Skydive vs Freefall ปี 2027 มือใหม่: สั่งคอมด้วยเสียง ให้ AI ดูจอแล้วคลิกแทน ตัวเสียเงินกับตัวโอเพนซอร์ส",
+  "subtitle": "สรุปสั้นๆ: OpenAI Skydive (14 ธ.ค. 2026) ให้ AI ดูจอแล้วคลิก พิมพ์ เลื่อนแทนเราด้วยเสียง ส่วน Freefall คือตัวโอเพนซอร์ส (MIT) ที่ทำแบบเดียวกัน เลือกโมเดลเองได้ v0.6.0 ออก 30 ธ.ค. 2026 ปี 2027 การ \"สั่งคอมด้วยเสียง\" จะเป็นทักษะใหม่ที่ต้องรู้ทั้งวิธีใช้และวิธีกันพลาด",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#a78bfa",
+  "icon": "🤖",
+  "tags": [
+    "OpenAI Skydive",
+    "Freefall",
+    "Computer Use",
+    "Voice Agent",
+    "MCP",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** OpenAI Skydive (14 ธ.ค. 2026) ให้ AI ดูจอแล้วคลิก พิมพ์ เลื่อนแทนเราด้วยเสียง ส่วน Freefall คือตัวโอเพนซอร์ส (MIT) ที่ทำแบบเดียวกัน เลือกโมเดลเองได้ v0.6.0 ออก 30 ธ.ค. 2026 ปี 2027 การ \"สั่งคอมด้วยเสียง\" จะเป็นทักษะใหม่ที่ต้องรู้ทั้งวิธีใช้และวิธีกันพลาด",
+            "ประกาศ OpenAI Skydive: https://openai.com/index/meet-skydive/",
+            "เว็บ Freefall (ข้อมูล v0.6.0): https://walidboulanouar.github.io/freefall/",
+            "GitHub Freefall: https://github.com/walidboulanouar/freefall",
+            "โพสต์ X ที่ทำให้เจอเรื่องนี้: https://x.com/dd6267368/status/2138378774593024414"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนมีผู้ช่วยนั่งข้างๆ จับเมาส์แทนเรา เราแค่พูดว่า \"เปิดไฟล์นี้ แล้วส่งให้หัวหน้า\" เขาก็ทำให้ดูทีละขั้น และเราสั่งหยุดได้ทันที"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. มีอะไรใหม่ และต้องรู้อะไรบ้าง",
+      "summary": "ข้อเท็จจริงจากแหล่งทางการ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Skydive (OpenAI):** เปิดตัว 14 ธ.ค. 2026 ใน ChatGPT desktop macOS, Windows ตามมา 18 ธ.ค. OpenAI บอกว่าเร็วกว่า computer use เดิมของ ChatGPT มากกว่า 10 เท่า วาดหรือวงบนจอเพื่อสอนเราได้",
+            "**Freefall:** โอเพนซอร์ส MIT สร้างคืนเดียวกับที่ Skydive เปิดตัว เว็บโปรเจกต์บอก 42,300+ ดาว (ณ 24 ธ.ค. 2026)",
+            "**Freefall v0.6.0 (30 ธ.ค. 2026):** ผ่าน 384 จาก 412 รอบทดสอบบน Mac ให้เวลากดยอมรับ/ยกเลิก action 10 วิ และสลับไป Claude Sonnet 5.6 สำหรับขั้นยากได้",
+            "**เลือกโมเดลได้:** OpenAI, Anthropic, Gemini, OpenRouter หรือโมเดล local",
+            "**มี MCP server:** ให้ Claude Code, Codex, Cursor สั่งใช้ต่อได้"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างเล็กๆ",
+          "text": "พูดว่า \"เปิด Canva ทำโพสต์ขนาด Facebook ใส่ข้อความ 'เติมเกมไว ราคาดี' แล้วดาวน์โหลดเป็น PNG\" แล้วดู AI คลิกทำทีละขั้น ถ้าเริ่มผิดก็พูดแก้ได้เลย"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. ทำทีละขั้น",
+      "summary": "ลองแบบปลอดภัย",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "เลือกเครื่องทดสอบ",
+              "text": "ลองบนเครื่องสำรองหรือบัญชีผู้ใช้แยก ไม่ใช่เครื่องงานหลักที่ล็อกอินบัญชีสำคัญไว้"
+            },
+            {
+              "title": "โหลดจากที่ทางการเท่านั้น",
+              "text": "Freefall: หน้า release ทางการ https://github.com/walidboulanouar/freefall/releases แล้วเช็กไฟล์กับ SHA256SUMS (มี repo ชื่อซ้ำที่ไม่ใช่ตัวจริง)"
+            },
+            {
+              "title": "จำกัดสิ่งที่ AI เห็น",
+              "text": "Freefall ตั้งให้จับภาพแค่แอปเดียวได้ และบอกว่าส่งจอไปบริการไหนบ้าง"
+            },
+            {
+              "title": "เริ่มจากงานไม่เสี่ยง",
+              "text": "เช่น จัดไฟล์ เปิดเว็บ ทำสไลด์ ยังไม่ให้แตะอีเมล การจ่ายเงิน หรือแอดมินร้าน"
+            },
+            {
+              "title": "รู้วิธีหยุด",
+              "text": "กด Esc 2 ครั้งหยุดทุกอย่าง และอ่านทุก action ก่อนกดยืนยัน"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "ตัวติดตั้ง Freefall ยังไม่ได้ code sign (Mac ต้องกด Open Anyway, Windows อาจโดน SmartScreen เตือน) AI ที่คุมเมาส์ได้ทำพลาดได้จริง (v0.6.0 ยังมีรายงานสำเร็จผิด 1 ครั้งในการทดสอบ) ห้ามให้ทำงานเงินหรือส่งข้อความแทนโดยไม่ดู"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งาน QA",
+              "text": "ให้ AI กดทดสอบหน้าเว็บตาม checklist บนเครื่องทดสอบ แล้วเราตรวจผลเอง"
+            },
+            {
+              "title": "งาน Developer",
+              "text": "ต่อ Freefall ผ่าน MCP ให้ Claude Code/Cursor ทำงานที่ต้องกดแอปบนจอ ที่ไม่มี API"
+            },
+            {
+              "title": "รายได้เสริม",
+              "text": "รับสอน/ตั้งค่า voice computer agent ให้ร้านค้าเล็กๆ ทำงานซ้ำๆ (เป็นไอเดีย ไม่ใช่ข้อมูลตลาด)"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทำไมสำคัญในปี 2027",
+          "text": "ทั้ง OpenAI และโอเพนซอร์สออกตัว \"สั่งคอมด้วยเสียง\" ในเดือนเดียวกัน คนที่รู้วิธีใช้อย่างปลอดภัยจะได้เปรียบ (เป็นความเห็นจากข่าว ไม่ใช่คำทำนายของบริษัท)"
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "อ่านหน้าประกาศ Skydive และหน้า Freefall ให้เข้าใจข้อจำกัด",
+            "ลอง Freefall บนเครื่องทดสอบด้วยโหมด \"See it work first\" (dry run) ก่อน",
+            "สั่งงานง่าย 1 อย่าง เช่น เปิดเว็บแล้วจับภาพหน้าจอ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Skydive คืออะไร?** ฟีเจอร์ใน ChatGPT desktop ที่ AI ดูหน้าจอแล้วคลิก พิมพ์ เลื่อนแทนเรา สั่งด้วยเสียงหรือพิมพ์ก็ได้",
+            "**ใครใช้ Skydive ได้?** ตอนเปิดตัว: ผู้ใช้ Pro (นอก EEA/UK/สวิตเซอร์แลนด์) และ Business Premium บน macOS และมี Windows ตั้งแต่ 18 ธ.ค. 2026",
+            "**Freefall คืออะไร?** ตัวโอเพนซอร์ส MIT ที่ทำแบบ Skydive บน Mac (Windows/Linux ยังเป็น preview) ใช้โมเดลไหนก็ได้",
+            "**Freefall ใช้ฟรีไหม?** ตัวโปรแกรมฟรี จ่ายแค่ค่า API ของโมเดลที่เลือก หรือไม่เสียเลยถ้าใช้โมเดล local ผ่าน Ollama/LM Studio",
+            "**หยุดมันกลางคันยังไง?** ทั้งคู่กด Esc 2 ครั้งเพื่อหยุดได้",
+            "**ปลอดภัยไหม?** Freefall บอกว่าบังคับถามยืนยันก่อนส่งข้อความ ลบ หรือจ่ายเงินในโค้ด แต่ตัวติดตั้งยังไม่ได้ code sign ควรโหลดจากหน้า release ทางการและเช็ก SHA256SUMS",
+            "**ให้ Claude Code/Cursor สั่ง Freefall ได้ไหม?** ได้ มี MCP server ให้ Claude Code, Codex และ Cursor เรียกใช้"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Skydive คืออะไร?",
+      "simpleThai": "ฟีเจอร์ใน ChatGPT desktop ที่ AI ดูหน้าจอแล้วคลิก พิมพ์ เลื่อนแทนเรา สั่งด้วยเสียงหรือพิมพ์ก็ได้",
+      "example": "Skydive / Freefall"
+    },
+    {
+      "term": "ใครใช้ Skydive ได้?",
+      "simpleThai": "ตอนเปิดตัว: ผู้ใช้ Pro (นอก EEA/UK/สวิตเซอร์แลนด์) และ Business Premium บน macOS และมี Windows ตั้งแต่ 18 ธ.ค. 2026",
+      "example": "Skydive / Freefall"
+    },
+    {
+      "term": "Freefall คืออะไร?",
+      "simpleThai": "ตัวโอเพนซอร์ส MIT ที่ทำแบบ Skydive บน Mac (Windows/Linux ยังเป็น preview) ใช้โมเดลไหนก็ได้",
+      "example": "Skydive / Freefall"
+    },
+    {
+      "term": "Freefall ใช้ฟรีไหม?",
+      "simpleThai": "ตัวโปรแกรมฟรี จ่ายแค่ค่า API ของโมเดลที่เลือก หรือไม่เสียเลยถ้าใช้โมเดล local ผ่าน Ollama/LM Studio",
+      "example": "Skydive / Freefall"
+    },
+    {
+      "term": "หยุดมันกลางคันยังไง?",
+      "simpleThai": "ทั้งคู่กด Esc 2 ครั้งเพื่อหยุดได้",
+      "example": "Skydive / Freefall"
+    },
+    {
+      "term": "ปลอดภัยไหม?",
+      "simpleThai": "Freefall บอกว่าบังคับถามยืนยันก่อนส่งข้อความ ลบ หรือจ่ายเงินในโค้ด แต่ตัวติดตั้งยังไม่ได้ code sign ควรโหลดจากหน้า release ทางการและเช็ก SHA256SUMS",
+      "example": "Skydive / Freefall"
+    },
+    {
+      "term": "ให้ Claude Code/Cursor สั่ง Freefall ได้ไหม?",
+      "simpleThai": "ได้ มี MCP server ให้ Claude Code, Codex และ Cursor เรียกใช้",
+      "example": "Skydive / Freefall"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "OpenAI Skydive เปิดตัววันไหน?",
+      "choices": [
+        "14 ธ.ค. 2026",
+        "1 ม.ค. 2027",
+        "30 ธ.ค. 2026",
+        "14 พ.ย. 2026"
+      ],
+      "answer": 0,
+      "explain": "หน้าประกาศ OpenAI ลงวันที่ 14 ธ.ค. 2026"
+    },
+    {
+      "q": "Freefall ใช้ไลเซนส์อะไร?",
+      "choices": [
+        "MIT",
+        "ปิดซอร์ส",
+        "GPL-3.0 เท่านั้น",
+        "ต้องซื้อรายเดือน"
+      ],
+      "answer": 0,
+      "explain": "เว็บ Freefall ระบุ MIT"
+    },
+    {
+      "q": "วิธีหยุด Freefall/Skydive ทันทีคืออะไร?",
+      "choices": [
+        "กด Esc 2 ครั้ง",
+        "ปิดจอ",
+        "พิมพ์ exit ในแชต",
+        "รอให้มันทำเสร็จ"
+      ],
+      "answer": 0,
+      "explain": "ทั้งสองแหล่งบอกให้กด Esc 2 ครั้ง"
+    }
+  ]
+}
