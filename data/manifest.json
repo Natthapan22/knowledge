@@ -4485,6 +4485,28 @@
         "2027"
       ],
       "file": "data/lessons/202-claude-opus-5-6-sonnet-5-6-safeguards-fallback-2027.json"
+    },
+    {
+      "id": "203-nvidia-skillspector-scan-agent-skills-before-install-2027",
+      "slug": "nvidia-skillspector-scan-agent-skills-before-install-2027",
+      "title": "NVIDIA SkillSpector ปี 2027 มือใหม่: สแกน AI Agent skill ก่อนติดตั้ง กัน prompt injection และขโมยข้อมูล",
+      "subtitle": "สรุปสั้นๆ: SkillSpector ของ NVIDIA เป็นเครื่องมือฟรี (Apache-2.0) สแกน AI Agent skill (SKILL.md, MCP) ก่อนติดตั้ง หา prompt injection ส่งข้อมูลออก ขอสิทธิ์เกินจำเป็น ปี 2027 ที่ทุกคนโหลด skill กันเยอะ ควรสแกนก่อนใส่เครื่องทุกครั้ง",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "SkillSpector",
+        "NVIDIA",
+        "Agent Skills",
+        "Security",
+        "MCP",
+        "2027"
+      ],
+      "file": "data/lessons/203-nvidia-skillspector-scan-agent-skills-before-install-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
