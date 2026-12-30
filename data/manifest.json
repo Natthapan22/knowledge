@@ -4463,6 +4463,28 @@
         "2027"
       ],
       "file": "data/lessons/201-qwen-image-3-5-100-edits-rgba-10-refs-2027.json"
+    },
+    {
+      "id": "202-claude-opus-5-6-sonnet-5-6-safeguards-fallback-2027",
+      "slug": "claude-opus-5-6-sonnet-5-6-safeguards-fallback-2027",
+      "title": "Claude Opus 5.6 & Sonnet 5.6 ปี 2027 มือใหม่: เก่งโค้ดขึ้น ราคาเท่าเดิม แต่บางงานถูกสลับไปโมเดลเก่า ต้องรู้ทันก่อนใช้",
+      "subtitle": "สรุปสั้นๆ: 21 ธ.ค. 2026 Anthropic ออก Claude Opus 5.6 และ Sonnet 5.6 เก่งโค้ดและงานภาพขึ้น ราคาเท่าเดิม แต่มีระบบกันใช้ผิดที่บางคำขอจะถูกสลับไปโมเดลรุ่นก่อนหรือถูกบล็อก ใช้ทำงานปี 2027 ต้องรู้ทั้งจุดเด่นและจุดนี้",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "Anthropic",
+        "AI Coding",
+        "Safeguards",
+        "2027"
+      ],
+      "file": "data/lessons/202-claude-opus-5-6-sonnet-5-6-safeguards-fallback-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
