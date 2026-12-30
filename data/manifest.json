@@ -4529,6 +4529,28 @@
         "2027"
       ],
       "file": "data/lessons/204-openai-skydive-vs-freefall-voice-computer-use-agent-2027.json"
+    },
+    {
+      "id": "205-how-llms-work-visual-guide-prompt-tips-2027",
+      "slug": "how-llms-work-visual-guide-prompt-tips-2027",
+      "title": "LLM ทำงานยังไง ปี 2027 มือใหม่: เข้าใจ token, embedding, attention จากคู่มือภาพ แล้วเขียน prompt ให้แม่นขึ้น",
+      "subtitle": "สรุปสั้นๆ: คู่มือภาพ \"How LLMs work\" (29 ธ.ค. 2026, ขึ้นหน้าแรก Hacker News) อธิบายว่า AI แชตทำงานด้วยการ \"เดาคำถัดไปทีละ token\" เข้าใจตรงนี้แล้วจะเขียน prompt ได้แม่นขึ้น และตอบคำถามสัมภาษณ์งานสาย AI ปี 2027 ได้",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 5,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "LLM",
+        "Token",
+        "Transformer",
+        "Prompt",
+        "Interview",
+        "2027"
+      ],
+      "file": "data/lessons/205-how-llms-work-visual-guide-prompt-tips-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
