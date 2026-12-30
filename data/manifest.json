@@ -4353,6 +4353,94 @@
         "2027"
       ],
       "file": "data/lessons/196-comfyui-comfy-agent-reusable-ai-image-workflows-2027.json"
+    },
+    {
+      "id": "197-kimi-k3-2-flash-cheap-fast-ai-agent-2027",
+      "slug": "kimi-k3-2-flash-cheap-fast-ai-agent-2027",
+      "title": "Kimi K3.2 Flash ปี 2027 มือใหม่: AI จีนตัวเล็ก เร็ว ถูก อ่าน 1M token ดูรูปและวิดีโอได้",
+      "subtitle": "สรุปสั้นๆ: Kimi K3.2 Flash คือโมเดลตัวเล็กตัวแรกของ Moonshot AI (จีน) เปิดตัว 22 ธ.ค. 2026 เน้นเร็วและถูก เหมาะกับงานจำนวนมาก เช่น สรุปเอกสาร ดึงข้อมูล จัดหมวด",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-30",
+      "day": 18,
+      "accentColor": "#a78bfa",
+      "icon": "🤖",
+      "tags": [
+        "Kimi",
+        "Moonshot AI",
+        "China AI",
+        "AI Agent",
+        "API",
+        "2027"
+      ],
+      "file": "data/lessons/197-kimi-k3-2-flash-cheap-fast-ai-agent-2027.json"
+    },
+    {
+      "id": "198-meta-pixel-automatic-events-data-category-review-jan-2027",
+      "slug": "meta-pixel-automatic-events-data-category-review-jan-2027",
+      "title": "Meta Pixel ต้นปี 2027 มือใหม่: 2 เส้นตาย Automatic Events (7 ม.ค.) และรีวิวหมวดแหล่งข้อมูล (16 ม.ค.)",
+      "subtitle": "สรุปสั้นๆ: ต้นปี 2027 Meta มี 2 เรื่องที่คนยิงโฆษณาต้องเช็ก: Pixel บางตัวจะถูกเปลี่ยนเป็น Automatic Events แบบใหม่ที่ใช้ AI หาอีเวนต์เอง และต้องยืนยันหมวดของเว็บ/แอปก่อน 16 ม.ค. 2027 ไม่งั้นอาจถูกจำกัดข้อมูล",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-30",
+      "day": 18,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Meta",
+        "Facebook Ads",
+        "Pixel",
+        "Events Manager",
+        "Tracking",
+        "2027"
+      ],
+      "file": "data/lessons/198-meta-pixel-automatic-events-data-category-review-jan-2027.json"
+    },
+    {
+      "id": "199-google-merchant-center-500px-image-rule-auto-improve-2027",
+      "slug": "google-merchant-center-500px-image-rule-auto-improve-2027",
+      "title": "Google Merchant Center ปี 2027 มือใหม่: รูปสินค้าต้องอย่างน้อย 500×500 (31 ม.ค.) + ระบบแต่งรูปอัตโนมัติ (14 ม.ค.)",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ 31 ม.ค. 2027 รูปสินค้าใน Google Merchant Center ต้องใหญ่อย่างน้อย 500×500 พิกเซลทุกหมวด ไม่งั้นสินค้าอาจถูกปฏิเสธ Google จะเปิดระบบช่วยแต่งรูปความละเอียดต่ำให้อัตโนมัติตั้งแต่ 14 ม.ค. 2027",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-30",
+      "day": 18,
+      "accentColor": "#f472b6",
+      "icon": "📣",
+      "tags": [
+        "Google Merchant Center",
+        "Google Shopping",
+        "Product Images",
+        "E-commerce",
+        "Google Ads",
+        "2027"
+      ],
+      "file": "data/lessons/199-google-merchant-center-500px-image-rule-auto-improve-2027.json"
+    },
+    {
+      "id": "200-google-flow-after-veo-3-1-retirement-omni-flash-credits-2027",
+      "slug": "google-flow-after-veo-3-1-retirement-omni-flash-credits-2027",
+      "title": "Google Flow หลังปิด Veo 3.1 Fast/Quality ปี 2027 มือใหม่: เหลือ 2 โมเดล ใช้ตัวไหนทำคลิปโฆษณา เสียกี่เครดิต",
+      "subtitle": "สรุปสั้นๆ: 5 ธ.ค. 2026 Google ปิด Veo 3.1 Fast, Veo 3.1 Quality และ Omni Flash 1.1 ใน Google Flow เหลือ Gemini Omni 1.2 Flash (ทำ แก้ ต่อคลิปได้) กับ Veo 3.1 Lite (ถูก 720p) งานคลิปปี 2027 ต้องย้ายมาใช้ 2 ตัวนี้",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-30",
+      "day": 18,
+      "accentColor": "#fb923c",
+      "icon": "🎨",
+      "tags": [
+        "Google Flow",
+        "Veo 3.1 Lite",
+        "Gemini Omni",
+        "AI Video",
+        "Video Ads",
+        "2027"
+      ],
+      "file": "data/lessons/200-google-flow-after-veo-3-1-retirement-omni-flash-credits-2027.json"
     }
   ],
   "updatedAt": "2026-12-30"
