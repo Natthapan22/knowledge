@@ -4727,7 +4727,29 @@
         "2027"
       ],
       "file": "data/lessons/213-t3-code-control-plane-coding-agents-phone-2027.json"
+    },
+    {
+      "id": "214-free-claude-ultra-chatgpt-pro-open-source-programs-2027",
+      "slug": "free-claude-ultra-chatgpt-pro-open-source-programs-2027",
+      "title": "ได้ AI ระดับ Pro ฟรี 6 เดือน ปี 2027 มือใหม่: Claude for Open Source กับ Codex for Open Source ต้องทำอะไรถึงผ่าน",
+      "subtitle": "สรุปสั้นๆ: Anthropic ให้ Claude Ultra ฟรี 6 เดือน และ OpenAI ให้ ChatGPT Pro พร้อม Codex ฟรี 6 เดือน กับคนทำ open source ที่ผ่านเกณฑ์ บทนี้สรุปเกณฑ์จากหน้าทางการ และวางแผนให้ Dev มือใหม่เก็บผลงาน GitHub จนสมัครได้ในปี 2027",
+      "category": "Career & Business",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#fbbf24",
+      "icon": "🎁",
+      "tags": [
+        "Open Source",
+        "Claude",
+        "Codex",
+        "GitHub",
+        "Free AI",
+        "2027"
+      ],
+      "file": "data/lessons/214-free-claude-ultra-chatgpt-pro-open-source-programs-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T04:32:15.413Z"
+  "updatedAt": "2026-12-31T05:03:10.193Z"
 }
