@@ -4970,7 +4970,29 @@
         "2027"
       ],
       "file": "data/lessons/224-gemini-flash-api-price-double-jan-1-cache-write-jan-12-2027.json"
+    },
+    {
+      "id": "225-performance-prompts-ai-find-speedups-brendan-gregg-2027",
+      "slug": "performance-prompts-ai-find-speedups-brendan-gregg-2027",
+      "title": "Performance Prompts ปี 2027 มือใหม่: สั่ง AI หาจุดที่ทำให้เว็บ/แอปช้า แล้วเรียงตามความคุ้ม แบบ Brendan Gregg",
+      "subtitle": "สรุปสั้นๆ: Brendan Gregg ผู้เชี่ยวชาญด้าน performance ชื่อดัง เขียนบล็อก (29 ธ.ค. 2026) แชร์ prompt ที่ใช้งานจริง: ให้ AI อ่าน CPU profile แล้วเสนอ 10 จุดที่ปรับได้ เป็นตาราง เรียงตามความเร็วที่คาดว่าจะได้ พร้อมข้อเสีย โดย \"ยังไม่ต้องเขียนโค้ด\" แล้วค่อยสั่งแก้ทีละข้อ",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#34d399",
+      "icon": "⚡",
+      "tags": [
+        "Performance",
+        "Prompt Engineering",
+        "Codex",
+        "Claude Code",
+        "Profiling",
+        "2027"
+      ],
+      "file": "data/lessons/225-performance-prompts-ai-find-speedups-brendan-gregg-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T12:41:24.438Z"
+  "updatedAt": "2026-12-31T13:07:07.105Z"
 }
