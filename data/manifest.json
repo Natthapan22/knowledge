@@ -4705,7 +4705,29 @@
         "2027"
       ],
       "file": "data/lessons/212-open-weights-license-check-magi-2-commercial-2027.json"
+    },
+    {
+      "id": "213-t3-code-control-plane-coding-agents-phone-2027",
+      "slug": "t3-code-control-plane-coding-agents-phone-2027",
+      "title": "T3 Code ปี 2027 มือใหม่: แอปฟรีคุม Claude Code + Codex ที่เดียว สั่งงานที่โต๊ะ กดอนุมัติจากมือถือ",
+      "subtitle": "สรุปสั้นๆ: T3 Code เป็นแอปฟรีเปิดซอร์ส (MIT) ที่รวม coding agent อย่าง Claude Code และ Codex ไว้หน้าจอเดียว รันบนเครื่องเรา แล้วกดอนุมัติงานจากมือถือได้ ปลาย ธ.ค. 2026 Theo บอกว่าในแอปนี้ agent ส่ง prompt มากกว่าคนแล้ว",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#38bdf8",
+      "icon": "🎛️",
+      "tags": [
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Coding Agent",
+        "MCP",
+        "2027"
+      ],
+      "file": "data/lessons/213-t3-code-control-plane-coding-agents-phone-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31"
+  "updatedAt": "2026-12-31T04:32:15.413Z"
 }
