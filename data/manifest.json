@@ -4573,6 +4573,28 @@
         "2027"
       ],
       "file": "data/lessons/206-codex-cloud-iphone-app-previews-no-xcode-2027.json"
+    },
+    {
+      "id": "207-minicpm-o-5-5-full-duplex-omni-agent-2027",
+      "slug": "minicpm-o-5-5-full-duplex-omni-agent-2027",
+      "title": "MiniCPM-o 5.5 ปี 2027 มือใหม่: AI จีนตัวเปิด ดู ฟัง พูด และสั่ง tool พร้อมกันแบบเรียลไทม์ พูดแทรกได้ รันเองถึง iPad",
+      "subtitle": "สรุปสั้นๆ: MiniCPM-o 5.5 จาก OpenBMB (จีน) เป็น AI ตัวเปิด 35B-A3B ที่ดูกล้อง ฟังเสียง พูด คิด และเรียก tool ไปพร้อมกันได้ (full-duplex) พูดแทรกกลางงานได้ ปล่อย weights ให้รันเองถึงระดับ iPad M4 เหมาะทำผู้ช่วยเสียง/วิดีโอแบบเรียลไทม์ปี 2027",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "🎙️",
+      "tags": [
+        "MiniCPM",
+        "OpenBMB",
+        "China AI",
+        "Voice Agent",
+        "Open Weights",
+        "2027"
+      ],
+      "file": "data/lessons/207-minicpm-o-5-5-full-duplex-omni-agent-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
