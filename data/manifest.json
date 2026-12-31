@@ -4595,6 +4595,28 @@
         "2027"
       ],
       "file": "data/lessons/207-minicpm-o-5-5-full-duplex-omni-agent-2027.json"
+    },
+    {
+      "id": "208-mcp-server-open-port-ui-tars-cve-2026-81735-2027",
+      "slug": "mcp-server-open-port-ui-tars-cve-2026-81735-2027",
+      "title": "ช่องโหว่ MCP เปิดพอร์ตลืมล็อก ปี 2027 มือใหม่: บทเรียนจาก UI-TARS CVE-2026-81735 (CVSS 10) และวิธีตั้ง MCP ให้ปลอดภัย",
+      "subtitle": "สรุปสั้นๆ: ช่องโหว่ CVE-2026-81735 (CVSS 10.0) ใน MCP server ของ UI-TARS-desktop (ByteDance) เปิดพอร์ตให้ทุกเครื่องในเน็ตเวิร์กเข้ามาสั่งรันคำสั่งได้โดยไม่ต้องใช้รหัส ถูกโจมตีจริงแล้ว บทนี้สอนเช็กและตั้ง MCP server ให้ปลอดภัยก่อนใช้ AI agent ปี 2027",
+      "category": "Security",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#f87171",
+      "icon": "🛡️",
+      "tags": [
+        "MCP",
+        "Security",
+        "CVE",
+        "UI-TARS",
+        "AI Agent",
+        "2027"
+      ],
+      "file": "data/lessons/208-mcp-server-open-port-ui-tars-cve-2026-81735-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
