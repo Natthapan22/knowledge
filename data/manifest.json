@@ -4837,7 +4837,30 @@
         "2027"
       ],
       "file": "data/lessons/218-bytedance-seedworld-programmable-world-model-2027.json"
+    },
+    {
+      "id": "219-california-ai-transparency-act-ai-image-video-disclosure-2027",
+      "slug": "california-ai-transparency-act-ai-image-video-disclosure-2027",
+      "title": "กฎหมาย AI Transparency ของแคลิฟอร์เนีย ปี 2027 มือใหม่: รูป วิดีโอ เสียงที่ทำด้วย AI ต้องมี \"ลายน้ำแฝง\" คนทำคอนเทนต์และ dev ต้องรู้อะไร",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ 1 ม.ค. 2027 แคลิฟอร์เนียห้ามเว็บที่ให้ดาวน์โหลดโมเดล AI (เช่นแบบ Hugging Face) ปล่อยโมเดลทำรูป/วิดีโอ/เสียงที่ไม่ฝังข้อมูลบอกว่ามาจาก AI และแพลตฟอร์มใหญ่ต้องตรวจข้อมูลที่มาของคอนเทนต์ คนใช้ AI ทำงานกราฟิก วิดีโอ และ dev ที่ทำแอป AI ควรรู้ไว้",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#fb923c",
+      "icon": "🏷️",
+      "tags": [
+        "AI Law",
+        "California",
+        "Watermark",
+        "Content Provenance",
+        "AI Image",
+        "AI Video",
+        "2027"
+      ],
+      "file": "data/lessons/219-california-ai-transparency-act-ai-image-video-disclosure-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T08:08:32.185Z"
+  "updatedAt": "2026-12-31T08:36:09.300Z"
 }
