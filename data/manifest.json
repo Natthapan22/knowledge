@@ -4882,7 +4882,51 @@
         "2027"
       ],
       "file": "data/lessons/220-claude-code-run-verify-app-not-just-tests-2027.json"
+    },
+    {
+      "id": "221-cline-joins-replit-switch-provider-before-jan-15-2027",
+      "slug": "cline-joins-replit-switch-provider-before-jan-15-2027",
+      "title": "Cline ย้ายไปอยู่กับ Replit ปี 2027 มือใหม่: เครดิต Cline หมด 15 ม.ค. 2027 ต้องเปลี่ยน provider ยังไงให้ใช้ต่อได้",
+      "subtitle": "สรุปสั้นๆ: 16 ธ.ค. 2026 Replit ซื้อ Cline (AI coding agent แบบ open source) บัญชี Cline เครดิต และ ClinePass จะหยุดใช้ 15 ม.ค. 2027 แต่ตัว Cline ยังเป็น Apache 2.0 ใช้ต่อได้ฟรี แค่ต่อ provider อื่นเอง เช่น OpenRouter หรือโมเดล local",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#34d399",
+      "icon": "🔀",
+      "tags": [
+        "Cline",
+        "Replit",
+        "Coding Agent",
+        "OpenRouter",
+        "Migration",
+        "2027"
+      ],
+      "file": "data/lessons/221-cline-joins-replit-switch-provider-before-jan-15-2027.json"
+    },
+    {
+      "id": "222-x-original-content-rewards-thailand-earn-2027",
+      "slug": "x-original-content-rewards-thailand-earn-2027",
+      "title": "X Original Content Rewards ปี 2027 มือใหม่: คนไทยหาเงินจากโพสต์ X ได้ไหม เกณฑ์ 500 ผู้ติดตาม + 500,000 impressions และกฎ \"ต้องเป็นของเราเอง\"",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ ก.ย. 2026 X เลิก Revenue Sharing แล้วใช้ Original Content Rewards แทน จ่ายตาม impressions จากผู้ใช้ Premium บน Home Timeline ที่เห็นโพสต์ต้นฉบับของเรา ไทยอยู่ในรายชื่อประเทศ แต่ต้องมี Premium, ผู้ติดตาม verified 500 คน และ 500,000 impressions ใน 90 วัน",
+      "category": "Career & Business",
+      "level": "มือใหม่",
+      "readTime": 5,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#fbbf24",
+      "icon": "💸",
+      "tags": [
+        "X",
+        "Creator Monetization",
+        "Original Content Rewards",
+        "Side Income",
+        "Thailand",
+        "2027"
+      ],
+      "file": "data/lessons/222-x-original-content-rewards-thailand-earn-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T09:38:17.298Z"
+  "updatedAt": "2026-12-31T11:02:34.648Z"
 }
