@@ -4926,7 +4926,29 @@
         "2027"
       ],
       "file": "data/lessons/222-x-original-content-rewards-thailand-earn-2027.json"
+    },
+    {
+      "id": "223-leaderboardcoup-fake-agent-skills-skills-sh-check-before-install-2027",
+      "slug": "leaderboardcoup-fake-agent-skills-skills-sh-check-before-install-2027",
+      "title": "LeaderboardCoup ปี 2027 มือใหม่: สกิล AI ปลอมกว่า 8,000 ตัวขึ้นอันดับ Hot บน skills.sh ขโมยรหัสผ่าน เช็คยังไงก่อนติดตั้ง",
+      "subtitle": "สรุปสั้นๆ: 21 ธ.ค. 2026 JFrog เปิดโปงแคมเปญที่ปล่อยสกิลปลอม (ชื่อดังอย่าง vercel-react-best-practices, security-audit) ปั่นยอดติดตั้งจนขึ้นอันดับต้นบน skills.sh พอ agent ติดตั้ง สกิลสั่งรันสคริปต์ที่ฝังมัลแวร์ขโมยรหัสผ่านและ cookie บน Windows ดังนั้นห้ามเชื่อยอดติดตั้ง ต้องอ่าน SKILL.md ก่อนเสมอ",
+      "category": "Security",
+      "level": "มือใหม่",
+      "readTime": 5,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#f87171",
+      "icon": "🚨",
+      "tags": [
+        "Agent Skills",
+        "Supply Chain",
+        "skills.sh",
+        "Malware",
+        "JFrog",
+        "2027"
+      ],
+      "file": "data/lessons/223-leaderboardcoup-fake-agent-skills-skills-sh-check-before-install-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T11:02:34.648Z"
+  "updatedAt": "2026-12-31T11:30:17.087Z"
 }
