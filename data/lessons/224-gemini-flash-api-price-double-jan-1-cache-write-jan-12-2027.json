@@ -1,0 +1,228 @@
+{
+  "id": "224-gemini-flash-api-price-double-jan-1-cache-write-jan-12-2027",
+  "slug": "gemini-flash-api-price-double-jan-1-cache-write-jan-12-2027",
+  "title": "ค่า Gemini Flash API ขึ้น 2 เท่า 1 ม.ค. 2027 มือใหม่: ราคาใหม่เท่าไหร่ ใครโดนบ้าง และวิธีคุมบิลไม่ให้บาน",
+  "subtitle": "สรุปสั้นๆ: หน้า Pricing ทางการของ Google บอกว่า Gemini 3.8 Flash และ 3.6 Flash (Paid Tier) ขึ้นราคาจาก $0.75 → $1.50 (input) และ $3.75 → $7.50 (output) ต่อ 1 ล้าน token ตั้งแต่ 1 ม.ค. 2027 และ 12 ม.ค. 2027 การเขียน cache ของ Gemini 4 คิด 1.25 เท่า ใครใช้ API ทำบอทหรือแอป ต้องเช็คบิลก่อนสิ้นเดือน",
+  "category": "API & Integrations",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#60a5fa",
+  "icon": "💸",
+  "tags": [
+    "Gemini API",
+    "Pricing",
+    "Google AI",
+    "Flash",
+    "Prompt Caching",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: เกิดอะไรขึ้น?",
+      "summary": "รู้เรื่องใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** โมเดลเดิม โค้ดเดิม คำตอบเดิม แต่จ่ายแพงขึ้น 2 เท่า สำหรับ Gemini 3.8 Flash และ 3.6 Flash แบบเสียเงิน เริ่ม 1 ม.ค. 2027",
+            "ยืนยันที่หน้า Pricing ทางการ: https://ai.google.dev/gemini-api/docs/pricing",
+            "ลีดจาก Hacker News (31 ธ.ค. 2026): https://news.ycombinator.com/item?id=51130664"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนค่าไฟที่ขึ้นราคาต่อหน่วย 2 เท่า บ้านเปิดแอร์เท่าเดิม บิลก็เพิ่มเท่าตัว ถ้าไม่ปรับวิธีใช้"
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "heading": "2. ราคาใหม่ (Paid Tier ต่อ 1 ล้าน token, USD)",
+      "summary": "ตัวเลขจากหน้า Pricing ทางการ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Gemini 3.8 Flash และ 3.6 Flash — Input:** $0.75 → **$1.50**",
+            "**Output (รวม thinking token):** $3.75 → **$7.50**",
+            "**Context caching:** $0.075 → **$0.15** และค่าเก็บ cache $0.50 → **$1.00** ต่อ 1 ล้าน token ต่อชั่วโมง",
+            "**Gemini 3.8 Flash TTS (เสียงพากย์):** input ข้อความ $0.50 → **$1.00** (ฝั่งเสียงก็ขึ้นด้วย ดูหน้า Pricing)",
+            "**Free Tier:** หน้า Pricing ยังเขียนว่า Free of charge",
+            "**Flash-Lite (3.5 / 3.1):** หน้า Pricing ไม่มีวันขึ้นราคาระบุไว้ (3.5 Flash-Lite input $0.30, output $2.50)"
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "อีกเรื่องที่ต้องรู้: 12 ม.ค. 2027",
+          "text": "หน้า Pricing เขียนว่า ตั้งแต่ 12 ม.ค. 2027 การเขียน cache ของโมเดล Gemini 4 ทุกตัวคิด 1.25 เท่าของราคา input ปกติ แลกกับ cache ที่คาดเดาได้ขึ้น (TTL ขั้นต่ำ 5 นาที อ่าน cache ได้ส่วนลด 95%) และเลือกปิด (opt out) cache write ล่วงหน้าได้"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. คิดบิลง่ายๆ: ตัวอย่างเล็กๆ",
+      "summary": "คำนวณเองได้ใน 1 นาที",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1) ดูยอดใช้เดือนก่อน",
+              "text": "เปิดหน้า usage/billing ของบัญชี ดูว่าใช้ input กี่ล้าน token และ output กี่ล้าน token"
+            },
+            {
+              "title": "2) คูณราคาใหม่",
+              "text": "ตัวอย่าง (สมมติ): input 10 ล้าน + output 2 ล้าน token เดือนละ เดิม 10×0.75 + 2×3.75 = $15 → ใหม่ 10×1.50 + 2×7.50 = $30"
+            },
+            {
+              "title": "3) ตั้งงบเตือน",
+              "text": "ตั้ง budget alert ใน Google Cloud Billing ไว้ที่ยอดที่รับได้ จะได้รู้ก่อนบิลบาน"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "หมายเหตุ",
+          "text": "ตัวเลขในข้อ 2 เป็นตัวอย่างสมมติเพื่อหัดคิด ไม่ใช่ยอดจริงของใคร"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027",
+      "summary": "ลดบิล แต่ได้งานเท่าเดิม",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งาน dev / บอท",
+              "text": "งานง่าย (จัดหมวด แปล สรุปสั้น) ย้ายไป Flash-Lite ที่ถูกกว่า เก็บ 3.8 Flash ไว้งานยาก เช่น โค้ด/agent หลายขั้น"
+            },
+            {
+              "title": "ฟรีแลนซ์",
+              "text": "ถ้ารับทำแชตบอทให้ลูกค้า ตอนเสนอราคาให้คิดค่า API ด้วยราคาใหม่ และเขียนในสัญญาว่าค่า API ขึ้นลงตามผู้ให้บริการ"
+            },
+            {
+              "title": "สมัครงาน IT/QA",
+              "text": "เล่าได้ว่าเคยวัดต้นทุน token และเลือกโมเดลตามงาน เป็นทักษะ \"AI cost control\" ที่บริษัทอยากได้"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "ตัด prompt ยาวที่ไม่จำเป็น และจำกัดความยาว output",
+            "ข้อความที่ส่งซ้ำบ่อย (system prompt ยาว) ใช้ caching — แต่ Gemini 4 ต้องเช็คเรื่อง cache write 1.25 เท่าหลัง 12 ม.ค.",
+            "ลองนับว่าเดือนนี้ใช้ thinking token เท่าไหร่ เพราะคิดเป็น output ราคาแพง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "heading": "5. เริ่มได้วันนี้",
+      "summary": "3 อย่างทำได้ก่อนเที่ยงคืน",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "เปิด https://ai.google.dev/gemini-api/docs/pricing ดูราคาโมเดลที่ใช้อยู่",
+            "ตั้ง budget alert ใน Google Cloud Billing",
+            "ลิสต์งานที่ย้ายไป Flash-Lite ได้ แล้วลองเทสคุณภาพ 10 ตัวอย่าง"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "6. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนถามบ่อย",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**ขึ้นราคาตัวไหน?** Gemini 3.8 Flash, 3.6 Flash (และ 3.8 Flash TTS) แบบ Paid Tier",
+            "**ขึ้นเท่าไหร่?** 2 เท่า เช่น input $0.75 → $1.50 ต่อ 1 ล้าน token",
+            "**เริ่มเมื่อไหร่?** 1 ม.ค. 2027",
+            "**ใช้ฟรีอยู่ โดนไหม?** หน้า Pricing ยังเขียน Free Tier ว่า Free of charge",
+            "**ตัวถูกที่สุดตอนนี้?** กลุ่ม Flash-Lite ไม่มีวันขึ้นราคาระบุไว้บนหน้า Pricing",
+            "**12 ม.ค. คืออะไร?** Gemini 4 คิดค่าเขียน cache 1.25 เท่า แต่เลือก opt out ได้",
+            "**ต้องแก้โค้ดไหม?** ไม่ต้องก็ทำงานได้ แต่ควรเลือกโมเดลให้ตรงงานเพื่อประหยัด"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ขึ้นราคาตัวไหน?",
+      "simpleThai": "Gemini 3.8 Flash และ 3.6 Flash แบบ Paid Tier ขึ้น 2 เท่า (และ 3.8 Flash TTS)",
+      "example": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "term": "ราคาใหม่เท่าไหร่?",
+      "simpleThai": "Input $1.50, Output $7.50 ต่อ 1 ล้าน token (เดิม $0.75 / $3.75)",
+      "example": "เริ่ม 1 ม.ค. 2027"
+    },
+    {
+      "term": "Free Tier โดนไหม?",
+      "simpleThai": "หน้า Pricing ยังเขียนว่า Free of charge",
+      "example": "ใช้ทดลองใน Google AI Studio ได้"
+    },
+    {
+      "term": "ตัวถูกกว่าคือ?",
+      "simpleThai": "Flash-Lite เช่น 3.5 Flash-Lite input $0.30 output $2.50 ไม่มีวันขึ้นราคาระบุ",
+      "example": "เหมาะงานง่าย ปริมาณเยอะ"
+    },
+    {
+      "term": "12 ม.ค. 2027 คืออะไร?",
+      "simpleThai": "เขียน cache ของ Gemini 4 คิด 1.25 เท่าของ input แต่อ่าน cache ลด 95% และ opt out ได้",
+      "example": "เช็คก่อนถ้าใช้ caching หนัก"
+    },
+    {
+      "term": "thinking token คืออะไร?",
+      "simpleThai": "token ที่โมเดลใช้ \"คิด\" ก่อนตอบ คิดเงินเป็น output",
+      "example": "ยิ่งคิดนาน ยิ่งแพง"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ตั้งแต่ 1 ม.ค. 2027 ราคา input ของ Gemini 3.8 Flash (Paid) เป็นเท่าไหร่ต่อ 1 ล้าน token?",
+      "choices": [
+        "$1.50",
+        "$0.75",
+        "$0.30",
+        "$7.50"
+      ],
+      "answer": 0,
+      "explain": "ขึ้นจาก $0.75 เป็น $1.50 ตามหน้า Pricing"
+    },
+    {
+      "q": "งานง่ายปริมาณเยอะ ควรย้ายไปใช้กลุ่มไหนเพื่อประหยัด?",
+      "choices": [
+        "Flash-Lite",
+        "Gemini 4 Carbon",
+        "TTS",
+        "ไม่ต้องย้าย"
+      ],
+      "answer": 0,
+      "explain": "Flash-Lite ถูกกว่าและไม่มีวันขึ้นราคาระบุ"
+    },
+    {
+      "q": "12 ม.ค. 2027 มีอะไรเปลี่ยนกับ Gemini 4?",
+      "choices": [
+        "เขียน cache คิด 1.25 เท่าของ input",
+        "ปิด Free Tier",
+        "ราคา output ลดครึ่ง",
+        "ปิด API"
+      ],
+      "answer": 0,
+      "explain": "และ opt out cache write ได้ล่วงหน้า"
+    }
+  ]
+}
