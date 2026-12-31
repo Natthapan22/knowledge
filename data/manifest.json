@@ -4617,6 +4617,28 @@
         "2027"
       ],
       "file": "data/lessons/208-mcp-server-open-port-ui-tars-cve-2026-81735-2027.json"
+    },
+    {
+      "id": "209-meta-muse-glimmer-1-5-local-coding-agent-2027",
+      "slug": "meta-muse-glimmer-1-5-local-coding-agent-2027",
+      "title": "Meta Muse Glimmer 1.5 ปี 2027 มือใหม่: โมเดลเปิด 30B สาย coding agent อ่านรูปได้ 1M token รันในเครื่องเองได้ Apache 2.0",
+      "subtitle": "สรุปสั้นๆ: Muse Glimmer 1.5 (ธ.ค. 2026) จาก Meta Superintelligence Labs เป็นโมเดลเปิด 30B (Apache 2.0) เน้นงาน coding และ AI agent อ่านรูป/วิดีโอ/หน้าจอได้ context 1M+ token และรันในเครื่องเองได้ (GGUF 19.2 GB) ทางเลือกใหม่สำหรับ coding agent แบบออฟไลน์ปี 2027",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "💻",
+      "tags": [
+        "Meta",
+        "Muse Glimmer",
+        "Local LLM",
+        "Coding Agent",
+        "Open Weights",
+        "2027"
+      ],
+      "file": "data/lessons/209-meta-muse-glimmer-1-5-local-coding-agent-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
