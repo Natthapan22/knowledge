@@ -4551,6 +4551,28 @@
         "2027"
       ],
       "file": "data/lessons/205-how-llms-work-visual-guide-prompt-tips-2027.json"
+    },
+    {
+      "id": "206-codex-cloud-iphone-app-previews-no-xcode-2027",
+      "slug": "codex-cloud-iphone-app-previews-no-xcode-2027",
+      "title": "Codex Cloud ทำแอป iPhone จากมือถือ ปี 2027 มือใหม่: พิมพ์สั่ง เห็นพรีวิวแอปข้างแชต ไม่ต้องตั้ง Xcode",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ 28 ธ.ค. 2026 Codex Cloud ใน ChatGPT ให้พิมพ์บอกว่าอยากได้แอป iPhone/iPad แบบไหน แล้วกดลองแอปตัวอย่าง (live preview) ข้างแชตได้เลย ไม่ต้องตั้ง Xcode เหมาะทำต้นแบบแอปให้ลูกค้าดูเร็วๆ ปี 2027",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "📱",
+      "tags": [
+        "Codex",
+        "ChatGPT",
+        "iOS",
+        "SwiftUI",
+        "Vibe Coding",
+        "2027"
+      ],
+      "file": "data/lessons/206-codex-cloud-iphone-app-previews-no-xcode-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
