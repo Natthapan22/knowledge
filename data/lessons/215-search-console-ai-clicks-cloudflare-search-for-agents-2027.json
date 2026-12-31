@@ -1,0 +1,237 @@
+{
+  "id": "215-search-console-ai-clicks-cloudflare-search-for-agents-2027",
+  "slug": "search-console-ai-clicks-cloudflare-search-for-agents-2027",
+  "title": "วัดผลเว็บใน AI Search ปี 2027 มือใหม่: Search Console เพิ่ม Clicks/CTR จาก AI Overviews + Cloudflare ให้ AI agent ค้นเว็บเราได้ด้วยปุ่มเดียว",
+  "subtitle": "สรุปสั้นๆ: ตั้งแต่ 1 ธ.ค. 2026 Search Console บอกได้แล้วว่า AI Overviews / AI Mode ส่งคนคลิกเข้าเว็บเราเท่าไร พร้อมกลุ่มคำค้นและ impression share ส่วน Cloudflare (25 พ.ย. 2026) มีปุ่ม Search for Agents ให้ AI agent ค้นเว็บเราได้ตรงๆ สองอย่างนี้ช่วยวัดและเพิ่มการเจอเว็บในยุค AI Search ปี 2027",
+  "category": "Marketing & Ads",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#34d399",
+  "icon": "📈",
+  "tags": [
+    "Search Console",
+    "AI Overviews",
+    "AI Mode",
+    "Cloudflare",
+    "SEO",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** ตั้งแต่ 1 ธ.ค. 2026 Search Console บอกได้แล้วว่า AI Overviews / AI Mode ส่งคนคลิกเข้าเว็บเราเท่าไร ส่วน Cloudflare มีปุ่ม Search for Agents ให้ AI agent ค้นเว็บเราได้ตรงๆ เท่ากับว่าตอนนี้ทั้งวัดผลได้และทำให้ AI เจอเว็บง่ายขึ้น",
+            "ประกาศ Google (1 ธ.ค. 2026): https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+            "ประกาศ Cloudflare (25 พ.ย. 2026): https://blog.cloudflare.com/search-for-agents/",
+            "ลีดจาก X News: https://x.com/i/trending/2138286681312911649 , https://x.com/i/trending/2138320254333845748"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เมื่อก่อนเรารู้แค่ว่าป้ายร้านเราไปโผล่ในคำแนะนำของไกด์ AI กี่ครั้ง ตอนนี้รู้แล้วว่ามีคนเดินเข้าร้านจากคำแนะนำนั้นกี่คน ส่วน Search for Agents เหมือนติดตู้สอบถามหน้าร้านให้ไกด์ AI ถามข้อมูลได้เลย"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. Search Console มีอะไรใหม่ 4 อย่าง",
+      "summary": "จาก Google Search Central Blog",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Clicks + CTR จาก AI:** รายงาน generative AI ของ Search และ Discover มีคลิกและ CTR แล้ว (เปิดตั้งแต่ 1 ธ.ค. 2026)",
+            "**กลุ่มคำค้นใน AI + impression share:** การ์ดใหม่ใน Insights จัดคำค้นที่คล้ายกันเป็นกลุ่ม (ทยอยเปิด)",
+            "**รายงาน AI ของโซเชียล:** YouTube, Instagram, TikTok, X ที่ยืนยันเป็น platform property ดูผลใน AI ได้",
+            "**Property groups:** รวมเว็บ + โซเชียลของแบรนด์เดียวกันเป็นภาพรวมเดียว (ทยอยเปิด)"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างเล็กๆ",
+          "text": "ร้านขายของออนไลน์เปิดรายงาน AI แล้วเห็นว่าหน้า \"วิธีเลือกขนาด\" มี impressions สูงแต่ CTR ต่ำ ก็เพิ่มตารางขนาดและราคาให้ชัด แล้วดูคลิกจาก AI อีกครั้งหลัง 2–4 สัปดาห์"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. ลงมือทีละขั้น",
+      "summary": "วัดผล → ปรับหน้า → เปิดให้ agent ค้น",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1) เปิดรายงาน AI",
+              "text": "Search Console → Performance → รายงาน generative AI ติ๊ก Total clicks และ Average CTR"
+            },
+            {
+              "title": "2) หาหน้าที่ควรปรับ",
+              "text": "กรองหน้าที่ impressions สูงแต่ CTR ต่ำ แล้วเติมข้อมูลที่คนอยากรู้จริง (ราคา ข้อดีข้อเสีย วิธีใช้)"
+            },
+            {
+              "title": "3) ยืนยันโซเชียล",
+              "text": "เพิ่ม YouTube/TikTok/Instagram/X เป็น platform property ดูว่าคลิปไหนโผล่ใน AI"
+            },
+            {
+              "title": "4) เปิด Search for Agents",
+              "text": "ถ้าเว็บใช้ Cloudflare: หน้า Overview ของโดเมน → Quick Actions → เปิด Search for Agents"
+            },
+            {
+              "title": "5) ทดสอบ",
+              "text": "curl --get \"https://<โดเมน>/.well-known/search\" --data-urlencode \"q=คำถาม\" ต้องได้เนื้อหาเป็น Markdown"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "Search for Agents ยังอยู่ใต้การตั้งค่าบอท/WAF/AI Crawl Control ของโดเมน ถ้าบล็อกบอทไว้ agent ก็ใช้ไม่ได้ และการใช้งานคิดตามลิมิต AI Search (แผน Free มีลิมิต) ส่วนกลุ่มคำค้นและ property groups ยังทยอยเปิด อาจยังไม่เห็นในบัญชีเรา"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งานการตลาด",
+              "text": "รายงานลูกค้า/หัวหน้าได้ว่า AI ส่งคลิกมาเท่าไร ไม่ต้องเดาจาก impressions อย่างเดียว"
+            },
+            {
+              "title": "ฟรีแลนซ์ SEO",
+              "text": "ขายบริการ \"ตรวจหน้าเว็บสำหรับ AI Search\" โดยใช้ตัวเลข Clicks/CTR จาก AI เป็นก่อน-หลัง"
+            },
+            {
+              "title": "งาน Dev",
+              "text": "เปิด Search for Agents ให้เว็บเอกสาร/ร้านค้า แล้วให้ agent ของทีมค้นผ่าน endpoint แทนการ crawl"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทำไมสำคัญในปี 2027",
+          "text": "คนค้นผ่าน AI มากขึ้น การวัดได้ว่า AI ส่งคนเข้าเว็บจริงเท่าไร ช่วยตัดสินใจว่าจะลงแรงกับหน้าไหน แทนการเดา"
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "เปิดรายงาน generative AI ใน Search Console แล้วจด Clicks/CTR วันนี้เป็นค่าเริ่มต้น",
+            "เลือก 1 หน้าที่ CTR จาก AI ต่ำ แล้วเติมราคา/ตาราง/คำถามที่พบบ่อย",
+            "อ่านคู่มือ Search for Agents: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**รายงาน AI ใน Search Console ใหม่อะไร?** ตั้งแต่ 1 ธ.ค. 2026 มี Clicks และ Average CTR จาก AI Overviews / AI Mode และ Discover เพิ่มจากเดิมที่มีแค่ impressions",
+            "**ทำไมไม่เห็นคำค้นทีละคำใน AI?** คำค้นใน AI ยาวและไม่ซ้ำกัน Google จึงจับเป็นกลุ่มคำค้น (query groups) แทน เพื่อรักษาความเป็นส่วนตัว",
+            "**impression share คืออะไร?** สัดส่วนคำตอบ AI ในกลุ่มคำค้นนั้นที่มีลิงก์เว็บเราอย่างน้อย 1 ลิงก์ แสดงเป็นช่วง 0–20% ถึง 80–100% (เฉพาะกลุ่มที่มี impressions เกิน 100)",
+            "**ดูผล TikTok / YouTube ใน AI ได้ไหม?** ได้ ถ้ายืนยัน platform property (YouTube, Instagram, TikTok, X) ไว้ใน Search Console",
+            "**property group คืออะไร?** รวมเว็บ + บัญชีโซเชียลของแบรนด์เดียวกันเป็นภาพรวมเดียว สร้างอัตโนมัติเมื่อมีอย่างน้อย 2 property ที่เกี่ยวกัน (มี platform property อย่างน้อย 1) ยังทยอยเปิดให้บางบัญชี",
+            "**Search for Agents คืออะไร?** ปุ่มใน Cloudflare ที่สร้างดัชนีค้นหาเว็บเราให้ AI agent ค้นผ่าน https://<โดเมน>/.well-known/search?q=... ได้ ผลเป็น Markdown ไม่ใช่คำตอบที่ AI แต่งเอง",
+            "**Search for Agents เสียเงินไหม?** เปิดได้ทุกแผนรวม Free (มีลิมิต) การใช้งานคิดตามราคาและลิมิตของ AI Search"
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "Cloudflare changelog: https://developers.cloudflare.com/changelog/post/2026-11-25-search-for-agents/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "รายงาน AI ใน Search Console ใหม่อะไร?",
+      "simpleThai": "ตั้งแต่ 1 ธ.ค. 2026 มี Clicks และ Average CTR จาก AI Overviews / AI Mode และ Discover เพิ่มจากเดิมที่มีแค่ impressions",
+      "example": "Search Console / Cloudflare"
+    },
+    {
+      "term": "ทำไมไม่เห็นคำค้นทีละคำใน AI?",
+      "simpleThai": "คำค้นใน AI ยาวและไม่ซ้ำกัน Google จึงจับเป็นกลุ่มคำค้น (query groups) แทน เพื่อรักษาความเป็นส่วนตัว",
+      "example": "Search Console / Cloudflare"
+    },
+    {
+      "term": "impression share คืออะไร?",
+      "simpleThai": "สัดส่วนคำตอบ AI ในกลุ่มคำค้นนั้นที่มีลิงก์เว็บเราอย่างน้อย 1 ลิงก์ แสดงเป็นช่วง 0–20% ถึง 80–100% (เฉพาะกลุ่มที่มี impressions เกิน 100)",
+      "example": "Search Console / Cloudflare"
+    },
+    {
+      "term": "ดูผล TikTok / YouTube ใน AI ได้ไหม?",
+      "simpleThai": "ได้ ถ้ายืนยัน platform property (YouTube, Instagram, TikTok, X) ไว้ใน Search Console",
+      "example": "Search Console / Cloudflare"
+    },
+    {
+      "term": "property group คืออะไร?",
+      "simpleThai": "รวมเว็บ + บัญชีโซเชียลของแบรนด์เดียวกันเป็นภาพรวมเดียว สร้างอัตโนมัติเมื่อมีอย่างน้อย 2 property ที่เกี่ยวกัน (มี platform property อย่างน้อย 1) ยังทยอยเปิดให้บางบัญชี",
+      "example": "Search Console / Cloudflare"
+    },
+    {
+      "term": "Search for Agents คืออะไร?",
+      "simpleThai": "ปุ่มใน Cloudflare ที่สร้างดัชนีค้นหาเว็บเราให้ AI agent ค้นผ่าน https://<โดเมน>/.well-known/search?q=... ได้ ผลเป็น Markdown ไม่ใช่คำตอบที่ AI แต่งเอง",
+      "example": "Search Console / Cloudflare"
+    },
+    {
+      "term": "Search for Agents เสียเงินไหม?",
+      "simpleThai": "เปิดได้ทุกแผนรวม Free (มีลิมิต) การใช้งานคิดตามราคาและลิมิตของ AI Search",
+      "example": "Search Console / Cloudflare"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Search Console เพิ่มอะไรในรายงาน AI ตั้งแต่ 1 ธ.ค. 2026?",
+      "choices": [
+        "Clicks และ CTR",
+        "รายได้โฆษณา",
+        "ยอดขาย",
+        "จำนวน backlink"
+      ],
+      "answer": 0,
+      "explain": "เดิมมีแค่ impressions"
+    },
+    {
+      "q": "ทำไมรายงาน AI แสดงเป็นกลุ่มคำค้น?",
+      "choices": [
+        "คำค้นใน AI ไม่ซ้ำกันมาก ต้องรักษาความเป็นส่วนตัว",
+        "ประหยัดพื้นที่",
+        "Google ไม่มีข้อมูล",
+        "ให้เสียเงินดู"
+      ],
+      "answer": 0,
+      "explain": "จึงจับคำค้นที่คล้ายกันเป็นกลุ่ม"
+    },
+    {
+      "q": "Search for Agents ส่งผลลัพธ์ให้ agent เป็นแบบไหน?",
+      "choices": [
+        "เนื้อหาเว็บแบบ Markdown",
+        "คำตอบที่ AI แต่ง",
+        "รูปภาพ",
+        "ไฟล์ PDF"
+      ],
+      "answer": 0,
+      "explain": "agent เอาไปใช้กับโมเดลของตัวเอง"
+    }
+  ]
+}
