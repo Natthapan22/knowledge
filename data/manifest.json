@@ -4683,6 +4683,28 @@
         "2027"
       ],
       "file": "data/lessons/211-alibaba-qwen-audio-4-tts-asr-live-voice-2027.json"
+    },
+    {
+      "id": "212-open-weights-license-check-magi-2-commercial-2027",
+      "slug": "open-weights-license-check-magi-2-commercial-2027",
+      "title": "เช็ก License โมเดล AI เปิด ปี 2027 มือใหม่: \"เปิด weights\" ≠ ขายงานได้ (ตัวอย่าง MAGI-2 วิดีโอ+เสียง 482B ห้ามใช้เชิงพาณิชย์)",
+      "subtitle": "สรุปสั้นๆ: โมเดล AI \"เปิด weights\" ไม่ได้แปลว่าเอาไปทำเงินได้เสมอ ตัวอย่างล่าสุด MAGI-2 จาก Sand.ai (โมเดลสร้างวิดีโอพร้อมเสียง 482B) ใช้ฟรีแค่งานไม่แสวงกำไร ส่วน Muse Glimmer 1.5 ใช้ Apache 2.0 บทนี้สอนเช็ก license 5 ข้อก่อนเอาโมเดลไปใช้กับงานลูกค้าปี 2027",
+      "category": "Career & Business",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#fbbf24",
+      "icon": "📜",
+      "tags": [
+        "License",
+        "Open Weights",
+        "MAGI-2",
+        "AI Video",
+        "Freelance",
+        "2027"
+      ],
+      "file": "data/lessons/212-open-weights-license-check-magi-2-commercial-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
