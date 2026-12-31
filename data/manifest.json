@@ -4948,7 +4948,29 @@
         "2027"
       ],
       "file": "data/lessons/223-leaderboardcoup-fake-agent-skills-skills-sh-check-before-install-2027.json"
+    },
+    {
+      "id": "224-gemini-flash-api-price-double-jan-1-cache-write-jan-12-2027",
+      "slug": "gemini-flash-api-price-double-jan-1-cache-write-jan-12-2027",
+      "title": "ค่า Gemini Flash API ขึ้น 2 เท่า 1 ม.ค. 2027 มือใหม่: ราคาใหม่เท่าไหร่ ใครโดนบ้าง และวิธีคุมบิลไม่ให้บาน",
+      "subtitle": "สรุปสั้นๆ: หน้า Pricing ทางการของ Google บอกว่า Gemini 3.8 Flash และ 3.6 Flash (Paid Tier) ขึ้นราคาจาก $0.75 → $1.50 (input) และ $3.75 → $7.50 (output) ต่อ 1 ล้าน token ตั้งแต่ 1 ม.ค. 2027 และ 12 ม.ค. 2027 การเขียน cache ของ Gemini 4 คิด 1.25 เท่า ใครใช้ API ทำบอทหรือแอป ต้องเช็คบิลก่อนสิ้นเดือน",
+      "category": "API & Integrations",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#60a5fa",
+      "icon": "💸",
+      "tags": [
+        "Gemini API",
+        "Pricing",
+        "Google AI",
+        "Flash",
+        "Prompt Caching",
+        "2027"
+      ],
+      "file": "data/lessons/224-gemini-flash-api-price-double-jan-1-cache-write-jan-12-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T11:30:17.087Z"
+  "updatedAt": "2026-12-31T12:41:24.438Z"
 }
