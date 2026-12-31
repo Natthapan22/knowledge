@@ -5014,7 +5014,29 @@
         "2027"
       ],
       "file": "data/lessons/226-claude-desktop-fraud-test-device-data-update-ai-app-privacy-2027.json"
+    },
+    {
+      "id": "227-asmongold-ai-game-jam-100k-jan-2027-how-to-enter",
+      "slug": "asmongold-ai-game-jam-100k-jan-2027-how-to-enter",
+      "title": "Asmongold AI Game Jam ปี 2027 มือใหม่: ทำเกมใน 28 วัน ชิงเงินรางวัลรวม $100,000 (เริ่ม 1 ม.ค.) ใช้ AI ได้ แต่ต้องรู้กติกาก่อน",
+      "subtitle": "สรุปสั้นๆ: สตรีมเมอร์ Asmongold จัดแข่งทำเกมใหม่ 1–28 ม.ค. 2027 (เวลา Central Time) รางวัลเงินสดรวม $100,000 ที่ 1 ได้ $50,000 ใช้ AI หรือไม่ใช้ก็ได้ แต่ต้องเริ่มทำเกมหลัง 1 ม.ค. เท่านั้น ต้องมี Discord ที่สร้างก่อน 1 ธ.ค. 2026 + Twitch + itch.io และอายุ 18+",
+      "category": "Career & Business",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "🎮",
+      "tags": [
+        "Game Jam",
+        "AI Coding",
+        "itch.io",
+        "Side Income",
+        "Portfolio",
+        "2027"
+      ],
+      "file": "data/lessons/227-asmongold-ai-game-jam-100k-jan-2027-how-to-enter.json"
     }
   ],
-  "updatedAt": "2026-12-31T13:32:50.399Z"
+  "updatedAt": "2026-12-31T14:11:32.330Z"
 }
