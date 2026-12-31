@@ -1,0 +1,234 @@
+{
+  "id": "210-google-ai-studio-publish-starter-tier-free-apps-2027",
+  "slug": "google-ai-studio-publish-starter-tier-free-apps-2027",
+  "title": "Google AI Studio Publish ปี 2027 มือใหม่: สร้างเว็บแอปด้วย AI แล้วขึ้นออนไลน์ฟรี 10 แอป (Starter Tier) ไม่ต้องผูกบัตร",
+  "subtitle": "สรุปสั้นๆ: Google AI Studio ให้สร้างเว็บแอป full-stack ด้วย AI ใน Build mode แล้วกด Publish ขึ้น Cloud Run ได้เลย บัญชี Google ส่วนตัวที่ผ่านเกณฑ์ใช้ Starter Tier เผยแพร่ได้ถึง 10 แอปโดยไม่ต้องผูกบัตร เหมาะทำเดโม/portfolio/งานลูกค้าเล็กๆ ปี 2027",
+  "category": "DevOps & Cloud",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#22d3ee",
+  "icon": "🚀",
+  "tags": [
+    "Google AI Studio",
+    "Cloud Run",
+    "Starter Tier",
+    "Vibe Coding",
+    "Deploy",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** Google AI Studio ให้สร้างเว็บแอป full-stack ด้วย AI ใน Build mode แล้วกด Publish ขึ้น Cloud Run ได้เลย บัญชี Google ส่วนตัวที่ผ่านเกณฑ์ใช้ Starter Tier เผยแพร่ได้ถึง 10 แอปโดยไม่ต้องผูกบัตร เหมาะทำเดโม/portfolio/งานลูกค้าเล็กๆ ปี 2027",
+            "เอกสาร Publish (Google): https://ai.google.dev/gemini-api/docs/aistudio-deploying",
+            "เอกสาร Build mode: https://ai.google.dev/gemini-api/docs/aistudio-build-mode",
+            "Starter Tier (Google Cloud): https://docs.cloud.google.com/docs/starter-tier"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนห้างให้พื้นที่ตั้งบูธฟรี 10 บูธ ไฟ น้ำ ยามดูแลให้ แต่ป้ายร้านต้องใช้แบบของห้าง (.ai.studio) และห้ามต่อเติม ถ้าอยากได้ป้ายของตัวเองหรือพื้นที่เพิ่มก็จ่ายเงินอัปเกรด"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. ทำงานยังไง ทีละขั้น",
+      "summary": "จากเอกสาร Google",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**1) เปิด Build mode:** พิมพ์บอกแอปที่อยากได้ ตัว agent (ใช้แกนเดียวกับ Antigravity) เขียนโค้ดหลายไฟล์ให้",
+            "**2) ปรับต่อ:** แชตสั่งแก้ หรือแก้โค้ดเองในแท็บ Code",
+            "**3) ต่อของจำเป็น:** มี npm ฝั่งเซิร์ฟเวอร์, Firestore + ล็อกอิน Google ตั้งให้อัตโนมัติ",
+            "**4) กด Publish:** AI Studio นำขึ้น Cloud Run ได้ลิงก์แชร์",
+            "**5) โตแล้วอัปเกรด:** ผูก billing ในที่เดิม ไม่ต้องย้าย ไม่มี downtime"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างเล็กๆ",
+          "text": "สั่ง \"ทำเว็บจองคิวร้านตัดผม มีล็อกอิน Google และเก็บคิวใน Firestore\" ลองในพรีวิว แก้สีปุ่ม แล้วกด Publish ส่งลิงก์ .ai.studio ให้เจ้าของร้านลองใช้"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. ข้อจำกัด Starter Tier",
+      "summary": "รู้ก่อนรับงาน",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "เกณฑ์บัญชี",
+              "text": "ต้องเป็นบัญชี Google ส่วนตัว ไม่ใช่ Workspace และไม่เคยมี billing ของ Google Cloud"
+            },
+            {
+              "title": "สเกล",
+              "text": "10 แอป, แอปละ 1 instance, region เดียว"
+            },
+            {
+              "title": "บริการที่ขาด",
+              "text": "ไม่มี Firebase Storage, Secret Manager, แก้ IAM/สร้าง service account ไม่ได้"
+            },
+            {
+              "title": "ล็อกอิน",
+              "text": "Google, อีเมล+รหัสผ่าน, anonymous เท่านั้น (SMS/SAML ต้องอัปเกรด)"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "ทีมซัพพอร์ตปรับเกณฑ์ให้ไม่ได้ ถ้าไม่ผ่านต้องผูก billing ส่วนข่าวเรื่องส่งแอปจาก Codex/Claude Code ขึ้น AI Studio ฟรี ยังเป็น early access (ตามโพสต์ Logan Kilpatrick ที่ข่าวอ้าง) ยังไม่มีวันเปิดและโควตาที่ประกาศ"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Portfolio สมัครงาน",
+              "text": "ทำแอปเล็ก 3–5 ตัว ขึ้นลิงก์จริงให้ HR กดลองได้ทันที ฟรี"
+            },
+            {
+              "title": "ฟรีแลนซ์",
+              "text": "ทำเดโมให้ลูกค้ากดลองก่อนตกลง พอปิดงานค่อยย้ายไปโปรเจกต์เสียเงินพร้อมโดเมนลูกค้า"
+            },
+            {
+              "title": "เครื่องมือภายใน",
+              "text": "ทำฟอร์ม/แดชบอร์ดเล็กๆ ใช้เองหรือในทีม โดยไม่ต้องตั้งเซิร์ฟเวอร์"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทำไมสำคัญในปี 2027",
+          "text": "การสร้างแอปด้วย AI แล้วขึ้นออนไลน์ในคลิกเดียวกำลังกลายเป็นมาตรฐาน (AI Studio, Codex Cloud, Lovable) คนที่รู้ข้อจำกัดของแต่ละที่จะเลือกเครื่องมือให้ลูกค้าได้ถูก"
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "อ่านเกณฑ์ Starter Tier ใน https://ai.google.dev/gemini-api/docs/aistudio-deploying แล้วเช็กว่าบัญชีส่วนตัวผ่านไหม",
+            "เปิด Build mode ใน AI Studio สั่งทำแอป to-do ที่มีล็อกอิน Google",
+            "กด Publish แล้วส่งลิงก์ให้เพื่อนลองบนมือถือ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**ต้องผูกบัตรไหม?** ถ้าบัญชีผ่านเกณฑ์ Starter Tier ไม่ต้อง Google สร้างโปรเจกต์ให้เอง ไม่มีวันหมดอายุ ถ้าโควตาเต็มจะหยุดรอรีเซ็ต",
+            "**เผยแพร่ได้กี่แอป?** สูงสุด 10 แอปต่อ Starter Tier project แต่ละแอปรัน 1 instance และ scale เป็น 0 ตอนไม่มีคนใช้",
+            "**ได้โดเมนอะไร?** ซับโดเมนฟรี .ai.studio ถ้าอยากใช้โดเมนตัวเองต้องอัปเกรดเป็นโปรเจกต์แบบเสียเงิน",
+            "**บัญชีบริษัทใช้ได้ไหม?** บัญชี Google Workspace (รวมแบบฟรีและ Education) ไม่ผ่านเกณฑ์ และคนที่เคยมี billing account ของ Google Cloud ก็ไม่ผ่าน",
+            "**ทำอะไรไม่ได้บ้าง?** ไม่มี Firebase Storage, Secret Manager แก้ IAM ไม่ได้ ล็อกอินได้แค่ Google, อีเมล/รหัสผ่าน, anonymous",
+            "**ส่งงานจาก Codex/Claude Code ขึ้นได้ไหม?** Logan Kilpatrick บอกว่ากำลังทดสอบ early access อยู่ ยังไม่เปิดทั่วไป ตอนนี้ทางที่มีเอกสารคือ Publish จาก Build mode",
+            "**เอาโค้ดออกไปได้ไหม?** ได้ Build mode sync กับ GitHub แบบสองทาง หรือ export ไปทำต่อที่อื่นได้"
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "ข่าวเรื่องส่งจาก coding agent (early access): https://www.neoteo.com/en/google-ai-studio-agent-deployment-preview-and-options"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ต้องผูกบัตรไหม?",
+      "simpleThai": "ถ้าบัญชีผ่านเกณฑ์ Starter Tier ไม่ต้อง Google สร้างโปรเจกต์ให้เอง ไม่มีวันหมดอายุ ถ้าโควตาเต็มจะหยุดรอรีเซ็ต",
+      "example": "Google AI Studio Starter Tier"
+    },
+    {
+      "term": "เผยแพร่ได้กี่แอป?",
+      "simpleThai": "สูงสุด 10 แอปต่อ Starter Tier project แต่ละแอปรัน 1 instance และ scale เป็น 0 ตอนไม่มีคนใช้",
+      "example": "Google AI Studio Starter Tier"
+    },
+    {
+      "term": "ได้โดเมนอะไร?",
+      "simpleThai": "ซับโดเมนฟรี .ai.studio ถ้าอยากใช้โดเมนตัวเองต้องอัปเกรดเป็นโปรเจกต์แบบเสียเงิน",
+      "example": "Google AI Studio Starter Tier"
+    },
+    {
+      "term": "บัญชีบริษัทใช้ได้ไหม?",
+      "simpleThai": "บัญชี Google Workspace (รวมแบบฟรีและ Education) ไม่ผ่านเกณฑ์ และคนที่เคยมี billing account ของ Google Cloud ก็ไม่ผ่าน",
+      "example": "Google AI Studio Starter Tier"
+    },
+    {
+      "term": "ทำอะไรไม่ได้บ้าง?",
+      "simpleThai": "ไม่มี Firebase Storage, Secret Manager แก้ IAM ไม่ได้ ล็อกอินได้แค่ Google, อีเมล/รหัสผ่าน, anonymous",
+      "example": "Google AI Studio Starter Tier"
+    },
+    {
+      "term": "ส่งงานจาก Codex/Claude Code ขึ้นได้ไหม?",
+      "simpleThai": "Logan Kilpatrick บอกว่ากำลังทดสอบ early access อยู่ ยังไม่เปิดทั่วไป ตอนนี้ทางที่มีเอกสารคือ Publish จาก Build mode",
+      "example": "Google AI Studio Starter Tier"
+    },
+    {
+      "term": "เอาโค้ดออกไปได้ไหม?",
+      "simpleThai": "ได้ Build mode sync กับ GitHub แบบสองทาง หรือ export ไปทำต่อที่อื่นได้",
+      "example": "Google AI Studio Starter Tier"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Starter Tier เผยแพร่ได้สูงสุดกี่แอป?",
+      "choices": [
+        "10 แอป",
+        "1 แอป",
+        "100 แอป",
+        "ไม่จำกัด"
+      ],
+      "answer": 0,
+      "explain": "ตามเอกสาร Publish ของ Google"
+    },
+    {
+      "q": "บัญชีแบบไหนไม่ผ่านเกณฑ์ Starter Tier?",
+      "choices": [
+        "บัญชี Google Workspace",
+        "บัญชี Gmail ส่วนตัวใหม่",
+        "บัญชีที่ใช้ YouTube",
+        "บัญชีที่ใช้ Android"
+      ],
+      "answer": 0,
+      "explain": "Workspace ทุกแบบไม่ผ่าน และคนที่เคยมี billing ก็ไม่ผ่าน"
+    },
+    {
+      "q": "อยากใช้โดเมนของลูกค้าเอง ต้องทำอะไร?",
+      "choices": [
+        "อัปเกรดเป็นโปรเจกต์เสียเงิน",
+        "เปลี่ยนชื่อแอป",
+        "ใช้ Starter Tier ต่อได้เลย",
+        "ทำไม่ได้เลย"
+      ],
+      "answer": 0,
+      "explain": "Starter Tier ใช้ได้แค่ .ai.studio"
+    }
+  ]
+}
