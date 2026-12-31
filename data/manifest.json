@@ -4661,6 +4661,28 @@
         "2027"
       ],
       "file": "data/lessons/210-google-ai-studio-publish-starter-tier-free-apps-2027.json"
+    },
+    {
+      "id": "211-alibaba-qwen-audio-4-tts-asr-live-voice-2027",
+      "slug": "alibaba-qwen-audio-4-tts-asr-live-voice-2027",
+      "title": "Alibaba Qwen-Audio-4 ปี 2027 มือใหม่: เสียงพากย์ AI อันดับ 1 โคลนเสียงได้ ถอดเสียงแยกคนพูด 153 ภาษา และคุยเสียงสด",
+      "subtitle": "สรุปสั้นๆ: 30 ธ.ค. 2026 Alibaba ออก Qwen-Audio-4 สามตัว: TTS (สร้างเสียงพากย์/โคลนเสียง 138 ภาษา คุมอารมณ์ ความยาว คำเน้นได้), ASR (ถอดเสียงแยกผู้พูด 153 ภาษา) และ Live (คุยเสียงเรียลไทม์ พูดแทรกได้ สั่งงานได้) ใช้ผ่าน API ใน Alibaba Cloud Model Studio เหมาะทำพากย์คลิป ซับไตเติล และผู้ช่วยเสียงปี 2027",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#fb923c",
+      "icon": "🔊",
+      "tags": [
+        "Qwen",
+        "Alibaba",
+        "TTS",
+        "ASR",
+        "Voice AI",
+        "2027"
+      ],
+      "file": "data/lessons/211-alibaba-qwen-audio-4-tts-asr-live-voice-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
