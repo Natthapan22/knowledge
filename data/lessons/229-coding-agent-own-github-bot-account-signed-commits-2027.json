@@ -1,0 +1,215 @@
+{
+  "id": "229-coding-agent-own-github-bot-account-signed-commits-2027",
+  "slug": "coding-agent-own-github-bot-account-signed-commits-2027",
+  "title": "ให้ AI coding agent มีบัญชี GitHub ของตัวเอง ปี 2027 มือใหม่: เลิกให้ AI push และเปิด PR ในชื่อเรา",
+  "subtitle": "สรุปสั้นๆ: agent อย่าง Codex/Claude Code/Cursor ทำงานเสร็จแล้ว push และเปิด PR เองได้ ถ้าใช้บัญชีเรา ทุกคนจะคิดว่าเราทำเอง นักพัฒนา Alex Gherghisan (บล็อก 29 ธ.ค. 2026) แยกบัญชีบอทให้ agent + กุญแจ SSH แยก + เซ็น commit + ห้าม push เข้า main ตรงๆ แล้วรีวิวเองก่อน merge",
+  "category": "DevOps & Cloud",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#22d3ee",
+  "icon": "🤖",
+  "tags": [
+    "GitHub",
+    "AI Agents",
+    "Git",
+    "Commit Signing",
+    "Branch Protection",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: ปัญหาคืออะไร?",
+      "summary": "รู้เรื่องใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** ถ้า agent ใช้ token/กุญแจของเรา PR และคอมเมนต์ทั้งหมดจะขึ้นชื่อเรา ทั้งที่เรายังไม่ได้ดู แก้ง่ายๆ คือให้ agent มีบัญชีของตัวเอง",
+            "บล็อกต้นฉบับ: https://www.alexghr.me/blog/coding-agent-identity/",
+            "ลีด: Hacker News 31 ธ.ค. 2026 https://news.ycombinator.com/item?id=51133461"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนให้ลูกน้องใช้ลายเซ็นเราเซ็นเอกสารเอง ดีกว่าคือให้ลูกน้องมีบัตรพนักงานของตัวเอง เซ็นในชื่อตัวเอง แล้วเราเป็นคนอนุมัติขั้นสุดท้าย"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "2. วิธีที่ผู้เขียนทำ (ทีละขั้น)",
+      "summary": "จากบล็อก Alex Gherghisan",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1) กุญแจของเราต้องแตะจริง",
+              "text": "ทำกุญแจ SSH บน YubiKey ทำให้ push ในชื่อเราต้องแตะอุปกรณ์จริง agent ทำแทนไม่ได้"
+            },
+            {
+              "title": "2) บัญชีบอทแยก",
+              "text": "สร้างบัญชี GitHub ให้ agent (ของเขาชื่อ alexghr-bot) พร้อมกุญแจ SSH แยก"
+            },
+            {
+              "title": "3) เซ็น commit ในชื่อบอท",
+              "text": "ตั้ง Git ให้เซ็น commit ด้วย SSH key ของบอท GitHub จะขึ้น Verified ถ้าเป็นบอทจริง ใครพิมพ์ชื่อบอทปลอมใน config ก็เซ็นไม่ได้"
+            },
+            {
+              "title": "4) ไม่ให้ agent ถือกุญแจลับ",
+              "text": "agent รันใน Docker กุญแจอยู่บนเครื่องหลัก ตัวกลาง (broker) เซ็นให้ และยอมให้ push เฉพาะ repo ที่อนุญาต"
+            },
+            {
+              "title": "5) ห้าม push เข้า main",
+              "text": "ตั้งกฎ branch ไม่ให้บอท push ตรงเข้า main เขารีวิวและ merge เอง"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "heading": "3. ทำแบบง่ายบน GitHub (ไม่ต้องเขียน broker)",
+      "summary": "ใช้ฟีเจอร์ทางการ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**เซ็น commit ด้วย SSH:** GitHub รองรับ SSH commit signing และเพิ่มคีย์เซ็นได้ไม่จำกัด https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification",
+            "**Branch protection:** ตั้งได้ เช่น Require pull request reviews before merging, Require signed commits, Restrict who can push https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+            "**token ของบอท:** ให้สิทธิ์เฉพาะ repo ที่ใช้ และเก็บนอกโฟลเดอร์ที่ agent อ่านได้",
+            "**กฎของเราเอง:** ถึงบอทเปิด PR ได้ คนกด merge ต้องเป็นเรา"
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ข้อควรรู้",
+          "text": "การสร้างบัญชีบอทต้องทำตามข้อตกลงการใช้งาน GitHub ของบัญชีนั้นเอง อ่านเงื่อนไขก่อนเปิดบัญชีเพิ่ม"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027",
+      "summary": "สำหรับคนใช้ agent ทุกวัน",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งาน dev ในทีม",
+              "text": "หัวหน้าและเพื่อนร่วมทีมเห็นชัดว่า PR ไหน AI เปิด PR ไหนเราเขียนเอง รีวิวได้ถูกจุด"
+            },
+            {
+              "title": "ความปลอดภัย",
+              "text": "ถ้า agent โดน prompt injection ความเสียหายจำกัดอยู่ที่สิทธิ์ของบอท ไม่ใช่บัญชีหลักของเรา"
+            },
+            {
+              "title": "สัมภาษณ์งาน",
+              "text": "เล่าได้ว่าตั้ง workflow ให้ AI ทำงานอย่างปลอดภัย: บัญชีแยก เซ็น commit กัน push เข้า main"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "heading": "5. เริ่มได้วันนี้",
+      "summary": "3 ขั้นเล็กๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "เปิด branch protection ที่ main ของ repo ส่วนตัว: ต้องผ่าน PR review",
+            "ตั้ง SSH commit signing ให้บัญชีตัวเองก่อน ดูป้าย Verified",
+            "เช็คว่า agent ใช้ token ของใครอยู่ และลดสิทธิ์ให้เหลือแค่ repo ที่จำเป็น"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "6. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนถามบ่อย",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**ทำไมไม่ให้ agent ใช้บัญชีเรา?** PR/คอมเมนต์จะขึ้นชื่อเรา ทั้งที่เรายังไม่ได้ดู",
+            "**Verified คืออะไร?** GitHub ยืนยันว่า commit เซ็นด้วยกุญแจของบัญชีนั้นจริง",
+            "**ต้องใช้ YubiKey ไหม?** ไม่จำเป็น เป็นวิธีของผู้เขียนเพื่อบังคับให้ต้องแตะจริง",
+            "**บอท push เข้า main ได้ไหม?** ควรปิดด้วย branch protection แล้ว merge เอง",
+            "**ใช้กับ Cursor/Codex ได้ไหม?** ได้ เป็นเรื่องการตั้ง Git และ token ไม่ขึ้นกับเครื่องมือ",
+            "**ยุ่งยากไหม?** แบบง่าย: บัญชีบอท + token จำกัดสิทธิ์ + branch protection ทำได้ในไม่กี่นาที"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ปัญหาคืออะไร?",
+      "simpleThai": "agent ใช้บัญชีเรา push/เปิด PR ทุกคนคิดว่าเราทำเอง",
+      "example": "https://www.alexghr.me/blog/coding-agent-identity/"
+    },
+    {
+      "term": "แก้ยังไง?",
+      "simpleThai": "ให้ agent มีบัญชีบอทและกุญแจแยก แล้วเรา merge เอง",
+      "example": "บัญชีบอทของผู้เขียนชื่อ alexghr-bot"
+    },
+    {
+      "term": "commit signing คือ?",
+      "simpleThai": "เซ็นดิจิทัลบน commit ยืนยันว่าใครทำจริง",
+      "example": "https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification"
+    },
+    {
+      "term": "branch protection คือ?",
+      "simpleThai": "กฎกันไม่ให้ push ตรงเข้า branch สำคัญ ต้องผ่าน PR/รีวิว",
+      "example": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+    },
+    {
+      "term": "broker คือ?",
+      "simpleThai": "โปรแกรมกลางบนเครื่องหลักที่ถือกุญแจ แล้วเซ็นหรือ push ให้ agent ตามที่อนุญาต",
+      "example": "agent ไม่เห็นกุญแจลับ"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ทำไมควรให้ agent มีบัญชี GitHub แยก?",
+      "choices": [
+        "PR ที่ AI เปิดจะไม่ขึ้นในชื่อเรา และจำกัดสิทธิ์ได้",
+        "ทำให้โค้ดเร็วขึ้น",
+        "ประหยัดค่า token",
+        "GitHub บังคับ"
+      ],
+      "answer": 0,
+      "explain": "แยกตัวตนและจำกัดความเสียหาย"
+    },
+    {
+      "q": "อะไรกันไม่ให้บอท push เข้า main ตรงๆ?",
+      "choices": [
+        "Branch protection",
+        "README",
+        "Issue template",
+        "Wiki"
+      ],
+      "answer": 0,
+      "explain": "เช่น Require pull request reviews"
+    },
+    {
+      "q": "ป้าย Verified บน commit บอกอะไร?",
+      "choices": [
+        "commit เซ็นด้วยกุญแจของบัญชีนั้นจริง",
+        "โค้ดไม่มีบั๊ก",
+        "ผ่านเทสต์แล้ว",
+        "AI ไม่ได้เขียน"
+      ],
+      "answer": 0,
+      "explain": "ยืนยันตัวตนผู้เซ็น ไม่ใช่คุณภาพโค้ด"
+    }
+  ]
+}
