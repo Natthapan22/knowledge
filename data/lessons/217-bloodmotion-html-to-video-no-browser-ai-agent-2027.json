@@ -1,0 +1,239 @@
+{
+  "id": "217-bloodmotion-html-to-video-no-browser-ai-agent-2027",
+  "slug": "bloodmotion-html-to-video-no-browser-ai-agent-2027",
+  "title": "Bloodmotion ปี 2027 มือใหม่: เปลี่ยนหน้าเว็บ HTML เป็นวิดีโอ ไม่ต้องเปิด Chrome ให้ AI agent ทำคลิปโปรโมตได้เร็ว",
+  "subtitle": "สรุปสั้นๆ: Bloodmotion (Apache-2.0, v0.5.0 ออก 28 ธ.ค. 2026) แปลงหน้าเว็บที่มีแอนิเมชัน GSAP/CSS เป็น MP4 ด้วยคำสั่งเดียว มี engine วาดเองไม่ต้องใช้ Chrome หรือการ์ดจอ แก้คำเดียวก็วาดใหม่แค่เฟรมที่เปลี่ยน และมีไฟล์ skill ให้ Claude Code/Codex/Cursor ทำคลิปให้ได้",
+  "category": "Graphic & Video",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#f472b6",
+  "icon": "🎞️",
+  "tags": [
+    "Bloodmotion",
+    "HTML to Video",
+    "GSAP",
+    "AI Agent",
+    "Motion Graphics",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** Bloodmotion แปลงหน้าเว็บที่มีแอนิเมชันเป็นวิดีโอด้วยคำสั่งเดียว ไม่ต้องเปิด Chrome หรือใช้การ์ดจอ เหมาะให้ AI agent ทำคลิปโปรโมต แล้วแก้ซ้ำได้เร็ว",
+            "รีโปทางการ: https://github.com/bikinmotion/bloodmotion",
+            "Release v0.5.0 (28 ธ.ค. 2026): https://github.com/bikinmotion/bloodmotion/releases",
+            "โพสต์ X ที่เป็นลีด: https://x.com/wildfire_x/status/2138513185607242117 , https://x.com/k620062/status/2138493600883191818 , https://x.com/RayCodesYT/status/2138519365700263963"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เดิมการทำวิดีโอจากหน้าเว็บเหมือนตั้งกล้องถ่ายจอทีละภาพ (เปิด Chrome แล้วจับภาพทุกเฟรม) Bloodmotion เหมือนช่างวาดที่อ่านแบบหน้าเว็บแล้ววาดเฟรมเองเลย จึงเร็วกว่าและไม่ต้องเปิดเบราว์เซอร์"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. จุดเด่น (จาก README)",
+      "summary": "ทำอะไรได้",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**ไฟล์ออก:** MP4, WebM, MOV, GIF พร้อมเสียง",
+            "**รองรับ:** HTML, CSS, SVG, canvas, WebGL, แอนิเมชัน GSAP (เขียนแบบ HyperFrames)",
+            "**แก้เร็ว:** เรนเดอร์ใหม่เฉพาะเฟรมที่หน้าตาเปลี่ยน",
+            "**ภาพเหมือน Chrome:** ทดสอบ 280 ภาพจาก 70 งานจริง ได้ SSIM 0.99 ขึ้นไป",
+            "**เหมาะกับ agent:** คำสั่งเดียว รายงาน JSON, exit code และไฟล์ skill"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างเล็กๆ",
+          "text": "สั่ง agent: \"ทำวิดีโอเปิดตัวแอป 15 วินาที 1080p จากข้อความใน README.md 3 ฉาก ตัดเร็ว พื้นหลังมืด ส่งภาพนิ่งให้ดูก่อนเรนเดอร์\" (ตัวอย่างคำสั่งจาก README)"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. ลองทำคลิปแรกทีละขั้น",
+      "summary": "ติดตั้ง → เขียนหน้า → เรนเดอร์",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1) ติดตั้ง",
+              "text": "Linux/macOS (Apple silicon): curl -fsSL https://github.com/bikinmotion/bloodmotion/releases/latest/download/install.sh | sh  — Windows ใช้ install.ps1 ใน PowerShell"
+            },
+            {
+              "title": "2) ติดตั้ง ffmpeg",
+              "text": "brew install ffmpeg / sudo apt install ffmpeg / winget install Gyan.FFmpeg แล้วรัน bloodmotion doctor"
+            },
+            {
+              "title": "3) เขียนหน้า",
+              "text": "สร้าง film/index.html ใส่ div#root ที่มี data-duration และขนาด data-width/data-height แล้วใส่แอนิเมชัน CSS หรือ GSAP"
+            },
+            {
+              "title": "4) เช็ก",
+              "text": "bloodmotion check ดูว่ามีอะไรที่ engine ยังวาดไม่ได้"
+            },
+            {
+              "title": "5) เรนเดอร์",
+              "text": "bloodmotion render film/ -o hello.mp4"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "โปรแกรมอ่านฟอนต์ สคริปต์ และรูปจากดิสก์เท่านั้น (ไม่โหลดจากเน็ต) ต้องวางไว้ข้างหน้าเว็บ ยังไม่รองรับ WebGL บน macOS และ Mac ชิป Intel ตัวเลขความเร็วเป็นของผู้ทำวัดเอง ให้ทดสอบบนเครื่องเราก่อนรับงาน"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "คลิปโปรโมต",
+              "text": "ให้ agent ทำคลิปสั้นแนะนำแอป/สินค้า แล้วแก้ข้อความราคาได้เร็ว ไม่ต้องเปิดโปรแกรมตัดต่อ"
+            },
+            {
+              "title": "ฟรีแลนซ์",
+              "text": "รับทำ motion graphic จากเทมเพลต HTML เปลี่ยนชื่อ/ราคา/โลโก้ต่อลูกค้า แล้วเรนเดอร์เป็นชุด"
+            },
+            {
+              "title": "งาน Dev",
+              "text": "ต่อใน CI ให้เรนเดอร์วิดีโอ changelog/เดโมอัตโนมัติทุก release"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทำไมสำคัญในปี 2027",
+          "text": "การทำวิดีโอด้วยโค้ด (HTML/GSAP) ให้ AI agent แก้ได้ทีละบรรทัด กำลังเป็นทางเลือกของคนทำคอนเทนต์สายเทค Bloodmotion ทำให้รอบแก้สั้นลงเพราะไม่ต้องเปิดเบราว์เซอร์"
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "ติดตั้ง Bloodmotion + ffmpeg แล้วรัน bloodmotion doctor",
+            "เรนเดอร์ตัวอย่าง Hello, film จาก README",
+            "ใส่ไฟล์ skill https://github.com/bikinmotion/bloodmotion/blob/main/skills/bloodmotion/SKILL.md ให้ Claude Code/Codex แล้วสั่งทำคลิป 10 วินาที"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Bloodmotion คืออะไร?** โปรแกรมเปิดซอร์ส (Apache-2.0) แปลงหน้าเว็บ HTML/CSS/SVG/canvas/WebGL/GSAP เป็นวิดีโอ MP4, WebM, MOV หรือ GIF ผ่านคำสั่งเดียว ไม่ต้องเปิด Chrome",
+            "**เร็วแค่ไหน?** ตาม README: คลิป 60 วินาที 1080p60 เรนเดอร์ 16.1 วินาทีบน CPU 8 คอร์ (HyperFrames ใช้ 110.7 วินาทีบนเครื่องแบบเดียวกัน) เป็นตัวเลขที่ผู้ทำวัดเอง",
+            "**แก้ข้อความคำเดียวต้องเรนเดอร์ใหม่ทั้งคลิปไหม?** ไม่ มันวาดใหม่เฉพาะเฟรมที่เปลี่ยน README ยกตัวอย่างว่าแก้ 1 คำ วาดใหม่ 300 จาก 3,600 เฟรม",
+            "**ใช้กับ AI agent ยังไง?** วางไฟล์ skills/bloodmotion/SKILL.md ในโฟลเดอร์ skill ของ Claude Code, Codex หรือ Cursor แล้วสั่งให้ทำคลิป agent เขียนหน้าเว็บ ดูภาพนิ่ง แก้ แล้วเรนเดอร์",
+            "**ต้องติดตั้งอะไรเพิ่ม?** ต้องมี ffmpeg ด้วย รัน bloodmotion doctor เพื่อเช็กว่าขาดอะไร",
+            "**อะไรยังไม่รองรับ?** หน้าที่ใช้ WebGL บน macOS, Mac ชิป Intel, Windows บน ARM และ WebGPU (ใช้ได้แค่ Linux x86-64)",
+            "**รู้ได้ไงว่าหน้าเว็บเราเรนเดอร์ได้ครบ?** รัน bloodmotion check จะบอกทุกอย่างที่หน้าเว็บใช้แต่ engine ยังวาดไม่ได้"
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "ไฟล์ skill สำหรับ agent: https://github.com/bikinmotion/bloodmotion/blob/main/skills/bloodmotion/SKILL.md",
+            "เครื่องมือต้นแบบที่ใช้รูปแบบหน้าเดียวกัน: https://github.com/heygen-com/hyperframes"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Bloodmotion คืออะไร?",
+      "simpleThai": "โปรแกรมเปิดซอร์ส (Apache-2.0) แปลงหน้าเว็บ HTML/CSS/SVG/canvas/WebGL/GSAP เป็นวิดีโอ MP4, WebM, MOV หรือ GIF ผ่านคำสั่งเดียว ไม่ต้องเปิด Chrome",
+      "example": "Bloodmotion"
+    },
+    {
+      "term": "เร็วแค่ไหน?",
+      "simpleThai": "ตาม README: คลิป 60 วินาที 1080p60 เรนเดอร์ 16.1 วินาทีบน CPU 8 คอร์ (HyperFrames ใช้ 110.7 วินาทีบนเครื่องแบบเดียวกัน) เป็นตัวเลขที่ผู้ทำวัดเอง",
+      "example": "Bloodmotion"
+    },
+    {
+      "term": "แก้ข้อความคำเดียวต้องเรนเดอร์ใหม่ทั้งคลิปไหม?",
+      "simpleThai": "ไม่ มันวาดใหม่เฉพาะเฟรมที่เปลี่ยน README ยกตัวอย่างว่าแก้ 1 คำ วาดใหม่ 300 จาก 3,600 เฟรม",
+      "example": "Bloodmotion"
+    },
+    {
+      "term": "ใช้กับ AI agent ยังไง?",
+      "simpleThai": "วางไฟล์ skills/bloodmotion/SKILL.md ในโฟลเดอร์ skill ของ Claude Code, Codex หรือ Cursor แล้วสั่งให้ทำคลิป agent เขียนหน้าเว็บ ดูภาพนิ่ง แก้ แล้วเรนเดอร์",
+      "example": "Bloodmotion"
+    },
+    {
+      "term": "ต้องติดตั้งอะไรเพิ่ม?",
+      "simpleThai": "ต้องมี ffmpeg ด้วย รัน bloodmotion doctor เพื่อเช็กว่าขาดอะไร",
+      "example": "Bloodmotion"
+    },
+    {
+      "term": "อะไรยังไม่รองรับ?",
+      "simpleThai": "หน้าที่ใช้ WebGL บน macOS, Mac ชิป Intel, Windows บน ARM และ WebGPU (ใช้ได้แค่ Linux x86-64)",
+      "example": "Bloodmotion"
+    },
+    {
+      "term": "รู้ได้ไงว่าหน้าเว็บเราเรนเดอร์ได้ครบ?",
+      "simpleThai": "รัน bloodmotion check จะบอกทุกอย่างที่หน้าเว็บใช้แต่ engine ยังวาดไม่ได้",
+      "example": "Bloodmotion"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Bloodmotion ต่างจากวิธีเดิมตรงไหน?",
+      "choices": [
+        "วาดเฟรมเองไม่ต้องเปิด Chrome",
+        "ต้องใช้การ์ดจอแรง",
+        "ใช้ได้แค่บนเว็บ",
+        "ต้องเสียค่ารายเดือน"
+      ],
+      "answer": 0,
+      "explain": "มี HTML/CSS engine ของตัวเอง"
+    },
+    {
+      "q": "คำสั่งไหนใช้เช็กว่าหน้าเว็บมีอะไรที่ยังวาดไม่ได้?",
+      "choices": [
+        "bloodmotion check",
+        "bloodmotion delete",
+        "npm start",
+        "git status"
+      ],
+      "answer": 0,
+      "explain": "doctor เช็กเครื่อง ส่วน check เช็กหน้าเว็บ"
+    },
+    {
+      "q": "ต้องติดตั้งอะไรคู่กับ Bloodmotion?",
+      "choices": [
+        "ffmpeg",
+        "Photoshop",
+        "Chrome",
+        "Docker"
+      ],
+      "answer": 0,
+      "explain": "ใช้เข้ารหัสวิดีโอคุณภาพสูงและอ่านไฟล์วิดีโอ"
+    }
+  ]
+}
