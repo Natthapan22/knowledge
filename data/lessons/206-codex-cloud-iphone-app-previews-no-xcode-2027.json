@@ -1,0 +1,228 @@
+{
+  "id": "206-codex-cloud-iphone-app-previews-no-xcode-2027",
+  "slug": "codex-cloud-iphone-app-previews-no-xcode-2027",
+  "title": "Codex Cloud ทำแอป iPhone จากมือถือ ปี 2027 มือใหม่: พิมพ์สั่ง เห็นพรีวิวแอปข้างแชต ไม่ต้องตั้ง Xcode",
+  "subtitle": "สรุปสั้นๆ: ตั้งแต่ 28 ธ.ค. 2026 Codex Cloud ใน ChatGPT ให้พิมพ์บอกว่าอยากได้แอป iPhone/iPad แบบไหน แล้วกดลองแอปตัวอย่าง (live preview) ข้างแชตได้เลย ไม่ต้องตั้ง Xcode เหมาะทำต้นแบบแอปให้ลูกค้าดูเร็วๆ ปี 2027",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#a78bfa",
+  "icon": "📱",
+  "tags": [
+    "Codex",
+    "ChatGPT",
+    "iOS",
+    "SwiftUI",
+    "Vibe Coding",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** ตั้งแต่ 28 ธ.ค. 2026 Codex Cloud ใน ChatGPT ให้พิมพ์บอกว่าอยากได้แอป iPhone/iPad แบบไหน แล้วกดลองแอปตัวอย่าง (live preview) ข้างแชตได้เลย ไม่ต้องตั้ง Xcode เหมาะทำต้นแบบแอปให้ลูกค้าดูเร็วๆ ปี 2027",
+            "ประกาศจากทีม OpenAI (28 ธ.ค. 2026): https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446",
+            "ข่าวสรุป: https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/ และ https://appleinsider.com/articles/26/12/30/codex-cloud-ios-app-previews-creep-closer-to-on-iphone-development",
+            "เอกสาร Codex Cloud: https://developers.openai.com/codex/cloud"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนสั่งช่างทำโมเดลบ้านจำลอง เราเดินดูได้ทันทีและบอกให้ย้ายประตูได้ แต่ถ้าจะสร้างบ้านจริงและขออนุญาต (ขึ้น App Store) ยังต้องไปที่สำนักงาน (Mac + Xcode)"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. ทำงานยังไง ทีละขั้น",
+      "summary": "จากประกาศและเอกสาร",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**1) เปิด Codex:** บนมือถือเปิด Codex ในแอป ChatGPT, บนเว็บ/เดสก์ท็อปเลือก Work in > Cloud",
+            "**2) เลือก environment:** ใช้ default (ไม่ต้องมี repo) หรือ environment ที่ตั้งไว้แล้ว",
+            "**3) บอกแอปที่อยากได้:** พิมพ์อธิบายแอป iOS แล้วขอให้ Codex แสดงพรีวิว",
+            "**4) ลองพรีวิว:** แอปขึ้นข้างแชต กด แตะ เล่นได้เหมือนจริง",
+            "**5) สั่งแก้ต่อ:** บอกให้ย้ายปุ่ม เพิ่มฟีเจอร์ แล้วลองใหม่ วนจนพอใจ"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างจากเดโม OpenAI",
+          "text": "พิมพ์ \"Add backflips to my iOS game\" Codex แก้ไฟล์ Tricks.swift เพิ่มปุ่ม Flip ในเกมสโนว์บอร์ด Powderline ผู้เล่นกด Flip กลางอากาศได้ 500 แต้ม ถ้าปุ่มไกลนิ้วก็สั่งให้ย้ายได้ (จาก 9to5Mac)"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. ข้อจำกัดที่ต้องรู้",
+      "summary": "อย่าเข้าใจผิดว่าข้าม Mac ได้หมด",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "พรีวิวไม่ใช่แอปจริง",
+              "text": "รันในเบราว์เซอร์ รองรับ SwiftUI แค่บางส่วน ไม่ได้ติดตั้งลงเครื่อง"
+            },
+            {
+              "title": "ขึ้น Store ต้องใช้ Mac",
+              "text": "build เซ็น ติดตั้ง และอัปโหลดไป App Store Connect ยังต้องผ่าน Xcode"
+            },
+            {
+              "title": "ต้องใช้แพ็กเกจเสียเงิน",
+              "text": "Plus / Pro / Business ที่มี Codex Cloud"
+            },
+            {
+              "title": "ตรวจโค้ดเอง",
+              "text": "ดูไฟล์ที่เปลี่ยนก่อน commit หรือเปิด PR ทุกครั้ง"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "AppleInsider มองว่า Apple อาจไม่ชอบการทำแอปบนมือถือแบบนี้ (เป็นความเห็นของสื่อ ไม่ใช่ประกาศ Apple) กติกาอาจเปลี่ยนได้ เช็กเอกสาร OpenAI ล่าสุดก่อนรับงาน"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ฟรีแลนซ์",
+              "text": "ทำต้นแบบแอป iPhone ให้ลูกค้ากดลองในวันเดียวก่อนตกลงราคา แล้วค่อยปิดงานบน Mac"
+            },
+            {
+              "title": "Portfolio / สมัครงาน",
+              "text": "ทำแอป SwiftUI เล็กๆ 1–2 ตัว เก็บโค้ดขึ้น GitHub โชว์ว่าใช้ AI coding agent เป็น"
+            },
+            {
+              "title": "งานประจำ",
+              "text": "ระหว่างเดินทาง สั่ง Codex แก้ UI จากมือถือ กลับถึงโต๊ะค่อยรีวิวและ commit"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทำไมสำคัญในปี 2027",
+          "text": "การทำแอปด้วย AI agent บนคลาวด์ (Codex Cloud, Grok Build ฯลฯ) กำลังขยับมาทำแอปมือถือ ใครทำต้นแบบเร็วจะได้เปรียบในการรับงาน"
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "อ่านขั้นตอนเริ่มใช้ Codex Cloud: https://developers.openai.com/codex/cloud",
+            "เปิด Codex ในแอป ChatGPT บน iPhone เลือก default environment แล้วสั่ง \"ทำแอป to-do SwiftUI ง่ายๆ และแสดงพรีวิว\"",
+            "สั่งแก้ 2–3 รอบ (สี ปุ่ม ฟีเจอร์) แล้วจดว่าอะไรพรีวิวได้/ไม่ได้"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**ต้องมี Mac ไหม?** ทำต้นแบบและลองพรีวิวไม่ต้องใช้ Mac แต่ถ้าจะ build, เซ็น, ติดตั้งแอปจริงหรือส่งขึ้น App Store ยังต้องใช้ Mac + Xcode",
+            "**ใช้แพ็กเกจไหนได้?** ChatGPT Plus, Pro, Business ที่เข้าถึง Codex Cloud ได้ (AppleInsider บอกเริ่ม $20/เดือน)",
+            "**พรีวิวคือแอปจริงไหม?** ไม่ใช่ เป็นพรีวิวที่รันในเบราว์เซอร์ รองรับ SwiftUI บางส่วน กดลิงก์แล้วไม่ได้ติดตั้งแอปลงเครื่อง (ตาม 9to5Mac อ้างเอกสาร OpenAI)",
+            "**สั่งจากมือถือได้จริงไหม?** ได้ เปิด Codex ในแอป ChatGPT บน iPhone เลือก cloud environment แล้วพิมพ์สั่ง",
+            "**ต้องมี repo GitHub ก่อนไหม?** ไม่จำเป็น ถ้ามี default environment เริ่มแบบไม่เลือก repo ได้ หรือจะต่อ GitHub/GitLab ก็ได้",
+            "**ปิดคอมแล้วงานหยุดไหม?** ไม่หยุด แต่ละงานมี workspace ของตัวเองบนคลาวด์ ทำต่อได้ตอนคอมเราหลับ",
+            "**เอาโค้ดออกมาได้ไหม?** ได้ ดูไฟล์ที่แก้ แล้ว commit หรือเปิด pull request ได้เมื่อพร้อม"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ต้องมี Mac ไหม?",
+      "simpleThai": "ทำต้นแบบและลองพรีวิวไม่ต้องใช้ Mac แต่ถ้าจะ build, เซ็น, ติดตั้งแอปจริงหรือส่งขึ้น App Store ยังต้องใช้ Mac + Xcode",
+      "example": "Codex Cloud iPhone previews"
+    },
+    {
+      "term": "ใช้แพ็กเกจไหนได้?",
+      "simpleThai": "ChatGPT Plus, Pro, Business ที่เข้าถึง Codex Cloud ได้ (AppleInsider บอกเริ่ม $20/เดือน)",
+      "example": "Codex Cloud iPhone previews"
+    },
+    {
+      "term": "พรีวิวคือแอปจริงไหม?",
+      "simpleThai": "ไม่ใช่ เป็นพรีวิวที่รันในเบราว์เซอร์ รองรับ SwiftUI บางส่วน กดลิงก์แล้วไม่ได้ติดตั้งแอปลงเครื่อง (ตาม 9to5Mac อ้างเอกสาร OpenAI)",
+      "example": "Codex Cloud iPhone previews"
+    },
+    {
+      "term": "สั่งจากมือถือได้จริงไหม?",
+      "simpleThai": "ได้ เปิด Codex ในแอป ChatGPT บน iPhone เลือก cloud environment แล้วพิมพ์สั่ง",
+      "example": "Codex Cloud iPhone previews"
+    },
+    {
+      "term": "ต้องมี repo GitHub ก่อนไหม?",
+      "simpleThai": "ไม่จำเป็น ถ้ามี default environment เริ่มแบบไม่เลือก repo ได้ หรือจะต่อ GitHub/GitLab ก็ได้",
+      "example": "Codex Cloud iPhone previews"
+    },
+    {
+      "term": "ปิดคอมแล้วงานหยุดไหม?",
+      "simpleThai": "ไม่หยุด แต่ละงานมี workspace ของตัวเองบนคลาวด์ ทำต่อได้ตอนคอมเราหลับ",
+      "example": "Codex Cloud iPhone previews"
+    },
+    {
+      "term": "เอาโค้ดออกมาได้ไหม?",
+      "simpleThai": "ได้ ดูไฟล์ที่แก้ แล้ว commit หรือเปิด pull request ได้เมื่อพร้อม",
+      "example": "Codex Cloud iPhone previews"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "พรีวิวแอปใน Codex Cloud รันที่ไหน?",
+      "choices": [
+        "ในเบราว์เซอร์",
+        "ติดตั้งลง iPhone ทันที",
+        "ต้องรันใน Xcode บน Mac",
+        "รันบน Apple Watch"
+      ],
+      "answer": 0,
+      "explain": "เป็นพรีวิวในเบราว์เซอร์ รองรับ SwiftUI บางส่วน"
+    },
+    {
+      "q": "ถ้าจะส่งแอปขึ้น App Store ต้องใช้อะไร?",
+      "choices": [
+        "Mac + Xcode",
+        "แค่ลิงก์พรีวิว",
+        "แอป ChatGPT อย่างเดียว",
+        "ไม่ต้องใช้อะไร"
+      ],
+      "answer": 0,
+      "explain": "build เซ็น และอัปโหลดยังต้องผ่าน Xcode"
+    },
+    {
+      "q": "แพ็กเกจไหนใช้ฟีเจอร์นี้ได้?",
+      "choices": [
+        "Plus, Pro, Business ที่มี Codex Cloud",
+        "Free เท่านั้น",
+        "เฉพาะ Enterprise",
+        "ต้องจ่ายแยกต่อแอป"
+      ],
+      "answer": 0,
+      "explain": "ตามประกาศ OpenAI"
+    }
+  ]
+}
