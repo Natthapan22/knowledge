@@ -4749,7 +4749,29 @@
         "2027"
       ],
       "file": "data/lessons/214-free-claude-ultra-chatgpt-pro-open-source-programs-2027.json"
+    },
+    {
+      "id": "215-search-console-ai-clicks-cloudflare-search-for-agents-2027",
+      "slug": "search-console-ai-clicks-cloudflare-search-for-agents-2027",
+      "title": "วัดผลเว็บใน AI Search ปี 2027 มือใหม่: Search Console เพิ่ม Clicks/CTR จาก AI Overviews + Cloudflare ให้ AI agent ค้นเว็บเราได้ด้วยปุ่มเดียว",
+      "subtitle": "สรุปสั้นๆ: ตั้งแต่ 1 ธ.ค. 2026 Search Console บอกได้แล้วว่า AI Overviews / AI Mode ส่งคนคลิกเข้าเว็บเราเท่าไร พร้อมกลุ่มคำค้นและ impression share ส่วน Cloudflare (25 พ.ย. 2026) มีปุ่ม Search for Agents ให้ AI agent ค้นเว็บเราได้ตรงๆ สองอย่างนี้ช่วยวัดและเพิ่มการเจอเว็บในยุค AI Search ปี 2027",
+      "category": "Marketing & Ads",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#34d399",
+      "icon": "📈",
+      "tags": [
+        "Search Console",
+        "AI Overviews",
+        "AI Mode",
+        "Cloudflare",
+        "SEO",
+        "2027"
+      ],
+      "file": "data/lessons/215-search-console-ai-clicks-cloudflare-search-for-agents-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T05:03:10.193Z"
+  "updatedAt": "2026-12-31T06:05:15.217Z"
 }
