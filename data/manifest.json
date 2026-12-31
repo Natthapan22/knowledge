@@ -4771,7 +4771,29 @@
         "2027"
       ],
       "file": "data/lessons/215-search-console-ai-clicks-cloudflare-search-for-agents-2027.json"
+    },
+    {
+      "id": "216-cursor-official-plugins-repo-continual-learning-2027",
+      "slug": "cursor-official-plugins-repo-continual-learning-2027",
+      "title": "Cursor Plugins ทางการ ปี 2027 มือใหม่: รวม skill + subagent + hook + MCP ไว้ในปลั๊กอินเดียว ติดตั้งด้วย /add-plugin",
+      "subtitle": "สรุปสั้นๆ: รีโป cursor/plugins ของ Cursor ขึ้นอันดับ 1 GitHub รายวัน (31 ธ.ค. 2026) รวมปลั๊กอินทางการ เช่น continual-learning ที่ให้ agent จำความชอบเราใน AGENTS.md เอง, thermos รีวิวโค้ดเข้ม และตัวต่อ GitHub, Google Ads/GA4/Search Console บทนี้สอนเลือกใช้และติดตั้งอย่างปลอดภัย",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "🧩",
+      "tags": [
+        "Cursor",
+        "Plugins",
+        "Skills",
+        "Hooks",
+        "MCP",
+        "2027"
+      ],
+      "file": "data/lessons/216-cursor-official-plugins-repo-continual-learning-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T06:05:15.217Z"
+  "updatedAt": "2026-12-31T06:29:51.825Z"
 }
