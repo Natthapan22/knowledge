@@ -5036,7 +5036,29 @@
         "2027"
       ],
       "file": "data/lessons/227-asmongold-ai-game-jam-100k-jan-2027-how-to-enter.json"
+    },
+    {
+      "id": "228-gnu-no-llm-code-policy-check-ai-contribution-rules-2027",
+      "slug": "gnu-no-llm-code-policy-check-ai-contribution-rules-2027",
+      "title": "GNU ขอห้ามโค้ดที่ AI เขียน ปี 2027 มือใหม่: ก่อนส่ง PR ที่ใช้ AI เข้าโปรเจกต์ open source ต้องเช็คอะไร",
+      "subtitle": "สรุปสั้นๆ: Free Software Foundation (FSF) ขอให้ผู้ดูแลแพ็กเกจ GNU ยังไม่รับโค้ดที่ LLM สร้าง จนกว่า FSF จะสรุปเรื่องลิขสิทธิ์ เพราะผลลัพธ์ของ AI อาจจดลิขสิทธิ์ไม่ได้ ถ้าใส่ไปแล้วไม่ต้องรีบลบ แต่ให้เก็บบันทึก prompt ไว้ บทเรียน: ก่อนใช้ AI ช่วยส่งโค้ดให้โปรเจกต์ใคร ต้องอ่านกติกาเรื่อง AI ของโปรเจกต์นั้นก่อน",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 3,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#fb923c",
+      "icon": "📜",
+      "tags": [
+        "Open Source",
+        "GNU",
+        "FSF",
+        "Copyright",
+        "AI Coding",
+        "2027"
+      ],
+      "file": "data/lessons/228-gnu-no-llm-code-policy-check-ai-contribution-rules-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T14:11:32.330Z"
+  "updatedAt": "2026-12-31T14:39:13.870Z"
 }
