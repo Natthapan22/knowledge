@@ -1,0 +1,215 @@
+{
+  "id": "220-claude-code-run-verify-app-not-just-tests-2027",
+  "slug": "claude-code-run-verify-app-not-just-tests-2027",
+  "title": "Claude Code /run และ /verify ปี 2027 มือใหม่: ให้ AI เปิดแอปดูจริง ไม่ใช่แค่บอกว่า \"เทสต์ผ่าน\"",
+  "subtitle": "สรุปสั้นๆ: Claude Code มีสกิลในตัว /run (เปิดและกดใช้แอปให้ดู) /verify (ยืนยันว่าโค้ดที่แก้ทำงานจริงโดยรันแอป ไม่พึ่งแค่เทสต์หรือ type check) และ /run-skill-generator (สอนวิธีเปิดแอปของโปรเจกต์ไว้เป็นสกิล) ช่วยกันปัญหา AI บอกว่าเสร็จแต่แอปพัง",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#a78bfa",
+  "icon": "✅",
+  "tags": [
+    "Claude Code",
+    "Agent Skills",
+    "Verify",
+    "QA",
+    "Coding Agent",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** AI เขียนโค้ดชอบบอกว่า \"เทสต์ผ่านแล้ว\" แต่พอเปิดแอปจริงกลับพัง Claude Code จึงมีสกิลในตัว **/run** และ **/verify** ให้ AI เปิดแอปและดูผลจริงก่อนบอกว่าเสร็จ",
+            "รายการคำสั่งทางการ (มี /run, /verify, /run-skill-generator): https://code.claude.com/docs/en/commands",
+            "เรื่อง bundled skills และการปิดด้วย disableBundledSkills: https://code.claude.com/docs/en/skills",
+            "ลีดจาก X (31 ธ.ค. 2026): https://x.com/elvismei627/status/2138559493449367976"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เทสต์เหมือนเช็คว่าอะไหล่ทุกชิ้นผ่าน QC /verify เหมือนสตาร์ทรถแล้วขับรอบซอยจริง ส่วน /run-skill-generator คือจดคู่มือสตาร์ทรถคันนี้ไว้ ครั้งหน้าใครมาขับก็ทำตามได้เลย"
+        }
+      ]
+    },
+    {
+      "id": "what",
+      "heading": "2. 3 สกิลนี้ทำอะไร (จาก docs)",
+      "summary": "รู้หน้าที่แต่ละตัว",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**/verify:** ยืนยันว่าโค้ดที่แก้ทำงานจริง โดย build รันแอป แล้วดูผล ไม่ใช่พึ่งแค่เทสต์หรือ type check",
+            "**/run:** เปิดและกดใช้แอปของโปรเจกต์ ให้เห็นว่าการเปลี่ยนแปลงทำงาน ไม่ใช่แค่เทสต์ผ่าน",
+            "**/run-skill-generator:** สอน /run และ /verify ว่าจะ build เปิด และใช้แอปจากเครื่องเปล่ายังไง แล้วเขียนเป็นสกิลประจำโปรเจกต์",
+            "**เป็น bundled skill:** มากับ Claude Code ไม่ต้องลง ปิดทั้งหมดได้ด้วย setting `disableBundledSkills`",
+            "changelog ล่าสุดยังมีการแก้บั๊กให้ /run-skill-generator หาสกิลเดิมเจอใน monorepo: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. ลองทีละขั้น",
+      "summary": "ใช้ครั้งแรกใน 10 นาที",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1) อัปเดต Claude Code",
+              "text": "ใช้เวอร์ชันล่าสุด แล้วพิมพ์ / ดูว่ามี run, verify, run-skill-generator"
+            },
+            {
+              "title": "2) สอนวิธีเปิดแอปครั้งเดียว",
+              "text": "พิมพ์ /run-skill-generator ในโปรเจกต์ ให้ Claude หาวิธีลง dependency, ตั้ง env, เปิด database และรันแอปจากศูนย์ แล้วเก็บเป็นสกิล"
+            },
+            {
+              "title": "3) ให้ AI แก้โค้ดตามปกติ",
+              "text": "เช่น \"เพิ่มปุ่มรีเซ็ตรหัสผ่านในหน้า login\""
+            },
+            {
+              "title": "4) พิมพ์ /verify",
+              "text": "Claude จะ build รันแอป และดูว่าปุ่มทำงานจริง ถ้าพังจะเห็นก่อนส่งงาน"
+            },
+            {
+              "title": "5) commit สกิลที่ได้",
+              "text": "เก็บสกิลประจำโปรเจกต์ไว้ในรีโป คนอื่นหรือ agent ตัวอื่นจะใช้สูตรเดียวกัน ไม่ต้องหาใหม่"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ข้อควรระวัง",
+          "text": "ให้รันกับเครื่อง dev หรือ staging เท่านั้น อย่าให้ AI เปิดแอปที่ต่อ database จริงของลูกค้าหรือระบบเงินจริง"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งาน Dev ประจำ",
+              "text": "ก่อนส่ง PR ให้ AI /verify ทุกครั้ง ลดบั๊กที่ \"เทสต์ผ่านแต่หน้าเว็บพัง\" ที่หัวหน้าเจอทีหลัง"
+            },
+            {
+              "title": "สาย QA/IT",
+              "text": "ทักษะเขียน \"สูตรเปิดแอป\" ให้ AI ใช้ เป็นจุดขายตอนสมัครงาน QA หรือ DevOps ปี 2027"
+            },
+            {
+              "title": "ใช้กับ Cursor/Codex",
+              "text": "เขียน SKILL.md สูตร build-run-check ไว้ในรีโป แล้วสั่ง agent ทุกตัวทำตามก่อนปิดงาน (ดูสกิล run-verify-app-recipe ในรีโป Agent-skill)"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**เริ่มได้วันนี้ 1:** เปิด https://code.claude.com/docs/en/commands ค้นคำว่า /verify อ่าน 2 นาที",
+            "**เริ่มได้วันนี้ 2:** รัน /run-skill-generator ในโปรเจกต์ส่วนตัว 1 โปรเจกต์ (เช่นเว็บพอร์ต)",
+            "**เริ่มได้วันนี้ 3:** แก้โค้ดเล็กๆ 1 จุด แล้วลอง /verify ดูว่า AI เปิดแอปเช็คจริงไหม"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**/verify ต่างจากรันเทสต์ยังไง?** เทสต์เช็คแค่ส่วนที่เขียนเทสต์ไว้ /verify ให้ Claude build แล้วรันแอปจริง ดูผลจริงว่าที่แก้ทำงาน (ตามคำอธิบายใน commands reference)",
+            "**/run ใช้ทำอะไร?** สั่งให้ Claude เปิดแอปของโปรเจกต์และกดใช้งาน เพื่อให้เห็นว่าการเปลี่ยนแปลงทำงานจริง",
+            "**/run-skill-generator คืออะไร?** สกิลที่สอน /run และ /verify ว่าโปรเจกต์นี้ build เปิด และใช้แอปยังไงจากเครื่องเปล่า แล้วเขียนเก็บเป็นสกิลประจำโปรเจกต์",
+            "**ต้องลงอะไรเพิ่มไหม?** ไม่ต้อง เป็น bundled skill ที่มากับ Claude Code พิมพ์ / ตามด้วยชื่อได้เลย ถ้าไม่อยากใช้ปิดได้ด้วย setting disableBundledSkills",
+            "**ใช้กับ Cursor หรือ Codex ได้ไหม?** คำสั่งนี้มีใน Claude Code แต่แนวคิดเดียวกันใช้ได้ทุก agent: เขียนไฟล์ \"สูตรเปิดแอป\" เป็น SKILL.md ไว้ในรีโป แล้วสั่งให้ agent ทำตามก่อนบอกว่าเสร็จ",
+            "**เมื่อไรควรรัน generator ใหม่?** ตอนเริ่มโปรเจกต์ครั้งแรก และตอนวิธี build เปลี่ยน เช่น เพิ่ม database หรือ env ใหม่ (คำแนะนำจากโพสต์ X ที่เป็นลีด)"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "/verify ต่างจากรันเทสต์ยังไง?",
+      "simpleThai": "เทสต์เช็คแค่ส่วนที่เขียนเทสต์ไว้ /verify ให้ Claude build แล้วรันแอปจริง ดูผลจริงว่าที่แก้ทำงาน (ตามคำอธิบายใน commands reference)",
+      "example": "Claude Code bundled skills"
+    },
+    {
+      "term": "/run ใช้ทำอะไร?",
+      "simpleThai": "สั่งให้ Claude เปิดแอปของโปรเจกต์และกดใช้งาน เพื่อให้เห็นว่าการเปลี่ยนแปลงทำงานจริง",
+      "example": "Claude Code bundled skills"
+    },
+    {
+      "term": "/run-skill-generator คืออะไร?",
+      "simpleThai": "สกิลที่สอน /run และ /verify ว่าโปรเจกต์นี้ build เปิด และใช้แอปยังไงจากเครื่องเปล่า แล้วเขียนเก็บเป็นสกิลประจำโปรเจกต์",
+      "example": "Claude Code bundled skills"
+    },
+    {
+      "term": "ต้องลงอะไรเพิ่มไหม?",
+      "simpleThai": "ไม่ต้อง เป็น bundled skill ที่มากับ Claude Code พิมพ์ / ตามด้วยชื่อได้เลย ถ้าไม่อยากใช้ปิดได้ด้วย setting disableBundledSkills",
+      "example": "Claude Code bundled skills"
+    },
+    {
+      "term": "ใช้กับ Cursor หรือ Codex ได้ไหม?",
+      "simpleThai": "คำสั่งนี้มีใน Claude Code แต่แนวคิดเดียวกันใช้ได้ทุก agent: เขียนไฟล์ \"สูตรเปิดแอป\" เป็น SKILL.md ไว้ในรีโป แล้วสั่งให้ agent ทำตามก่อนบอกว่าเสร็จ",
+      "example": "Claude Code bundled skills"
+    },
+    {
+      "term": "เมื่อไรควรรัน generator ใหม่?",
+      "simpleThai": "ตอนเริ่มโปรเจกต์ครั้งแรก และตอนวิธี build เปลี่ยน เช่น เพิ่ม database หรือ env ใหม่ (คำแนะนำจากโพสต์ X ที่เป็นลีด)",
+      "example": "Claude Code bundled skills"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "/verify ยืนยันงานด้วยวิธีไหน?",
+      "choices": [
+        "build และรันแอปจริงแล้วดูผล",
+        "ดูแค่ type check",
+        "ถามผู้ใช้",
+        "อ่าน README"
+      ],
+      "answer": 0,
+      "explain": "ตาม commands reference ไม่พึ่งแค่เทสต์หรือ type check"
+    },
+    {
+      "q": "สกิลไหนสอนวิธีเปิดแอปของโปรเจกต์แล้วเก็บเป็นสกิล?",
+      "choices": [
+        "/run-skill-generator",
+        "/compact",
+        "/help",
+        "/vim"
+      ],
+      "answer": 0,
+      "explain": "มันเขียนสกิลประจำโปรเจกต์ให้ /run และ /verify ใช้"
+    },
+    {
+      "q": "ถ้าไม่อยากใช้ bundled skills ทำยังไง?",
+      "choices": [
+        "ตั้ง disableBundledSkills",
+        "ลบ Claude Code",
+        "ปิดอินเทอร์เน็ต",
+        "ทำไม่ได้"
+      ],
+      "answer": 0,
+      "explain": "เป็น setting ที่ docs ระบุไว้"
+    }
+  ]
+}
