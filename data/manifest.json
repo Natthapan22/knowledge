@@ -4815,7 +4815,29 @@
         "2027"
       ],
       "file": "data/lessons/217-bloodmotion-html-to-video-no-browser-ai-agent-2027.json"
+    },
+    {
+      "id": "218-bytedance-seedworld-programmable-world-model-2027",
+      "slug": "bytedance-seedworld-programmable-world-model-2027",
+      "title": "ByteDance SeedWorld ปี 2027 มือใหม่: AI จีน \"โลกจำลองที่สั่งด้วยโค้ดได้\" คุมกล้อง วัตถุ เหตุการณ์ และเสียงแยกกัน",
+      "subtitle": "สรุปสั้นๆ: 29 ธ.ค. 2026 ByteDance Seed เปิดตัว SeedWorld 1.0 Preview โมเดล world model ที่สร้างโลก 4D จากข้อความ รูป วิดีโอ สเก็ตช์ หรือ layout 3D แล้วให้เราคุมกล้อง วัตถุ และเหตุการณ์ด้วยคีย์บอร์ด เมาส์ ภาษาพูด หรือ coding agent ตอนนี้เปิดให้พาร์ทเนอร์องค์กรก่อน คนอื่นต่อคิว waitlist",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#38bdf8",
+      "icon": "🌏",
+      "tags": [
+        "ByteDance",
+        "SeedWorld",
+        "World Model",
+        "China AI",
+        "AI Video",
+        "2027"
+      ],
+      "file": "data/lessons/218-bytedance-seedworld-programmable-world-model-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T07:31:57.713Z"
+  "updatedAt": "2026-12-31T08:08:32.185Z"
 }
