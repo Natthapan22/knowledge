@@ -4860,7 +4860,29 @@
         "2027"
       ],
       "file": "data/lessons/219-california-ai-transparency-act-ai-image-video-disclosure-2027.json"
+    },
+    {
+      "id": "220-claude-code-run-verify-app-not-just-tests-2027",
+      "slug": "claude-code-run-verify-app-not-just-tests-2027",
+      "title": "Claude Code /run และ /verify ปี 2027 มือใหม่: ให้ AI เปิดแอปดูจริง ไม่ใช่แค่บอกว่า \"เทสต์ผ่าน\"",
+      "subtitle": "สรุปสั้นๆ: Claude Code มีสกิลในตัว /run (เปิดและกดใช้แอปให้ดู) /verify (ยืนยันว่าโค้ดที่แก้ทำงานจริงโดยรันแอป ไม่พึ่งแค่เทสต์หรือ type check) และ /run-skill-generator (สอนวิธีเปิดแอปของโปรเจกต์ไว้เป็นสกิล) ช่วยกันปัญหา AI บอกว่าเสร็จแต่แอปพัง",
+      "category": "AI & Automation",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#a78bfa",
+      "icon": "✅",
+      "tags": [
+        "Claude Code",
+        "Agent Skills",
+        "Verify",
+        "QA",
+        "Coding Agent",
+        "2027"
+      ],
+      "file": "data/lessons/220-claude-code-run-verify-app-not-just-tests-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T08:36:09.300Z"
+  "updatedAt": "2026-12-31T09:38:17.298Z"
 }
