@@ -4793,7 +4793,29 @@
         "2027"
       ],
       "file": "data/lessons/216-cursor-official-plugins-repo-continual-learning-2027.json"
+    },
+    {
+      "id": "217-bloodmotion-html-to-video-no-browser-ai-agent-2027",
+      "slug": "bloodmotion-html-to-video-no-browser-ai-agent-2027",
+      "title": "Bloodmotion ปี 2027 มือใหม่: เปลี่ยนหน้าเว็บ HTML เป็นวิดีโอ ไม่ต้องเปิด Chrome ให้ AI agent ทำคลิปโปรโมตได้เร็ว",
+      "subtitle": "สรุปสั้นๆ: Bloodmotion (Apache-2.0, v0.5.0 ออก 28 ธ.ค. 2026) แปลงหน้าเว็บที่มีแอนิเมชัน GSAP/CSS เป็น MP4 ด้วยคำสั่งเดียว มี engine วาดเองไม่ต้องใช้ Chrome หรือการ์ดจอ แก้คำเดียวก็วาดใหม่แค่เฟรมที่เปลี่ยน และมีไฟล์ skill ให้ Claude Code/Codex/Cursor ทำคลิปให้ได้",
+      "category": "Graphic & Video",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#f472b6",
+      "icon": "🎞️",
+      "tags": [
+        "Bloodmotion",
+        "HTML to Video",
+        "GSAP",
+        "AI Agent",
+        "Motion Graphics",
+        "2027"
+      ],
+      "file": "data/lessons/217-bloodmotion-html-to-video-no-browser-ai-agent-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T06:29:51.825Z"
+  "updatedAt": "2026-12-31T07:31:57.713Z"
 }
