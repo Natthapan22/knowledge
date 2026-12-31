@@ -1,0 +1,246 @@
+{
+  "id": "214-free-claude-ultra-chatgpt-pro-open-source-programs-2027",
+  "slug": "free-claude-ultra-chatgpt-pro-open-source-programs-2027",
+  "title": "ได้ AI ระดับ Pro ฟรี 6 เดือน ปี 2027 มือใหม่: Claude for Open Source กับ Codex for Open Source ต้องทำอะไรถึงผ่าน",
+  "subtitle": "สรุปสั้นๆ: Anthropic ให้ Claude Ultra ฟรี 6 เดือน และ OpenAI ให้ ChatGPT Pro พร้อม Codex ฟรี 6 เดือน กับคนทำ open source ที่ผ่านเกณฑ์ บทนี้สรุปเกณฑ์จากหน้าทางการ และวางแผนให้ Dev มือใหม่เก็บผลงาน GitHub จนสมัครได้ในปี 2027",
+  "category": "Career & Business",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#fbbf24",
+  "icon": "🎁",
+  "tags": [
+    "Open Source",
+    "Claude",
+    "Codex",
+    "GitHub",
+    "Free AI",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** Anthropic ให้ Claude Ultra ฟรี 6 เดือน และ OpenAI ให้ ChatGPT Pro พร้อม Codex ฟรี 6 เดือน กับคนทำ open source ที่ผ่านเกณฑ์ ไม่ต้องจ่ายค่าแผนแพงเอง ถ้ามีผลงาน GitHub จริง",
+            "Claude for Open Source (ทางการ): https://claude.com/contact-sales/claude-for-oss",
+            "Codex for Open Source (ทางการ): https://developers.openai.com/community/codex-for-oss",
+            "โพสต์ X ที่เป็นลีด: https://x.com/MerginDorn/status/2138301082400854520 , https://x.com/maihou_kr/status/2138491372416156052 , https://x.com/AbcFinn888/status/2138355691718926672"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนทุนนักกีฬา ไม่ได้แจกทุกคน แต่ถ้ามีผลงานลงแข่งจริงก็ยื่นขอได้ ผลงานในที่นี้คือ PR และโปรเจกต์บน GitHub"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. ได้อะไร ใครสมัครได้",
+      "summary": "จากหน้าทางการ",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "Claude (Anthropic)",
+              "text": "Claude Ultra 6 เดือน เกณฑ์ข้อใดข้อหนึ่ง: แพ็กเกจที่มีรีโปพึ่งพา 500+ หรือโหลด 200,000+/เดือน, เป็น committer ของโปรเจกต์ใหญ่ (CPython, Node.js ฯลฯ), PR ถูก merge ในรีโปคนอื่น 100+ ใน 12 เดือน, รีโปมีคนนอกมาร่วม 20+ คน, หรือ OpenSSF criticality ≥ 0.4"
+            },
+            {
+              "title": "Codex (OpenAI)",
+              "text": "ChatGPT Pro พร้อม Codex 6 เดือน + Codex Security แบบมีเงื่อนไข + เครดิต API สำหรับงาน open source เน้น core maintainer หรือโปรเจกต์สาธารณะที่คนใช้เยอะ"
+            },
+            {
+              "title": "Google (นักศึกษา)",
+              "text": "นักศึกษามหาวิทยาลัยนอกสหรัฐฯ ที่ผ่านเกณฑ์ได้ Google AI Plus ฟรี 1 ปี ในสหรัฐฯ ได้ AI Pro https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/"
+            }
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างเล็กๆ",
+          "text": "Dev ที่ส่ง PR แก้บั๊ก/เอกสารให้ไลบรารีที่ตัวเองใช้ เดือนละ 9 ครั้งต่อเนื่อง 12 เดือน จะได้ราว 108 PR ซึ่งถึงเกณฑ์ \"Active contributors\" ของ Claude (ต้องถูก merge จริงในรีโปที่ไม่ใช่ของเรา)"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. เก็บผลงานจนสมัครได้ ทีละขั้น",
+      "summary": "แผนง่ายๆ",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1) เลือกรีโป",
+              "text": "เลือก 2–3 ไลบรารีที่ใช้งานจริงอยู่แล้ว (เช่นของ React/Node ที่ใช้ในงาน) ดู label good first issue"
+            },
+            {
+              "title": "2) ทำ PR เล็กแต่จริง",
+              "text": "แก้บั๊ก เพิ่มเทส แก้เอกสาร ให้ AI ช่วยอ่านโค้ดได้ แต่เรารีวิวและรันเทสเองทุกครั้ง"
+            },
+            {
+              "title": "3) ทำโปรเจกต์ของตัวเอง",
+              "text": "เปิดซอร์สเครื่องมือที่ใช้จริง เขียน README ดีๆ ให้คนอื่นอยากมาช่วย"
+            },
+            {
+              "title": "4) นับผล",
+              "text": "ค้น GitHub: is:pr is:merged author:<ชื่อเรา> -user:<ชื่อเรา> ดูว่าใกล้ 100 หรือยัง"
+            },
+            {
+              "title": "5) สมัคร",
+              "text": "ยื่นทั้ง 2 โปรแกรม เขียนว่าโปรเจกต์ช่วยใครยังไง ถึงไม่ครบเกณฑ์ก็อธิบายได้"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "เป็นการสมัครแบบพิจารณา ไม่รับประกันว่าผ่าน เงื่อนไขอาจเปลี่ยนได้ อ่าน Terms ในหน้าทางการก่อน และอย่าให้ AI ยิง PR ขยะเพื่อปั่นยอด ทีมรีโปปิดได้และเสียชื่อ"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "ประหยัดเงิน",
+              "text": "ถ้าผ่าน ได้ใช้ AI coding ระดับแพงฟรีครึ่งปี ไม่ต้องจ่ายเอง"
+            },
+            {
+              "title": "หางาน Dev/IT",
+              "text": "PR ที่ถูก merge ในโปรเจกต์คนอื่นเป็นหลักฐานฝีมือที่ HR และ Senior เชื่อมากกว่าใบประกาศ"
+            },
+            {
+              "title": "ฟรีแลนซ์",
+              "text": "โปรไฟล์ GitHub ที่มี contributor จริงช่วยให้ลูกค้าต่างประเทศเชื่อใจ"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทำไมสำคัญในปี 2027",
+          "text": "ทั้ง Anthropic และ OpenAI เปิดโปรแกรมให้คนทำ open source ทำให้ผลงาน GitHub แลกเป็นเครื่องมือได้จริง ไม่ใช่แค่ใส่ในเรซูเม่"
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "อ่านเกณฑ์ที่ https://claude.com/contact-sales/claude-for-oss และ https://developers.openai.com/community/codex-for-oss",
+            "เลือกไลบรารี 2 ตัวที่ใช้ทุกวัน แล้ว star + ดู good first issue",
+            "ส่ง PR แรก (แก้เอกสารหรือเพิ่มเทส) ภายในสัปดาห์นี้"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**ได้ฟรีจริงไหม?** จริงแต่เป็นแบบสมัครและรอพิจารณา ไม่ใช่กดรับได้ทันที ทั้ง Anthropic และ OpenAI ตรวจคุณสมบัติก่อน",
+            "**Claude for Open Source ได้อะไร?** Claude Ultra ฟรี 6 เดือน ครบแล้วจะส่งอีเมลเตือนก่อนหมด ถ้าเคยจ่ายแผนเดิมจะกลับไปคิดเงินตามแผนเดิม ไม่งั้นกลับเป็นแผนฟรี",
+            "**Codex for Open Source ได้อะไร?** ChatGPT Pro พร้อม Codex 6 เดือน + Codex Security แบบมีเงื่อนไข + เครดิต API จากกองทุน Codex Open Source Fund (1 ล้านดอลลาร์)",
+            "**ต้องมีโปรเจกต์ดังไหม?** ไม่จำเป็นสำหรับ Claude เกณฑ์หนึ่งคือ PR ที่ถูก merge ในรีโปที่ไม่ใช่ของเรา 100 ครั้งขึ้นไปใน 12 เดือน ส่วน OpenAI เน้น core maintainer หรือโปรเจกต์ที่คนใช้เยอะ",
+            "**ไม่ผ่านเกณฑ์สมัครได้ไหม?** ทั้งสองหน้าบอกว่าถ้าโปรเจกต์สำคัญกับคนอื่นจริง ให้สมัครแล้วอธิบายเหตุผลได้",
+            "**นักศึกษาได้อะไรจาก Google?** นักศึกษามหาวิทยาลัยที่ผ่านเกณฑ์ในสหรัฐฯ ได้ Google AI Pro 1 ปี นอกสหรัฐฯ ได้ Google AI Plus 1 ปี (เรียนจบแล้วใช้ไม่ได้ แต่ส่งต่อให้น้องได้)",
+            "**ให้ AI ยิง PR เยอะๆ เพื่อให้ถึงเกณฑ์ได้ไหม?** ไม่ควร PR คุณภาพต่ำเพิ่มภาระให้ maintainer และอาจโดนปิดหรือแบน ทำ PR เล็กที่แก้ปัญหาจริงและผ่านเทสดีกว่า"
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "ประกาศ Google สำหรับนักศึกษา: https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/",
+            "หน้า Gemini for Students: https://gemini.google/students/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ได้ฟรีจริงไหม?",
+      "simpleThai": "จริงแต่เป็นแบบสมัครและรอพิจารณา ไม่ใช่กดรับได้ทันที ทั้ง Anthropic และ OpenAI ตรวจคุณสมบัติก่อน",
+      "example": "Claude for OSS / Codex for OSS"
+    },
+    {
+      "term": "Claude for Open Source ได้อะไร?",
+      "simpleThai": "Claude Ultra ฟรี 6 เดือน ครบแล้วจะส่งอีเมลเตือนก่อนหมด ถ้าเคยจ่ายแผนเดิมจะกลับไปคิดเงินตามแผนเดิม ไม่งั้นกลับเป็นแผนฟรี",
+      "example": "Claude for OSS / Codex for OSS"
+    },
+    {
+      "term": "Codex for Open Source ได้อะไร?",
+      "simpleThai": "ChatGPT Pro พร้อม Codex 6 เดือน + Codex Security แบบมีเงื่อนไข + เครดิต API จากกองทุน Codex Open Source Fund (1 ล้านดอลลาร์)",
+      "example": "Claude for OSS / Codex for OSS"
+    },
+    {
+      "term": "ต้องมีโปรเจกต์ดังไหม?",
+      "simpleThai": "ไม่จำเป็นสำหรับ Claude เกณฑ์หนึ่งคือ PR ที่ถูก merge ในรีโปที่ไม่ใช่ของเรา 100 ครั้งขึ้นไปใน 12 เดือน ส่วน OpenAI เน้น core maintainer หรือโปรเจกต์ที่คนใช้เยอะ",
+      "example": "Claude for OSS / Codex for OSS"
+    },
+    {
+      "term": "ไม่ผ่านเกณฑ์สมัครได้ไหม?",
+      "simpleThai": "ทั้งสองหน้าบอกว่าถ้าโปรเจกต์สำคัญกับคนอื่นจริง ให้สมัครแล้วอธิบายเหตุผลได้",
+      "example": "Claude for OSS / Codex for OSS"
+    },
+    {
+      "term": "นักศึกษาได้อะไรจาก Google?",
+      "simpleThai": "นักศึกษามหาวิทยาลัยที่ผ่านเกณฑ์ในสหรัฐฯ ได้ Google AI Pro 1 ปี นอกสหรัฐฯ ได้ Google AI Plus 1 ปี (เรียนจบแล้วใช้ไม่ได้ แต่ส่งต่อให้น้องได้)",
+      "example": "Claude for OSS / Codex for OSS"
+    },
+    {
+      "term": "ให้ AI ยิง PR เยอะๆ เพื่อให้ถึงเกณฑ์ได้ไหม?",
+      "simpleThai": "ไม่ควร PR คุณภาพต่ำเพิ่มภาระให้ maintainer และอาจโดนปิดหรือแบน ทำ PR เล็กที่แก้ปัญหาจริงและผ่านเทสดีกว่า",
+      "example": "Claude for OSS / Codex for OSS"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Claude for Open Source ให้อะไร?",
+      "choices": [
+        "Claude Ultra ฟรี 6 เดือน",
+        "Claude ฟรีตลอดชีพ",
+        "เงินสด",
+        "API ไม่จำกัด"
+      ],
+      "answer": 0,
+      "explain": "ครบ 6 เดือนสิทธิ์ฟรีจะหมด"
+    },
+    {
+      "q": "เกณฑ์ Active contributors ของ Claude คือ?",
+      "choices": [
+        "PR ถูก merge ในรีโปคนอื่น 100+ ใน 12 เดือน",
+        "มีดาว 100 ดวง",
+        "commit ในรีโปตัวเอง 100 ครั้ง",
+        "มีผู้ติดตาม 1,000"
+      ],
+      "answer": 0,
+      "explain": "ต้องเป็นรีโปที่เราไม่ได้เป็นเจ้าของ"
+    },
+    {
+      "q": "Codex for Open Source ไม่ได้ให้อะไร?",
+      "choices": [
+        "Claude Ultra",
+        "ChatGPT Pro พร้อม Codex",
+        "เครดิต API",
+        "Codex Security แบบมีเงื่อนไข"
+      ],
+      "answer": 0,
+      "explain": "Claude Ultra มาจากโปรแกรมของ Anthropic"
+    }
+  ]
+}
