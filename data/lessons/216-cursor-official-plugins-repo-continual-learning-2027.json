@@ -1,0 +1,237 @@
+{
+  "id": "216-cursor-official-plugins-repo-continual-learning-2027",
+  "slug": "cursor-official-plugins-repo-continual-learning-2027",
+  "title": "Cursor Plugins ทางการ ปี 2027 มือใหม่: รวม skill + subagent + hook + MCP ไว้ในปลั๊กอินเดียว ติดตั้งด้วย /add-plugin",
+  "subtitle": "สรุปสั้นๆ: รีโป cursor/plugins ของ Cursor ขึ้นอันดับ 1 GitHub รายวัน (31 ธ.ค. 2026) รวมปลั๊กอินทางการ เช่น continual-learning ที่ให้ agent จำความชอบเราใน AGENTS.md เอง, thermos รีวิวโค้ดเข้ม และตัวต่อ GitHub, Google Ads/GA4/Search Console บทนี้สอนเลือกใช้และติดตั้งอย่างปลอดภัย",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#a78bfa",
+  "icon": "🧩",
+  "tags": [
+    "Cursor",
+    "Plugins",
+    "Skills",
+    "Hooks",
+    "MCP",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** cursor/plugins คือรีโปทางการของ Cursor ที่รวมปลั๊กอินสำเร็จรูป แต่ละตัวมีทั้ง skill, subagent, hook หรือ MCP ติดตั้งทีเดียวใช้ได้เลย ไม่ต้องเขียน rules เองทุกโปรเจกต์",
+            "รีโปทางการ: https://github.com/cursor/plugins",
+            "โพสต์ X ที่เป็นลีด (บอกว่าขึ้นอันดับ 1 GitHub รายวัน ราว 3.3 หมื่นดาว): https://x.com/TonyZhang12025/status/2138518262854090756 , https://x.com/videonakalsss/status/2138513578609008812 , https://x.com/zzyc14/status/2138496694908035363"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนแอปสโตร์ของ agent: แทนที่จะสอน agent ทีละเรื่องเอง ก็โหลด \"แอป\" ที่มีคู่มือ (skill) ผู้ช่วย (subagent) และสวิตช์อัตโนมัติ (hook) มาครบในกล่องเดียว"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. ปลั๊กอินเด่นที่ควรรู้",
+      "summary": "จาก README ของรีโป",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**continual-learning:** อัปเดต AGENTS.md จากแชทอัตโนมัติ ให้ agent จำความชอบและข้อมูลโปรเจกต์",
+            "**thermos:** รีวิว branch เข้มข้น (ความปลอดภัย ความถูกต้อง คุณภาพโค้ด) ด้วย subagent หลายตัว",
+            "**advisor:** ปรึกษาโมเดลที่เก่งกว่าก่อนตัดสินใจใหญ่ ตอนติด หรือก่อนบอกว่าเสร็จ",
+            "**create-plugin:** สร้างและตรวจปลั๊กอินใหม่ของเราเอง",
+            "**ตัวต่อบริการ:** GitHub, Playwright, Gmail, Google Drive/Docs/Sheets, Google Ads, GA4, Search Console, X และอื่นๆ"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างเล็กๆ",
+          "text": "เราบอก agent บ่อยๆ ว่า \"แก้เฉพาะจุดที่สั่ง ห้ามแตะไฟล์อื่น\" continual-learning จะเขียนข้อนี้ลง AGENTS.md ให้ แชทใหม่ agent ก็รู้เลยไม่ต้องพิมพ์ซ้ำ"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. เริ่มใช้ทีละขั้น",
+      "summary": "ติดตั้ง → ตรวจ → ใช้",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1) เลือก 1–2 ตัว",
+              "text": "เปิด README ที่ https://github.com/cursor/plugins อ่านคำอธิบาย เลือกตัวที่แก้ปัญหาที่เจอทุกวัน"
+            },
+            {
+              "title": "2) อ่านก่อนติดตั้ง",
+              "text": "เปิดโฟลเดอร์ปลั๊กอิน ดู .cursor-plugin/plugin.json ว่ามี agents, skills, hooks หรือ MCP อะไรบ้าง"
+            },
+            {
+              "title": "3) ติดตั้ง",
+              "text": "ในแชท Cursor พิมพ์ /add-plugin <ชื่อ> เช่น /add-plugin continual-learning"
+            },
+            {
+              "title": "4) ลองกับโปรเจกต์ทดลอง",
+              "text": "ใช้งานสัก 1 วัน ดูว่า AGENTS.md หรือผลรีวิวเปลี่ยนตามที่คาดไหม"
+            },
+            {
+              "title": "5) ปรับรอบการทำงาน",
+              "text": "continual-learning ตั้งรอบได้ด้วย env เช่น CONTINUAL_LEARNING_MIN_TURNS และ CONTINUAL_LEARNING_MIN_MINUTES"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "hook รันเองโดยอัตโนมัติ และปลั๊กอินที่ต่อบริการภายนอกอาจขอ token ติดตั้งเฉพาะที่ใช้จริง ตรวจ AGENTS.md ที่ถูกแก้ก่อน commit และปลั๊กอินที่แก้ข้อมูลได้ (เช่น Google Ads) ต้องตรวจการเปลี่ยนแปลงทุกครั้งก่อนยืนยัน"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งาน Dev ทุกวัน",
+              "text": "continual-learning ลดการพิมพ์กฎซ้ำ thermos ช่วยรีวิวก่อนส่ง PR ให้ Senior"
+            },
+            {
+              "title": "งาน QA",
+              "text": "ปลั๊กอิน Playwright ให้ agent เปิดเบราว์เซอร์จริงกด ถ่ายรูป และทดสอบ"
+            },
+            {
+              "title": "ฟรีแลนซ์/พอร์ต",
+              "text": "ใช้ create-plugin ทำปลั๊กอินของตัวเองแล้วเปิดซอร์สบน GitHub เป็นผลงานโชว์"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทำไมสำคัญในปี 2027",
+          "text": "การแชร์ความรู้ของ agent กำลังย้ายจาก prompt ที่ก็อปกันเอง ไปเป็นปลั๊กอินที่มีโครงสร้างชัด ติดตั้งและอัปเดตได้ คนที่ทำและตรวจปลั๊กอินเป็นจะทำงานกับทีมได้เร็วขึ้น"
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "อ่าน README ของ continual-learning: https://github.com/cursor/plugins/tree/main/continual-learning",
+            "ลอง /add-plugin continual-learning ในโปรเจกต์ทดลอง",
+            "หลังใช้ 1 วัน เปิด AGENTS.md ดูว่ามันจำอะไรไว้ แก้ข้อที่ผิดออก"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**cursor/plugins คืออะไร?** รีโป GitHub ทางการของ Cursor รวมปลั๊กอินสำหรับเครื่องมือ dev, เฟรมเวิร์ก และ SaaS แต่ละปลั๊กอินเป็นโฟลเดอร์ที่มีไฟล์ .cursor-plugin/plugin.json",
+            "**ปลั๊กอินต่างจาก skill ยังไง?** ปลั๊กอินเป็นกล่องที่รวมได้หลายอย่าง: skills, subagent (agents), hooks และ MCP ติดตั้งทีเดียวได้ครบชุด",
+            "**ติดตั้งยังไง?** ในแชท Cursor พิมพ์ /add-plugin ตามด้วยชื่อ เช่น /add-plugin continual-learning",
+            "**continual-learning ทำอะไร?** อ่านแชทที่ใหม่หรือเปลี่ยนไป แล้วอัปเดต AGENTS.md เป็น bullet สั้นๆ ให้ agent จำความชอบและข้อเท็จจริงของโปรเจกต์ ค่าเริ่มต้นรันเมื่อครบ 10 เทิร์นและห่างรอบก่อน 120 นาที",
+            "**thermos คืออะไร?** ปลั๊กอินรีวิว branch แบบเข้มงวด ตรวจความปลอดภัยและความถูกต้อง ใช้ subagent หลายตัวพร้อมกัน",
+            "**มีปลั๊กอินการตลาดไหม?** มี Google Ads, Google Analytics, Google Search Console และ X แต่ปลั๊กอิน Google Ads แก้แคมเปญได้ (แบบพรีวิวก่อน) ควรตั้งให้อ่านอย่างเดียวถ้ายังไม่อยากให้แก้",
+            "**ปลอดภัยไหม?** ปลั๊กอินที่ต่อบริการภายนอกมักขอสิทธิ์หรือ token ติดตั้งเฉพาะที่ใช้จริง อ่าน plugin.json และ hooks ก่อน และให้สิทธิ์น้อยที่สุด"
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "ตัวอย่าง plugin.json: https://github.com/cursor/plugins/blob/main/continual-learning/.cursor-plugin/plugin.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "cursor/plugins คืออะไร?",
+      "simpleThai": "รีโป GitHub ทางการของ Cursor รวมปลั๊กอินสำหรับเครื่องมือ dev, เฟรมเวิร์ก และ SaaS แต่ละปลั๊กอินเป็นโฟลเดอร์ที่มีไฟล์ .cursor-plugin/plugin.json",
+      "example": "cursor/plugins"
+    },
+    {
+      "term": "ปลั๊กอินต่างจาก skill ยังไง?",
+      "simpleThai": "ปลั๊กอินเป็นกล่องที่รวมได้หลายอย่าง: skills, subagent (agents), hooks และ MCP ติดตั้งทีเดียวได้ครบชุด",
+      "example": "cursor/plugins"
+    },
+    {
+      "term": "ติดตั้งยังไง?",
+      "simpleThai": "ในแชท Cursor พิมพ์ /add-plugin ตามด้วยชื่อ เช่น /add-plugin continual-learning",
+      "example": "cursor/plugins"
+    },
+    {
+      "term": "continual-learning ทำอะไร?",
+      "simpleThai": "อ่านแชทที่ใหม่หรือเปลี่ยนไป แล้วอัปเดต AGENTS.md เป็น bullet สั้นๆ ให้ agent จำความชอบและข้อเท็จจริงของโปรเจกต์ ค่าเริ่มต้นรันเมื่อครบ 10 เทิร์นและห่างรอบก่อน 120 นาที",
+      "example": "cursor/plugins"
+    },
+    {
+      "term": "thermos คืออะไร?",
+      "simpleThai": "ปลั๊กอินรีวิว branch แบบเข้มงวด ตรวจความปลอดภัยและความถูกต้อง ใช้ subagent หลายตัวพร้อมกัน",
+      "example": "cursor/plugins"
+    },
+    {
+      "term": "มีปลั๊กอินการตลาดไหม?",
+      "simpleThai": "มี Google Ads, Google Analytics, Google Search Console และ X แต่ปลั๊กอิน Google Ads แก้แคมเปญได้ (แบบพรีวิวก่อน) ควรตั้งให้อ่านอย่างเดียวถ้ายังไม่อยากให้แก้",
+      "example": "cursor/plugins"
+    },
+    {
+      "term": "ปลอดภัยไหม?",
+      "simpleThai": "ปลั๊กอินที่ต่อบริการภายนอกมักขอสิทธิ์หรือ token ติดตั้งเฉพาะที่ใช้จริง อ่าน plugin.json และ hooks ก่อน และให้สิทธิ์น้อยที่สุด",
+      "example": "cursor/plugins"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "ติดตั้งปลั๊กอินใน Cursor ด้วยคำสั่งอะไร?",
+      "choices": [
+        "/add-plugin <ชื่อ>",
+        "npm i cursor",
+        "git push",
+        "/delete"
+      ],
+      "answer": 0,
+      "explain": "เช่น /add-plugin continual-learning"
+    },
+    {
+      "q": "continual-learning อัปเดตไฟล์ไหน?",
+      "choices": [
+        "AGENTS.md",
+        "package.json",
+        "README.md",
+        "index.html"
+      ],
+      "answer": 0,
+      "explain": "เขียนเป็น bullet สั้นๆ"
+    },
+    {
+      "q": "ข้อมูลว่าปลั๊กอินมี skill/hook อะไร ดูได้ที่ไฟล์ไหน?",
+      "choices": [
+        ".cursor-plugin/plugin.json",
+        ".env",
+        "LICENSE",
+        ".gitignore"
+      ],
+      "answer": 0,
+      "explain": "เป็นไฟล์ manifest ของปลั๊กอิน"
+    }
+  ]
+}
