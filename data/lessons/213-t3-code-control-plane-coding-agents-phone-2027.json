@@ -1,0 +1,241 @@
+{
+  "id": "213-t3-code-control-plane-coding-agents-phone-2027",
+  "slug": "t3-code-control-plane-coding-agents-phone-2027",
+  "title": "T3 Code ปี 2027 มือใหม่: แอปฟรีคุม Claude Code + Codex ที่เดียว สั่งงานที่โต๊ะ กดอนุมัติจากมือถือ",
+  "subtitle": "สรุปสั้นๆ: T3 Code เป็นแอปฟรีเปิดซอร์ส (MIT) ที่รวม coding agent อย่าง Claude Code และ Codex ไว้หน้าจอเดียว รันบนเครื่องเรา แล้วกดอนุมัติงานจากมือถือได้ ปลาย ธ.ค. 2026 Theo บอกว่าในแอปนี้ agent ส่ง prompt มากกว่าคนแล้ว",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#38bdf8",
+  "icon": "🎛️",
+  "tags": [
+    "T3 Code",
+    "Claude Code",
+    "Codex",
+    "Coding Agent",
+    "MCP",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: คืออะไร?",
+      "summary": "รู้จักใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** T3 Code เป็นแอปฟรีเปิดซอร์ส (MIT) ที่รวม coding agent อย่าง Claude Code และ Codex ไว้หน้าจอเดียว รันบนเครื่องเรา แล้วกดอนุมัติงานจากมือถือได้ ปลาย ธ.ค. 2026 Theo บอกว่าในแอปนี้ agent ส่ง prompt มากกว่าคนแล้ว",
+            "รีโปทางการ: https://github.com/pingdotgg/t3code",
+            "โพสต์ของ Theo (30 ธ.ค. 2026): \"As of December 23rd, the majority of prompts in T3 Code are sent by agents, not humans\" https://x.com/theo/status/2138081478995300518",
+            "โพสต์ที่อ่านตัวเลขจากกราฟ (agent 13.2 ล้าน vs คน 10.1 ล้านข้อความ/วัน): https://x.com/guillermoflor/status/2138356483943182747"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนรีโมตทีวีอันเดียวที่คุมได้ทั้งทีวี แอร์ และลำโพง T3 Code ไม่ใช่ AI เอง แต่เป็นรีโมตที่คุม AI หลายค่ายจากที่เดียว"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "heading": "2. ทำอะไรได้บ้าง",
+      "summary": "จากเอกสารทางการ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**หน้าจอเดียว:** เปิดโฟลเดอร์งาน แล้วเริ่ม thread คุยกับ agent ทีละงาน",
+            "**ใช้บัญชีเดิม:** ใช้ subscription หรือ API key ที่มีอยู่ ไม่มีค่าแอปเพิ่ม",
+            "**มือถือ:** แอป iOS/Android หรือ https://app.t3.codes สั่งงานและกดอนุมัติคำสั่งจากนอกบ้านได้",
+            "**Git ในตัว:** ดู diff, commit, push, เปิด PR (รองรับ GitHub, GitLab, Cursor Origin และอื่นๆ)",
+            "**ให้ agent อื่นสั่งได้:** เปิดเป็น MCP server ให้ Claude Code / Codex / ChatGPT มาสั่ง thread ได้"
+          ]
+        },
+        {
+          "type": "example",
+          "title": "ตัวอย่างเล็กๆ",
+          "text": "สั่ง Codex แก้บั๊กหน้า login ตอนเย็นที่โต๊ะ แล้วออกไปกินข้าว มือถือเด้งว่า agent ขอรันคำสั่ง npm test กดอนุมัติจากมือถือ กลับมาก็เห็น diff รอรีวิว"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. เริ่มใช้ทีละขั้น",
+      "summary": "ติดตั้งจนสั่งงานแรก",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1) ติดตั้ง",
+              "text": "โหลดแอปที่ https://t3.codes/download (macOS/Windows/Linux) หรือ Mac ใช้ brew install --cask t3-code ลองครั้งเดียวใช้ npx t3@latest"
+            },
+            {
+              "title": "2) ผูก agent",
+              "text": "หน้า Welcome กด Set up เลือก Claude Code หรือ Codex แล้ว login ในเครื่องที่มีโค้ด"
+            },
+            {
+              "title": "3) ตั้งสิทธิ์",
+              "text": "ค่าเริ่มต้นคือ Full access เปลี่ยนที่ Settings → Threads → New threads → Permissions เป็น Supervised หรือ Auto"
+            },
+            {
+              "title": "4) เริ่มงาน",
+              "text": "เปิดโฟลเดอร์ กด New thread พิมพ์งานที่อยากให้ทำ"
+            },
+            {
+              "title": "5) มือถือ (ถ้าต้องการ)",
+              "text": "เปิด T3 Connect ใน Settings → Sharing & access แล้ว login บัญชีเดียวกันในแอปมือถือ"
+            }
+          ]
+        },
+        {
+          "type": "warning",
+          "title": "ระวัง",
+          "text": "ค่าเริ่มต้น Full access ให้ agent รันคำสั่งได้เองไม่ต้องถาม และใครที่ได้เครื่องเข้าบัญชี T3 Connect ก็คุมเครื่องเราได้ ควรเปิด Require approval for new devices และเก็บลิงก์/โค้ดจับคู่เป็นความลับ"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "เอาไปใช้กับงานจริง",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "งาน Dev",
+              "text": "ใช้ Claude Code กับ Codex สลับกันในโปรเจกต์เดียว ไม่ต้องสลับหน้าต่าง Terminal"
+            },
+            {
+              "title": "ฟรีแลนซ์",
+              "text": "ปล่อย agent ทำงานยาวระหว่างเดินทาง กดอนุมัติจากมือถือ ส่งงานลูกค้าได้เร็วขึ้น"
+            },
+            {
+              "title": "หางาน",
+              "text": "เขียนลงพอร์ตว่าคุม agent หลายตัวพร้อมรีวิว diff เป็น เป็นทักษะที่ทีม Dev มองหา"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ทำไมสำคัญในปี 2027",
+          "text": "ตัวเลขของ Theo ชี้ว่างานโค้ดกำลังย้ายจาก \"เราพิมพ์เอง\" ไปเป็น \"agent คุยกันเอง แล้วเราคุมทิศและรีวิว\" (เป็นข้อมูลของแอปเดียว ไม่ใช่ทั้งวงการ) คนที่ตั้งสิทธิ์และรีวิวงาน agent เป็นจะได้เปรียบ"
+        },
+        {
+          "type": "checklist",
+          "title": "เริ่มได้วันนี้ (3 ขั้นตอน)",
+          "items": [
+            "ลอง npx t3@latest กับโปรเจกต์ทดลอง (ไม่ใช่งานจริง)",
+            "ตั้ง Permissions เป็น Supervised แล้วให้ agent แก้บั๊กเล็กๆ 1 จุด",
+            "อ่านเอกสารสิทธิ์ https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**T3 Code เป็น AI เองไหม?** ไม่ใช่ เป็นหน้าจอกลางที่สั่ง Claude Code, Codex ฯลฯ ที่ติดตั้งในเครื่องเรา ตัว AI ยังเป็นของค่ายเดิม",
+            "**เสียเงินไหม?** ตัวแอปฟรีและเปิดซอร์ส (MIT) ใช้ subscription หรือ API key ที่มีอยู่แล้ว จ่ายแค่ค่า AI ตามเดิม",
+            "**โค้ดเราไปไหน?** agent รันบนเครื่องเรา แล้วส่ง context ไปให้ค่าย AI ที่เลือก ถ้าสั่งจากนอกบ้าน T3 Connect อาจส่งผ่าน Cloudflare tunnel",
+            "**ค่าเริ่มต้นสิทธิ์ของ agent คืออะไร?** Full access (รันคำสั่งและแก้ไฟล์ได้ไม่ต้องถาม) มือใหม่ควรเปลี่ยนเป็น Supervised หรือ Auto ก่อน",
+            "**คุมจากมือถือได้กี่เครื่อง?** บัญชี T3 Connect ฟรีผูกเครื่อง host ได้ 3 เครื่อง (มือถือ/เบราว์เซอร์ไม่นับ)",
+            "**ให้ Claude Code หรือ Codex สั่ง T3 Code ได้ไหม?** ได้ ผ่าน MCP เช่น claude mcp add --transport http t3 https://<environment-address>/mcp แล้ว login สิทธิ์อยู่ได้ 30 วัน",
+            "**ใช้กับ GitHub ยังไง?** ติดตั้ง gh 2.81.0 ขึ้นไปแล้ว gh auth login ในเครื่องที่รัน agent จากนั้นเปิด host ใน Settings → Source control & issues"
+          ]
+        },
+        {
+          "type": "paragraphs",
+          "items": [
+            "เอกสารผู้ใช้ทั้งหมด: https://github.com/pingdotgg/t3code/blob/main/docs/user/README.md",
+            "Remote access: https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md",
+            "Outside agents (MCP): https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md",
+            "รีวิวฟีเจอร์ (Better Stack, มี.ค. 2026): https://betterstack.com/community/guides/ai/t3-code/"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "T3 Code เป็น AI เองไหม?",
+      "simpleThai": "ไม่ใช่ เป็นหน้าจอกลางที่สั่ง Claude Code, Codex ฯลฯ ที่ติดตั้งในเครื่องเรา ตัว AI ยังเป็นของค่ายเดิม",
+      "example": "T3 Code / Claude Code / Codex"
+    },
+    {
+      "term": "เสียเงินไหม?",
+      "simpleThai": "ตัวแอปฟรีและเปิดซอร์ส (MIT) ใช้ subscription หรือ API key ที่มีอยู่แล้ว จ่ายแค่ค่า AI ตามเดิม",
+      "example": "T3 Code / Claude Code / Codex"
+    },
+    {
+      "term": "โค้ดเราไปไหน?",
+      "simpleThai": "agent รันบนเครื่องเรา แล้วส่ง context ไปให้ค่าย AI ที่เลือก ถ้าสั่งจากนอกบ้าน T3 Connect อาจส่งผ่าน Cloudflare tunnel",
+      "example": "T3 Code / Claude Code / Codex"
+    },
+    {
+      "term": "ค่าเริ่มต้นสิทธิ์ของ agent คืออะไร?",
+      "simpleThai": "Full access (รันคำสั่งและแก้ไฟล์ได้ไม่ต้องถาม) มือใหม่ควรเปลี่ยนเป็น Supervised หรือ Auto ก่อน",
+      "example": "T3 Code / Claude Code / Codex"
+    },
+    {
+      "term": "คุมจากมือถือได้กี่เครื่อง?",
+      "simpleThai": "บัญชี T3 Connect ฟรีผูกเครื่อง host ได้ 3 เครื่อง (มือถือ/เบราว์เซอร์ไม่นับ)",
+      "example": "T3 Code / Claude Code / Codex"
+    },
+    {
+      "term": "ให้ Claude Code หรือ Codex สั่ง T3 Code ได้ไหม?",
+      "simpleThai": "ได้ ผ่าน MCP เช่น claude mcp add --transport http t3 https://<environment-address>/mcp แล้ว login สิทธิ์อยู่ได้ 30 วัน",
+      "example": "T3 Code / Claude Code / Codex"
+    },
+    {
+      "term": "ใช้กับ GitHub ยังไง?",
+      "simpleThai": "ติดตั้ง gh 2.81.0 ขึ้นไปแล้ว gh auth login ในเครื่องที่รัน agent จากนั้นเปิด host ใน Settings → Source control & issues",
+      "example": "T3 Code / Claude Code / Codex"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "T3 Code คืออะไร?",
+      "choices": [
+        "แอปกลางที่คุม coding agent หลายค่าย",
+        "โมเดล AI ใหม่ของ Theo",
+        "ปลั๊กอิน VS Code แบบเสียเงิน",
+        "เว็บโฮสติ้ง"
+      ],
+      "answer": 0,
+      "explain": "มันเรียก Claude Code/Codex ที่ติดตั้งในเครื่องเรา"
+    },
+    {
+      "q": "มือใหม่ควรตั้ง Permissions เป็นอะไรก่อน?",
+      "choices": [
+        "Supervised หรือ Auto",
+        "Full access",
+        "ปิดหมด",
+        "ไม่ต้องตั้ง"
+      ],
+      "answer": 0,
+      "explain": "ค่าเริ่มต้น Full access ให้ agent รันคำสั่งเองไม่ต้องถาม"
+    },
+    {
+      "q": "บัญชี T3 Connect ฟรีผูกเครื่อง host ได้กี่เครื่อง?",
+      "choices": [
+        "3",
+        "1",
+        "10",
+        "ไม่จำกัด"
+      ],
+      "answer": 0,
+      "explain": "ผูก T3 Chat แบบเสียเงินถึงเพิ่มเป็น 10 หรือ 100"
+    }
+  ]
+}
