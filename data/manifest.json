@@ -4639,6 +4639,28 @@
         "2027"
       ],
       "file": "data/lessons/209-meta-muse-glimmer-1-5-local-coding-agent-2027.json"
+    },
+    {
+      "id": "210-google-ai-studio-publish-starter-tier-free-apps-2027",
+      "slug": "google-ai-studio-publish-starter-tier-free-apps-2027",
+      "title": "Google AI Studio Publish ปี 2027 มือใหม่: สร้างเว็บแอปด้วย AI แล้วขึ้นออนไลน์ฟรี 10 แอป (Starter Tier) ไม่ต้องผูกบัตร",
+      "subtitle": "สรุปสั้นๆ: Google AI Studio ให้สร้างเว็บแอป full-stack ด้วย AI ใน Build mode แล้วกด Publish ขึ้น Cloud Run ได้เลย บัญชี Google ส่วนตัวที่ผ่านเกณฑ์ใช้ Starter Tier เผยแพร่ได้ถึง 10 แอปโดยไม่ต้องผูกบัตร เหมาะทำเดโม/portfolio/งานลูกค้าเล็กๆ ปี 2027",
+      "category": "DevOps & Cloud",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#22d3ee",
+      "icon": "🚀",
+      "tags": [
+        "Google AI Studio",
+        "Cloud Run",
+        "Starter Tier",
+        "Vibe Coding",
+        "Deploy",
+        "2027"
+      ],
+      "file": "data/lessons/210-google-ai-studio-publish-starter-tier-free-apps-2027.json"
     }
   ],
   "updatedAt": "2026-12-31"
