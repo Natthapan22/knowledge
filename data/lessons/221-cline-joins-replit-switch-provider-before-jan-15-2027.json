@@ -1,0 +1,221 @@
+{
+  "id": "221-cline-joins-replit-switch-provider-before-jan-15-2027",
+  "slug": "cline-joins-replit-switch-provider-before-jan-15-2027",
+  "title": "Cline ย้ายไปอยู่กับ Replit ปี 2027 มือใหม่: เครดิต Cline หมด 15 ม.ค. 2027 ต้องเปลี่ยน provider ยังไงให้ใช้ต่อได้",
+  "subtitle": "สรุปสั้นๆ: 16 ธ.ค. 2026 Replit ซื้อ Cline (AI coding agent แบบ open source) บัญชี Cline เครดิต และ ClinePass จะหยุดใช้ 15 ม.ค. 2027 แต่ตัว Cline ยังเป็น Apache 2.0 ใช้ต่อได้ฟรี แค่ต่อ provider อื่นเอง เช่น OpenRouter หรือโมเดล local",
+  "category": "AI & Automation",
+  "level": "มือใหม่",
+  "readTime": 4,
+  "date": "2026-12-31",
+  "day": 19,
+  "accentColor": "#34d399",
+  "icon": "🔀",
+  "tags": [
+    "Cline",
+    "Replit",
+    "Coding Agent",
+    "OpenRouter",
+    "Migration",
+    "2027"
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "heading": "1. สรุปสั้นๆ: เกิดอะไรขึ้น?",
+      "summary": "รู้เรื่องใน 1 นาที",
+      "blocks": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "**สรุปสั้นๆ:** Replit ประกาศซื้อ Cline เมื่อ 16 ธ.ค. 2026 ใครใช้ Cline ผ่านบัญชี/เครดิต Cline ต้องเปลี่ยนไปต่อ provider อื่นก่อน **15 ม.ค. 2027** ไม่งั้นงานจะหยุด",
+            "ประกาศจาก Cline: https://cline.bot/announcement",
+            "คู่มือย้ายทางการ (ไทม์ไลน์ + วิธีเปลี่ยน provider): https://docs.cline.bot/joining-replit",
+            "ข่าวจาก Replit (16 ธ.ค. 2026): https://replit.com/news/replit-acquires-cline",
+            "ลีดจาก X (31 ธ.ค. 2026): https://x.com/DevisriprasadN/status/2138577745596838150"
+          ]
+        },
+        {
+          "type": "analogy",
+          "title": "เปรียบเทียบง่ายๆ",
+          "text": "เหมือนรถคันเดิมยังขับได้ แต่ปั๊มน้ำมันประจำจะปิด ต้องไปเติมปั๊มอื่น (OpenRouter, key ของตัวเอง หรือโมเดลในเครื่อง) รถไม่ต้องเปลี่ยน"
+        }
+      ]
+    },
+    {
+      "id": "timeline",
+      "heading": "2. ไทม์ไลน์ที่ต้องจำ (จาก docs)",
+      "summary": "3 วันที่สำคัญ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**16 ธ.ค. 2026:** ปิดสมัครบัญชีใหม่ ซื้อเครดิต/ClinePass ไม่ได้ ไม่ต่ออายุอัตโนมัติ Cline Cloud tasks เลิก",
+            "**15 ม.ค. 2027:** เครดิตและ ClinePass หมด Cline หายจากรายชื่อ provider ล็อกอิน/dashboard และ connector ใน Cline Desktop (เช่น Gmail) หยุด",
+            "**ภายใน 12 ก.พ. 2027:** ลบข้อมูลบัญชี",
+            "**ไม่เปลี่ยน:** ตัว Cline (VS Code, JetBrains, CLI, desktop) ยัง open source และทำงานกับ provider ไหนก็ได้ ประวัติงาน rules และ MCP server ยังอยู่"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "heading": "3. ย้ายทีละขั้น (10 นาที)",
+      "summary": "ทำก่อน 15 ม.ค.",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1) อัปเดต Cline",
+              "text": "อัปเป็นเวอร์ชันล่าสุด เวอร์ชันใหม่จะบอกวันหมดและช่วยเลือก provider"
+            },
+            {
+              "title": "2) เลือก provider ใหม่",
+              "text": "ไม่แน่ใจให้เริ่ม OpenRouter (docs แนะนำ) หรือ Vercel AI Gateway หรือโมเดล local ถ้าเครื่องแรงพอ"
+            },
+            {
+              "title": "3) ใส่ API key",
+              "text": "เลือก provider ในหน้าตั้งค่า แล้ววาง key ถ้ามี key Anthropic/OpenAI/Gemini อยู่แล้วใช้ได้เลย"
+            },
+            {
+              "title": "4) ลองงานเล็ก 1 งาน",
+              "text": "เปิดงานเก่าต้องเลือก provider ใหม่ก่อน แล้วสั่งงานง่ายๆ ดูว่าทำงานได้"
+            },
+            {
+              "title": "5) ตั้งงบ",
+              "text": "ตั้งวงเงินหรือแจ้งเตือนค่าใช้จ่ายที่ provider ใหม่ จะได้ไม่เผลอใช้เกิน"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "title": "ระวัง",
+          "text": "เก็บ API key ไว้ในหน้าตั้งค่าเท่านั้น อย่าวาง key ลงในไฟล์โค้ดหรือ commit ขึ้น git"
+        }
+      ]
+    },
+    {
+      "id": "use-2027",
+      "heading": "4. ใช้ยังไงในปี 2027 + เริ่มได้วันนี้",
+      "summary": "บทเรียนจากเรื่องนี้",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            {
+              "title": "อย่าผูกกับเจ้าเดียว",
+              "text": "เลือกเครื่องมือ AI ที่เปลี่ยน provider/โมเดลได้ (BYOK) ถ้าบริษัทถูกซื้อหรือปิดบริการ งานไม่สะดุด"
+            },
+            {
+              "title": "งาน Dev/ฟรีแลนซ์",
+              "text": "ใช้ Cline + OpenRouter หรือโมเดล local ทำงานลูกค้าได้ต่อ คุมค่าใช้จ่ายเองต่อโปรเจกต์"
+            },
+            {
+              "title": "ตามเทรนด์ตลาด",
+              "text": "บริษัทใหญ่ซื้อเครื่องมือ coding agent เพื่อขายองค์กร (Replit บอกว่าจะใช้ Cline เสริมงาน on-premises) เป็นข้อมูลไว้คุยตอนสัมภาษณ์งาน"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "**เริ่มได้วันนี้ 1:** เช็คว่าตอนนี้ใช้ Cline ผ่าน provider ไหน (ดูในหน้าตั้งค่า)",
+            "**เริ่มได้วันนี้ 2:** ถ้าเป็นบัญชี Cline ให้เปลี่ยนไป OpenRouter หรือ key ของตัวเองเลย ไม่ต้องรอวันสุดท้าย",
+            "**เริ่มได้วันนี้ 3:** ถ้ามีเครดิตเหลือ ดูหน้า refund ใน dashboard ก่อน 15 ม.ค. 2027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "heading": "5. Q&A ง่ายๆ",
+      "summary": "คำถามที่คนมักสงสัย ตอบสั้นๆ",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Cline ปิดตัวแล้วเหรอ?** ไม่ปิด ตัวโปรแกรมยังเป็น open source (Apache 2.0) ส่วนที่หยุดคือบัญชี Cline เครดิต และ ClinePass",
+            "**เครดิตที่ซื้อไว้ใช้ได้ถึงเมื่อไร?** ถึง 15 ม.ค. 2027 และขอคืนเงินได้ผ่านหน้า refund request ตามที่ docs ระบุ",
+            "**หลัง 15 ม.ค. จะเกิดอะไร?** Cline/ClinePass หายจากรายชื่อ provider งานที่ใช้อยู่จะหยุดและให้เลือก provider ใหม่ ล็อกอินและ dashboard ใช้ไม่ได้ connector ใน Cline Desktop เช่น Gmail ก็หยุด",
+            "**ประวัติงานและ rules จะหายไหม?** ไม่หาย docs บอกว่า task, history, settings และ API key ที่บันทึกไว้ไม่กระทบ แต่ข้อมูลบัญชีจะถูกลบภายใน 12 ก.พ. 2027",
+            "**ควรเลือก provider ไหน?** docs แนะนำเริ่มที่ OpenRouter ถ้าไม่แน่ใจ หรือใช้ Vercel AI Gateway หรือโมเดล local (ฟรี ไม่ต้องมีบัญชี) ถ้ามี key Anthropic/OpenAI/Gemini อยู่แล้วก็ใส่ได้เลย",
+            "**ทำไมต้องอัปเดต Cline?** เวอร์ชันเก่าไม่รู้เรื่องนี้ หลัง 15 ม.ค. จะ error แบบไม่บอกเหตุผล เวอร์ชันใหม่จะบอกวันหมดและช่วยเลือก provider",
+            "**Cline Cloud tasks ล่ะ?** เลิกแล้วตั้งแต่ 16 ธ.ค. 2026 เริ่มงานใหม่ไม่ได้"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Cline ปิดตัวแล้วเหรอ?",
+      "simpleThai": "ไม่ปิด ตัวโปรแกรมยังเป็น open source (Apache 2.0) ส่วนที่หยุดคือบัญชี Cline เครดิต และ ClinePass",
+      "example": "Cline × Replit"
+    },
+    {
+      "term": "เครดิตที่ซื้อไว้ใช้ได้ถึงเมื่อไร?",
+      "simpleThai": "ถึง 15 ม.ค. 2027 และขอคืนเงินได้ผ่านหน้า refund request ตามที่ docs ระบุ",
+      "example": "Cline × Replit"
+    },
+    {
+      "term": "หลัง 15 ม.ค. จะเกิดอะไร?",
+      "simpleThai": "Cline/ClinePass หายจากรายชื่อ provider งานที่ใช้อยู่จะหยุดและให้เลือก provider ใหม่ ล็อกอินและ dashboard ใช้ไม่ได้ connector ใน Cline Desktop เช่น Gmail ก็หยุด",
+      "example": "Cline × Replit"
+    },
+    {
+      "term": "ประวัติงานและ rules จะหายไหม?",
+      "simpleThai": "ไม่หาย docs บอกว่า task, history, settings และ API key ที่บันทึกไว้ไม่กระทบ แต่ข้อมูลบัญชีจะถูกลบภายใน 12 ก.พ. 2027",
+      "example": "Cline × Replit"
+    },
+    {
+      "term": "ควรเลือก provider ไหน?",
+      "simpleThai": "docs แนะนำเริ่มที่ OpenRouter ถ้าไม่แน่ใจ หรือใช้ Vercel AI Gateway หรือโมเดล local (ฟรี ไม่ต้องมีบัญชี) ถ้ามี key Anthropic/OpenAI/Gemini อยู่แล้วก็ใส่ได้เลย",
+      "example": "Cline × Replit"
+    },
+    {
+      "term": "ทำไมต้องอัปเดต Cline?",
+      "simpleThai": "เวอร์ชันเก่าไม่รู้เรื่องนี้ หลัง 15 ม.ค. จะ error แบบไม่บอกเหตุผล เวอร์ชันใหม่จะบอกวันหมดและช่วยเลือก provider",
+      "example": "Cline × Replit"
+    },
+    {
+      "term": "Cline Cloud tasks ล่ะ?",
+      "simpleThai": "เลิกแล้วตั้งแต่ 16 ธ.ค. 2026 เริ่มงานใหม่ไม่ได้",
+      "example": "Cline × Replit"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "เครดิต Cline และ ClinePass หมดวันไหน?",
+      "choices": [
+        "15 ม.ค. 2027",
+        "16 ธ.ค. 2026",
+        "1 มี.ค. 2027",
+        "ไม่มีวันหมด"
+      ],
+      "answer": 0,
+      "explain": "ตาม docs.cline.bot/joining-replit"
+    },
+    {
+      "q": "ตัวโปรแกรม Cline ยังใช้ได้ไหม?",
+      "choices": [
+        "ได้ เป็น Apache 2.0 ต่อ provider อื่น",
+        "ไม่ได้ ปิดหมด",
+        "ได้เฉพาะใน Replit",
+        "ได้แค่ถึงสิ้นปี"
+      ],
+      "answer": 0,
+      "explain": "ส่วนที่หยุดคือบัญชี/เครดิตของ Cline"
+    },
+    {
+      "q": "ถ้าไม่แน่ใจจะเลือก provider ไหน docs แนะนำอะไร?",
+      "choices": [
+        "OpenRouter",
+        "ไม่ต้องใช้ provider",
+        "ซื้อ ClinePass เพิ่ม",
+        "Cline Cloud"
+      ],
+      "answer": 0,
+      "explain": "หรือ Vercel AI Gateway / โมเดล local"
+    }
+  ]
+}
