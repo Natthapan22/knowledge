@@ -4992,7 +4992,29 @@
         "2027"
       ],
       "file": "data/lessons/225-performance-prompts-ai-find-speedups-brendan-gregg-2027.json"
+    },
+    {
+      "id": "226-claude-desktop-fraud-test-device-data-update-ai-app-privacy-2027",
+      "slug": "claude-desktop-fraud-test-device-data-update-ai-app-privacy-2027",
+      "title": "Claude Desktop แอบทดสอบเก็บข้อมูลเครื่อง (15–27 ธ.ค. 2026) ปี 2027 มือใหม่: เก็บอะไรไป ต้องทำอะไร และเช็คความเป็นส่วนตัวแอป AI ยังไง",
+      "subtitle": "สรุปสั้นๆ: Anthropic ยอมรับว่ารัน \"การทดสอบกันโกง\" ใน Claude Desktop ช่วง 15–27 ธ.ค. 2026 กับบัญชี Free/Pro/Max/Ultra ไม่ถึง 10% เก็บข้อมูลเครื่อง (ID เครื่องแบบ hash, ฮาร์ดแวร์, VPN, เขตเวลา) โดยบอกว่าไม่ได้อ่านแชต ตอนนี้ปิดแล้ว ลบข้อมูล และให้อัปเดตแอปเพื่อลบโค้ดที่ค้าง",
+      "category": "Security",
+      "level": "มือใหม่",
+      "readTime": 4,
+      "date": "2026-12-31",
+      "day": 19,
+      "accentColor": "#f59e0b",
+      "icon": "🕵️",
+      "tags": [
+        "Claude",
+        "Privacy",
+        "Desktop App",
+        "Fingerprinting",
+        "Anthropic",
+        "2027"
+      ],
+      "file": "data/lessons/226-claude-desktop-fraud-test-device-data-update-ai-app-privacy-2027.json"
     }
   ],
-  "updatedAt": "2026-12-31T13:07:07.105Z"
+  "updatedAt": "2026-12-31T13:32:50.399Z"
 }
